@@ -616,6 +616,7 @@ public class CrimsonLakeStructureSpawnProcedure {
                                 + "(fixwater + purge des flottants + diffusion aux clients)");
                     });
                 };
+                installLakeStructureContext(j);
                 // Repeinture du sol + vegetation, puis replantation des arbres releves
                 // avant le creusement. Les deux passes viennent APRES fixwater (le sol
                 // doit etre sec pour etre habille) et AVANT la purge des flottants, qui
@@ -627,7 +628,9 @@ public class CrimsonLakeStructureSpawnProcedure {
                     StructureTerrainPrep.protectFootprint(fMin, fMax);
                     try {
                         StructureTerrainPrep.dressAndRevegetate(flvl, fMin, fMax, () ->
-                                StructureTerrainPrep.replantCapturedTrees(flvl, fMin, fMax, finPurge));
+                                StructureTerrainPrep.replantCapturedTrees(flvl, fMin, fMax, () ->
+                                        runLakeWaterPass(flvl, fMin, fMax,
+                                                "3/3 final apres neige et paint", finPurge)));
                     } catch (Throwable t) {
                         deepluckyblock.util.DebugLog.err(
                                 "[DLB-LAKE] T488 repeinture/replantation echouee : " + t);
@@ -636,17 +639,17 @@ public class CrimsonLakeStructureSpawnProcedure {
                 };
                 deepluckyblock.util.DebugLog.out("[DLB-LAKE] T488 finition : "
                         + StructureTerrainPrep.capturedTreeCount() + " arbres releves avant creusement");
-                installLakeStructureContext(j);
                 try {
-                    // T489 : ce pipeline autonome ne photographie pas la nappe via
-                    // prepZone. Capturer l'eau deja presente APRES la pose/clear et
-                    // AVANT fixwater empeche la passe de creer un lac artificiel sur
-                    // les colonnes de terrain sec.
+                    // Garder la photographie pour les gardes de peinture. Le fixwater
+                    // lui-même rescane les sources/chunks au dernier instant à chacune
+                    // de ses trois phases; aucune carte ancienne ne pilote ses graines.
                     StructureTerrainPrep.captureWaterReferenceForFix(
                             flvl, fMin, fMax, FIXWATER_RADIUS);
-                    StructureTerrainPrep.fixWaterAround(flvl, fMin, fMax, FIXWATER_RADIUS, finFinition);
+                    finFinition.run();
                 } catch (Throwable t) {
-                    deepluckyblock.util.DebugLog.err("[DLB-LAKE] T488 fixwater echoue : " + t);
+                    deepluckyblock.util.DebugLog.alerte(
+                            "[DLB-LAKE] photo d'eau avant paint echouee : {}; finition poursuivie",
+                            t.toString());
                     finFinition.run();
                 }
 
@@ -1121,11 +1124,16 @@ public class CrimsonLakeStructureSpawnProcedure {
             if (deepluckyblock.util.DebugLog.ENABLED) deepluckyblock.util.DebugLog.out(
                     "[DLB-LAKE] T482 masque de creusement : " + masqueClear.colonnes + " colonnes d'ouvrage sur "
                     + (masqueClear.w * masqueClear.d) + " de la boite ; plancher par colonne, plafond = ciel");
-            talusMesurer(level, lakeMin, lakeMax, groundY, bucketedFilt, finalOrigin,
-                    talus -> clearBuildVolume(level, lakeMin, lakeMax, masqueClear,
-                            () -> talusAppliquer(talus,
-                                    () -> PASTE_Q.offer(new PasteJob(level, bucketedFilt,
-                                            finalOrigin, bfly, System.currentTimeMillis(), sx, sy, sz)))));
+            // Trois photos/reparations indépendantes : terrain naturel avant le
+            // talus, relief après lissage, puis état réel après neige/paint.
+            runLakeWaterPass(level, lakeMin, lakeMax, "1/3 debut avant talus", () ->
+                    talusMesurer(level, lakeMin, lakeMax, groundY, bucketedFilt, finalOrigin,
+                            talus -> clearBuildVolume(level, lakeMin, lakeMax, masqueClear,
+                                    () -> talusAppliquer(talus,
+                                            () -> runLakeWaterPass(level, lakeMin, lakeMax,
+                                                    "2/3 apres talus et lissage",
+                                                    () -> PASTE_Q.offer(new PasteJob(level, bucketedFilt,
+                                                            finalOrigin, bfly, System.currentTimeMillis(), sx, sy, sz)))))));
         });
     }
 
@@ -1380,8 +1388,8 @@ public class CrimsonLakeStructureSpawnProcedure {
 
     /** Largeur de l'etalement, en blocs, mesuree DEPUIS L'EMPREINTE de l'ouvrage. */
     private static final int TALUS_LARGEUR = 48;
-    /** T490 : rayon de réparation horizontale de l'eau, élargi après le dernier run. */
-    private static final int FIXWATER_RADIUS = 100;
+    /** T491 : rayon horizontal étendu pour rejoindre l'océan au-delà de l'ancien anneau 100. */
+    private static final int FIXWATER_RADIUS = 300;
     /** Passes de lissage du champ de cibles. */
     private static final int TALUS_FLOU_PASSES = 6;
     /** Passes de bouchage des trous du releve, par diffusion. */
@@ -1471,6 +1479,23 @@ public class CrimsonLakeStructureSpawnProcedure {
      * douze fois pendant que le keeper les pompe, et ce qui manque encore est comble par
      * diffusion depuis les voisins. Aucune colonne de l'anneau ne reste sans cible.</p>
      */
+    /** Lance une phase d'eau et poursuit le pipeline même si un correctif échoue. */
+    private static void runLakeWaterPass(ServerLevel level, BlockPos min, BlockPos max,
+                                         String phase, Runnable onDone) {
+        java.util.concurrent.atomic.AtomicBoolean continued = new java.util.concurrent.atomic.AtomicBoolean();
+        Runnable continueOnce = () -> {
+            if (onDone != null && continued.compareAndSet(false, true)) onDone.run();
+        };
+        try {
+            StructureTerrainPrep.fixWaterAround(level, min, max, FIXWATER_RADIUS, phase, continueOnce);
+        } catch (Throwable t) {
+            deepluckyblock.util.DebugLog.alerte(
+                    "[DLB-LAKE] fixwater {} interrompu : {} ; pipeline poursuivi",
+                    phase, t.toString());
+            continueOnce.run();
+        }
+    }
+
     static void talusMesurer(ServerLevel level, BlockPos min, BlockPos max, int groundY,
                              List<StructureTemplate.StructureBlockInfo> blocs, BlockPos origin,
                              java.util.function.Consumer<TalusJob> onDone) {

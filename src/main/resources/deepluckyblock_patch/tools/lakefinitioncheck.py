@@ -350,9 +350,11 @@ def controler(racine):
             or 'baseY.long2IntEntrySet()' not in install):
         echecs.append('V14 : le contexte exact de structure n est pas publie a partir des blocs poses.')
     iInstall = lac.find('installLakeStructureContext(j);')
-    iFixwater = lac.find('fixWaterAround(flvl, fMin, fMax')
-    if iInstall < 0 or iFixwater < 0 or iInstall > iFixwater:
-        echecs.append('V14 : le contexte exact doit etre installe avant les passes de finition.')
+    water_photo = re.search(r'captureWaterReferenceForFix\s*\(\s*flvl, fMin, fMax', lac)
+    iWaterPhoto = water_photo.start() if water_photo else -1
+    iDress = lac.find('dressAndRevegetate(flvl, fMin, fMax')
+    if iInstall < 0 or iWaterPhoto < 0 or iDress < 0 or iInstall > iWaterPhoto or iInstall > iDress:
+        echecs.append('V14 : le contexte exact doit etre installe avant la photographie d eau et l habillage de finition.')
     if 'StructureTerrainPrep.clearPastedStructureContext();' not in lac:
         echecs.append('V14 : le contexte de la structure doit etre efface a la fin du chantier.')
 

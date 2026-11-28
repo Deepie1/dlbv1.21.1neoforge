@@ -298,6 +298,10 @@ public final class DevTerrainScan {
          * ecrit.
          */
         volatile int[] bruit;
+        /** Le rapport final fige la geometrie: les tableaux lus par le redacteur restent coherents. */
+        volatile boolean redactionCommencee;
+        /** Seqlock: le redacteur n'associe jamais un vieux relief a une emprise elargie. */
+        volatile int geometrieVersion;
         Thread filBruit;        // calcul du relief theorique, lance des l'ouverture
         /**
          * T477 : numero de grille. Un elargissement relance le calcul du relief ; le fil
@@ -776,13 +780,21 @@ public final class DevTerrainScan {
      * @return vrai si la geometrie a change.
      */
     private static boolean elargir(Session s, int[] zone) {
-        if (zone == null) return false;
+        if (s == null) return false;
+        synchronized (s) {
+            return elargirLocked(s, zone);
+        }
+    }
+
+    private static boolean elargirLocked(Session s, int[] zone) {
+        if (zone == null || s.redactionCommencee) return false;
         int zx0 = Math.min(zone[0], zone[2]), zx1 = Math.max(zone[0], zone[2]);
         int zz0 = Math.min(zone[1], zone[3]), zz1 = Math.max(zone[1], zone[3]);
         int nex0 = Math.min(s.ex0, zx0), nex1 = Math.max(s.ex1, zx1);
         int nez0 = Math.min(s.ez0, zz0), nez1 = Math.max(s.ez1, zz1);
         if (nex0 == s.ex0 && nex1 == s.ex1 && nez0 == s.ez0 && nez1 == s.ez1) return false;
         try {
+            s.geometrieVersion++; // impair pendant le remappage des bornes, etapes et bruit
             int ow = s.w, od = s.d, ox0 = s.x0, oz0 = s.z0;
             int ocw = s.cw, ocd = s.cd, ocx0 = s.cx0, ocz0 = s.cz0;
             s.ex0 = nex0; s.ex1 = nex1; s.ez0 = nez0; s.ez1 = nez1;
@@ -833,6 +845,7 @@ public final class DevTerrainScan {
                 e.remappee = true;
             }
             lancerBruit(s);      // la grille a change : le relief theorique est a refaire
+            s.geometrieVersion++; // paire : les lecteurs peuvent utiliser la nouvelle geometrique
             s.elargissements++;
             String m = "emprise elargie (" + s.elargissements + ") : x " + s.ex0 + ".." + s.ex1
                     + "  z " + s.ez0 + ".." + s.ez1 + "  ("
@@ -1247,6 +1260,28 @@ public final class DevTerrainScan {
         return dz * s.w + dx;
     }
 
+    /** Valeur theorique seulement si tableau et emprise appartiennent a la meme generation. */
+    private static int theoriqueAt(Session s, int wx, int wz) {
+        int version = s.geometrieVersion;
+        if ((version & 1) != 0) return ABSENT;
+        int w = s.w, d = s.d, x0 = s.x0, z0 = s.z0;
+        int dx = wx - x0, dz = wz - z0;
+        int[] bruit = s.bruit;
+        if (dx < 0 || dz < 0 || dx >= w || dz >= d || bruit == null || bruit.length != w * d
+                || version != s.geometrieVersion) return ABSENT;
+        return bruit[dz * w + dx];
+    }
+
+    private static int theoriqueAtIndex(Session s, int i) {
+        int version = s.geometrieVersion;
+        if ((version & 1) != 0) return ABSENT;
+        int w = s.w, d = s.d;
+        int[] bruit = s.bruit;
+        if (bruit == null || bruit.length != w * d || i < 0 || i >= bruit.length
+                || version != s.geometrieVersion) return ABSENT;
+        return bruit[i];
+    }
+
     private static boolean dansEmprise(Session s, int wx, int wz) {
         return wx >= s.ex0 && wx <= s.ex1 && wz >= s.ez0 && wz <= s.ez1;
     }
@@ -1275,6 +1310,12 @@ public final class DevTerrainScan {
         if (s.etapes.isEmpty()) {
             log("[DLB-SCAN] rien a ecrire : aucune etape capturee");
             return;
+        }
+        // Le rapport lit des tableaux par indices pendant plusieurs minutes. Figons
+        // l'emprise avant de lancer le redacteur pour qu'un tick tardif ne remappe pas
+        // simultanement ces tableaux sous ses pieds.
+        synchronized (s) {
+            s.redactionCommencee = true;
         }
         // Affectation en deux temps puis copie dans des finales : une finale vierge
         // affectee dans un try et capturee ensuite par une lambda est legale, mais sans
@@ -1616,7 +1657,7 @@ public final class DevTerrainScan {
         Etape p = s.etapes.get(0);
         int compares = 0, deja = 0, creuseMax = 0;
         for (int i = 0; i < p.ySolid.length; i++) {
-            int b = s.bruit[i];
+            int b = theoriqueAtIndex(s, i);
             if (!mesurable(p.ySolid[i]) || b == ABSENT) continue;
             compares++;
             int ecart = b - p.ySolid[i];
@@ -1658,7 +1699,7 @@ public final class DevTerrainScan {
                     if (dans) manquantsEmprise++; else manquantsDehors++;
                     if (dans && manquantsEmprise <= 200) {
                         int wx = (s.cx0 + cx) << 4, wz = (s.cz0 + cz) << 4;
-                        int b = s.bruit[idx(s, wx + 8, wz + 8) < 0 ? 0 : idx(s, wx + 8, wz + 8)];
+                        int b = theoriqueAt(s, wx + 8, wz + 8);
                         liste.append("      chunk ").append(s.cx0 + cx).append(',')
                              .append(s.cz0 + cz).append("   blocs x ").append(wx).append("..")
                              .append(wx + 15).append("  z ").append(wz).append("..").append(wz + 15)
@@ -2835,7 +2876,8 @@ public final class DevTerrainScan {
                         if (yMin > v) yMin = v;
                         if (yMax < v) yMax = v;
                         // ABSENT vaut Integer.MIN_VALUE : le soustraire deborderait.
-                        if (mesurable(s.bruit[i])) { sommeEcart += v - s.bruit[i]; nEcart++; }
+                        int theorique = theoriqueAtIndex(s, i);
+                        if (mesurable(theorique)) { sommeEcart += v - theorique; nEcart++; }
                         if (e.airSous[i] > 0) air++;
                         int id = e.idSurface[i];
                         if (id >= 0 && id < freq.length) freq[id]++;

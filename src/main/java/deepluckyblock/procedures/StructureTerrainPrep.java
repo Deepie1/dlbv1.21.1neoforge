@@ -1599,7 +1599,7 @@ public class StructureTerrainPrep {
         int clearedSnow = 0, clearedOther = 0, fixedGrey = 0;
         int diagnosticChunks = 0;
         long lastDiagnosticMs = tic;
-        deepluckyblock.util.DebugLog.info(LOGGER,
+        LOGGER.info(
                 "[DLB-FINISH] purge finale demarree : chunks X {}..{}, Z {}..{} (hauteur Y {}..{}), publication client apres cette passe",
                 cx0, cx1, cz0, cz1, minY, maxY);
 
@@ -1721,13 +1721,13 @@ public class StructureTerrainPrep {
                 long diagnosticNow = System.currentTimeMillis();
                 if (diagnosticNow - lastDiagnosticMs >= 5_000L) {
                     lastDiagnosticMs = diagnosticNow;
-                    deepluckyblock.util.DebugLog.info(LOGGER,
+                    LOGGER.info(
                             "[DLB-FINISH] purge souche/paint : chunk {},{}, {} chunks traites, {} blocs nettoyes / {} neige, {} ms",
                             cx, cz, diagnosticChunks, clearedOther, clearedSnow, diagnosticNow - tic);
                 }
             }
         }
-        deepluckyblock.util.DebugLog.info(LOGGER,
+        LOGGER.info(
                 "[DLB-FINISH] purge souche/paint terminee : {} chunks, {} ms; debut balayage des amas d'arbres",
                 diagnosticChunks, System.currentTimeMillis() - tic);
 
@@ -1775,13 +1775,13 @@ public class StructureTerrainPrep {
                 long diagnosticNow = System.currentTimeMillis();
                 if (diagnosticNow - lastDiagnosticMs >= 5_000L) {
                     lastDiagnosticMs = diagnosticNow;
-                    deepluckyblock.util.DebugLog.info(LOGGER,
+                    LOGGER.info(
                             "[DLB-FINISH] balayage amas arbres : chunk {},{}, {} chunks traites, {} blocs nettoyes, {} ms",
                             cx, cz, diagnosticChunks, clearedOther, diagnosticNow - tic);
                 }
             }
         }
-        deepluckyblock.util.DebugLog.info(LOGGER,
+        LOGGER.info(
                 "[DLB-FINISH] balayage amas arbres termine : {} chunks visites, debut verification des couches/plantes volantes",
                 diagnosticChunks);
         for (var entry : leafFinalMasks.long2LongEntrySet()) {
@@ -1911,13 +1911,13 @@ public class StructureTerrainPrep {
                 long diagnosticNow = System.currentTimeMillis();
                 if (diagnosticNow - lastDiagnosticMs >= 5_000L) {
                     lastDiagnosticMs = diagnosticNow;
-                    deepluckyblock.util.DebugLog.info(LOGGER,
+                    LOGGER.info(
                             "[DLB-FINISH] couches/plantes volantes : chunk {},{}, {} chunks traites, {} neige / {} autres retires, {} supports snowy corriges, {} ms",
                             cx, cz, diagnosticChunks, clearedSnow, clearedOther, fixedGrey, diagnosticNow - tic);
                 }
             }
         }
-        deepluckyblock.util.DebugLog.info(LOGGER, "[DLB-STRUCTURE] T304-FINAL-FLYING-PASS : {} flying snow carpet(s) supprimees, {} plantes/tapis/souches supprimes, {} snowy=true gris corriges en {} ms",
+        LOGGER.info( "[DLB-STRUCTURE] T304-FINAL-FLYING-PASS : {} flying snow carpet(s) supprimees, {} plantes/tapis/souches supprimes, {} snowy=true gris corriges en {} ms",
                 clearedSnow, clearedOther, fixedGrey, System.currentTimeMillis() - tic);
     }
 
@@ -7430,7 +7430,7 @@ public class StructureTerrainPrep {
             long dressNow = System.currentTimeMillis();
             if (dressNow - lastDressProgressMs[0] >= 5_000L) {
                 lastDressProgressMs[0] = dressNow;
-                deepluckyblock.util.DebugLog.info(LOGGER,
+                LOGGER.info(
                         "[DLB-FINISH] repeinture en cours : {}/{} colonnes ({}%), {} appels paint, {} blocs peints, {} couches de neige, {} refus neige, {} plantes, {} colonnes sautees",
                         i, sz, 100 * i / Math.max(1, sz), stats[8], stats[3], stats[9], stats[10], stats[4], stats[5]);
             }
@@ -7473,7 +7473,7 @@ public class StructureTerrainPrep {
                 TestProcedure.schedule(level, TestProcedure.currentTick(level) + DRESS_RETRY_ATTENTE_TICKS,
                         stepSlice[0]);
             } else {
-                deepluckyblock.util.DebugLog.info(LOGGER,
+                LOGGER.info(
                         "dressAndPlant (T304 direct-sections) : {} chunks rapides / {} melanges, {} surfaces, "
                                 + "{} appels paint / {} blocs de sous-sol peints, {} couches de neige posees / {} refus neige, {} plantes, {} colonnes sautees, "
                                 + "{} replis de palette en {} ms",
@@ -11194,7 +11194,13 @@ public class StructureTerrainPrep {
      */
     public static void fixWaterAround(ServerLevel level, BlockPos min, BlockPos max, int radius,
                                       Runnable onDone) {
-        fixWaterNearStructure(level, min, max, radius, onDone);
+        fixWaterNearStructure(level, min, max, radius, "pipeline standard", onDone);
+    }
+
+    /** Une phase nommée, relue de zéro sur les chunks actuellement présents. */
+    public static void fixWaterAround(ServerLevel level, BlockPos min, BlockPos max, int radius,
+                                      String phase, Runnable onDone) {
+        fixWaterNearStructure(level, min, max, radius, phase, onDone);
     }
 
     /**
@@ -11303,13 +11309,16 @@ public class StructureTerrainPrep {
 
     private static void fixWaterNearStructure(ServerLevel level, BlockPos min, BlockPos max, int radius,
                                               Runnable onDone) {
-        // T490 : le rayon de lecture est 100 blocs, mais on ne demande pas de
-        // génération de chunks supplémentaire. Le scan travaille sur les chunks
-        // présents et compte explicitement ceux qui restent absents.
-        deepluckyblock.util.DebugLog.info(LOGGER,
-                "[DLB-WATER] fixwater démarre après relief/paste : rayon {}, scan post-lissage du relief courant (chunks présents seulement), sources horizontales au même Y, 2 passes",
-                radius);
-        new FixWaterJob(level, min, max, radius, onDone).slice();
+        fixWaterNearStructure(level, min, max, radius, "pipeline standard", onDone);
+    }
+
+    private static void fixWaterNearStructure(ServerLevel level, BlockPos min, BlockPos max, int radius,
+                                              String phase, Runnable onDone) {
+        // Rayon lu sans générer des chunks: à chaque phase, les chunks absents
+        // sont recomptés et exclus, puis le passage suivant prend une photo neuve.
+        LOGGER.info("[DLB-WATER] debut phase='{}', rayon={} blocs, chunks présents uniquement, scan source-level 4-voisins",
+                phase, radius);
+        new FixWaterJob(level, min, max, radius, phase, onDone).slice();
     }
 
     /** T90 : tours maximaux de la propagation connectee (le premier tour fait
@@ -11343,6 +11352,7 @@ public class StructureTerrainPrep {
     private static final class FixWaterJob {
         private final ServerLevel level;
         private final int x0, z0, x1, z1, radius;
+        private final String phase;
         private final Runnable onDone;
         private final BlockPos.MutableBlockPos mut = new BlockPos.MutableBlockPos();
         private final BlockPos.MutableBlockPos side = new BlockPos.MutableBlockPos();
@@ -11374,8 +11384,8 @@ public class StructureTerrainPrep {
         private int bandChunk = 0, bandOff = 0, bandLX = 0, bandLZ = 0, bandFires = 0;
         private boolean bandDone = false;
 
-        FixWaterJob(ServerLevel level, BlockPos min, BlockPos max, int radius, Runnable onDone) {
-            this.level = level; this.radius = radius; this.onDone = onDone;
+        FixWaterJob(ServerLevel level, BlockPos min, BlockPos max, int radius, String phase, Runnable onDone) {
+            this.level = level; this.radius = radius; this.phase = phase; this.onDone = onDone;
             int margin = Math.max(1, radius);
             this.x0 = min.getX() - margin; this.x1 = max.getX() + margin;
             this.z0 = min.getZ() - margin; this.z1 = max.getZ() + margin;
@@ -11387,30 +11397,26 @@ public class StructureTerrainPrep {
             TestProcedure.schedule(level, TestProcedure.currentTick(level) + delay, this::slice);
         }
 
-        /**
-         * Graine : collecte chaque source d'une colonne de nappe de surface,
-         * jusqu'a la profondeur bornee. Les couches de neige/terre arretent la
-         * recherche; le scan ne traverse pas le sol pour toucher une grotte.
-         */
+        /** Graine: première source pure visible depuis la surface de la colonne. */
         private void seedColumn(int x, int z) {
             if (!deepluckyblock.util.SafeSurface.isLoadedAt(level, x, z)) { skippedChunk++; return; }
             int surf = deepluckyblock.util.SafeSurface.height(level, Heightmap.Types.WORLD_SURFACE, x, z);
             int yBot = Math.max(level.getMinBuildHeight(), surf - FIXWATER_SEED_DEPTH);
-            boolean foundWaterLayer = false;
             for (int y = surf - 1; y >= yBot; y--) {
                 BlockState state = level.getBlockState(mut.set(x, y, z));
+                if (state.isAir()) continue;
                 if (state.is(Blocks.WATER)) {
-                    foundWaterLayer = true;
                     if (state.getFluidState().isSource()) {
                         long packed = BlockPos.asLong(x, y, z);
                         if (!seen.contains(packed)) {
-                            if (seen.size() >= FIXWATER_SEEN_MAX) { capped++; continue; }
+                            if (seen.size() >= FIXWATER_SEEN_MAX) { capped++; return; }
                             if (seen.add(packed)) { queue.add(packed); sourceSeeds++; }
                         }
+                        return; // une seule graine par colonne; le BFS couvre la nappe
                     }
-                    continue;
+                    continue; // couche courante au-dessus d'une éventuelle source
                 }
-                if (foundWaterLayer || !state.isAir()) break;
+                return; // mur plein: ne pas chercher une grotte sous le terrain
             }
         }
 
@@ -11762,9 +11768,8 @@ public class StructureTerrainPrep {
                 long waitNow = System.currentTimeMillis();
                 if (waitNow - lastProgressLogMs >= 5_000L) {
                     lastProgressLogMs = waitNow;
-                    deepluckyblock.util.DebugLog.info(LOGGER,
-                            "[DLB-WATER] chargement de l'emprise de rayon {} en attente; fixwater suspendu sans bloquer le tick",
-                            radius);
+                    LOGGER.info("[DLB-WATER] phase='{}' attend le chargement de l'emprise suivie (rayon {}); tranche suspendue sans bloquer le tick",
+                            phase, radius);
                 }
                 resume(1);
                 return;
@@ -11782,9 +11787,8 @@ public class StructureTerrainPrep {
                     long scanNow = System.currentTimeMillis();
                     if (scanNow - lastProgressLogMs >= 5_000L) {
                         lastProgressLogMs = scanNow;
-                        deepluckyblock.util.DebugLog.info(LOGGER,
-                                "[DLB-WATER] passe {}/{} : scan post-relief x={}, z={}, {} source(s) collectees",
-                                round, FIXWATER_MAX_ROUNDS, scanX, scanZ, sourceSeeds);
+                        LOGGER.info("[DLB-WATER] phase='{}' passe {}/{} : scan direct x={}, z={}, {} source(s) collectees",
+                                phase, round, FIXWATER_MAX_ROUNDS, scanX, scanZ, sourceSeeds);
                     }
                     if (scanNow >= deadline) { resume(1); return; }
                 }
@@ -11797,9 +11801,8 @@ public class StructureTerrainPrep {
                 if (now >= deadline) { resume(1); return; }
                 if (now - lastProgressLogMs >= 5_000L) {
                     lastProgressLogMs = now;
-                    deepluckyblock.util.DebugLog.info(LOGGER,
-                            "[DLB-WATER] passe {}/{} en cours : {} sources, {} cellules visitees, {} air/blocs non pleins remplis, {} eau(x) courante(s) sourcees",
-                            round, FIXWATER_MAX_ROUNDS, sourceSeeds, visitedTotal,
+                    LOGGER.info("[DLB-WATER] phase='{}' passe {}/{} en cours : {} sources, {} cellules visitees, {} air/blocs non pleins remplis, {} eau(x) courante(s) sourcees",
+                            phase, round, FIXWATER_MAX_ROUNDS, sourceSeeds, visitedTotal,
                             airWaterPlaced, flowingWaterPromoted);
                 }
                 long packed = queue.poll();
@@ -11854,17 +11857,15 @@ public class StructureTerrainPrep {
                 scanX = x0;
                 scanZ = z0;
                 lastProgressLogMs = 0L;
-                deepluckyblock.util.DebugLog.info(LOGGER,
-                        "[DLB-WATER] passe 1 terminee : {} cellules modifiees; re-scan du terrain courant avant la passe 2",
-                        changed);
+                LOGGER.info("[DLB-WATER] phase='{}' passe 1 terminee : {} cellule(s) modifiee(s); re-scan complet du terrain courant avant la passe 2",
+                        phase, changed);
                 resume(2);
                 return;
             }
 
-            deepluckyblock.util.DebugLog.info(LOGGER,
-                    "[DLB-WATER] fixwater termine : rayon {}, {} passes, {} sources re-scannees, {} cellules visitees, "
+            LOGGER.info("[DLB-WATER] phase='{}' TERMINE : rayon {}, {} passes, {} sources re-scannees, {} cellules visitees, "
                             + "{} air/blocs non pleins remplis, {} eaux courantes sourcees, Y edits {}..{}{}{} ({} tranches, {} ms)",
-                    radius, round, sourceSeeds, visitedTotal, airWaterPlaced, flowingWaterPromoted,
+                    phase, radius, round, sourceSeeds, visitedTotal, airWaterPlaced, flowingWaterPromoted,
                     minWaterEditY == Integer.MAX_VALUE ? "n/a" : Integer.toString(minWaterEditY),
                     maxWaterEditY == Integer.MIN_VALUE ? "n/a" : Integer.toString(maxWaterEditY),
                     skippedChunk > 0 ? ", " + skippedChunk + " cellules hors chunk charge" : "",

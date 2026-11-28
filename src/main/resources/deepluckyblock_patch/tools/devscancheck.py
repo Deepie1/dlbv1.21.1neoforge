@@ -394,9 +394,9 @@ def controler(racine='.'):
                       'figee sur la premiere zone epinglee, qui est la sonde de '
                       'placement et non l\'emprise de la structure (mesure 30x trop petite)')
     else:
-        m = re.search(r'private static boolean elargir\(Session s, int\[\] zone\) \{', code)
+        m = re.search(r'private static boolean elargirLocked\(Session s, int\[\] zone\) \{', code)
         if m is None:
-            echecs.append('VERROU 11 : elargir(Session, int[]) introuvable')
+            echecs.append('VERROU 11 : corps verrouille elargir(Session, int[]) introuvable')
         else:
             suite = code[m.end():]
             fin = suite.find('\n    private static ')
@@ -679,13 +679,35 @@ def controler(racine='.'):
             or 'e.coucheNeige[i] = coucheNeige' not in lire_col_body):
         echecs.append('VERROU 17 : la couche SNOW sous canopee n est pas observee dans la tranche de surface')
 
+    # ---------------------------------------------------------------- VERROU 18
+    # La redaction est asynchrone: l'emprise ne doit pas etre elargie sous les tableaux
+    # qu'elle lit, et aucune lecture de relief theorique ne doit depasser sa generation.
+    theorique = re.search(r'private static int theoriqueAt\(Session s, int wx, int wz\)\s*\{', code)
+    theorique_body = bloc_equilibre(code, theorique.start()) if theorique else ''
+    if ('bruit.length != w * d' not in theorique_body or 'dx >= w' not in theorique_body
+            or 'dz >= d' not in theorique_body or 'version != s.geometrieVersion' not in theorique_body):
+        echecs.append('VERROU 18 : lecture theorique par coordonnees non bornee/versionnee')
+    theorique_idx = re.search(r'private static int theoriqueAtIndex\(Session s, int i\)\s*\{', code)
+    theorique_idx_body = bloc_equilibre(code, theorique_idx.start()) if theorique_idx else ''
+    if ('i < 0' not in theorique_idx_body or 'i >= bruit.length' not in theorique_idx_body
+            or 'bruit.length != w * d' not in theorique_idx_body):
+        echecs.append('VERROU 18 : lecture theorique par index non bornee')
+    elargir = re.search(r'private static boolean elargirLocked\(Session s, int\[\] zone\)\s*\{', code)
+    elargir_body = bloc_equilibre(code, elargir.start()) if elargir else ''
+    if 's.redactionCommencee' not in elargir_body:
+        echecs.append('VERROU 18 : elargissement permis pendant la redaction asynchrone')
+    ecrire = re.search(r'private static void ecrire\(Session s, String cause\)\s*\{', code)
+    ecrire_body = bloc_equilibre(code, ecrire.start()) if ecrire else ''
+    if 's.redactionCommencee = true' not in ecrire_body or 'synchronized (s)' not in ecrire_body:
+        echecs.append('VERROU 18 : l emprise n est pas figee sous verrou avant redaction')
+
     if echecs:
         for e in echecs:
             print('ECHEC  %s' % e)
         print('devscancheck : %d verrou(x) rompu(s)' % len(echecs))
         return 1
 
-    print('devscancheck : 18 verrous tiennent -- outil isole et supprimable, auto-accroche, '
+    print('devscancheck : 19 verrous tiennent -- outil isole et supprimable, auto-accroche, '
           'sonde passive, chunks absents jamais maquilles, grilles alignees sur les chunks, '
           '3 jalons suivis, aucune restauration par le build, un fichier par etape avec '
           'RAPPORT/CARTES/GRILLES reunis et compteur reel, '

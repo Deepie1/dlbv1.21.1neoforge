@@ -44,3 +44,27 @@ Le journal s'arrête sans résultat terminal de fixwater ni fin de pipeline. Il 
 - La purge finale des couvertures est synchrone et précède la diffusion des chunks aux clients. Elle journalise désormais ses trois sous-étapes et leurs durées/progrès. Ainsi, l'absence d'un changement visible avant le message de fin ne permet pas de conclure que la paint/neige n'a pas été posée; les compteurs serveur puis la diffusion finale trancheront.
 
 Ces changements sont des diagnostics et un comportement à tester au prochain run; ils ne valident pas rétroactivement le run TEST2 (11). Le bac local ne dispose pas de Java (`JAVA_HOME`/`java` absents), donc la compilation ne peut pas être répétée ici; l'utilisateur devra confirmer `:compileJava` dans MCreator.
+
+## Addendum — correction du run `143adde262bb` et demandes du 28 novembre
+
+Le joueur confirme que neige et paint apparaissent finalement après la fin du pipeline. Leur absence visuelle pendant une étape intermédiaire n'était donc pas une preuve d'échec.
+
+### Fixwater Crimson Lake
+
+- Le rayon horizontal de la structure est porté à **300 blocs**.
+- Trois jobs indépendants sont maintenant enchaînés : `1/3 debut avant talus`, `2/3 apres talus et lissage` (avant la pose) et `3/3 final apres neige et paint` (après dress/replant). Le correcteur repart à chaque fois avec un scan neuf et réévalue `isLoadedAt` pour chaque colonne et voisin effectivement traité; il n'utilise pas l'ancien relevé d'eau comme liste de graines.
+- Les graines sont des blocs d'eau source trouvés à la surface de la colonne (la recherche traverse l'air et les couches d'eau courante, mais s'arrête sur un bloc plein). La propagation reste horizontale, au Y de la source; les blocs pleins arrêtent le front. Aucun remplissage vertical ni colonne d'eau non-source n'est ajouté. Chaque job fait ses deux rescans internes et journalise sa phase, progression et bilan.
+- Les chunks absents ne sont pas générés par le scanner; ils sont sautés et comptés. Le comportement ne garantit donc pas la réparation de l'océan si ses chunks ne sont pas présents pendant une passe. Le prochain run doit contrôler les bilans `phase='1/3...'`, `2/3`, `3/3` et les compteurs de chunks sautés.
+
+### DLB-SCAN — analyse de l'exception
+
+Le run MCreator `143adde262bb` a échoué pendant la rédaction avec `Index 71824 out of bounds for length 20736`. Le rapport utilisait une grille relief de taille 20 736 (144×144), alors que l'index 71 824 correspond à une adresse calculée sur une emprise bien plus large. Le chemin de lecture de la liste des chunks absents ne vérifiait que si `idx()` était négatif; un index positif hors tableau était ensuite utilisé tel quel. Le rédacteur travaille en parallèle et la géométrie de session peut s'élargir pendant qu'il lit ses tableaux, ce qui rend cette incohérence plausible et explique le rapport taille/index.
+
+Correction locale : toutes les lectures du relief utilisées dans ces sections sont maintenant bornées par la taille et la génération de géométrie; les valeurs non cohérentes deviennent `ABSENT`. Le rédacteur fige également l'emprise avant son démarrage, sous le même verrou que le remappage des grilles, afin qu'un tick ne redimensionne pas les tableaux pendant la rédaction. `grilleY()` avait déjà un garde-fou de taille, mais il ne protégeait pas les autres lectures directes.
+
+### Vérifications effectuées ici et statut
+
+- `devscancheck.py` : 19 verrous passent, dont un contrôle ajouté contre la régression des index de relief et le redimensionnement concurrent.
+- `git diff --check` : aucune erreur d'espacement.
+- Analyse syntaxique Tree-sitter Java des trois fichiers modifiés : aucune erreur syntaxique.
+- **Non validé** : compilation Gradle/MCreator et test en jeu. `java`/`JAVA_HOME` ne sont pas disponibles dans ce bac; `./gradlew compileJava --no-daemon` s'arrête donc avant compilation. Le miroir MCreator a été resynchronisé et `DLB_sync.zip` (226 sources Java + script Gradle) reconstruit et contrôlé par `mirrorcheck`/`synczipcheck`. `DLB_src.zip` reste non reconstruit : son constructeur dépend d'un commit baseline absent du clone peu profond; ne pas utiliser ce delta périmé. Le ZIP complet de synchronisation est le paquet direct approprié pour le prochain run MCreator, sous réserve de sa compilation côté utilisateur.
