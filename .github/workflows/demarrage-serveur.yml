@@ -95,7 +95,26 @@ jobs:
 
       - name: Executer le script contre un faux workspace
         shell: pwsh
-        run: python3 tools/ps1execcheck.py .
+        # T503 : les journaux bruts d'Actions sont inatteignables depuis le poste
+        # de l'agent (redirection vers un stockage bloque). Un banc qui echoue
+        # sans dire pourquoi ne vaut guere mieux qu'un banc absent -- c'est
+        # exactement le defaut reproche a l'ancien script. On reemet donc le
+        # diagnostic en annotations, qui, elles, se lisent.
+        run: |
+          $ErrorActionPreference = "Continue"
+          python3 tools/ps1execcheck.py . 2>&1 | Tee-Object -FilePath diag.txt
+          $code = $LASTEXITCODE
+          Write-Host "code de sortie du banc : $code"
+          if ($code -ne 0) {
+            Write-Host "===== diagnostic ====="
+            Get-Content diag.txt | Select-Object -Last 60 | ForEach-Object {
+              Write-Host $_
+              if ($_ -match 'ECHEC|Error|error|Exception|Traceback') {
+                Write-Host "::error::$_"
+              }
+            }
+          }
+          exit $code
 
   demarrage:
     name: Compiler puis demarrer un serveur dedie
