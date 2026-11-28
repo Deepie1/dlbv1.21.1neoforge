@@ -468,6 +468,12 @@ public class StructureTerrainPrep {
         return Math.max(8, Math.round(baseRing * TERRAIN_RING_SCALE_PERCENT / 100.0f));
     }
 
+    /** Marge de chunks requise par l'habillage + le halo de replantation autonome. */
+    public static int standaloneFinishMargin(int surveyedMargin) {
+        return Math.max(Math.max(0, surveyedMargin) + 16,
+                terrainRing() + NATURALIZE_EXTRA_RING);
+    }
+
     private static int computeSmoothRing(BlockPos min, BlockPos max) {
         int w = max.getX() - min.getX() + 1;
         int d = max.getZ() - min.getZ() + 1;
@@ -5545,7 +5551,9 @@ public class StructureTerrainPrep {
             int cx0 = x0 >> 4, cz0 = z0 >> 4, cx1 = x1 >> 4, cz1 = z1 >> 4;
             for (int cx = cx0; cx <= cx1; cx++)
                 for (int cz = cz0; cz <= cz1; cz++) {
-                    if (!level.hasChunk(cx, cz)) continue;   // pile : jamais attendre un chunk
+                    // Inclure aussi les chunks encore absents : dressAndPlant les
+                    // enregistre pour rattrapage; ChunkKeeper les charge en parallele.
+                    // Les omettre ici les rendait invisibles aux 16+ tours suivants.
                     java.util.List<int[]> cols = new ArrayList<>(256);
                     for (int bx = 0; bx < 16; bx++)
                         for (int bz = 0; bz < 16; bz++) {
@@ -11231,12 +11239,12 @@ public class StructureTerrainPrep {
      */
     public static void beginStandaloneSnowContext(ServerLevel level, BlockPos min, BlockPos max,
                                                   int surveyedMargin) {
-        // Le lac a son propre relevé pré-clear, mais partage ensuite le même
-        // moteur de spread que prepZone. Sa grille source doit donc couvrir
-        // exactement la zone réellement sondée avant le talus.
+        // Le lac partage le moteur de spread de prepZone. Étendre le contexte
+        // jusqu'au bord de peinture et au halo des arbres évite une couronne sans
+        // sources mesurées lorsque la finition dépasse le relevé du talus.
         deepluckyblock.util.TerrainMother.end();
         ACTIVE_SNOW_SPREAD = null;
-        int margin = Math.max(0, surveyedMargin);
+        int margin = standaloneFinishMargin(surveyedMargin);
         int cx0 = (min.getX() - margin) >> 4, cz0 = (min.getZ() - margin) >> 4;
         int cx1 = (max.getX() + margin) >> 4, cz1 = (max.getZ() + margin) >> 4;
         deepluckyblock.util.TerrainMother mother =

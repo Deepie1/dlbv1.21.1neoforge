@@ -696,6 +696,10 @@ def controler(racine='.'):
     elargir_body = bloc_equilibre(code, elargir.start()) if elargir else ''
     if 's.redactionCommencee' not in elargir_body:
         echecs.append('VERROU 18 : elargissement permis pendant la redaction asynchrone')
+    if ('boolean[] coucheNeige = new boolean[n]' not in elargir_body
+            or 'coucheNeige[to] = e.coucheNeige[from]' not in elargir_body
+            or 'e.coucheNeige = coucheNeige' not in elargir_body):
+        echecs.append('VERROU 18 : la carte neige observee ne suit pas le remappage de grille')
     ecrire = re.search(r'private static void ecrire\(Session s, String cause\)\s*\{', code)
     ecrire_body = bloc_equilibre(code, ecrire.start()) if ecrire else ''
     if 's.redactionCommencee = true' not in ecrire_body or 'synchronized (s)' not in ecrire_body:

@@ -1088,9 +1088,10 @@ public class CrimsonLakeStructureSpawnProcedure {
             // T478 : la zone tenue couvre AUSSI l'anneau du talus. Sans cette marge
             // les chunks du raccord ne sont pas charges et le talus les saute en
             // silence -- on obtiendrait un lissage a trous.
+            final int keeperMargin = StructureTerrainPrep.standaloneFinishMargin(TALUS_LARGEUR);
             deepluckyblock.util.ChunkKeeper.track(level,
-                    finalOrigin.offset(0, minRelativeY, 0).offset(-TALUS_LARGEUR, 0, -TALUS_LARGEUR),
-                    max.offset(TALUS_LARGEUR, 0, TALUS_LARGEUR));
+                    finalOrigin.offset(0, minRelativeY, 0).offset(-keeperMargin, 0, -keeperMargin),
+                    max.offset(keeperMargin, 0, keeperMargin));
             announceLakeProgress(level, "terrain locked, clearing starts (" + sx + "x" + sz + " blocks)...");
             // T303-PERF : regroupement lineaire O(N) par chunk monde (bucket counting sans Comparator ni GC,
             // ~6 ms sur 1,36 M blocs, respecte T175) pour ecrire chaque chunk en continu via LevelChunkSection.

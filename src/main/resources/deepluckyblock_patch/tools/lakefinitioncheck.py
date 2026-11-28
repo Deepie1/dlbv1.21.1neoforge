@@ -358,6 +358,15 @@ def controler(racine):
     if 'StructureTerrainPrep.clearPastedStructureContext();' not in lac:
         echecs.append('V14 : le contexte de la structure doit etre efface a la fin du chantier.')
 
+    # ---- V15 : habillage et replantation couvrent aussi les chunks absents au depart ----
+    if 'standaloneFinishMargin(TALUS_LARGEUR)' not in lac:
+        echecs.append('V15 : le ChunkKeeper ne couvre pas le halo complet peinture/replantation.')
+    if 'if (!level.hasChunk(cx, cz)) continue' in prep:
+        echecs.append('V15 : ChunkMajorZone exclut encore les chunks absents de la file de rattrapage.')
+    if ('return Math.max(Math.max(0, surveyedMargin) + 16' not in prep
+            or 'terrainRing() + NATURALIZE_EXTRA_RING' not in prep):
+        echecs.append('V15 : la marge autonome n inclut pas le ring de peinture et le halo des arbres.')
+
     # ---- V13 : la diffusion ne depend pas d'un registre qu'un tiers peut vider ----
     if 'broadcastChunkKeys' not in lac:
         echecs.append('V13 : le lac ne diffuse que via le registre global '
@@ -451,7 +460,7 @@ def controler(racine):
             print('!! ' + e)
         print('!! lakefinitioncheck : %d probleme(s)' % len(echecs))
         return 1
-    print('lakefinitioncheck : OK (14 verrous)')
+    print('lakefinitioncheck : OK (15 verrous)')
     return 0
 
 

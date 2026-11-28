@@ -804,6 +804,7 @@ public final class DevTerrainScan {
                 int[] ySolid = new int[n], ySurface = new int[n], yWater = new int[n];
                 char[] idSolid = new char[n], idSurface = new char[n];
                 short[] airSous = new short[n], nSolides = new short[n];
+                boolean[] coucheNeige = new boolean[n];
                 java.util.Arrays.fill(ySolid, ABSENT);
                 java.util.Arrays.fill(ySurface, ABSENT);
                 java.util.Arrays.fill(yWater, ABSENT);
@@ -821,6 +822,7 @@ public final class DevTerrainScan {
                         idSurface[to] = e.idSurface[from];
                         airSous[to] = e.airSous[from];
                         nSolides[to] = e.nSolides[from];
+                        coucheNeige[to] = e.coucheNeige[from];
                     }
                 }
                 boolean[] cc = new boolean[nc];
@@ -837,7 +839,7 @@ public final class DevTerrainScan {
                 }
                 e.ySolid = ySolid; e.ySurface = ySurface; e.yWater = yWater;
                 e.idSolid = idSolid; e.idSurface = idSurface;
-                e.airSous = airSous; e.nSolides = nSolides;
+                e.airSous = airSous; e.nSolides = nSolides; e.coucheNeige = coucheNeige;
                 e.chunkCharge = cc; e.colonnesParChunk = cpc;
                 e.absentes = n - e.lues;
                 e.colonnesVisitees = n;

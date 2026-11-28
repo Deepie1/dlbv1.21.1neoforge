@@ -67,4 +67,18 @@ Correction locale : toutes les lectures du relief utilisées dans ces sections s
 - `devscancheck.py` : 19 verrous passent, dont un contrôle ajouté contre la régression des index de relief et le redimensionnement concurrent.
 - `git diff --check` : aucune erreur d'espacement.
 - Analyse syntaxique Tree-sitter Java des trois fichiers modifiés : aucune erreur syntaxique.
-- **Non validé** : compilation Gradle/MCreator et test en jeu. `java`/`JAVA_HOME` ne sont pas disponibles dans ce bac; `./gradlew compileJava --no-daemon` s'arrête donc avant compilation. Le miroir MCreator a été resynchronisé et `DLB_sync.zip` (226 sources Java + script Gradle) reconstruit et contrôlé par `mirrorcheck`/`synczipcheck`. `DLB_src.zip` reste non reconstruit : son constructeur dépend d'un commit baseline absent du clone peu profond; ne pas utiliser ce delta périmé. Le ZIP complet de synchronisation est le paquet direct approprié pour le prochain run MCreator, sous réserve de sa compilation côté utilisateur.
+- Le run fourni du 28/11 (empreinte `4a9f83c49a04`) confirme `:compileJava`, `:classes` et le démarrage `:runClient`. Les correctifs qui suivent cette trace n'ont pas encore été compilés par MCreator. Le miroir est synchronisé; les deux ZIP sont reconstruits et contrôlés après leur intégration.
+
+## Addendum — analyse du run MCreator `4a9f83c49a04` (15:21, 28 novembre)
+
+Le run compile et démarre, puis confirme que fixwater a bien trouvé et corrigé de l'eau. Il expose toutefois deux causes concrètes aux symptômes rapportés :
+
+1. **L'exception DLB-SCAN est encore dans la carte de neige observée.** Après l'extension de grille de 144×144 à 448×496, `elargir()` remappait tous les tableaux d'étape sauf `coucheNeige`. À la rédaction, `grilleSnowObserved()` indexait donc encore le tableau booléen de 20 736 éléments avec l'index de la nouvelle grille; l'index `78992` du log est compatible avec cette faute. Le précédent correctif des lectures de relief n'avait pas couvert ce tableau. Le remappage copie maintenant aussi `coucheNeige` vers une taille neuve, et le verrou statique exige que ce transfert reste présent.
+
+2. **La paint/neige et la replantation ont manqué des chunks, pas échoué partout.** Le log compte 17 206 blocs peints et 8 904 couches de neige, mais signale 46 894 colonnes non habillées et 517 arbres non replantés. `ChunkMajorZone` excluait au départ les chunks absents; comme seuls les manques rencontrés pendant le premier parcours étaient rejoués, ceux qui arrivaient ensuite restaient invisibles aux reprises. En plus, le keeper du lac ne tenait que la marge de talus de 48 blocs alors que la finition utilise `terrainRing()+12` et que chaque arbre peut demander un halo supplémentaire de 16 blocs. Désormais la zone de travail inclut aussi les chunks absents à reprendre, et le keeper couvre le maximum du ring de finition et du halo de replantation (64 blocs pour ce chantier). Le contexte autonome neige s'étend à la même marge.
+
+Le correcteur d'eau a atteint son plafond de sûreté au second passage : 2 000 002 cellules visitées, 624 375 remplissages, 92 636 eaux courantes promues, environ 32 s et un retard ponctuel de 483 ticks. Le joueur rapporte néanmoins « eau OK ». Les trois phases demandées restent inchangées; ce coût reste à surveiller dans le prochain journal.
+
+### Vérifications après ces corrections
+
+`mirrorcheck` (227 fichiers), `devscancheck` (19 verrous), `lakefinitioncheck` (15 verrous), `synczipcheck`, les contrôles spread neige/paint, relief, scan-view, PowerShell et l'intégrité/concordance des deux ZIP passent. La syntaxe Java est valide par parseur; **il faut encore relancer `:compileJava` et `:runClient` dans MCreator**, car le patch de remappage neige et de couverture des chunks a été produit après le run qui précède.
