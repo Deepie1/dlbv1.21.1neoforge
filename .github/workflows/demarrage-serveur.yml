@@ -38,7 +38,11 @@ name: Demarrage serveur
 on:
   push:
     branches:
-      - 'arena/54be05b4-dlbv1-21-1neoforge'
+      # T501 : la branche de session change a chaque conversation. La liste
+      # nommait une branche precise, donc un push sur la branche courante ne
+      # declenchait PLUS RIEN -- la compilation, seule preuve de vie du code,
+      # n'etait plus verifiee du tout. On couvre les branches de travail.
+      - 'arena/**'
     paths-ignore:
       - 'deliverables/DLB_src.zip'
       - 'deliverables/DLB_sync.zip'
