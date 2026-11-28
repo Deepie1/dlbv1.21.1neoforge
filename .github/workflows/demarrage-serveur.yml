@@ -107,11 +107,17 @@ jobs:
           Write-Host "code de sortie du banc : $code"
           if ($code -ne 0) {
             Write-Host "===== diagnostic ====="
-            Get-Content diag.txt | Select-Object -Last 60 | ForEach-Object {
-              Write-Host $_
-              if ($_ -match 'ECHEC|Error|error|Exception|Traceback') {
-                Write-Host "::error::$_"
-              }
+            # T503 : les journaux d'Actions sont inatteignables depuis le poste de
+            # l'agent. Seules les ANNOTATIONS se lisent. On reemet donc TOUTE la
+            # sortie du banc en annotations, en plusieurs fois : un diagnostic
+            # tronque oblige a un aller-retour de plus par defaut trouve.
+            $lignes = Get-Content diag.txt
+            Write-Host "lignes de diagnostic : $($lignes.Count)"
+            $i = 0
+            foreach ($l in $lignes) {
+              $i++
+              if ($l.Trim().Length -eq 0) { continue }
+              Write-Host "::error::[$i/$($lignes.Count)] $l"
             }
           }
           exit $code
