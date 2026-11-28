@@ -285,6 +285,60 @@ foreach ($r in $retires) {
 }
 if ($partis -eq 0) { Info "aucun fichier retire du depot n'etait encore present (workspace deja propre)" }
 
+# ---------------------------------------------------------------------
+#  4b) RE-MIROIR DU KIT  --  L'ETAPE QUI MANQUAIT, ET QUI A COUTE
+#      UN BUILD.
+#
+#  Le 28/11, le build du dev a echoue sur :
+#      DeepLuckyBlockMod.java:94: error: cannot find symbol
+#          SlbDiagnostics.banner();
+#  Alors que ce fichier etait corrige dans src\main\java depuis l'etape 4.
+#  Pourquoi ? Parce que le script Gradle de reparation ne lit PAS
+#  src\main\java : il RESTAURE 8 fichiers cadre depuis le kit du workspace,
+#      src\main\resources\deepluckyblock_patch\FIXES_MCREATOR\
+#  et il le fait a chaque build, avant compileJava. Le kit du poste etait
+#  reste sur l'ancienne version : il a donc RECOPIE l'ancien fichier par-dessus
+#  le bon, avec son appel a une classe qu'on venait de supprimer.
+#
+#  Un miroir qui n'est jamais synchronise derive. On le resynchronise ici,
+#  depuis les sources qui viennent d'etre installees : le kit redevient une
+#  copie exacte, et la restauration du build devient un no-op.
+#
+#  C'est aussi la seule protection contre l'autre moitie du probleme : un
+#  .java reste dans le kit alors qu'il a ete retire du code. Le script Gradle
+#  le recopierait, et la classe morte ressusciterait a chaque build, en
+#  silence. Ceux-la sont supprimes du kit, nommement.
+# ---------------------------------------------------------------------
+$kitJava = Join-Path $Workspace "src\main\resources\deepluckyblock_patch\FIXES_MCREATOR\src\main\java"
+if (-not (Test-Path (Split-Path $kitJava -Parent))) {
+    Alerte "kit FIXES_MCREATOR absent de ce workspace -- etape 4b ignoree."
+    Alerte "Le script de reparation Gradle ne pourra pas restaurer les fichiers cadre."
+} else {
+    $miroirs = 0
+    foreach ($f in (Get-ChildItem -Path $dstJava -Filter *.java -Recurse -File)) {
+        $rel = $f.FullName.Substring($dstJava.Length + 1)
+        $cible = Join-Path $kitJava $rel
+        $parent = Split-Path $cible -Parent
+        if (-not (Test-Path $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
+        Copy-Item -Path $f.FullName -Destination $cible -Force
+        $miroirs++
+    }
+    Ok "$miroirs fichiers du kit alignes sur les sources installees"
+
+    # Les .java du kit qui n'existent plus dans le code : resurrection garantie.
+    # On epargne les .java.disabled, qui n'ont pas de contrepartie par nature.
+    $morts = 0
+    foreach ($k in (Get-ChildItem -Path $kitJava -Filter *.java -Recurse -File)) {
+        $relk = $k.FullName.Substring($kitJava.Length + 1)
+        if (-not (Test-Path (Join-Path $dstJava $relk))) {
+            Remove-Item -Path $k -Force
+            $morts++
+            Ok ("retire du kit (classe supprimee) : " + $relk)
+        }
+    }
+    if ($morts -eq 0) { Info "aucun fichier perime dans le kit" }
+}
+
 # Le dossier dev/ peut rester vide : Windows ne deplie pas les dossiers vides
 # dans un ZIP, il ne gene pas la compilation, et le supprimer obligerait a
 # verifier qu'il est vraiment vide. On le laisse, en le disant.
@@ -406,6 +460,11 @@ Write-Host "    Relancez le jeu depuis MCreator. Dans la console, cette ligne" -
 Write-Host "    doit apparaitre, juste avant la restauration des fichiers du kit :" -ForegroundColor White
 Write-Host ""
 Write-Host "      [DLB-PATCH] empreinte des sources Java : $attendu ($($apres.n) fichiers)" -ForegroundColor Green
+Write-Host ""
+Write-Host "    Cette ligne est imprimee AVANT la restauration des fichiers du kit." -ForegroundColor White
+Write-Host "    Si la compilation echoue ensuite sur un 'cannot find symbol' qui" -ForegroundColor White
+Write-Host "    designe une classe pourtant presente ici, c'est le KIT qui est" -ForegroundColor White
+Write-Host "    perime : relancez ce script, son etape 4b le resynchronise." -ForegroundColor White
 Write-Host ""
 Write-Host "    - ligne ABSENTE      : Gradle ne lit pas $initDir" -ForegroundColor White
 Write-Host "    - empreinte AUTRE    : Gradle ne lit pas $dstJava" -ForegroundColor White

@@ -187,6 +187,37 @@ jobs:
           fi
           echo "::notice::compilation reussie — $S fichiers source, $N classes produites"
 
+      - name: Le KIT restaure par Gradle est bien le code corrige
+        # T502 -- BLOQUANT, et ne apres un echec reel chez le developpeur.
+        #
+        # Le 28/11 : « DeepLuckyBlockMod.java:94: error: cannot find symbol
+        # SlbDiagnostics.banner() », alors que ce fichier etait corrige dans son
+        # workspace. Le script de reparation ne lit pas src/main/java : il
+        # RESTAURE 8 fichiers cadre depuis le kit FIXES_MCREATOR a chaque build.
+        # Le kit du poste etait perime, il a donc recopie l'ancien fichier
+        # par-dessus le bon.
+        #
+        # Pourquoi la compilation ci-dessus ne l'avait pas vu : parce que le kit
+        # du DEPOT et les sources du DEPOT etaient d'accord. L'ecart ne pouvait
+        # naitre que chez le dev, ou les deux copies ont des vies separees.
+        # On eprouve donc ici ce qu'il vit vraiment : on applique le patch, puis
+        # on verifie que le fichier RESTAURE contient bien la correction, et non
+        # l'appel d'une classe supprimee.
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon applyMcreatorPatch > /dev/null 2>&1
+          F=src/main/java/deepluckyblock/DeepLuckyBlockMod.java
+          if grep -q 'SlbDiagnostics' "$F"; then
+            echo "::error::$F restaure depuis le kit contient encore SlbDiagnostics.banner()"
+            echo "::error::le kit FIXES_MCREATOR est perime : le poste du dev ne compilera pas"
+            exit 1
+          fi
+          if ! grep -q 'public DeepLuckyBlockMod(IEventBus modBus, ModContainer modContainer)' "$F"; then
+            echo "::error::$F restaure ne declare plus le constructeur attendu par NeoForge"
+            exit 1
+          fi
+          echo "::notice::kit restaure conforme — $F contient la correction, pas la classe supprimee"
+
       - name: Empreinte des sources — Gradle et Python doivent concorder
         # Le script de reparation imprime une empreinte des 224 .java a chaque
         # build, pour que le developpeur sache en UNE ligne quelle version
