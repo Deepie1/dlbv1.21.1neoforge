@@ -29,7 +29,11 @@ ici (sources + kit perime + .class + pieges), et exige six choses :
   E4 -- le script de reparation Gradle a ete installe dans init.d ;
   E5 -- la verification finale est allee jusqu'au bout (code de sortie 0) ;
   E6 -- AUCUN "Impossible de trouver" / "PathNotFound" / "ItemNotFoundException"
-        dans la sortie : c'est la signature exacte du defaut T503.
+        dans la sortie : c'est la signature exacte du defaut T503 ;
+  E7 -- aucune ligne de la sortie ne contient un chemin qui melange les deux
+        formes Windows d'un meme dossier (nom court 8.3 et nom long). C'est ce
+        que ce banc a revele : sous %TEMP%, le chemin long et le chemin court
+        ne se correspondent plus, et tous les chemins derives deviennent faux.
 
 Si PowerShell n'est pas disponible sur la machine, le banc le DIT et sort en
 code 0 (banc sans objet) -- il ne fait jamais semblant d'avoir verifie.
@@ -40,6 +44,7 @@ Sortie :  code 0 si le script s'execute et tient ses six engagements, 1 sinon.
 
 import io
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -214,6 +219,23 @@ def controler(racine='.'):
         if 'SlbDiagnostics' in texte or 'ancienne version du kit' in texte:
             echecs.append('E3 : le kit n\'a PAS ete resynchronise -- il porte encore '
                           'l\'ancienne version, qui ecraserait le code corrige')
+
+    # E7 : les deux formes du meme chemin ne doivent pas se melanger.
+    # Sous Windows, %TEMP% a un nom court du type RUNNER~1. Si le script
+    # travaille un coup avec la forme courte, un coup avec la longue, les
+    # prefixes ne se correspondent plus et tous les chemins derives sont faux
+    # (le banc l'a montre : E1, E3 et E6 tombes d'un coup).
+    import ntpath
+    formes = set()
+    for l in sortie.split('\n'):
+        for m in re.finditer(r'([A-Za-z]:\\[^\s\"\']*)', l):
+            formes.add(ntpath.normcase(m.group(1)))
+    courts = [f for f in formes if '~' in f]
+    if courts:
+        prefixes = {f.split('\\')[2] for f in formes if f.split('\\')[0:1]}
+        if any(p in c for c in courts for p in prefixes if p and '~' not in p):
+            echecs.append('E7 : la sortie melange les formes courte et longue du '
+                          'meme chemin (exemple : %s)' % courts[0][:80])
 
     # E4 : le script de reparation Gradle est installe la ou Gradle le lit.
     init_dst = os.path.join(foyer, '.mcreator', 'gradle', 'init.d',

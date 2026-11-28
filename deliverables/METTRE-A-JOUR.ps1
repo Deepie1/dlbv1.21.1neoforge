@@ -229,6 +229,20 @@ if ($Colis -ne "") {
     Ok ("colis recu (" + [math]::Round((Get-Item $zip).Length / 1MB, 1) + " Mo)")
 }
 
+# T504 (suite) : LE TEST DU BANC M'A MENTI, ET M'A MONTRE POURQUOI.
+#
+# Le banc construit son colis dans un dossier temporaire et le passe a -Colis.
+# Sous Windows, %TEMP% contient un chemin COURT (C:\Users\RUNNER~1\...). Le
+# reglage a accepte ce fichier... puis le script a echoue en E1, E3 et E6.
+# Cause : $MyInvocation.MyCommand.Path rend le chemin LONG, tandis que
+# Join-Path, Test-Path et Split-Path travaillent avec celui qu'on leur a donne.
+# Deux formes du meme chemin se melangent, les prefixes ne se correspondent
+# plus, et TOUS les chemins derives deviennent faux. Chez le dev le dossier est
+# long des deux cotes, donc le defaut restait invisible -- y compris pour moi.
+#
+# On ne peut pas exiger des chemins sans "~" : c'est le cas de %TEMP%. On
+# normalise donc UNE FOIS, ici : tout ce qui suit part de cette forme.
+$Colis = if ($Colis -ne "") { (Resolve-Path -LiteralPath $Colis).ProviderPath } else { "" }
 $extrait = Join-Path $travail "colis"
 
 # T504 : PLUS D'Expand-Archive.
