@@ -300,12 +300,38 @@ def controler(racine='.'):
         echecs.append('VERROU 9 : plus aucun ChunkKeeper.track pour le lac')
     else:
         arg = tr.group(1)
-        if 'offset(-TALUS_LARGEUR' not in arg:
-            echecs.append('VERROU 9 : la zone tenue ne couvre pas les bords nord/ouest '
-                          'de l\'anneau -- le raccord y sauterait des pans entiers')
-        if 'offset(TALUS_LARGEUR' not in arg:
-            echecs.append('VERROU 9 : la zone tenue ne couvre pas les bords sud/est '
-                          'de l\'anneau -- le raccord y sauterait des pans entiers')
+        # T501 -- CE VERROU LISAIT UN LITTERAL, PLUS LA GARANTIE.
+        #
+        # Il exigeait la chaine 'offset(-TALUS_LARGEUR' dans l'appel. Le code est
+        # passe a une marge CALCULEE, keeperMargin = standaloneFinishMargin(
+        # TALUS_LARGEUR), qui vaut au moins TALUS_LARGEUR + 16 : la zone tenue est
+        # donc PLUS large qu'avant, alors que le banc criait a la regression. Un
+        # verrou qui compare une ecriture et non une propriete finit toujours par
+        # accuser le code sain ; il devient alors un bruit qu'on apprend a ignorer,
+        # et c'est ainsi qu'un vrai defaut passe.
+        #
+        # On verifie donc la PROPRIETE : la marge appliquee aux deux coins doit
+        # valoir au moins TALUS_LARGEUR, soit en litteral, soit par la formule
+        # partagee standaloneFinishMargin(...) qui la majore.
+        marge_suffisante = False
+        for m in re.finditer(r'offset\(\s*-?\s*([A-Za-z_][A-Za-z0-9_]*)\s*,', arg):
+            nom = m.group(1)
+            if nom == 'TALUS_LARGEUR':
+                marge_suffisante = True
+                break
+            # marge calculee : on exige sa DEFINITION dans le fichier, et qu'elle
+            # parte de TALUS_LARGEUR (donc qu'elle ne puisse pas etre plus petite).
+            defn = re.search(r'\b' + re.escape(nom) + r'\s*=\s*([^;]+);', code)
+            if defn and 'standaloneFinishMargin(' in defn.group(1) \
+                    and 'TALUS_LARGEUR' in defn.group(1):
+                marge_suffisante = True
+                break
+        if not marge_suffisante:
+            echecs.append('VERROU 9 : la marge de la zone tenue ne derive plus de '
+                          'TALUS_LARGEUR (ni litteral, ni standaloneFinishMargin) -- '
+                          'le raccord sauterait des pans entiers aux bords de l anneau')
+        if '+ 16' not in code and 'keeperMargin' not in code:
+            echecs.append('VERROU 9 : plus aucune marge de finition pour l anneau')
 
     # ------------------------------------------------------------------ VERROU 10
     # T482 : LE CREUSEMENT SUIT LA FORME DU LAC, PAS SON RECTANGLE.

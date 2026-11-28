@@ -167,6 +167,18 @@ public final class ChunkKeeper {
         int refreshCursor;   // T53 : position du rafraichissement de tickets (round-robin)
         int retryCursor;     // T66 : position de la re-demande des chunks absents (round-robin)
         long lastRetry;      // T66 : derniere salve de re-demandes
+        /**
+         * T501 : TEMOIN DE PROGRES DU CHARGEMENT.
+         *
+         * <p>Le run du 28/11 a montre la finition declarant « 6258 colonnes NON
+         * HABILLEES » en une douzaine de tours de 2 s, alors que ces chunks
+         * etaient toujours en generation : le rattrapage comptait ses TOURS, pas
+         * le travail du chargeur. Un pipeline ne doit plus jamais conclure « rien
+         * n'arrivera » pendant que le keeper progresse encore : il lit ces deux
+         * compteurs, et n'abandonne que lorsque le monde est reellement au repos.
+         */
+        long lastProgressMs;     // T501 : date du dernier chunk epingle ou demande
+        long progressSerial;     // T501 : nombre de chunks entres en memoire (monotone)
         /** T46 : false pendant un PRE-CHAUFFAGE -- on demande la generation sans
          *  epingler (sinon 750 chunks seraient gardes en RAM avant meme que le
          *  pipeline ne commence). Les chunks restent alors dans `pending`
@@ -390,6 +402,7 @@ public final class ChunkKeeper {
                 z.activeRequests.add(cp);
                 submitted++;
                 z.requested++;
+                z.lastProgressMs = System.currentTimeMillis();   // T501 : une demande est un progres
                 // T60 : la demande passe par SafeSurface, qui tient le registre PENDING/READY.
                 // Sans ca, les chunks demandes ici etaient "en vol" du point de vue du registre :
                 // une lecture de terrain croyait le chunk jamais demande et interrogeait la
@@ -430,6 +443,8 @@ public final class ChunkKeeper {
             if (chunk == null || !SafeSurface.isReallyGenerated(chunk)) continue;
             it.remove();
             z.pinned.add(cp);
+            z.progressSerial++;                              // T501 : un chunk de plus en memoire
+            z.lastProgressMs = System.currentTimeMillis();    // T501
             try {
                 level.getChunkSource().addRegionTicket(TicketType.PORTAL, cp, 0, cp.getWorldPosition());
                 pinnedNow++;
@@ -480,6 +495,38 @@ public final class ChunkKeeper {
         if (z.pinned.contains(cp) || z.pending.contains(cp)) return false;
         z.pending.add(cp);
         return true;
+    }
+
+    /**
+     * T501 : LE CHARGEUR PROGRESSE-T-IL ENCORE ?
+     *
+     * <p>Repond a la seule question qui compte pour un rattrapage : « est-ce que
+     * quelque chose arrive encore, ou le monde est-il au repos ? ». Mesure du run
+     * du 28/11 : la repeinture a abandonne 6258 colonnes du sud en 12 tours de 2 s
+     * pendant que ChunkKeeper pompait encore ces chunks. Un compteur de TOURS ne
+     * peut pas voir ca ; une date de dernier progres, si.
+     *
+     * <p>Definition du progres, volontairement large : un chunk de la zone est
+     * entre en memoire (compteur monotone), OU une demande a ete emise depuis
+     * moins de {@code quietMs} millisecondes. Le second terme compte parce que la
+     * generation d'un chunk de lac prend plusieurs secondes : entre deux arrivees,
+     * le compteur ne bouge pas alors que le travail est en cours.
+     *
+     * @param quietMs duree de silence acceptee avant de conclure au repos
+     * @return true tant que le chargeur travaille encore
+     */
+    public static boolean progressing(ServerLevel level, long quietMs) {
+        Zone z = ZONES.get(level);
+        if (z == null) return false;
+        if (!z.pending.isEmpty()) return true;                    // des chunks manquent encore
+        long silence = System.currentTimeMillis() - z.lastProgressMs;
+        return z.progressSerial > 0L && silence < Math.max(1L, quietMs);
+    }
+
+    /** T501 : chunks de la zone encore absents (0 si aucune zone tenue). */
+    public static int pendingCount(ServerLevel level) {
+        Zone z = ZONES.get(level);
+        return z == null ? 0 : z.pending.size();
     }
 
     /** Vrai si une zone est actuellement tenue pour ce niveau. */

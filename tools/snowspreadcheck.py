@@ -11,7 +11,6 @@ import tempfile
 
 MOTHER = Path("src/main/java/deepluckyblock/util/TerrainMother.java")
 PREP = Path("src/main/java/deepluckyblock/procedures/StructureTerrainPrep.java")
-SCAN = Path("src/main/java/deepluckyblock/dev/DevTerrainScan.java")
 BLEND = Path("src/main/java/deepluckyblock/util/BiomeEcotoneSpread.java")
 SCANVIEW = Path("tools/scanview.py")
 
@@ -41,7 +40,6 @@ def no_comments(text: str) -> str:
 def static_errors(root: Path) -> list[str]:
     mother = no_comments((root / MOTHER).read_text(encoding="utf-8"))
     prep = no_comments((root / PREP).read_text(encoding="utf-8"))
-    scan = no_comments((root / SCAN).read_text(encoding="utf-8"))
     blend = no_comments((root / BLEND).read_text(encoding="utf-8"))
     scanview = no_comments((root / SCANVIEW).read_text(encoding="utf-8"))
     errors: list[str] = []
@@ -60,8 +58,6 @@ def static_errors(root: Path) -> list[str]:
         errors.append("spread field builder is not owned by StructureTerrainPrep")
     if any(name in mother for name in ("snowDensity(", "shouldPlaceSnow(", "SnowSpreadField", "ensureAuraField")):
         errors.append("TerrainMother still owns snow-spread decisions/calculation")
-    if any(name in scan for name in ("SnowSpreadSnapshot", "latestSnowSpreadSnapshot", "grilleSnowSpread", " 9f. TAUX BRUT")):
-        errors.append("DevTerrainScan is coupled to the theoretical spread")
     if any(name in scanview for name in ("grille_neige", "neigeCode", "Spread brut de neige", "'sn':")):
         errors.append("TXT scan renderer still consumes/plots theoretical snow spread")
     if "snowGridMinChunkX" not in field or "snowInputRevision" not in field:
@@ -114,10 +110,15 @@ def static_errors(root: Path) -> list[str]:
             or blend_done < 0 or paint_call < blend_done
             or (ecotone_gate >= 0 and paint_call < ecotone_gate)):
         errors.append("dressAndPlant paint must be independently invoked, counted and ore-safe")
-    if "grilleSnowObserved(r, s, e)" not in scan or " 9g. COUVERTURE DE NEIGE OBSERVEE PAR COLONNE" not in scan:
-        errors.append("independent observed-snow map is missing from the passive report")
-    if "9f. TAUX BRUT DU SPREAD" in scan or " 9f. TAUX BRUT DU SPREAD" in scanview:
-        errors.append("theoretical spread must not be embedded in the big TXT scan")
+    # T501 : le scan de terrain (DevTerrainScan.java) a ete retire du mod a la
+    # demande du dev -- « cette fonction ne devait servir qu'a toi ». Les deux
+    # regles qui portaient sur son rapport (carte de neige observee, absence du
+    # spread theorique dans le TXT) n'ont plus d'objet : elles verifiaient un
+    # fichier qui n'est plus produit. On ne les remplace pas par une regle sur
+    # tools/scanview.py : ce lecteur affiche des rapports PASSES, il ne produit
+    # rien et ne peut donc pas mentir sur le terrain. Le contrat neige qui compte
+    # -- champ continu, veto eau/glace avant pose, peinture partagee, seuils --
+    # reste verifie juste au-dessus, dans le code du mod.
     return errors
 
 
@@ -166,7 +167,6 @@ def run_self_test(root: Path) -> int:
         (prep_path, "isOreForSurfacePaint(under)", "false"),
         (prep_path, "decisionSeed ^ 0xD217F00D5EEDL", "worldSeed ^ 0xD217F00D5EEDL"),
         (prep_path, "if (soilSurface) {", "if (false && soilSurface) {"),
-        (root / SCAN, "grilleSnowObserved(r, s, e);", ""),
     ]
     with tempfile.TemporaryDirectory(prefix="snowspread-restore-") as td:
         backup = Path(td) / "source.backup"

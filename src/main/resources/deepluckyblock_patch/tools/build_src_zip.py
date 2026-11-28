@@ -36,7 +36,13 @@ EXCLUS = ('src/main/resources/deepluckyblock_patch/FIXES_MCREATOR/',)
 # -- une ERROR a chaque lancement, pour tout joueur. Ces chemins sont donc
 # ANNONCES dans le LISEZ-MOI, et supprimes automatiquement par le script Gradle
 # de reparation (tools/deep-lucky-block-patch.gradle).
-PARASITES = ['src/main/resources/assets/deep_lucky_block/font/PIXEL_MUSKETEER_LICENSE.txt']
+PARASITES = ['src/main/resources/assets/deep_lucky_block/font/PIXEL_MUSKETEER_LICENSE.txt',
+             # T501 : le scan de terrain et sa banniere de diagnostic ont ete retires du
+             # depot a la demande du dev (« cette fonction ne devait servir qu'a toi »).
+             # Le ZIP les annonce donc comme parasites, et le script Gradle les supprime
+             # du workspace : sans ca, les copies du poste survivraient en compilant.
+             'src/main/java/deepluckyblock/dev/DevTerrainScan.java',
+             'src/main/java/deepluckyblock/SlbDiagnostics.java']
 
 # Fichiers livres meme s'ils n'ont pas bouge depuis la reference : l'utilisateur
 # les a deja, les renvoyer ne coute rien et garantit la continuite du colis.
@@ -61,7 +67,6 @@ ORDRE = [
  'src/main/java/deepluckyblock/enchantments/UniversalEnchantmentHandler.java',
  'src/main/java/deepluckyblock/enchantments/WeaponSkill.java',
  'src/main/java/deepluckyblock/client/WeaponBladeVisualRenderer.java',
- 'src/main/java/deepluckyblock/dev/DevTerrainScan.java',
 ]
 
 NOTICES = {
@@ -95,24 +100,6 @@ NOTICES = {
   "     et que les deux passes utilisent la peinture commune avec protection des ores.\n"
   "     Sept mutations couvrent seed stable, paint independante, minerais et eau/glace;\n"
   "     ce banc statique ne remplace pas une verification en jeu.",
-
- 'src/main/java/deepluckyblock/dev/DevTerrainScan.java':
-  "T471 : SCAN DE TERRAIN -- OUTIL DE DEVELOPPEMENT, FICHIER JETABLE.\n"
-  "     Cette classe observe le pipeline sans le modifier et scanne toute la zone\n"
-  "     (emprise epinglee + 3 chunks d'anneau) a chaque etape utile. Elle produit\n"
-  "     un fichier numerote par etape, avec trois sections explicites : RAPPORT,\n"
-  "     CARTES et GRILLES. Les mesures sont toutes conservees ; les trois anciens\n"
-  "     fichiers par etape sont concatenees pour respecter la limite d'envoi de 20\n"
-  "     fichiers. Le sommaire garde les comparaisons entre etapes et le compteur\n"
-  "     annonce le nombre de fichiers effectivement ecrits.\n"
-  "     Entierement autonome, sonde passive (getChunkNow seul), chunks absents\n"
-  "     declares absents : supprimer ce fichier retire tout l'outil.\n"
-  "     Les grilles gardent les Y absolus, regles de coordonnees et separateurs\n"
-  "     de chunk. La section 9g donne uniquement la couverture de neige observee;\n"
-  "     le potentiel/spread est execute par TerrainPrep et n'est pas rendu dans le scan.\n"
-  "     T500 : publication atomique du relief asynchrone et bornage des index a la\n"
-  "     redaction; un ancien tableau ne peut plus faire planter le rapport. Commandes\n"
-  "     : /dlbscan, /dlbscan now, stop et status.",
 
  'src/main/java/deepluckyblock/procedures/Structures5Procedure.java':
   "T449 : LE MESSAGE DE DECOUVERTE, PARTAGE ET PLUS JAMAIS MUET.\n"
@@ -230,19 +217,13 @@ NOTICES = {
   "     quatre bords. Seize sabotages joues, seize le font rougir.",
 
  'src/main/resources/deepluckyblock_patch/tools/devscancheck.py':
-  "BANC QUI GARDE LE SCAN PASSIF ET LE SEPARE DU SPREAD.\n"
-  "     Le rapport observe la neige existante par colonne en 9g, mais ne lit pas, ne\n"
-  "     declenche pas et ne represente jamais le moteur theorique de TerrainPrep.\n"
-  "     18 verrous gardent l'outil jetable/passif, la mesure de neige sous canopee\n"
-  "     distincte du potentiel, et la redaction protege contre une grille obsolete.",
-
- 'src/main/java/deepluckyblock/dev/DevTerrainScan.java':
-  "SCAN PASSIF DU RENDU OBSERVE, SANS COUPLAGE AU SPREAD.\n"
-  "     Ce fichier autonome ne represente que les blocs effectivement presents a\n"
-  "     chaque etape; 9g detecte les couches neigeuses pres de la surface/canopee.\n"
-  "     Il ne lit ni n'appelle TerrainPrep ou TerrainMother pour calculer le potentiel.\n"
-  "     Les chunks absents, colonnes non lues et mesures observees gardent leurs\n"
-  "     separateurs distincts. Commandes : /dlbscan, /dlbscan now, stop et status.",
+  "BANC QUI GARDE LE SCAN DE TERRAIN HORS DU MOD.\n"
+  "     L'outil de scan a ete retire a la demande du dev (« cette fonction ne devait\n"
+  "     servir qu'a toi »). Cinq verrous verifient qu'il est parti et qu'il ne peut\n"
+  "     pas revenir : fichier absent des sources ET du miroir, classe nommee par\n"
+  "     aucune autre source, suppression listee dans le script Gradle de reparation\n"
+  "     (sinon la copie du workspace survivrait en compilant), commande /dlbscan\n"
+  "     desenregistree, banniere de diagnostic retiree sans appel orphelin.",
 
  'src/main/resources/deepluckyblock_patch/tools/subscribecheck.py':
   "T488 : BANC NEUF, ne apres un CRASH AU DEMARRAGE. Une methode utilitaire avait\n"
@@ -250,11 +231,11 @@ NOTICES = {
   "     annotait ; l'annotation s'est reportee sur l'utilitaire et NeoForge a refuse\n"
   "     de charger le mod (« must have only one parameter that is an Event\n"
   "     subtype »). Les quinze bancs etaient verts : aucun ne verifiait ce qu'une\n"
-  "     annotation annote reellement. Le banc parcourt les 227 .java et exige, pour\n"
+  "     annotation annote reellement. Le banc parcourt les 224 .java et exige, pour\n"
   "     chaque @SubscribeEvent, une METHODE a EXACTEMENT un parametre de type Event,\n"
   "     static si la classe est @EventBusSubscriber. Les arguments propres de\n"
   "     l'annotation sont sautes, sans quoi 20 gestionnaires sains seraient accuses.\n"
-  "     166 annotations sur 63 fichiers controlees ; quatre sabotages joues, quatre\n"
+  "     162 annotations sur 61 fichiers controlees ; quatre sabotages joues, quatre\n"
   "     mordus, dont la reproduction exacte du crash ; zero faux positif.",
 
  'src/main/resources/deepluckyblock_patch/tools/lakefinitioncheck.py':

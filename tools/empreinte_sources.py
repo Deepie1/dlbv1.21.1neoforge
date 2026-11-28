@@ -13,7 +13,7 @@ POURQUOI
     Desormais le script de reparation Gradle imprime cette empreinte a CHAQUE
     build. Une ligne, visible dans la console MCreator :
 
-        [DLB-PATCH] empreinte des sources Java : a1b2c3d4e5f6 (226 fichiers)
+        [DLB-PATCH] empreinte des sources Java : a1b2c3d4e5f6 (224 fichiers)
 
     Elle suffit a trancher : si elle ne correspond pas a celle annoncee avec la
     livraison, le workspace est perime, point final. Plus de supposition.

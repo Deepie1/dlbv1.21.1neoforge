@@ -110,6 +110,29 @@ public class StructureTerrainPrep {
     /** T492 : au-dela, on rend la main meme s'il reste des manques -- et on le DIT. */
     private static final long DRESS_RETRY_DEADLINE_MS = 240_000L;
 
+    /**
+     * T501 : silence du chargeur au-dela duquel le rattrapage peut conclure.
+     *
+     * <p>Run du 28/11, mesure : la repeinture a rendu la main en annoncant
+     * « 6258 colonne(s) NON HABILLEES apres 12 tour(s) ... z 496..516 » alors que
+     * ces chunks etaient TOUJOURS en generation. Douze tours de 40 ticks font 24 s ;
+     * generer 180 chunks sur le PC du dev en prend davantage. Le compteur de tours
+     * mesurait notre attente, jamais le travail du monde : il a donc tranche « rien
+     * n'arrivera » sur un chantier en cours, et c'est exactement l'alerte « sol non
+     * repeint » du joueur. On ne conclut plus sur un compteur : on regarde si
+     * ChunkKeeper a fait entrer un chunk en memoire ou emis une demande recemment.
+     */
+    private static final long DRESS_QUIET_MS = 20_000L;
+    /**
+     * T501 : au-dela, on rend la main meme si le chargeur travaille encore.
+     *
+     * <p>Un chunk qui ne vient jamais ne doit pas retenir la finition pour
+     * l'eternite : passe cette borne, le reliquat est dit a voix haute et rendu.
+     * Elle est plus large que DRESS_RETRY_DEADLINE_MS parce qu'elle sert justement
+     * au cas ou le monde progresse lentement -- c'est-a-dire au cas reel.
+     */
+    private static final long DRESS_RETRY_HARD_DEADLINE_MS = 480_000L;
+
     /** T492 : tours de rattrapage de la replantation sur les arbres au halo non charge. */
     /** Plafond borne du rattrapage arbre : 40 tours de 2 s, sans abandon anticipe sur stagnation. */
     private static final int REPLANT_RETRY_TOURS = 40;
@@ -7192,6 +7215,9 @@ public class StructureTerrainPrep {
         final int[] tours = {0};
         final int[] stagne = {0};          // T494 : tours consecutifs sans progres
         final int[] restantsPrec = {-1};   // T494 : reliquat du tour precedent
+        // T501 : tours consecutifs pendant lesquels le CHARGEUR lui-meme n'a rien fait.
+        // C'est le seul juge honnete : voir progressing() dans ChunkKeeper.
+        final int[] silences = {0};
         final int[] cursor = {0};
         final BlockPos.MutableBlockPos mut = new BlockPos.MutableBlockPos();
         final BlockPos.MutableBlockPos snowProbe = new BlockPos.MutableBlockPos();
@@ -7445,8 +7471,8 @@ public class StructureTerrainPrep {
             if (i < sz) {
                 TestProcedure.schedule(level, TestProcedure.currentTick(level) + 1, stepSlice[0]);
             } else if (!manques.isEmpty() && tours[0] < DRESS_RETRY_TOURS
-                    && stagne[0] < DRESS_RETRY_STAGNATION_MAX
-                    && System.currentTimeMillis() - t0 < DRESS_RETRY_DEADLINE_MS) {
+                    && silences[0] < DRESS_RETRY_STAGNATION_MAX
+                    && System.currentTimeMillis() - t0 < DRESS_RETRY_HARD_DEADLINE_MS) {
                 // T492 -- ON REPASSE SUR LES MANQUES.
                 // Les chunks du sud n'etaient pas absents pour toujours : ils
                 // n'etaient pas ENCORE arrives. L'habillage les traversait une seule
@@ -7457,20 +7483,42 @@ public class StructureTerrainPrep {
                 // T494 : le PROGRES decide, pas le compteur de tours. Si ce tour n'a rien
                 // recupere par rapport au precedent, on note la stagnation ; deux de suite
                 // et on arrete. Sinon on continue jusqu'a la date butoir.
-                if (tours[0] <= DRESS_RETRY_GRACE_TOURS) {
+                // T501 : LE CHARGEUR EST LE SEUL JUGE.
+                //
+                // T494 concluait sur les tours sans progres DE COLONNES (et sur un
+                // plafond de 40 tours). Or les colonnes ne peuvent pas progresser
+                // tant que les chunks ne sont pas la : ce compteur mesurait donc
+                // notre propre impatience, pas le monde. S'y fier a produit
+                // l'abandon du 28/11 : 6258 colonnes du sud (z 496..516) declarees
+                // definitivement perdues apres 12 tours de 2 s, alors que leurs
+                // chunks etaient toujours en generation. C'est exactement le defaut
+                // « sol non repeint » reproche par le joueur.
+                //
+                // Desormais : tant que ChunkKeeper fait entrer des chunks en memoire
+                // ou emet des demandes, on continue. On ne rend la main que sur un
+                // vrai repos du monde, et le journal dit lequel des deux a parle.
+                final boolean chargeurTravaille =
+                        deepluckyblock.util.ChunkKeeper.progressing(level, DRESS_QUIET_MS);
+                if (chargeurTravaille || tours[0] <= DRESS_RETRY_GRACE_TOURS) {
                     stagne[0] = 0;              // T494 : latence de chargement, pas stagnation
+                    silences[0] = 0;
                 } else if (restantsPrec[0] >= 0 && restants >= restantsPrec[0]) {
                     stagne[0]++;
+                    silences[0]++;
                 } else {
                     stagne[0] = 0;
+                    silences[0] = 0;
                 }
                 restantsPrec[0] = restants;
                 deepluckyblock.util.ChunkKeeper.keep(level);
                 deepluckyblock.util.DebugLog.structure(
                         "dressAndPlant : tour de rattrapage {}/{} sur {} colonne(s) dont le chunk "
-                                + "n'etait pas charge (z {}..{}), stagnation {}/{}",
+                                + "n'etait pas charge (z {}..{}), stagnation colonnes {}/{}, "
+                                + "chargeur en progres {}, silences {}/{}",
                         tours[0], DRESS_RETRY_TOURS, restants, manqueZ0[0], manqueZ1[0],
-                        stagne[0], DRESS_RETRY_STAGNATION_MAX);
+                        stagne[0], DRESS_RETRY_STAGNATION_MAX,
+                        chargeurTravaille ? "OUI" : "NON",
+                        silences[0], DRESS_RETRY_STAGNATION_MAX);
                 cols.clear();
                 cols.addAll(manques);
                 manques.clear();
@@ -7493,11 +7541,32 @@ public class StructureTerrainPrep {
                 if (!manques.isEmpty()) {
                     // T493 : alerte() et non warn() -- warn() exige DebugLog.ENABLED, false
                     // par defaut. Ce compte-rendu aurait ete invisible chez le dev.
-                    deepluckyblock.util.DebugLog.alerte(
-                            "{} colonne(s) NON HABILLEES apres {} tour(s) : leur chunk "
-                                    + "n'est jamais arrive (z {}..{}). Le sol y reste celui laisse par "
-                                    + "la coupe -- c'est exactement le defaut « sol non repeint » signale.",
-                            manques.size(), tours[0], manqueZ0[0], manqueZ1[0]);
+                    // T501 : DEUX CAUSES, DEUX PHRASES. Dire « n'est jamais arrive »
+                    // quand la date butoir a coupe un chargement encore en cours est un
+                    // mensonge du meme genre que le silence qu'on corrige : le journal
+                    // doit nommer la vraie raison, sinon le prochain diagnostic repart
+                    // sur une fausse piste.
+                    final boolean chargeurEncoreActif =
+                            deepluckyblock.util.ChunkKeeper.progressing(level, DRESS_QUIET_MS);
+                    final int enAttente = deepluckyblock.util.ChunkKeeper.pendingCount(level);
+                    if (chargeurEncoreActif) {
+                        deepluckyblock.util.DebugLog.alerte(
+                                "{} colonne(s) NON HABILLEES : la date butoir de {} s a coupe "
+                                        + "un chargement ENCORE EN COURS ({} chunk(s) de la zone "
+                                        + "toujours absents, z {}..{}). Le sol y reste celui laisse "
+                                        + "par la coupe ; le monde continuait de progresser, ce n'est "
+                                        + "pas un chunk perdu.",
+                                manques.size(), DRESS_RETRY_HARD_DEADLINE_MS / 1000L, enAttente,
+                                manqueZ0[0], manqueZ1[0]);
+                    } else {
+                        deepluckyblock.util.DebugLog.alerte(
+                                "{} colonne(s) NON HABILLEES apres {} tour(s) : leur chunk "
+                                        + "n'est jamais arrive (z {}..{}), le chargeur est au repos "
+                                        + "depuis plus de {} s ({} en attente). Le sol y reste celui "
+                                        + "laisse par la coupe -- c'est le defaut « sol non repeint ».",
+                                manques.size(), tours[0], manqueZ0[0], manqueZ1[0],
+                                DRESS_QUIET_MS / 1000L, enAttente);
+                    }
                 }
                 clearDressingCaches();
                 if (onDone != null) onDone.run();
@@ -10729,6 +10798,14 @@ public class StructureTerrainPrep {
          */
         private final List<SavedTree> aReprendre = new ArrayList<>();
         private int tourRattrapage;
+        /**
+         * T501 : tours consecutifs ou le CHARGEUR n'a rien fait. Meme lecon que pour la
+         * repeinture : le 26/11, tout le sud du lac est reste sans un arbre parce que
+         * REPLANT_RETRY_TOURS (80 s) a expiré pendant que les chunks arrivaient encore.
+         * Un arbre n'est abandonne que lorsque le monde est au repos.
+         */
+        private int silences;
+        private final long depart = System.currentTimeMillis();
 
         ReplantJob(ServerLevel level, List<SavedTree> trees, BlockPos min, BlockPos max, Runnable onDone) {
             this.level = level; this.trees = trees; this.min = min; this.max = max; this.onDone = onDone;
@@ -10858,16 +10935,29 @@ public class StructureTerrainPrep {
                 TestProcedure.schedule(level, TestProcedure.currentTick(level) + 1, this::slice);
                 return;
             }
-            if (!aReprendre.isEmpty() && tourRattrapage < REPLANT_RETRY_TOURS) {
+            if (!aReprendre.isEmpty()) {
+                // T501 : le juge est le chargeur, pas le compteur de tours.
+                if (deepluckyblock.util.ChunkKeeper.progressing(level, DRESS_QUIET_MS)) {
+                    silences = 0;
+                } else {
+                    silences++;
+                }
+            }
+            if (!aReprendre.isEmpty() && silences < DRESS_RETRY_STAGNATION_MAX
+                    && tourRattrapage < REPLANT_RETRY_TOURS
+                    && System.currentTimeMillis() - depart < DRESS_RETRY_HARD_DEADLINE_MS) {
                 tourRattrapage++;
                 int n = aReprendre.size();
                 // Ne pas conclure a la stagnation : un chunk en generation peut
-                // rester absent plusieurs tours puis arriver. Le plafond borne le
-                // delai total a 80 s sans bloquer un tick serveur.
+                // rester absent plusieurs tours puis arriver. Le monde decide du
+                // delai (T501) ; un plafond de tours et une date butoir garantissent
+                // seulement la terminaison, sans jamais bloquer un tick serveur.
                 deepluckyblock.util.ChunkKeeper.keep(level);
                 deepluckyblock.util.DebugLog.structure(
                         "replantTrees : tour de rattrapage {}/{} sur {} arbre(s) dont le halo "
-                                + "n'etait pas charge", tourRattrapage, REPLANT_RETRY_TOURS, n);
+                                + "n'etait pas charge (chargeur en progres {}, silences {}/{})",
+                        tourRattrapage, REPLANT_RETRY_TOURS, n,
+                        silences == 0 ? "OUI" : "NON", silences, DRESS_RETRY_STAGNATION_MAX);
                 trees.clear();
                 trees.addAll(aReprendre);
                 aReprendre.clear();
@@ -10884,10 +10974,22 @@ public class StructureTerrainPrep {
                     planted, shrunken, refused, duplicates, protectedSkipped, unloadedSkipped);
             if (!aReprendre.isEmpty()) {
                 // T493 : alerte() -- warn() etait eteint par defaut (DebugLog.ENABLED).
-                deepluckyblock.util.DebugLog.alerte(
-                        "{} arbre(s) NON REPLANTES apres {} tour(s) : leur halo n'est "
-                                + "jamais arrive en memoire. C'est le defaut « tu n'as pas replante ».",
-                        aReprendre.size(), tourRattrapage);
+                // T501 : la raison exacte, comme pour la repeinture -- une date butoir
+                // qui coupe un chargement vivant n'est pas « un halo jamais arrive ».
+                final int enAttente = deepluckyblock.util.ChunkKeeper.pendingCount(level);
+                if (deepluckyblock.util.ChunkKeeper.progressing(level, DRESS_QUIET_MS)) {
+                    deepluckyblock.util.DebugLog.alerte(
+                            "{} arbre(s) NON REPLANTES : la date butoir de {} s a coupe un "
+                                    + "chargement ENCORE EN COURS ({} chunk(s) en attente). Les halos "
+                                    + "arrivaient, la replantation s'est arretee avant eux.",
+                            aReprendre.size(), DRESS_RETRY_HARD_DEADLINE_MS / 1000L, enAttente);
+                } else {
+                    deepluckyblock.util.DebugLog.alerte(
+                            "{} arbre(s) NON REPLANTES apres {} tour(s) : leur halo n'est "
+                                    + "jamais arrive en memoire ({} en attente, chargeur au repos). "
+                                    + "C'est le defaut « tu n'as pas replante ».",
+                            aReprendre.size(), tourRattrapage, enAttente);
+                }
             }
             if (onDone != null) onDone.run();
         }
@@ -11345,6 +11447,32 @@ public class StructureTerrainPrep {
     private static final int FIXWATER_BAND_RADIUS = 10;
     /** T112 : fenetre glissante de verification, 4x4 chunks a la fois. */
     private static final int FIXWATER_BAND_WINDOW = 4;
+
+    /**
+     * T501 : TEMPS MAXIMAL PAR PHASE D'EAU, ET UNE SEULE PASSE DE RE-SCAN.
+     *
+     * <p>Mesure du 28/11 : la phase « 2/3 apres talus et lissage » a visite
+     * 2 000 002 cellules, source 303 397 eaux courantes et rempli 249 tranches en
+     * 60 133 ms -- jusqu'au plafond de securite, en faisant tomber le serveur en
+     * « Can't keep up ! ». Or cette phase tourne AVANT la repeinture (chaine
+     * dressAndPlant -> replant -> runLakeWaterPass 3/3) : chaque seconde qu'elle
+     * prend est une seconde de moins pour le sol, et c'est le sol nu que le joueur
+     * voit. Une passe d'eau est maintenant bornée : qui ne tient pas dans le budget
+     * est dit a voix haute, et la repeinture ne peut plus etre la variable
+     * d'ajustement.
+     */
+    private static final long FIXWATER_PHASE_BUDGET_MS = 90_000L;
+    /**
+     * T501 : une seule passe de re-scan, pour les phases 1/3 et 2/3.
+     *
+     * <p>Le re-scan complet existe pour ramasser ce que la premiere passe n'a pas
+     * pu voir quand des chunks manquaient. Le payer deux fois sur les phases de
+     * preparation doublait le temps de visite de l'emprise sans rien apporter :
+     * mesure du 28/11, 303 397 sources re-scannees pour 249 tranches de travail.
+     * La phase FINALE (apres peinture) garde les deux passes : elle travaille sur un
+     * terrain deja habille et c'est elle qui doit etre sure.
+     */
+    private static final int FIXWATER_RESCAN_ROUNDS = 1;
     /** T112 : profondeur maximale de recherche d'eau dans une colonne de bande. */
     private static final int FIXWATER_BAND_DEPTH = 64;
 
@@ -11368,6 +11496,10 @@ public class StructureTerrainPrep {
         private final java.util.ArrayDeque<Long> queue = new java.util.ArrayDeque<>();
         private final long t0 = System.currentTimeMillis();
         private int round = 1, scanX, scanZ, changed, capped, skippedChunk, slices;
+        /** T501 : passes autorisees (1 pour les phases de preparation, 2 pour la finale). */
+        private final int maxRounds;
+        /** T501 : true si la phase a ete coupee par son budget de temps. */
+        private boolean budgetDepasse;
         private int sourceSeeds, airWaterPlaced, flowingWaterPromoted;
         private int airSkippedNoWaterReference; // T112 legacy path, non appelé par la passe T490
         private long visitedTotal, lastProgressLogMs;
@@ -11394,6 +11526,9 @@ public class StructureTerrainPrep {
 
         FixWaterJob(ServerLevel level, BlockPos min, BlockPos max, int radius, String phase, Runnable onDone) {
             this.level = level; this.radius = radius; this.phase = phase; this.onDone = onDone;
+            // T501 : la phase FINALE (apres peinture) garde ses deux passes ; les phases
+            // de preparation n'en meritent qu'une. Voir FIXWATER_RESCAN_ROUNDS.
+            this.maxRounds = phase != null && phase.startsWith("3/3") ? FIXWATER_MAX_ROUNDS : FIXWATER_RESCAN_ROUNDS;
             int margin = Math.max(1, radius);
             this.x0 = min.getX() - margin; this.x1 = max.getX() + margin;
             this.z0 = min.getZ() - margin; this.z1 = max.getZ() + margin;
@@ -11771,6 +11906,27 @@ public class StructureTerrainPrep {
         void slice() {
             slices++;
             deepluckyblock.util.TerrainChain.heartbeat();
+            // T501 : BUDGET DE TEMPS DE LA PHASE. Une passe d'eau qui ne tient pas dans
+            // son budget ne doit jamais manger le temps de la repeinture : elle s'arrete,
+            // le dit, et passe la main. Le sol nu du joueur coute plus cher qu'un coin
+            // d'eau non nivelle, qui lui ne se voit qu'en regardant le lac de pres.
+            final long phaseAge = System.currentTimeMillis() - t0;
+            if (phaseAge >= FIXWATER_PHASE_BUDGET_MS && !budgetDepasse) {
+                budgetDepasse = true;
+                deepluckyblock.util.DebugLog.alerte(
+                        "[DLB-WATER] phase='{}' ARRETEE sur budget : {} ms pour {} (limite {} ms), "
+                                + "{} cellule(s) visitee(s) sur {} tranches. L'eau restante n'est pas "
+                                + "nivelee ; la repeinture du sol, elle, est preservee.",
+                        phase, phaseAge, maxRounds == FIXWATER_MAX_ROUNDS ? "2 passes" : "1 passe",
+                        FIXWATER_PHASE_BUDGET_MS, visitedTotal, slices);
+                LOGGER.info("[DLB-WATER] phase='{}' TERMINE sur budget de temps : rayon {}, {} passes, "
+                                + "{} sources re-scannees, {} cellules visitees, {} air remplis, "
+                                + "{} eaux courantes sourcees, {} tranches, {} ms",
+                        phase, radius, round, sourceSeeds, visitedTotal, airWaterPlaced,
+                        flowingWaterPromoted, slices, System.currentTimeMillis() - t0);
+                if (onDone != null) onDone.run();
+                return;
+            }
             deepluckyblock.util.ChunkKeeper.keep(level);
             if (!deepluckyblock.util.ChunkKeeper.zoneComplete(level)) {
                 long waitNow = System.currentTimeMillis();
@@ -11796,7 +11952,7 @@ public class StructureTerrainPrep {
                     if (scanNow - lastProgressLogMs >= 5_000L) {
                         lastProgressLogMs = scanNow;
                         LOGGER.info("[DLB-WATER] phase='{}' passe {}/{} : scan direct x={}, z={}, {} source(s) collectees",
-                                phase, round, FIXWATER_MAX_ROUNDS, scanX, scanZ, sourceSeeds);
+                                phase, round, maxRounds, scanX, scanZ, sourceSeeds);
                     }
                     if (scanNow >= deadline) { resume(1); return; }
                 }
@@ -11810,13 +11966,13 @@ public class StructureTerrainPrep {
                 if (now - lastProgressLogMs >= 5_000L) {
                     lastProgressLogMs = now;
                     LOGGER.info("[DLB-WATER] phase='{}' passe {}/{} en cours : {} sources, {} cellules visitees, {} air/blocs non pleins remplis, {} eau(x) courante(s) sourcees",
-                            phase, round, FIXWATER_MAX_ROUNDS, sourceSeeds, visitedTotal,
+                            phase, round, maxRounds, sourceSeeds, visitedTotal,
                             airWaterPlaced, flowingWaterPromoted);
                 }
                 long packed = queue.poll();
                 int x = BlockPos.getX(packed), y = BlockPos.getY(packed), z = BlockPos.getZ(packed);
                 visitedTotal++;
-                if (visitedTotal > (long) FIXWATER_SEEN_MAX * FIXWATER_MAX_ROUNDS) {
+                if (visitedTotal > (long) FIXWATER_SEEN_MAX * maxRounds) {
                     capped++;
                     queue.clear();
                     break;
@@ -11857,7 +12013,7 @@ public class StructureTerrainPrep {
                 }
             }
 
-            if (round < FIXWATER_MAX_ROUNDS) {
+            if (round < maxRounds) {
                 round++;
                 seen.clear();
                 queue.clear();
@@ -11873,7 +12029,7 @@ public class StructureTerrainPrep {
 
             LOGGER.info("[DLB-WATER] phase='{}' TERMINE : rayon {}, {} passes, {} sources re-scannees, {} cellules visitees, "
                             + "{} air/blocs non pleins remplis, {} eaux courantes sourcees, Y edits {}..{}{}{} ({} tranches, {} ms)",
-                    phase, radius, round, sourceSeeds, visitedTotal, airWaterPlaced, flowingWaterPromoted,
+                    phase, radius, maxRounds, sourceSeeds, visitedTotal, airWaterPlaced, flowingWaterPromoted,
                     minWaterEditY == Integer.MAX_VALUE ? "n/a" : Integer.toString(minWaterEditY),
                     maxWaterEditY == Integer.MIN_VALUE ? "n/a" : Integer.toString(maxWaterEditY),
                     skippedChunk > 0 ? ", " + skippedChunk + " cellules hors chunk charge" : "",

@@ -19,7 +19,7 @@
 #   2. installe le script de reparation MCreator exactement comme sur le poste
 #      du developpeur (dans GRADLE_USER_HOME/init.d), donc teste aussi ce
 #      mecanisme ;
-#   3. COMPILE les 226 fichiers source — toute erreur de syntaxe, tout symbole
+#   3. COMPILE les 224 fichiers source — toute erreur de syntaxe, tout symbole
 #      absent, toute signature incompatible arrete ici ;
 #   4. DEMARRE un serveur dedie NeoForge 21.1.190, c'est-a-dire execute
 #      reellement AutomaticEventSubscriber.inject(), l'etape precise qui a
@@ -184,7 +184,7 @@ jobs:
           echo "::notice::compilation reussie — $S fichiers source, $N classes produites"
 
       - name: Empreinte des sources — Gradle et Python doivent concorder
-        # Le script de reparation imprime une empreinte des 226 .java a chaque
+        # Le script de reparation imprime une empreinte des 224 .java a chaque
         # build, pour que le developpeur sache en UNE ligne quelle version
         # tourne chez lui. Encore faut-il que cette empreinte soit juste : elle
         # est calculee deux fois, par deux implementations ecrites separement

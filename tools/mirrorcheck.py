@@ -98,9 +98,12 @@ def main():
         erreurs.append('DIVERGENT  %s' % p)
 
     # Garde-fou : un banc qui ne compare rien ne doit pas etre vert.
-    if compares < 200:
+    # T501 : 225 (224 sources + un .java.disabled) depuis le retrait du scan de
+    # terrain et de sa banniere. Le plancher suit le compte reel : un fichier
+    # supprime ne doit pas transformer ce garde-fou en faux positif.
+    if compares < 220:
         erreurs.append('BANC SANS OBJET : seulement %d fichiers compares '
-                       '(attendu >= 200) -- la convention de chemin a change ?'
+                       '(attendu >= 220) -- la convention de chemin a change ?'
                        % compares)
 
     if erreurs:
