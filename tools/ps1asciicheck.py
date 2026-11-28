@@ -131,12 +131,35 @@ def v6_contrat_intact(nom, octets, texte):
     return None
 
 
+def v7_pas_d_arithmetique_de_chemin(nom, octets, texte):
+    """T504 : un chemin relatif ne se calcule pas par soustraction de longueur.
+
+    Sous Windows, une racine et un fichier enumere peuvent avoir deux formes
+    differentes (nom court 8.3 de %TEMP%, nom long rendu par Get-ChildItem).
+    $f.FullName.Substring($racine.Length + 1) suppose qu'ils ne different que
+    par un caractere : des que ce n'est plus vrai, chaque caractere d'ecart
+    decale tout le chemin, et le script fabrique des chemins absurdes
+    ("va\\va\\deepluckyblock\\...") sans qu'aucune erreur ne soit levee.
+    On exige donc une RECHERCHE du point fixe (IndexOf du nom de paquet), pas
+    une soustraction.
+    """
+    fautes = []
+    for n, l in enumerate(texte.split('\n'), 1):
+        nu = l.split('#')[0]
+        for m in re.finditer(r'Substring\s*\(\s*\$([A-Za-z_][A-Za-z0-9_]*)\.Length', nu):
+            fautes.append('ligne %d : Substring($%s.Length ...) -- arithmetique de '
+                          'chemin interdite (utiliser .IndexOf(marqueur))'
+                          % (n, m.group(1)))
+    return " | ".join(fautes[:3]) if fautes else None
+
+
 VERROUS = [("1 ASCII pur", v1_ascii_pur),
            ("2 aucun guillemet courbe", v2_pas_de_guillemet_courbe),
            ("3 BOM coherent avec le contenu", v3_bom_coherent),
            ("4 chaines equilibrees", v4_chaines_equilibrees),
            ("5 transliteration sans mots colles", v5_transliteration_propre),
-           ("6 contrat du script intact", v6_contrat_intact)]
+           ("6 contrat du script intact", v6_contrat_intact),
+           ("7 aucun chemin calcule par soustraction", v7_pas_d_arithmetique_de_chemin)]
 
 
 def main():

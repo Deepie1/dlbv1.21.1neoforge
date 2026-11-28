@@ -72,6 +72,13 @@ param(
 $ErrorActionPreference = "Stop"
 try { chcp 65001 > $null 2>&1 } catch { }
 
+# T504 : point fixe commun a TOUS les chemins du mod. Sous Windows un meme
+# dossier a deux formes (nom court 8.3, nom long) ; deduire un chemin relatif en
+# soustrayant une longueur est donc faux des que les deux formes se rencontrent.
+# On ne soustrait plus : on cherche ce marqueur. Le separateur en fait partie,
+# pour ne pas confondre "deepluckyblock" avec un dossier voisin.
+$MarqueurPaquet = "deepluckyblock\"
+
 function Titre($t) {
     Write-Host ""
     Write-Host ("=" * 72) -ForegroundColor DarkCyan
@@ -136,7 +143,18 @@ function Get-Empreinte([string] $racineJava) {
     $fichiers = Get-ChildItem -Path $base -Filter *.java -Recurse -File
     $liste = @()
     foreach ($f in $fichiers) {
-        $rel = $f.FullName.Substring($base.Length + 1).Replace('\', '/')
+        # T504 : LA CAUSE DE L'EMPREINTE FAUSSE ETAIT ICI.
+        # $base vient de Resolve-Path, $f.FullName de Get-ChildItem : sous
+        # Windows ces deux chaines peuvent avoir deux formes du meme dossier
+        # (nom court 8.3 / nom long). $f.FullName.Substring($base.Length + 1)
+        # decalait alors TOUS les chemins relatifs, et l'empreinte calculee ne
+        # correspondait plus a celle du colis -- le script concluait "les
+        # sources ne correspondent PAS" alors qu'elles etaient bonnes. Le banc
+        # Windows l'a reproduit ; chez le dev, les deux formes coincidaient.
+        # On cherche le point fixe au lieu de soustraire une longueur.
+        $i = $f.FullName.IndexOf($MarqueurPaquet)
+        if ($i -lt 0) { continue }
+        $rel = $f.FullName.Substring($i).Replace('\', '/')
         $liste += [pscustomobject]@{
             rel = $rel
             full = $f.FullName
@@ -368,7 +386,9 @@ try {
         if (Test-Path -LiteralPath $r) {
             Remove-Item -LiteralPath $r -Force
             $partis++
-            Ok ("retire : " + $r.Substring($Workspace.Length + 1))
+            $i = $r.IndexOf($MarqueurPaquet)
+            $vu = if ($i -ge 0) { $r.Substring($i) } else { (Split-Path $r -Leaf) }
+            Ok ("retire : " + $vu)
         }
     }
     if ($partis -eq 0) { Info "aucun fichier retire du depot n'etait encore present (workspace deja propre)" }
@@ -414,14 +434,25 @@ try {
         $ratees  = @()
         $suspects = @()
         foreach ($f in (Get-ChildItem -Path $dstJava -Filter *.java -Recurse -File)) {
-            $rel = $f.FullName.Substring($dstJava.Length + 1)
-            # Garde-fou : un chemin relatif doit commencer par le paquet. S'il ne
-            # le fait pas, les deux racines n'ont pas la meme forme et le calcul
-            # est faux -- on le dit au lieu de fabriquer un chemin absurde.
-            if (-not $rel.StartsWith("deepluckyblock\")) {
-                $suspects += $rel
+            # T504 : PLUS AUCUNE ARITHMETIQUE DE SOUS-CHAINE SUR UN CHEMIN.
+            #
+            # L'ancienne ligne etait : $rel = $f.FullName.Substring($dstJava.Length + 1)
+            # Elle suppose que la chaine de $dstJava et celle de $f.FullName ne
+            # different que par un caractere. Faux des que Windows change de
+            # forme : %TEMP% est un nom COURT (C:\Users\RUNNER~1\...) et
+            # Get-ChildItem rend des noms LONGS. Les deux longueurs ne se
+            # correspondent plus, et chaque caractere d'ecart decale TOUT le
+            # chemin -- d'ou le "va\va\deepluckyblock\..." observe par le banc,
+            # et l'empreinte fausse a l'arrivee.
+            #
+            # On ne soustrait plus : on CHERCHE. Le paquet est le point fixe,
+            # quelle que soit la forme du chemin qui le precede.
+            $i = $f.FullName.IndexOf($MarqueurPaquet)
+            if ($i -lt 0) {
+                $suspects += $f.FullName
                 continue
             }
+            $rel = $f.FullName.Substring($i)
             $cible = Join-Path $kitJava $rel
             try {
                 $parent = Split-Path $cible -Parent
@@ -456,7 +487,9 @@ try {
         $bloques = @()
         foreach ($k in (Get-ChildItem -Path $kitJava -Filter *.java -Recurse -File)) {
             $plein  = $k.FullName
-            $relk   = $plein.Substring($kitJava.Length + 1)
+            $j = $plein.IndexOf($MarqueurPaquet)
+            if ($j -lt 0) { continue }
+            $relk   = $plein.Substring($j)
             $source = Join-Path $dstJava $relk
             if (-not (Test-Path -LiteralPath $source)) {
                 try {
@@ -585,9 +618,11 @@ if ($apres.hash -ne $attendu) {
     # renvoie le dev vers une fausse piste -- le defaut qu'on vient de
     # corriger dans les journaux du mod.
     $rescape = Get-ChildItem -Path $dstJava -Filter *.java -Recurse -File |
-               ForEach-Object { $_.FullName.Substring($dstJava.Length + 1) }
+               Where-Object { $_.FullName.IndexOf($MarqueurPaquet) -ge 0 } |
+               ForEach-Object { $_.FullName.Substring($_.FullName.IndexOf($MarqueurPaquet)) }
     $colis = Get-ChildItem -Path $srcJava -Filter *.java -Recurse -File |
-             ForEach-Object { $_.FullName.Substring($srcJava.Length + 1) }
+             Where-Object { $_.FullName.IndexOf($MarqueurPaquet) -ge 0 } |
+             ForEach-Object { $_.FullName.Substring($_.FullName.IndexOf($MarqueurPaquet)) }
     $en_trop = $rescape | Where-Object { $colis -notcontains $_ }
     if ($en_trop) {
         Alerte "fichier(s) present(s) ici mais ABSENT(S) du colis :"
