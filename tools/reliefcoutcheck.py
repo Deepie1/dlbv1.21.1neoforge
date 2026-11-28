@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-T493 -- VERROUS SUR LE COUT DU DIAGNOSTIC.
+VERROUS SUR LA FINITION ET SUR LE CANAL D'ALERTE.
 
-Le 26/11, le calcul du relief theorique a coute 442 530 ms pour 12 544 colonnes
-(35,3 ms/colonne), sur une zone qui n'etait meme pas celle du chantier. Sur la
-vraie zone (230 144 colonnes) il aurait fallu 2 h 17. Il a tourne malgre tout,
-a affame le serveur pendant plus de huit minutes (jusqu'a 15 351 ms de retard
-par tick), a continue 3 min 25 APRES que le redacteur eut renonce, et le rapport
-est sorti avec ses sections theoriques vides.
+Histoire. Le 26/11, la repeinture du sol a termine sur un reliquat de colonnes
+jamais habillees, et le compte-rendu est passe par DebugLog.warn() -- eteint par
+defaut : le correctif etait muet chez le dev, qui a vu le sol nu sans une ligne
+de journal. Le 28/11, meme defaut par une autre porte : le rattrapage a conclu
+« 6258 colonnes NON HABILLEES ... leur chunk n'est jamais arrive » apres douze
+tours, alors que ces chunks etaient toujours en generation. Le compteur de tours
+mesurait notre attente, pas le travail du monde.
 
-Et le compte-rendu d'un habillage incomplet passait par DebugLog.warn(), eteint
-par defaut : le correctif T492 etait muet chez le dev.
+Ce banc interdit le retour de chacun de ces points : le reliquat doit etre dit,
+il doit nommer la VRAIE cause (chargeur encore actif / chargeur au repos), et le
+rattrapage doit etre pilote par le progres du chargement tout en garantissant sa
+terminaison.
 
-Ces verrous interdisent le retour de chacun de ces points.
+Les huit verrous de « cout du diagnostic » qui vivaient ici ont ete retires avec
+leur sujet : le calcul de relief theorique appartenait au scan de terrain, que le
+dev a fait supprimer (« cette fonction ne devait servir qu'a toi »). Les garder
+aurait fait d'un fichier absent une serie d'echecs sans objet.
 """
 import io, os, re, sys
 
@@ -21,7 +27,6 @@ RACINE = os.path.dirname(os.path.abspath(__file__))
 if os.path.basename(RACINE) == 'tools':
     RACINE = os.path.dirname(RACINE)
 
-SCAN  = os.path.join(RACINE, 'src/main/java/deepluckyblock/dev/DevTerrainScan.java')
 DEBUG = os.path.join(RACINE, 'src/main/java/deepluckyblock/util/DebugLog.java')
 PREP  = os.path.join(RACINE, 'src/main/java/deepluckyblock/procedures/StructureTerrainPrep.java')
 
@@ -78,135 +83,6 @@ def corps(code, signature):
     return bloc(code, m.start())
 
 
-# ---------------------------------------------------------------- 1
-def v1_attente_bornee(c):
-    """L'attente du relief ne doit plus etre une attente de plusieurs minutes."""
-    m = re.search(r'BRUIT_ATTENTE_MS\s*=\s*([0-9_]+)L?\s*;', c)
-    if not m:
-        return "BRUIT_ATTENTE_MS introuvable"
-    v = int(m.group(1).replace('_', ''))
-    if v > 60_000:
-        return ("BRUIT_ATTENTE_MS = %d ms : le redacteur attendrait %d s avant d'ecrire. "
-                "Le 26/11 cette attente a coute 240 s par session pour 9 s d'ecriture." % (v, v // 1000))
-    return None
-
-
-# ---------------------------------------------------------------- 2
-def v2_budget_existe(c):
-    """Un budget dur doit exister et etre raisonnable."""
-    m = re.search(r'BRUIT_BUDGET_MS\s*=\s*([0-9_]+)L?\s*;', c)
-    if not m:
-        return ("BRUIT_BUDGET_MS absent : rien ne borne le cout du relief theorique. "
-                "Le 26/11 il a tourne 442 s.")
-    v = int(m.group(1).replace('_', ''))
-    if v > 120_000:
-        return "BRUIT_BUDGET_MS = %d ms : trop large pour un calcul de confort." % v
-    return None
-
-
-# ---------------------------------------------------------------- 3
-def v3_estimation_avant_calcul(c):
-    """calculerBruit doit ESTIMER puis RENONCER, pas se lancer tete baissee."""
-    b = corps(c, r'private\s+static\s+void\s+calculerBruit\s*\(')
-    if b is None:
-        return "calculerBruit introuvable"
-    if 'BRUIT_BUDGET_MS' not in b:
-        return "calculerBruit ne consulte aucun budget."
-    # il faut une comparaison d'un cout prevu au budget, suivie d'un retour.
-    if not re.search(r'if\s*\([^)]*>\s*BRUIT_BUDGET_MS\s*\)', b):
-        return ("calculerBruit ne compare pas un cout prevu a BRUIT_BUDGET_MS : "
-                "il ne peut pas renoncer avant de commencer.")
-    m = re.search(r'if\s*\([^)]*>\s*BRUIT_BUDGET_MS\s*\)', b)
-    suite = b[m.end():m.end() + 1400]
-    if 'return' not in suite:
-        return "la comparaison au budget ne mene a aucun abandon (pas de return)."
-    return None
-
-
-# ---------------------------------------------------------------- 4
-def v4_calibrage_mesure(c):
-    """Le cout par colonne doit etre MESURE, pas suppose."""
-    b = corps(c, r'private\s+static\s+void\s+calculerBruit\s*\(')
-    if b is None:
-        return "calculerBruit introuvable"
-    if 'BRUIT_SONDES_CALIBRAGE' not in b or 'nanoTime' not in b:
-        return ("calculerBruit ne mesure pas le cout reel d'une colonne (sondes de "
-                "calibrage + nanoTime) : toute estimation serait une supposition.")
-    return None
-
-
-# ---------------------------------------------------------------- 5
-def v5_annulation_reelle(c):
-    """Renoncer doit ARRETER le calcul, pas seulement cesser de l'attendre."""
-    b = corps(c, r'private\s+static\s+void\s+attendreBruit\s*\(')
-    if b is None:
-        return "attendreBruit introuvable"
-    if 'bruitAnnule' not in b:
-        return ("attendreBruit ne pose pas bruitAnnule : le fil continuerait a tourner "
-                "pour personne, comme le 26/11 (3 min 25 de CPU apres l'abandon).")
-    if 'interrupt' not in b:
-        return "attendreBruit n'interrompt pas le fil du relief."
-    b2 = corps(c, r'private\s+static\s+(?:boolean\s+)?bruitPerime\s*\(')
-    if b2 is None or 'bruitAnnule' not in b2:
-        return "bruitPerime ne lit pas bruitAnnule : le drapeau serait pose mais jamais lu."
-    bc = corps(c, r'private\s+static\s+void\s+calculerBruit\s*\(')
-    if bc is None or 'bruitPerime' not in bc:
-        return "calculerBruit ne consulte jamais bruitPerime : il ne peut pas etre annule."
-    return None
-
-
-# ---------------------------------------------------------------- 6
-def v6_priorite_basse(c):
-    """Le fil ne doit pas concurrencer le serveur."""
-    b = corps(c, r'private\s+static\s+void\s+lancerBruit\s*\(')
-    if b is None:
-        return "lancerBruit introuvable"
-    if re.search(r'setPriority\s*\(\s*[^)]*NORM_PRIORITY\s*-\s*1', b):
-        return ("le fil du relief tourne en NORM_PRIORITY-1 : c'est ce reglage qui a vole "
-                "10 a 15 s par tick au serveur le 26/11.")
-    if not re.search(r'setPriority\s*\(\s*Thread\.MIN_PRIORITY\s*\)', b):
-        return "le fil du relief n'est pas explicitement en MIN_PRIORITY."
-    return None
-
-
-# ---------------------------------------------------------------- 7
-def v7_respiration(c):
-    """Un fil de fond doit rendre la main, la priorite seule ne suffit pas."""
-    b = corps(c, r'private\s+static\s+void\s+calculerBruit\s*\(')
-    if b is None:
-        return "calculerBruit introuvable"
-    if 'Thread.sleep' not in b:
-        return ("calculerBruit ne rend jamais la main (aucun Thread.sleep) : sur 4 coeurs "
-                "la priorite basse ne suffit pas a liberer le serveur.")
-    return None
-
-
-# ---------------------------------------------------------------- 8
-def v8_pas_de_clobbering(c):
-    """Ouvrir une session doit couper le relief de la precedente."""
-    # TOUS les points d'ouverture, pas le premier : il y en a deux (automatique et
-    # /dlbscan manuel), et n'en couvrir qu'un laisse le defaut entier sur l'autre.
-    sites = [m.start() for m in re.finditer(r'=\s*ouvrir\s*\(\s*level\s*,', c)]
-    if not sites:
-        return "aucun appel a ouvrir() trouve"
-    nus = []
-    for i in sites:
-        amont = c[max(0, i - 700):i]
-        if 'couperBruit' not in amont:
-            nus.append(c[:i].count('\n') + 1)
-    if nus:
-        return ("point(s) d'ouverture sans coupure du relief precedent : ligne(s) %s. "
-                "Le 26/11 la session fantome a ecrase le calcul de la vraie (12 544 "
-                "colonnes publiees a la place des 230 144 attendues)."
-                % ", ".join(str(n) for n in nus))
-    b = corps(c, r'private\s+static\s+void\s+couperBruit\s*\(')
-    if b is None:
-        return "couperBruit() introuvable"
-    if 'bruitAnnule' not in b or 'interrupt' not in b:
-        return "couperBruit() ne pose pas bruitAnnule et/ou n'interrompt pas le fil."
-    return None
-
-
 # ---------------------------------------------------------------- 9
 def v9_canal_alerte_inextinguible(c):
     """alerte() doit exister et NE PAS dependre de ENABLED."""
@@ -226,14 +102,34 @@ def v10_reliquats_en_alerte(c):
     """Les deux compte-rendus d'incomplétude doivent passer par alerte()."""
     manquants = []
     for motif, nom in ((r'NON HABILLEES', 'habillage'), (r'NON REPLANTES', 'replantation')):
-        m = re.search(motif, c)
+        # T501 : on vise l'OCCURRENCE EN MESSAGE, pas la premiere chaine venue --
+        # la documentation du correctif cite elle aussi l'alerte du 28/11, et une
+        # regle qui mord sur un commentaire est un faux positif (lecon du VERROU 7
+        # de devscancheck : lire le code, pas la prose).
+        m = None
+        for cand in re.finditer(motif, c):
+            avant = c[max(0, cand.start() - 700):cand.start()]
+            if 'DebugLog.alerte' in avant:
+                m = cand
+                break
         if not m:
-            manquants.append("%s : compte-rendu absent" % nom)
+            manquants.append("%s : compte-rendu absent ou passe par un canal "
+                             "extinguible (warn/structure), il serait invisible "
+                             "chez le dev" % nom)
             continue
-        amont = c[max(0, m.start() - 420):m.start()]
+        amont = c[max(0, m.start() - 1600):m.start()]
         if 'DebugLog.alerte' not in amont:
             manquants.append("%s : le reliquat passe par un canal extinguible "
                              "(warn/structure), il serait invisible chez le dev" % nom)
+        # T501 : le rapport doit nommer la VRAIE cause. Le 28/11, la repeinture a
+        # annonce « leur chunk n'est jamais arrive » alors que ChunkKeeper chargeait
+        # encore : un rapport qui se trompe sur la cause envoie le prochain
+        # diagnostic sur une fausse piste. Les deux cas doivent etre distingues.
+        if 'ChunkKeeper.progressing' not in amont:
+            manquants.append("%s : la cause de l'abandon n'est pas identifiee "
+                             "(ChunkKeeper.progressing absent du compte-rendu) -- "
+                             "« jamais arrive » et « date butoir » sont deux defauts "
+                             "differents" % nom)
     return " | ".join(manquants) if manquants else None
 
 
@@ -280,8 +176,12 @@ def v13_rattrapage_termine(c):
     i = c.find('tours[0] < DRESS_RETRY_TOURS')
     if i < 0:
         return "la condition de poursuite du rattrapage d'habillage est introuvable"
-    cond = c[i:i + 320]
-    for nom in ('DRESS_RETRY_STAGNATION_MAX', 'DRESS_RETRY_DEADLINE_MS'):
+    cond = c[i:i + 480]
+    # T501 : le juge de la poursuite doit etre le CHARGEUR (ChunkKeeper.progressing),
+    # borne par un silence maximal et une date butoir dure. Un compteur de tours ne
+    # peut pas voir le travail du monde : c'est ce qui a fait abandonner 6258
+    # colonnes du sud le 28/11 pendant que leurs chunks arrivaient encore.
+    for nom in ('DRESS_RETRY_STAGNATION_MAX', 'DRESS_RETRY_HARD_DEADLINE_MS'):
         if nom not in cond:
             return "la poursuite du rattrapage d'habillage ne consulte pas %s" % nom
     j = c.find('tourRattrapage < REPLANT_RETRY_TOURS')
@@ -292,6 +192,11 @@ def v13_rattrapage_termine(c):
         return "la replantation doit avoir un plafond raisonnable et explicite"
     if 'REPLANT_RETRY_STAGNATION_MAX' in c[j:j + 320]:
         return "la replantation s'arrete encore avant son plafond sur stagnation"
+    # T501 : la replantation consulte elle aussi le chargeur, et sa date butoir.
+    reprise = c[max(0, j - 240):j + 480]
+    for nom in ('DRESS_RETRY_STAGNATION_MAX', 'DRESS_RETRY_HARD_DEADLINE_MS'):
+        if nom not in reprise:
+            return "la poursuite de la replantation ne consulte pas %s" % nom
     return None
 
 
@@ -313,14 +218,6 @@ def v14_reprises_chunks_dedup(c):
 
 
 VERROUS = [
-    ("1  attente du relief bornee",            SCAN,  v1_attente_bornee),
-    ("2  budget dur du relief",                SCAN,  v2_budget_existe),
-    ("3  estimation AVANT de se lancer",       SCAN,  v3_estimation_avant_calcul),
-    ("4  cout par colonne mesure",             SCAN,  v4_calibrage_mesure),
-    ("5  annulation reelle du fil",            SCAN,  v5_annulation_reelle),
-    ("6  fil en priorite minimale",            SCAN,  v6_priorite_basse),
-    ("7  fil qui rend la main",                SCAN,  v7_respiration),
-    ("8  pas d'ecrasement entre sessions",     SCAN,  v8_pas_de_clobbering),
     ("9  canal d'alerte inextinguible",        DEBUG, v9_canal_alerte_inextinguible),
     ("10 reliquats dits a voix haute",         PREP,  v10_reliquats_en_alerte),
     ("11 alerte jamais en boucle",             PREP,  v11_alerte_bornee),

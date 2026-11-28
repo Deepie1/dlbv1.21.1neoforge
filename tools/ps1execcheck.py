@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+ps1execcheck -- LE SCRIPT DE MISE A JOUR DOIT ETRE EPROUVE, PAS SEULEMENT LU.
+
+T503. Le 28/11, METTRE-A-JOUR.ps1 s'est arrete au milieu chez le dev, sur :
+
+    Remove-Item : Impossible de trouver le chemin d'acces
+    «C:\\Users\\Nazario Delucci\\SlbDiagnostics.java»
+    Au caractere Ligne:334 : 13
+
+Une instruction d'ENTRETIEN (le nettoyage du kit a l'etape 4b) a recu un chemin
+non qualifie. Comme le script tourne en $ErrorActionPreference = "Stop", tout
+s'est arrete la : les sources etaient installees, mais le script de reparation
+Gradle ne l'etait pas, les .class n'etaient pas invalides, et la preuve
+d'empreinte n'a jamais ete affichee. Le dev croyait la mise a jour terminee.
+
+Le banc ps1asciicheck ne pouvait pas le voir : il VERIFIE le texte, il ne
+l'EXECUTE pas. Un script peut etre parfaitement ASCII, equilibre, dote de toutes
+ses etapes, et echouer a la 334e ligne.
+
+Ce banc execute donc le script pour de vrai, contre un FAUX workspace construit
+ici (sources + kit perime + .class + pieges), et exige six choses :
+
+  E1 -- les 224 sources sont installees et l'empreinte affichee correspond ;
+  E2 -- le fichier retire (SlbDiagnostics.java) a bien disparu des sources ;
+  E3 -- le kit a ete resynchronise : plus aucun fichier perime, et le fichier
+        temoin (la classe morte laissee dans le kit) a ete retire du kit ;
+  E4 -- le script de reparation Gradle a ete installe dans init.d ;
+  E5 -- la verification finale est allee jusqu'au bout (code de sortie 0) ;
+  E6 -- AUCUN "Impossible de trouver" / "PathNotFound" / "ItemNotFoundException"
+        dans la sortie : c'est la signature exacte du defaut T503.
+
+Si PowerShell n'est pas disponible sur la machine, le banc le DIT et sort en
+code 0 (banc sans objet) -- il ne fait jamais semblant d'avoir verifie.
+
+Usage :  python3 tools/ps1execcheck.py [racine]
+Sortie :  code 0 si le script s'execute et tient ses six engagements, 1 sinon.
+"""
+
+import io
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+SCRIPT = 'deliverables/METTRE-A-JOUR.ps1'
+COLIS = 'deliverables/DLB_sync.zip'
+INIT = 'src/main/resources/deepluckyblock_patch/tools/deep-lucky-block-patch.gradle'
+
+# Fichiers du depot que le script doit retirer du workspace.
+RETIRES = ['src/main/java/deepluckyblock/SlbDiagnostics.java',
+           'src/main/java/deepluckyblock/dev/DevTerrainScan.java']
+
+# Signatures d'echec PowerShell : chemins introuvables, items absents.
+SIGNATURES_ECHEC = ('ItemNotFoundException', 'PathNotFound',
+                    'Impossible de trouver', 'Cannot find path')
+
+
+def powershell():
+    """Retourne la commande PowerShell disponible, ou None."""
+    for exe in ('pwsh', 'powershell', 'powershell.exe'):
+        chemin = shutil.which(exe)
+        if chemin:
+            return chemin
+    return None
+
+
+def extraire_colis(racine, destination):
+    """Extrait le colis : c'est ce que le script telechargerait."""
+    import zipfile
+    colis = os.path.join(racine, COLIS)
+    if not os.path.isfile(colis):
+        raise SystemExit('ps1execcheck : colis absent (%s)' % COLIS)
+    with zipfile.ZipFile(colis) as z:
+        z.extractall(destination)
+    return destination
+
+
+def construire_faux_workspace(racine, colis_extrait):
+    """
+    Un workspace tel que le dev peut l'avoir : des sources PERIMEES, un kit
+    encore plus perime, et toutes les saletes qu'un workspace accumule.
+
+    Les sources installees ne partent pas d'une copie du depot : elles viennent
+    du colis, c'est-a-dire exactement de ce que le script telecharge.
+    """
+    ws = tempfile.mkdtemp(prefix='dlb-ws-')
+    dst = os.path.join(ws, 'src', 'main', 'java')
+    os.makedirs(os.path.join(dst, 'deepluckyblock', 'dev'), exist_ok=True)
+
+    # Sources perimees : le fichier qui appelait la classe morte, et la classe
+    # morte elle-meme. C'est l'etat du poste avant correction.
+    with io.open(os.path.join(dst, 'deepluckyblock', 'DeepLuckyBlockMod.java'), 'w',
+                 encoding='utf-8', newline='') as f:
+        f.write('package deepluckyblock;\n'
+                'public class DeepLuckyBlockMod {\n'
+                '    void init() { SlbDiagnostics.banner(); }\n'
+                '}\n')
+    for rel in RETIRES:
+        with io.open(os.path.join(ws, rel), 'w', encoding='utf-8', newline='') as f:
+            f.write('package deepluckyblock;\n'
+                    'public final class %s {}\n'
+                    % os.path.basename(rel).replace('.java', ''))
+
+    # Kit perime : il contient encore la classe morte, comme chez le dev.
+    kit = os.path.join(ws, 'src', 'main', 'resources', 'deepluckyblock_patch',
+                       'FIXES_MCREATOR', 'src', 'main', 'java')
+    os.makedirs(os.path.join(kit, 'deepluckyblock'), exist_ok=True)
+    with io.open(os.path.join(kit, 'deepluckyblock', 'SlbDiagnostics.java'), 'w',
+                 encoding='utf-8', newline='') as f:
+        f.write('package deepluckyblock;\npublic final class SlbDiagnostics {}\n')
+    with io.open(os.path.join(kit, 'deepluckyblock', 'DeepLuckyBlockMod.java'), 'w',
+                 encoding='utf-8', newline='') as f:
+        f.write('// ancienne version du kit : appellerait SlbDiagnostics\n')
+
+    # Classes compilees : le script doit les invalider.
+    classes = os.path.join(ws, 'build', 'classes', 'java', 'main', 'deepluckyblock')
+    os.makedirs(classes, exist_ok=True)
+    with io.open(os.path.join(classes, 'SlbDiagnostics.class'), 'wb') as f:
+        f.write(b'\xca\xfe\xba\xbe')
+
+    # Dossier dev/ vide : cas reel, Windows ne deplie pas les dossiers vides.
+    os.makedirs(os.path.join(dst, 'deepluckyblock', 'truc_vide'), exist_ok=True)
+
+    return ws, kit
+
+
+def controler(racine='.'):
+    exe = powershell()
+    if exe is None:
+        print('ps1execcheck : aucun PowerShell sur cette machine -- banc sans objet.')
+        print('               (le script est verifie statiquement par ps1asciicheck)')
+        return 0
+
+    racine = os.path.abspath(racine)
+    script = os.path.join(racine, SCRIPT)
+    if not os.path.isfile(script):
+        print('ECHEC  E0 : %s absent' % SCRIPT)
+        return 1
+
+    travail = tempfile.mkdtemp(prefix='dlb-ps1-')
+    # HOME bidon : le script doit y installer init.d, pas chez l'utilisateur.
+    foyer = os.path.join(travail, 'home')
+    os.makedirs(os.path.join(foyer, '.mcreator', 'gradle'), exist_ok=True)
+    colis_extrait = extraire_colis(racine, os.path.join(travail, 'colis'))
+    ws, kit = construire_faux_workspace(racine, colis_extrait)
+    attendu = io.open(os.path.join(colis_extrait, 'EMPREINTE.txt'),
+                      encoding='utf-8').read().strip().split(' ')[0]
+
+    env = dict(os.environ)
+    env['USERPROFILE'] = foyer
+    env['HOME'] = foyer
+
+    cmd = [exe, '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+           '-File', script, '-Workspace', ws, '-SansPause',
+           '-Colis', os.path.join(racine, COLIS)]
+    proc = subprocess.run(cmd, cwd=ws, env=env, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, text=True, timeout=1800)
+    sortie = proc.stdout or ''
+    echecs = []
+
+    # E5 avant tout le reste : un code non nul dit deja que le script est mort
+    # en route, et les autres verifications n'auraient plus de sens.
+    if proc.returncode != 0:
+        echecs.append('E5 : code de sortie %d -- le script s\'est arrete en route'
+                      % proc.returncode)
+
+    # E6 : la signature exacte du defaut T503.
+    for marque in SIGNATURES_ECHEC:
+        if marque in sortie:
+            ligne = next((l.strip() for l in sortie.split('\n') if marque in l), '')
+            echecs.append('E6 : %s dans la sortie -- %s' % (marque, ligne[:100]))
+            break
+
+    # E1 : sources installees et empreinte prouvee.
+    dst = os.path.join(ws, 'src', 'main', 'java')
+    installees = sum(1 for d, _, fs in os.walk(dst) for f in fs if f.endswith('.java'))
+    colis_n = sum(1 for d, _, fs in os.walk(os.path.join(colis_extrait, 'src', 'main', 'java'))
+                  for f in fs if f.endswith('.java'))
+    if installees != colis_n:
+        echecs.append('E1 : %d fichiers installees sur %d attendus par le colis'
+                      % (installees, colis_n))
+    if attendu not in sortie:
+        echecs.append('E1 : l\'empreinte %s n\'est pas affichee -- la preuve manque'
+                      % attendu)
+    if 'ne correspondent PAS' in sortie:
+        echecs.append('E1 : le script signale une empreinte differente de celle du colis')
+
+    # E2 : les fichiers retires du depot ont disparu du workspace.
+    for rel in RETIRES:
+        if os.path.exists(os.path.join(ws, rel)):
+            echecs.append('E2 : %s est encore la (un colis n\'efface jamais tout seul)'
+                          % rel)
+
+    # E3 : le kit a ete resynchronise, et la classe morte en a ete retiree.
+    temoin = os.path.join(kit, 'deepluckyblock', 'SlbDiagnostics.java')
+    if os.path.exists(temoin):
+        echecs.append('E3 : le kit contient encore SlbDiagnostics.java -- le script '
+                      'Gradle le recopierait et le build casserait')
+    mod_kit = os.path.join(kit, 'deepluckyblock', 'DeepLuckyBlockMod.java')
+    if not os.path.isfile(mod_kit):
+        echecs.append('E3 : DeepLuckyBlockMod.java absent du kit apres resynchronisation')
+    else:
+        texte = io.open(mod_kit, encoding='utf-8', errors='replace').read()
+        if 'SlbDiagnostics' in texte or 'ancienne version du kit' in texte:
+            echecs.append('E3 : le kit n\'a PAS ete resynchronise -- il porte encore '
+                          'l\'ancienne version, qui ecraserait le code corrige')
+
+    # E4 : le script de reparation Gradle est installe la ou Gradle le lit.
+    init_dst = os.path.join(foyer, '.mcreator', 'gradle', 'init.d',
+                            'deep-lucky-block-patch.gradle')
+    if not os.path.isfile(init_dst):
+        echecs.append('E4 : script de reparation non installe dans init.d')
+    else:
+        a = io.open(init_dst, 'rb').read()
+        b = io.open(os.path.join(racine, INIT), 'rb').read()
+        if a != b:
+            echecs.append('E4 : le script installe differe de celui du depot')
+        if b'226' in a and '224' not in sortie:
+            echecs.append('E4 : le script installe parle encore de 226 sources')
+
+    if echecs:
+        for e in echecs:
+            print('ECHEC  %s' % e)
+        print()
+        print('--- sortie du script (60 dernieres lignes) ---')
+        for l in sortie.split('\n')[-60:]:
+            print(l)
+        print('ps1execcheck : %d engagement(s) rompu(s)' % len(echecs))
+        return 1
+
+    print('ps1execcheck : 6 engagements tenus -- le script a ete EXECUTE contre un '
+          'faux workspace (sources et kit perimes, .class, dossier vide)')
+    print('               %d fichiers installes, empreinte %s prouvee, fichiers '
+          'retires absents,' % (installees, attendu))
+    print('               kit resynchronise, script Gradle installe, aucune erreur de chemin')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(controler(sys.argv[1] if len(sys.argv) > 1 else '.'))

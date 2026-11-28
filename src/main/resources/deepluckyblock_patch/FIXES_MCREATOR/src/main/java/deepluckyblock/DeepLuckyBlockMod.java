@@ -90,8 +90,6 @@ public class DeepLuckyBlockMod {
 		DeepLuckyBlockModEntities.REGISTRY.register(modBus);
 		DeepLuckyBlockModTabs.REGISTRY.register(modBus);
 
-		// FIX v8 : banniere de version + diagnostics (log "[SLB-V8]")
-		SlbDiagnostics.banner();
 		// Start of user code block mod init
 		// Filet de securite : charge les mixins de compatibilite meme si le
 		// reconditionnement MCreator perd l'attribut MixinConfigs du manifeste.

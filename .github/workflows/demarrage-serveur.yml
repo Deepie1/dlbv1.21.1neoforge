@@ -19,7 +19,7 @@
 #   2. installe le script de reparation MCreator exactement comme sur le poste
 #      du developpeur (dans GRADLE_USER_HOME/init.d), donc teste aussi ce
 #      mecanisme ;
-#   3. COMPILE les 226 fichiers source — toute erreur de syntaxe, tout symbole
+#   3. COMPILE les 224 fichiers source — toute erreur de syntaxe, tout symbole
 #      absent, toute signature incompatible arrete ici ;
 #   4. DEMARRE un serveur dedie NeoForge 21.1.190, c'est-a-dire execute
 #      reellement AutomaticEventSubscriber.inject(), l'etape precise qui a
@@ -38,7 +38,11 @@ name: Demarrage serveur
 on:
   push:
     branches:
-      - 'arena/54be05b4-dlbv1-21-1neoforge'
+      # T501 : la branche de session change a chaque conversation. La liste
+      # nommait une branche precise, donc un push sur la branche courante ne
+      # declenchait PLUS RIEN -- la compilation, seule preuve de vie du code,
+      # n'etait plus verifiee du tout. On couvre les branches de travail.
+      - 'arena/**'
     paths-ignore:
       - 'deliverables/DLB_src.zip'
       - 'deliverables/DLB_sync.zip'
@@ -149,6 +153,26 @@ jobs:
           set -euo pipefail
           python3 tools/ps1asciicheck.py
 
+      - name: EXECUTER le script de mise a jour contre un faux workspace
+        # T503 -- BLOQUANT, et ne apres un echec reel chez le developpeur.
+        #
+        # Le 28/11, METTRE-A-JOUR.ps1 s'est arrete a la ligne 334 sur
+        # « Remove-Item : Impossible de trouver le chemin d'acces
+        #   C:\Users\...\SlbDiagnostics.java », un chemin non qualifie.
+        # Comme le script tourne en ErrorActionPreference=Stop, tout s'est
+        # arrete la : sources installees, mais script Gradle NON installe,
+        # .class non invalides, preuve d'empreinte jamais affichee. Le dev
+        # croyait la mise a jour terminee.
+        #
+        # ps1asciicheck VERIFIE le texte ; il ne l'EXECUTE pas. Ce banc-ci
+        # execute le script pour de vrai contre un faux workspace (sources et
+        # kit perimes) et exige les six engagements : fichiers installes,
+        # empreinte prouvee, fichiers retires absents, kit resynchronise,
+        # script Gradle installe, aucune erreur de chemin.
+        run: |
+          set -euo pipefail
+          python3 tools/ps1execcheck.py .
+
       - name: COMPILER le mod
         # L'etape qui manquait depuis le debut du projet.
         #
@@ -183,8 +207,39 @@ jobs:
           fi
           echo "::notice::compilation reussie — $S fichiers source, $N classes produites"
 
+      - name: Le KIT restaure par Gradle est bien le code corrige
+        # T502 -- BLOQUANT, et ne apres un echec reel chez le developpeur.
+        #
+        # Le 28/11 : « DeepLuckyBlockMod.java:94: error: cannot find symbol
+        # SlbDiagnostics.banner() », alors que ce fichier etait corrige dans son
+        # workspace. Le script de reparation ne lit pas src/main/java : il
+        # RESTAURE 8 fichiers cadre depuis le kit FIXES_MCREATOR a chaque build.
+        # Le kit du poste etait perime, il a donc recopie l'ancien fichier
+        # par-dessus le bon.
+        #
+        # Pourquoi la compilation ci-dessus ne l'avait pas vu : parce que le kit
+        # du DEPOT et les sources du DEPOT etaient d'accord. L'ecart ne pouvait
+        # naitre que chez le dev, ou les deux copies ont des vies separees.
+        # On eprouve donc ici ce qu'il vit vraiment : on applique le patch, puis
+        # on verifie que le fichier RESTAURE contient bien la correction, et non
+        # l'appel d'une classe supprimee.
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon applyMcreatorPatch > /dev/null 2>&1
+          F=src/main/java/deepluckyblock/DeepLuckyBlockMod.java
+          if grep -q 'SlbDiagnostics' "$F"; then
+            echo "::error::$F restaure depuis le kit contient encore SlbDiagnostics.banner()"
+            echo "::error::le kit FIXES_MCREATOR est perime : le poste du dev ne compilera pas"
+            exit 1
+          fi
+          if ! grep -q 'public DeepLuckyBlockMod(IEventBus modBus, ModContainer modContainer)' "$F"; then
+            echo "::error::$F restaure ne declare plus le constructeur attendu par NeoForge"
+            exit 1
+          fi
+          echo "::notice::kit restaure conforme — $F contient la correction, pas la classe supprimee"
+
       - name: Empreinte des sources — Gradle et Python doivent concorder
-        # Le script de reparation imprime une empreinte des 226 .java a chaque
+        # Le script de reparation imprime une empreinte des 224 .java a chaque
         # build, pour que le developpeur sache en UNE ligne quelle version
         # tourne chez lui. Encore faut-il que cette empreinte soit juste : elle
         # est calculee deux fois, par deux implementations ecrites separement

@@ -21,21 +21,23 @@
 #     Votre workspace MCreator n'est pas un depot Git. Quand je publie un
 #     correctif, rien ne le fait descendre chez vous. Les quatre derniers
 #     crashs venaient de la, pas du code : Gradle affichait "compileJava
-#     UP-TO-DATE" -- aucune source n'a change -- et relancait un .class du
+#     UP-TO-DATE" -- aucune source n'a change -- et rerelancait un .class du
 #     25 novembre.
 #
 #     Ce script fait la copie, puis il la PROUVE : il affiche l'empreinte des
 #     sources avant et apres, et s'arrete en erreur si elle ne correspond pas
 #     a celle attendue. Plus de supposition.
 #
-#  IL INSTALLE DEUX CHOSES, ET LA SECONDE EST CELLE QU'ON OUBLIE TOUJOURS :
-#     1. les 226 fichiers .java du mod, dans le workspace ;
+#  IL INSTALLE TROIS CHOSES, ET LA TROISIEME EST CELLE QU'ON OUBLIE :
+#     1. les 224 fichiers .java du mod, dans le workspace ;
 #     2. le script de reparation Gradle, dans
 #        %USERPROFILE%\.mcreator\gradle\init.d\
-#        Votre journal du 26/11 a 05:35 ne contenait PAS la ligne
-#        "[DLB-PATCH] empreinte des sources Java : ..." : c'est la preuve
-#        que votre copie de ce script date, elle aussi. Sans lui, ni
-#        l'empreinte ni le garde-fou ne peuvent vous prevenir.
+#     3. la SUPPRESSION des fichiers retires du depot. Un colis de sources
+#        ajoute et ecrase, il n'efface jamais : sans cette etape, les copies
+#        de DevTerrainScan.java (2964 lignes, commande /dlbscan) et de
+#        SlbDiagnostics.java resteraient dans votre workspace et
+#        CONTINUERAIENT DE COMPILER. Le mod fonctionne sans elles depuis le
+#        28/11 : le scan etait un outil de diagnostic, il n'a plus sa place.
 #
 #  UTILISATION -- clic droit sur le fichier > "Executer avec PowerShell".
 #  Ou, dans une fenetre PowerShell :
@@ -53,10 +55,18 @@ param(
     [string] $Workspace = "",
     # Revision immuable dont le colis DLB_sync.zip a ete construit et verifie par CI.
     # Pour changer de livraison, utiliser le script telecharge depuis le SHA correspondant.
-    [string] $Revision  = "c253df78d5b84ba29803a3dd3b2fc7b5f0b77f22",
+    #
+    # NOTE DE LIVRAISON -- cette valeur est celle du commit qui porte ce fichier.
+    # Un fichier ne peut pas contenir son propre sha : cette ligne designe donc le
+    # commit PARENT. Le colis DLB_sync.zip, lui, est construit a partir de l'arbre
+    # et n'embarque aucun .ps1 : l'empreinte qu'il annonce est deja la bonne.
+    [string] $Revision  = "c80421fcc8f90985cdc5154e143ef3c6152a66b6",
     [switch] $PasDeSauvegarde,
     # Pour un appel automatise, ou la fenetre ne doit pas attendre.
-    [switch] $SansPause
+    [switch] $SansPause,
+    # Colis local au lieu du telechargement. Sert aux tests automatises, qui
+    # doivent eprouver CE script et pas seulement le colis qu'il installe.
+    [string] $Colis = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -83,10 +93,13 @@ function Erreur($t){ Write-Host "  [ECHEC] $t" -ForegroundColor Red }
 #     Desormais : tout est transcrit dans un fichier qui survit a la
 #     fermeture, et la fenetre attend une touche avant de partir.
 # ---------------------------------------------------------------------
-$rapport = Join-Path ([Environment]::GetFolderPath('Desktop')) "DLB_mise_a_jour.txt"
-if (-not (Test-Path (Split-Path $rapport -Parent))) {
-    $rapport = Join-Path $env:USERPROFILE "DLB_mise_a_jour.txt"
-}
+# GetFolderPath('Desktop') renvoie une chaine VIDE quand il n'y a pas de
+# bureau : Join-Path refuse alors un chemin vide et le script mourait AVANT
+# d'avoir affiche quoi que ce soit. On teste le prefixe, pas le fichier.
+$bureau = [Environment]::GetFolderPath('Desktop')
+$dossierRapport = if ($bureau -and (Test-Path $bureau)) { $bureau } else { $env:USERPROFILE }
+if (-not $dossierRapport) { $dossierRapport = "." }
+$rapport = Join-Path $dossierRapport "DLB_mise_a_jour.txt"
 $transcription = $false
 try { Start-Transcript -Path $rapport -Force | Out-Null; $transcription = $true } catch { }
 
@@ -194,25 +207,32 @@ Titre "2/7  Telechargement"
 $travail = Join-Path $env:TEMP ("dlb_maj_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
 New-Item -ItemType Directory -Path $travail -Force | Out-Null
 $zip = Join-Path $travail "DLB_sync.zip"
-$url = "https://raw.githubusercontent.com/Deepie1/dlbv1.21.1neoforge/$Revision/deliverables/DLB_sync.zip"
 
-Info "source : $url"
-try {
-    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    $ProgressPreference = 'SilentlyContinue'
-    Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing
-} catch {
-    Erreur "telechargement impossible : $_"
-    Info "Verifiez la connexion, ou telechargez le fichier a la main depuis l'adresse"
-    Info "ci-dessus, placez-le a cote de ce script et relancez."
-    Fin 1
+if ($Colis -ne "") {
+    # Colis local : sert aux tests automatises (voir tools/ps1execcheck.py).
+    if (-not (Test-Path $Colis)) { Erreur "colis local introuvable : $Colis"; Fin 1 }
+    Copy-Item -Path $Colis -Destination $zip -Force
+    Ok "colis local utilise : $Colis"
+} else {
+    $url = "https://raw.githubusercontent.com/Deepie1/dlbv1.21.1neoforge/$Revision/deliverables/DLB_sync.zip"
+    Info "source : $url"
+    try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        $ProgressPreference = 'SilentlyContinue'
+        Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing
+    } catch {
+        Erreur "telechargement impossible : $_"
+        Info "Verifiez la connexion, ou telechargez le fichier a la main depuis l'adresse"
+        Info "ci-dessus, placez-le a cote de ce script et relancez."
+        Fin 1
+    }
+    Ok ("colis recu (" + [math]::Round((Get-Item $zip).Length / 1MB, 1) + " Mo)")
 }
-Ok ("colis recu (" + [math]::Round((Get-Item $zip).Length / 1MB, 1) + " Mo)")
 
 $extrait = Join-Path $travail "colis"
 Expand-Archive -Path $zip -DestinationPath $extrait -Force
 $srcJava = Join-Path $extrait "src\main\java"
-if (-not (Test-Path $srcJava)) { Erreur "colis inattendu : src\main\java absent."; exit 1 }
+if (-not (Test-Path $srcJava)) { Erreur "colis inattendu : src\main\java absent."; Fin 1 }
 
 # L'empreinte attendue voyage DANS le colis : elle ne depend pas d'une valeur
 # recopiee a la main dans un message, qui pourrait etre celle d'hier.
@@ -230,26 +250,176 @@ if ($attendu -eq $avant.hash) {
 # ---------------------------------------------------------------------
 Titre "3/7  Sauvegarde de l'existant"
 
+# T503 : LA SAUVEGARDE NE DOIT JAMAIS ARRETER LA MISE A JOUR.
+# Elle est la pour proteger, pas pour bloquer : un disque plein, un antivirus
+# qui verrouille un fichier, et le script s'arretait AVANT d'avoir installe
+# quoi que ce soit. On previent, et on continue.
 if ($PasDeSauvegarde) {
     Alerte "sauvegarde desactivee (-PasDeSauvegarde)"
 } else {
     $sauve = Join-Path $Workspace ("src_main_java_sauvegarde_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
-    Copy-Item -Path (Join-Path $Workspace "src\main\java") -Destination $sauve -Recurse -Force
-    Ok "ancien src\main\java copie dans :"
-    Info "  $sauve"
-    Info "(supprimable une fois que tout fonctionne)"
+    try {
+        Copy-Item -Path (Join-Path $Workspace "src\main\java") -Destination $sauve -Recurse -Force
+        Ok "ancien src\main\java copie dans :"
+        Info "  $sauve"
+        Info "(supprimable une fois que tout fonctionne)"
+    } catch {
+        Alerte "sauvegarde impossible ($($_.Exception.Message)) -- on continue."
+        Alerte "Les sources actuelles seront remplacees SANS copie de secours."
+    }
 }
 
 # ---------------------------------------------------------------------
-#  4) Installer les sources Java
+#  4) Installer les sources Java, PUIS retirer celles qui ont disparu.
+#     L'ordre compte : on cree d'abord un arbre complet et coherent, on
+#     supprime ensuite. L'inverse laisserait, pendant quelques secondes, un
+#     workspace ou CrimsonLakeStructureSpawnProcedure appelle un
+#     StructureTerrainPrep qui n'existe pas encore.
 # ---------------------------------------------------------------------
 Titre "4/7  Installation des sources Java"
 
 $dstJava = Join-Path $Workspace "src\main\java"
-Remove-Item -Path $dstJava -Recurse -Force
-New-Item -ItemType Directory -Path $dstJava -Force | Out-Null
-Copy-Item -Path (Join-Path $srcJava "*") -Destination $dstJava -Recurse -Force
-Ok ("" + (Get-ChildItem -Path $dstJava -Filter *.java -Recurse -File).Count + " fichiers .java installes")
+
+# T503 : L'INSTALLATION EST LE COEUR DU SCRIPT, ELLE DOIT ETRE ENTIEREMENT
+# COUVERTE. Le 28/11, une seule instruction d'ENTRETIEN (un Remove-Item sur un
+# chemin mal forme) a interrompu le script au milieu : les sources etaient bien
+# installees, mais le script de reparation Gradle ne l'etait pas, les .class
+# n'etaient pas invalides et la preuve d'empreinte n'a jamais ete affichee. Un
+# script qui s'arrete sans le dire est pire qu'un script qui echoue : le dev
+# croyait la mise a jour terminee.
+try {
+    Remove-Item -Path $dstJava -Recurse -Force
+    New-Item -ItemType Directory -Path $dstJava -Force | Out-Null
+    Copy-Item -Path (Join-Path $srcJava "*") -Destination $dstJava -Recurse -Force
+    Ok ("" + (Get-ChildItem -Path $dstJava -Filter *.java -Recurse -File).Count + " fichiers .java installes")
+
+    # T501 -- LES FICHIERS RETIRES DU DEPOT DOIVENT PARTIR AUSSI D'ICI.
+    # Un colis de sources ajoute et ecrase ; il n'efface jamais. Deux fichiers
+    # ont quitte le mod le 28/11 :
+    #   - dev/DevTerrainScan.java, le scan de terrain (2964 lignes, ~40 Mo de
+    #     fichiers ecrits dans <monde>/dlb_scan/, commande /dlbscan) : c'etait un
+    #     outil de diagnostic, "cette fonction ne devait servir qu'a toi" ;
+    #   - SlbDiagnostics.java, dont la banniere etait son dernier appelant.
+    # S'ils restaient, ils compileraient encore et le mod garderait un outil que
+    # personne n'utilise -- et qui divergera en silence au prochain correctif.
+    $retires = @(
+        (Join-Path $dstJava "deepluckyblock\dev\DevTerrainScan.java"),
+        (Join-Path $dstJava "deepluckyblock\SlbDiagnostics.java")
+    )
+    $partis = 0
+    foreach ($r in $retires) {
+        if (Test-Path -LiteralPath $r) {
+            Remove-Item -LiteralPath $r -Force
+            $partis++
+            Ok ("retire : " + $r.Substring($Workspace.Length + 1))
+        }
+    }
+    if ($partis -eq 0) { Info "aucun fichier retire du depot n'etait encore present (workspace deja propre)" }
+
+    # ---------------------------------------------------------------------
+    #  4b) RE-MIROIR DU KIT  --  L'ETAPE QUI MANQUAIT, ET QUI A COUTE
+    #      UN BUILD.
+    #
+    #  Le 28/11, le build du dev a echoue sur :
+    #      DeepLuckyBlockMod.java:94: error: cannot find symbol
+    #          SlbDiagnostics.banner();
+    #  Alors que ce fichier etait corrige dans src\main\java depuis l'etape 4.
+    #  Pourquoi ? Parce que le script Gradle de reparation ne lit PAS
+    #  src\main\java : il RESTAURE 8 fichiers cadre depuis le kit du workspace,
+    #      src\main\resources\deepluckyblock_patch\FIXES_MCREATOR\
+    #  et il le fait a chaque build, avant compileJava. Le kit du poste etait
+    #  reste sur l'ancienne version : il a donc RECOPIE l'ancien fichier par-dessus
+    #  le bon, avec son appel a une classe qu'on venait de supprimer.
+    #
+    #  Un miroir qui n'est jamais synchronise derive. On le resynchronise ici,
+    #  depuis les sources qui viennent d'etre installees : le kit redevient une
+    #  copie exacte, et la restauration du build devient un no-op.
+    #
+    #  C'est aussi la seule protection contre l'autre moitie du probleme : un
+    #  .java reste dans le kit alors qu'il a ete retire du code. Le script Gradle
+    #  le recopierait, et la classe morte ressusciterait a chaque build, en
+    #  silence. Ceux-la sont supprimes du kit, nommement.
+    #
+    #  T503 : AUCUN CHEMIN RELATIF ICI. Le 28/11, le Remove-Item du nettoyage a
+    #  recu "C:\Users\...\SlbDiagnostics.java" au lieu du chemin complet et a
+    #  fait echouer tout le script. On passe desormais par .FullName, et
+    #  -LiteralPath partout : les crochets d'un chemin ne sont pas des jokers.
+    # ---------------------------------------------------------------------
+    $kitJava = Join-Path $Workspace "src\main\resources\deepluckyblock_patch\FIXES_MCREATOR\src\main\java"
+    if (-not (Test-Path -LiteralPath (Split-Path $kitJava -Parent))) {
+        Alerte "kit FIXES_MCREATOR absent de ce workspace -- etape 4b ignoree."
+        Alerte "Le script de reparation Gradle ne pourra pas restaurer les fichiers cadre."
+    } else {
+        # T503 : CHAQUE FICHIER EST UN ESSAI INDEPENDANT. Un fichier verrouille
+        # par un antivirus ne doit pas empecher les 223 autres d'etre alignes, ni
+        # faire sauter le reste de l'etape. On compte, on liste, on continue.
+        $miroirs = 0
+        $ratees  = @()
+        foreach ($f in (Get-ChildItem -Path $dstJava -Filter *.java -Recurse -File)) {
+            $rel = $f.FullName.Substring($dstJava.Length + 1)
+            $cible = Join-Path $kitJava $rel
+            try {
+                $parent = Split-Path $cible -Parent
+                if (-not (Test-Path -LiteralPath $parent)) {
+                    New-Item -ItemType Directory -Path $parent -Force | Out-Null
+                }
+                Copy-Item -LiteralPath $f.FullName -Destination $cible -Force
+                $miroirs++
+            } catch {
+                $ratees += $rel
+            }
+        }
+        if ($ratees.Count -eq 0) {
+            Ok "$miroirs fichiers du kit alignes sur les sources installees"
+        } else {
+            Alerte "$miroirs fichiers alignes, $($ratees.Count) ECHEC(S) :"
+            foreach ($e in $ratees) { Alerte ("   " + $e) }
+            Alerte "Ces fichiers du kit restent perimes : le script Gradle pourrait"
+            Alerte "recopier une ancienne version par-dessus la bonne. Relancez."
+        }
+
+        # Les .java du kit qui n'existent plus dans le code : resurrection garantie.
+        # On epargne les .java.disabled, qui n'ont pas de contrepartie par nature.
+        $morts = 0
+        $bloques = @()
+        foreach ($k in (Get-ChildItem -Path $kitJava -Filter *.java -Recurse -File)) {
+            $plein  = $k.FullName
+            $relk   = $plein.Substring($kitJava.Length + 1)
+            $source = Join-Path $dstJava $relk
+            if (-not (Test-Path -LiteralPath $source)) {
+                try {
+                    Remove-Item -LiteralPath $plein -Force
+                    $morts++
+                    Ok ("retire du kit (classe supprimee) : " + $relk)
+                } catch {
+                    $bloques += $relk
+                }
+            }
+        }
+        if ($morts -eq 0 -and $bloques.Count -eq 0) { Info "aucun fichier perime dans le kit" }
+        if ($bloques.Count -gt 0) {
+            Alerte "$($bloques.Count) fichier(s) du kit impossible(s) a retirer :"
+            foreach ($b in $bloques) { Alerte ("   " + $b) }
+            Alerte "Le script Gradle les recopierait : supprimez-les a la main."
+        }
+    }
+} catch {
+    # T503 : on DIT ce qui a echoue et on CONTINUE. La suite (script Gradle,
+    # invalidation, preuve) reste utile, et l'etape 7 constatera l'etat reel.
+    Erreur "installation des sources interrompue : $($_.Exception.Message)"
+    Alerte "Ligne fautive : $($_.InvocationInfo.ScriptLineNumber)"
+    Alerte "Le workspace peut etre dans un etat intermediaire : fermez MCreator,"
+    Alerte "puis relancez ce script. La sauvegarde de l'etape 3 reste valable."
+}
+
+# Le dossier dev/ peut rester vide : Windows ne deplie pas les dossiers vides
+# dans un ZIP, il ne gene pas la compilation, et le supprimer obligerait a
+# verifier qu'il est vraiment vide. On le laisse, en le disant.
+$dossierDev = Join-Path $dstJava "deepluckyblock\dev"
+if (Test-Path $dossierDev) {
+    $reste = Get-ChildItem -Path $dossierDev -File -Recurse -ErrorAction SilentlyContinue
+    if ($reste.Count -eq 0) { Info "dossier dev\ vide (normal : son seul fichier a ete retire)" }
+}
 
 # ---------------------------------------------------------------------
 #  5) Installer le script de reparation -- L'ETAPE OUBLIEE
@@ -257,6 +427,8 @@ Ok ("" + (Get-ChildItem -Path $dstJava -Filter *.java -Recurse -File).Count + " 
 #     MCreator. Copier seulement src\ le laisse perime indefiniment, et
 #     c'est precisement ce qui s'est passe : le journal du 26/11 n'avait
 #     pas la ligne d'empreinte.
+#     Ce script est aussi ce qui supprime les fichiers retires du depot a
+#     chaque build : sans lui, une source oubliee revient.
 # ---------------------------------------------------------------------
 Titre "5/7  Installation du script de reparation Gradle"
 
@@ -287,6 +459,9 @@ if (-not (Test-Path $initSrc)) {
 #     Gradle compare des horodatages. Une copie peut lui sembler plus
 #     ancienne que le .class deja produit : il ne recompile alors rien et
 #     relance l'ancien binaire. C'est la cause des quatre crashs.
+#     On efface aussi les .class des fichiers RETIRES : ils ne seraient
+#     plus jamais recompiles, donc jamais nettoyes, et resteraient dans le
+#     jar du mod.
 # ---------------------------------------------------------------------
 Titre "6/7  Invalidation des classes compilees"
 
@@ -302,6 +477,14 @@ foreach ($c in $cibles) {
     }
 }
 if ($efface -eq 0) { Info "rien a supprimer (pas encore compile)" }
+
+$classesMortes = @(
+    (Join-Path $Workspace "build\classes\java\main\deepluckyblock\dev\DevTerrainScan.class"),
+    (Join-Path $Workspace "build\classes\java\main\deepluckyblock\SlbDiagnostics.class")
+)
+foreach ($k in $classesMortes) {
+    if (Test-Path $k) { Remove-Item -Path $k -Force -ErrorAction SilentlyContinue; Ok ("classe morte retiree : " + (Split-Path $k -Leaf)) }
+}
 
 Get-ChildItem -Path $dstJava -Filter *.java -Recurse -File |
     ForEach-Object { $_.LastWriteTime = Get-Date }
@@ -325,6 +508,21 @@ if ($apres.hash -ne $attendu) {
     Erreur "les sources installees ne correspondent PAS au colis."
     Alerte "Cause probable : un fichier etait verrouille par MCreator ou par"
     Alerte "l'explorateur Windows. Fermez MCreator et relancez ce script."
+    # T501 : le cas le plus probable n'est PAS un verrou, c'est un fichier
+    # retire du depot qui survit dans le workspace. On le nomme, sinon on
+    # renvoie le dev vers une fausse piste -- le defaut qu'on vient de
+    # corriger dans les journaux du mod.
+    $rescape = Get-ChildItem -Path $dstJava -Filter *.java -Recurse -File |
+               ForEach-Object { $_.FullName.Substring($dstJava.Length + 1) }
+    $colis = Get-ChildItem -Path $srcJava -Filter *.java -Recurse -File |
+             ForEach-Object { $_.FullName.Substring($srcJava.Length + 1) }
+    $en_trop = $rescape | Where-Object { $colis -notcontains $_ }
+    if ($en_trop) {
+        Alerte "fichier(s) present(s) ici mais ABSENT(S) du colis :"
+        foreach ($e in $en_trop) { Alerte ("   " + $e) }
+        Alerte "Supprimez-les a la main puis relancez : ce sont des restes d'une"
+        Alerte "version precedente, et ils empechent l'empreinte de correspondre."
+    }
     Fin 1
 }
 
@@ -332,12 +530,21 @@ Ok "sources installees et verifiees : $($apres.hash)"
 Write-Host ""
 Write-Host "  ETAPE SUIVANTE" -ForegroundColor Cyan
 Write-Host "    Relancez le jeu depuis MCreator. Dans la console, cette ligne" -ForegroundColor White
-Write-Host "    doit apparaitre, juste avant "61 fichiers restaures" :" -ForegroundColor White
+Write-Host "    doit apparaitre, juste avant la restauration des fichiers du kit :" -ForegroundColor White
 Write-Host ""
 Write-Host "      [DLB-PATCH] empreinte des sources Java : $attendu ($($apres.n) fichiers)" -ForegroundColor Green
+Write-Host ""
+Write-Host "    Cette ligne est imprimee AVANT la restauration des fichiers du kit." -ForegroundColor White
+Write-Host "    Si la compilation echoue ensuite sur un 'cannot find symbol' qui" -ForegroundColor White
+Write-Host "    designe une classe pourtant presente ici, c'est le KIT qui est" -ForegroundColor White
+Write-Host "    perime : relancez ce script, son etape 4b le resynchronise." -ForegroundColor White
 Write-Host ""
 Write-Host "    - ligne ABSENTE      : Gradle ne lit pas $initDir" -ForegroundColor White
 Write-Host "    - empreinte AUTRE    : Gradle ne lit pas $dstJava" -ForegroundColor White
 Write-Host "    Dans les deux cas, envoyez-moi juste cette ligne : elle suffit." -ForegroundColor White
+Write-Host ""
+Write-Host "    Vous devez aussi voir, au premier build, la disparition de l'outil" -ForegroundColor White
+Write-Host "    de scan : le mod n'a plus la commande /dlbscan, et plus de banniere" -ForegroundColor White
+Write-Host "    [SLB-V8] au demarrage. C'est voulu." -ForegroundColor White
 Write-Host ""
 Fin 0

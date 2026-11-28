@@ -16,7 +16,7 @@ POURQUOI UN DEUXIEME ZIP
     reparer une compilation. Ce colis-ci pese environ 2 Mo.
 
 CONTENU — strictement ce qu'il faut pour que le mod compile et se charge :
-    - src/main/java/**  (les 226 .java, en entier)
+    - src/main/java/**  (les 224 .java, en entier)
     - le script de reparation Gradle, qui doit AUSSI etre reinstalle dans
       %USERPROFILE%\\.mcreator\\gradle\\init.d\\ : le log du 26/11 a montre que
       celui du developpeur etait perime lui aussi (il n'imprimait pas

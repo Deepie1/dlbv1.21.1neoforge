@@ -120,8 +120,19 @@ gradle.rootProject { p ->
                 // suppression, le workspace garderait indefiniment 989 lignes de code
                 // mort. Il compile encore, puisqu'il ne dependait que de SafeSurface,
                 // et c'est precisement le probleme : rien ne signalerait sa presence.
+                //
+                // T501. Meme liste, etendue au SCAN DE TERRAIN et a la banniere de
+                // diagnostic. Le dev a pose la condition des le debut : « cette fonction
+                // ne devait servir qu'a toi ». Le mod doit donc fonctionner sans elle, et
+                // le workspace ne doit pas en garder une copie qui compile encore :
+                // DevTerrainScan.java (2964 lignes, commande /dlbscan) n'etait nomme par
+                // aucune autre classe, et SlbDiagnostics.java n'etait plus appele que par
+                // la banniere retiree de DeepLuckyBlockMod.init. Les laisser la ferait
+                // diverger en silence -- exactement le cas T472.
                 ['src/main/java/deepluckyblock/util/TerrainAudit.java',
-                 'src/main/resources/deepluckyblock_patch/tools/terrainauditcheck.py'].each { rel ->
+                 'src/main/resources/deepluckyblock_patch/tools/terrainauditcheck.py',
+                 'src/main/java/deepluckyblock/dev/DevTerrainScan.java',
+                 'src/main/java/deepluckyblock/SlbDiagnostics.java'].each { rel ->
                     def stale = new File(p.projectDir, rel)
                     if (stale.exists() && stale.delete()) {
                         logger.lifecycle('[DLB-PATCH] source parasite supprimee : ' + rel)
@@ -185,7 +196,7 @@ gradle.rootProject { p ->
                 // nature stylistique : aucun commentaire ne doit s'intercaler
                 // entre @SubscribeEvent et sa declaration. C'est exactement la
                 // forme qui masque le defaut, et elle n'apparait nulle part
-                // dans les 226 sources saines (verifie).
+                // dans les 224 sources saines (verifie).
                 // Ce n'est PAS le controle complet : celui-la vit dans
                 // subscribecheck.py et dans le banc de demarrage GitHub, qui
                 // compile et lance reellement un serveur. Ici on veut seulement
