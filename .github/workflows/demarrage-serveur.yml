@@ -122,6 +122,18 @@ jobs:
           }
           exit $code
 
+      - name: Conserver le diagnostic du banc
+        # T504 : GitHub plafonne les annotations a DIX par etape. Un diagnostic de
+        # 294 lignes n'y tient pas, et les journaux bruts sont inatteignables
+        # depuis le poste de l'agent. L'artefact, lui, se telecharge : c'est le
+        # seul canal qui rende le diagnostic reellement lisible.
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: diagnostic-ps1
+          path: diag.txt
+          if-no-files-found: warn
+
   demarrage:
     name: Compiler puis demarrer un serveur dedie
     runs-on: ubuntu-latest
