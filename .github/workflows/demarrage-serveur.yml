@@ -70,6 +70,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  powershell:
+    # T503 : CE BANC DOIT TOURNER SOUS WINDOWS, PAS SOUS LINUX.
+    #
+    # Le script de mise a jour est Windows-only par construction : ses chemins
+    # sont ecrits avec des anti-slash (src\main\java), comme dans le message
+    # d'aide affiche au dev. Sous Linux, Join-Path considere ces anti-slash
+    # comme des caracteres ordinaires et cree des dossiers dont le NOM contient
+    # "src\main\java" : le script echoue pour une raison qui n'existe que sur
+    # la machine du banc. Un banc qui echoue pour ses propres raisons n'apprend
+    # rien ; pire, il accoutume a le voir rouge.
+    #
+    # On eprouve donc le script la ou il vivra : Windows, et PowerShell 5.1
+    # (windows-latest), celui du dev -- pas pwsh 7.
+    name: Executer le script de mise a jour (Windows, PowerShell 5.1)
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Recuperer les sources
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+
+      - name: Executer le script contre un faux workspace
+        shell: pwsh
+        run: python3 tools/ps1execcheck.py .
+
   demarrage:
     name: Compiler puis demarrer un serveur dedie
     runs-on: ubuntu-latest
@@ -152,26 +179,6 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/ps1asciicheck.py
-
-      - name: EXECUTER le script de mise a jour contre un faux workspace
-        # T503 -- BLOQUANT, et ne apres un echec reel chez le developpeur.
-        #
-        # Le 28/11, METTRE-A-JOUR.ps1 s'est arrete a la ligne 334 sur
-        # « Remove-Item : Impossible de trouver le chemin d'acces
-        #   C:\Users\...\SlbDiagnostics.java », un chemin non qualifie.
-        # Comme le script tourne en ErrorActionPreference=Stop, tout s'est
-        # arrete la : sources installees, mais script Gradle NON installe,
-        # .class non invalides, preuve d'empreinte jamais affichee. Le dev
-        # croyait la mise a jour terminee.
-        #
-        # ps1asciicheck VERIFIE le texte ; il ne l'EXECUTE pas. Ce banc-ci
-        # execute le script pour de vrai contre un faux workspace (sources et
-        # kit perimes) et exige les six engagements : fichiers installes,
-        # empreinte prouvee, fichiers retires absents, kit resynchronise,
-        # script Gradle installe, aucune erreur de chemin.
-        run: |
-          set -euo pipefail
-          python3 tools/ps1execcheck.py .
 
       - name: COMPILER le mod
         # L'etape qui manquait depuis le debut du projet.

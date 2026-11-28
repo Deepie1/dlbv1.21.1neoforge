@@ -59,8 +59,15 @@ SIGNATURES_ECHEC = ('ItemNotFoundException', 'PathNotFound',
 
 
 def powershell():
-    """Retourne la commande PowerShell disponible, ou None."""
-    for exe in ('pwsh', 'powershell', 'powershell.exe'):
+    """
+    Retourne la commande PowerShell disponible, ou None.
+
+    T503 : on prefere powershell.exe (Windows PowerShell 5.1) a pwsh quand les
+    deux existent. C'est 5.1 qui tourne chez le dev -- celui qui lit un .ps1
+    sans BOM en cp1252 et qui a casse le 26/11. Eprouver le script sous une
+    autre version serait eprouver un autre script.
+    """
+    for exe in ('powershell.exe', 'powershell', 'pwsh'):
         chemin = shutil.which(exe)
         if chemin:
             return chemin
