@@ -230,9 +230,43 @@ if ($Colis -ne "") {
 }
 
 $extrait = Join-Path $travail "colis"
-Expand-Archive -Path $zip -DestinationPath $extrait -Force
+
+# T504 : PLUS D'Expand-Archive.
+#     Le banc qui execute ce script sous Windows PowerShell 5.1 a rendu :
+#         + FullyQualifiedErrorId : MethodCountCouldNotFindBest,Expand-Archive
+#     Autrement dit l'applet cmdlet n'arrive pas a choisir sa surcharge .NET et
+#     leve une MethodException. Comme le script tourne en
+#     ErrorActionPreference = "Stop", il mourait sur place, avec une trace
+#     brute et sans un mot d'explication : exactement le defaut T503 qu'on
+#     venait de corriger, par une autre porte. Cette etape n'avait jamais ete
+#     executee : les runs precedents telechargeaient chez le dev, pas ici.
+#
+#     On appelle donc directement la classe .NET, dont la surcharge ne depend
+#     d'aucune resolution de type cote PowerShell. C'est le meme decompresseur,
+#     sans l'ambiguite. Repli sur Expand-Archive si l'assembly manque (Windows
+#     ancien), et message clair si tout echoue.
+try {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem -ErrorAction Stop
+    New-Item -ItemType Directory -Path $extrait -Force | Out-Null
+    [System.IO.Compression.ZipFile]::ExtractToDirectory($zip, $extrait)
+} catch {
+    Alerte "decompression .NET impossible ($($_.Exception.Message)) -- repli sur Expand-Archive"
+    try {
+        Expand-Archive -Path $zip -DestinationPath $extrait -Force
+    } catch {
+        Erreur "le colis n'a pas pu etre decompresse : $($_.Exception.Message)"
+        Info "Verifiez que le fichier telecharge n'est pas vide ni tronque :"
+        Info "  $zip"
+        Alerte "Le workspace n'a PAS ete modifie."
+        Fin 1
+    }
+}
 $srcJava = Join-Path $extrait "src\main\java"
-if (-not (Test-Path $srcJava)) { Erreur "colis inattendu : src\main\java absent."; Fin 1 }
+if (-not (Test-Path $srcJava)) {
+    Erreur "colis inattendu : src\main\java absent apres decompression."
+    Alerte "Le workspace n'a PAS ete modifie."
+    Fin 1
+}
 
 # L'empreinte attendue voyage DANS le colis : elle ne depend pas d'une valeur
 # recopiee a la main dans un message, qui pourrait etre celle d'hier.
