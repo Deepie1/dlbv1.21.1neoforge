@@ -254,9 +254,15 @@ def controler(racine='.'):
         for e in echecs:
             print('ECHEC  %s' % e)
         print()
-        print('--- sortie du script (60 dernieres lignes) ---')
-        for l in sortie.split('\n')[-60:]:
-            print(l)
+        # T504 : TOUTE la sortie. Les journaux d'Actions sont inatteignables
+        # depuis le poste de l'agent ; seules les annotations se lisent, et une
+        # sortie tronquee oblige a un aller-retour de plus par defaut trouve.
+        # On reemet donc tout, prefixes par leur numero de ligne.
+        lignes = sortie.split('\n')
+        print('--- sortie COMPLETE du script (%d lignes) ---' % len(lignes))
+        for i, l in enumerate(lignes, 1):
+            if l.strip():
+                print('%03d| %s' % (i, l))
         print('ps1execcheck : %d engagement(s) rompu(s)' % len(echecs))
         return 1
 

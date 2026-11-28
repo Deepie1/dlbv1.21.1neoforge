@@ -187,6 +187,15 @@ if ($Workspace -eq "" -or -not (Test-Path (Join-Path $Workspace "src\main\java")
     Info '  powershell -ExecutionPolicy Bypass -File METTRE-A-JOUR.ps1 -Workspace "C:\Users\Nazario Delucci\MCreatorWorkspaces\deep_lucky_block-neoforge-1.21.1"'
     Fin 1
 }
+# T504 : UNE SEULE FORME DE CHEMIN, POUR TOUT.
+# Windows designe le meme dossier de deux facons : nom court 8.3
+# (C:\Users\RUNNER~1\...) et nom long. %TEMP% est court, un dossier choisi a
+# la main est long. Si deux racines resolues separement n'ont pas la meme
+# forme, leurs longueurs ne se correspondent plus : toute arithmetique de
+# sous-chaine sur un chemin derive devient fausse EN SILENCE. C'est ce que le
+# banc a montre ("va\va\deepluckyblock\..."), et chez le dev le dossier est
+# long des deux cotes, donc le defaut y restait invisible.
+$Workspace = (Resolve-Path -LiteralPath $Workspace).ProviderPath
 Ok "workspace : $Workspace"
 
 $avant = Get-Empreinte (Join-Path $Workspace "src\main\java")
@@ -403,8 +412,16 @@ try {
         # faire sauter le reste de l'etape. On compte, on liste, on continue.
         $miroirs = 0
         $ratees  = @()
+        $suspects = @()
         foreach ($f in (Get-ChildItem -Path $dstJava -Filter *.java -Recurse -File)) {
             $rel = $f.FullName.Substring($dstJava.Length + 1)
+            # Garde-fou : un chemin relatif doit commencer par le paquet. S'il ne
+            # le fait pas, les deux racines n'ont pas la meme forme et le calcul
+            # est faux -- on le dit au lieu de fabriquer un chemin absurde.
+            if (-not $rel.StartsWith("deepluckyblock\")) {
+                $suspects += $rel
+                continue
+            }
             $cible = Join-Path $kitJava $rel
             try {
                 $parent = Split-Path $cible -Parent
@@ -416,6 +433,13 @@ try {
             } catch {
                 $ratees += $rel
             }
+        }
+        if ($suspects.Count -gt 0) {
+            Erreur "$($suspects.Count) chemin(s) relatif(s) incoherent(s) : les racines " +
+                   "n'ont pas la meme forme (nom court 8.3 / nom long)."
+            foreach ($s in $suspects) { Alerte ("   " + $s) }
+            Alerte "Rien n'a ete copie de travers : ces fichiers ont ete sautes."
+            Alerte "Signalez cette ligne : c'est un defaut du script, pas du workspace."
         }
         if ($ratees.Count -eq 0) {
             Ok "$miroirs fichiers du kit alignes sur les sources installees"
