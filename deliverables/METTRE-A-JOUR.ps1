@@ -421,6 +421,92 @@ if (Test-Path $dossierDev) {
     if ($reste.Count -eq 0) { Info "dossier dev\ vide (normal : son seul fichier a ete retire)" }
 }
 
+# T501 -- LES FICHIERS RETIRES DU DEPOT DOIVENT PARTIR AUSSI D'ICI.
+# Un colis de sources ajoute et ecrase ; il n'efface jamais. Deux fichiers
+# ont quitte le mod le 28/11 :
+#   - dev/DevTerrainScan.java, le scan de terrain (2964 lignes, ~40 Mo de
+#     fichiers ecrits dans <monde>/dlb_scan/, commande /dlbscan) : c'etait un
+#     outil de diagnostic, "cette fonction ne devait servir qu'a toi" ;
+#   - SlbDiagnostics.java, dont la banniere etait son dernier appelant.
+# S'ils restaient, ils compileraient encore et le mod garderait un outil que
+# personne n'utilise -- et qui divergera en silence au prochain correctif.
+$retires = @(
+    (Join-Path $dstJava "deepluckyblock\dev\DevTerrainScan.java"),
+    (Join-Path $dstJava "deepluckyblock\SlbDiagnostics.java")
+)
+$partis = 0
+foreach ($r in $retires) {
+    if (Test-Path $r) {
+        Remove-Item -Path $r -Force
+        $partis++
+        Ok ("retire : " + $r.Substring($Workspace.Length + 1))
+    }
+}
+if ($partis -eq 0) { Info "aucun fichier retire du depot n'etait encore present (workspace deja propre)" }
+
+# ---------------------------------------------------------------------
+#  4b) RE-MIROIR DU KIT  --  L'ETAPE QUI MANQUAIT, ET QUI A COUTE
+#      UN BUILD.
+#
+#  Le 28/11, le build du dev a echoue sur :
+#      DeepLuckyBlockMod.java:94: error: cannot find symbol
+#          SlbDiagnostics.banner();
+#  Alors que ce fichier etait corrige dans src\main\java depuis l'etape 4.
+#  Pourquoi ? Parce que le script Gradle de reparation ne lit PAS
+#  src\main\java : il RESTAURE 8 fichiers cadre depuis le kit du workspace,
+#      src\main\resources\deepluckyblock_patch\FIXES_MCREATOR\
+#  et il le fait a chaque build, avant compileJava. Le kit du poste etait
+#  reste sur l'ancienne version : il a donc RECOPIE l'ancien fichier par-dessus
+#  le bon, avec son appel a une classe qu'on venait de supprimer.
+#
+#  Un miroir qui n'est jamais synchronise derive. On le resynchronise ici,
+#  depuis les sources qui viennent d'etre installees : le kit redevient une
+#  copie exacte, et la restauration du build devient un no-op.
+#
+#  C'est aussi la seule protection contre l'autre moitie du probleme : un
+#  .java reste dans le kit alors qu'il a ete retire du code. Le script Gradle
+#  le recopierait, et la classe morte ressusciterait a chaque build, en
+#  silence. Ceux-la sont supprimes du kit, nommement.
+# ---------------------------------------------------------------------
+$kitJava = Join-Path $Workspace "src\main\resources\deepluckyblock_patch\FIXES_MCREATOR\src\main\java"
+if (-not (Test-Path (Split-Path $kitJava -Parent))) {
+    Alerte "kit FIXES_MCREATOR absent de ce workspace -- etape 4b ignoree."
+    Alerte "Le script de reparation Gradle ne pourra pas restaurer les fichiers cadre."
+} else {
+    $miroirs = 0
+    foreach ($f in (Get-ChildItem -Path $dstJava -Filter *.java -Recurse -File)) {
+        $rel = $f.FullName.Substring($dstJava.Length + 1)
+        $cible = Join-Path $kitJava $rel
+        $parent = Split-Path $cible -Parent
+        if (-not (Test-Path $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
+        Copy-Item -Path $f.FullName -Destination $cible -Force
+        $miroirs++
+    }
+    Ok "$miroirs fichiers du kit alignes sur les sources installees"
+
+    # Les .java du kit qui n'existent plus dans le code : resurrection garantie.
+    # On epargne les .java.disabled, qui n'ont pas de contrepartie par nature.
+    $morts = 0
+    foreach ($k in (Get-ChildItem -Path $kitJava -Filter *.java -Recurse -File)) {
+        $relk = $k.FullName.Substring($kitJava.Length + 1)
+        if (-not (Test-Path (Join-Path $dstJava $relk))) {
+            Remove-Item -Path $k -Force
+            $morts++
+            Ok ("retire du kit (classe supprimee) : " + $relk)
+        }
+    }
+    if ($morts -eq 0) { Info "aucun fichier perime dans le kit" }
+}
+
+# Le dossier dev/ peut rester vide : Windows ne deplie pas les dossiers vides
+# dans un ZIP, il ne gene pas la compilation, et le supprimer obligerait a
+# verifier qu'il est vraiment vide. On le laisse, en le disant.
+$dossierDev = Join-Path $dstJava "deepluckyblock\dev"
+if (Test-Path $dossierDev) {
+    $reste = Get-ChildItem -Path $dossierDev -File -Recurse -ErrorAction SilentlyContinue
+    if ($reste.Count -eq 0) { Info "dossier dev\ vide (normal : son seul fichier a ete retire)" }
+}
+
 # ---------------------------------------------------------------------
 #  5) Installer le script de reparation -- L'ETAPE OUBLIEE
 #     Il ne vit pas dans le workspace mais dans le GRADLE_USER_HOME de
