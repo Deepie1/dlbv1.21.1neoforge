@@ -121,3 +121,60 @@ reconnaissait plus — il etait rouge depuis T496 sur du code sain.
    dit « date butoir » **avec** des chunks encore en attente.
 4. `replantTrees` doit planter en un seul passage dans la grande majorite des cas.
 5. `[DLB-WATER] ... TERMINE sur budget de temps` doit rester **exceptionnel**.
+
+---
+
+## T502 — le kit du workspace écrasait le code corrigé
+
+Build du 28/11 chez le dev :
+
+```
+DeepLuckyBlockMod.java:94: error: cannot find symbol
+        SlbDiagnostics.banner();
+```
+
+Le fichier était corrigé. Mais le script Gradle de réparation **ne lit pas**
+`src\main\java` : il **restaure** 8 fichiers cadre depuis le kit du workspace
+(`src\main\resources\deepluckyblock_patch\FIXES_MCREATOR\`), avant chaque
+`compileJava`. Le kit du poste était resté sur l'ancienne version et a recopié
+l'ancien fichier par-dessus le bon.
+
+Cause : le colis ne livrait que `src\main\java` — le miroir du workspace n'était
+jamais resynchronisé. La CI ne pouvait pas le voir : **dans le dépôt**, kit et
+sources étaient d'accord ; l'écart ne naît que chez le dev, où les deux copies
+vivent séparément.
+
+Correctifs : étape **4b** du script (re-miroir complet + suppression des `.java`
+du kit qui n'ont plus de source) ; `mirrorcheck` refuse désormais un `.java` du
+miroir sans contrepartie ; étape CI bloquante qui applique le patch puis exige
+que le fichier *restauré* contienne la correction.
+
+## T503 — le script s'arrêtait au milieu, et se taisait
+
+```
+Remove-Item : Impossible de trouver le chemin d'acces
+«C:\Users\Nazario Delucci\SlbDiagnostics.java»
+Au caractere Ligne:334 : 13
+```
+
+Une instruction d'**entretien** (nettoyage du kit) a reçu un chemin non qualifié.
+Comme le script tourne en `$ErrorActionPreference = "Stop"`, tout s'est arrêté
+là : sources installées, mais script Gradle **non** installé, `.class` non
+invalidés, preuve d'empreinte jamais affichée. Le dev croyait la mise à jour
+terminée.
+
+C'est le défaut le plus vicieux de la série : un script qui s'arrête sans le dire
+est pire qu'un script qui échoue.
+
+- chemins pleins (`.FullName`) et `-LiteralPath` partout ;
+- étape 3 (sauvegarde) non bloquante ; étapes 4 et 4b sous `try/catch` qui **dit**
+  la ligne fautive et **continue** ; chaque fichier du miroir est un essai
+  indépendant ;
+- dossier du rapport : `GetFolderPath('Desktop')` peut renvoyer une chaîne vide
+  (`Join-Path` mourait alors **avant** tout affichage) ;
+- `-Colis` : installe un colis local, pour éprouver le script lui-même.
+
+`tools/ps1execcheck.py` **exécute** le script contre un faux workspace (sources
+et kit périmés, `.class`, dossier vide) et exige six engagements, dont l'absence
+de toute erreur de chemin. `ps1asciicheck` vérifiait le texte ; il ne pouvait pas
+voir un échec à la 334e ligne.
