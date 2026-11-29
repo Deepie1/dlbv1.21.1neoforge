@@ -572,13 +572,20 @@ def controler(racine):
         # a) la mesure doit partir du DERNIER APPEL, pas du debut de la detention.
         #    (Verifier la seule presence du champ ne suffit pas : il peut n'etre
         #    qu'affecte, pendant que le garde-fou continue de lire holdStartMs.)
-        if not re.search(r'sinceCall\s*=\s*System\.currentTimeMillis\(\)\s*-\s*z\.lastKeepCallMs',
+        # T509 : et la mesure doit passer par l HORLOGE DE CHANTIER, pas par le
+        # temps reel nu. En solo le jeu se met en pause : un garde-fou en temps
+        # reel expire pendant qu aucune tranche ne tourne, et la zone est rendue
+        # au chunk system au milieu du chantier. C est le meme defaut que le
+        # run du 29/11, vu par l autre bout : la zone disparait alors que le
+        # pipeline n a jamais eu le temps de travailler.
+        if not re.search(r'sinceCall\s*=\s*(?:deepluckyblock\.util\.)?ModeJeu\.maintenantMs\(level\)\s*-\s*z\.lastKeepCallMs',
                          keep_txt):
             echecs.append('V18 : le garde-fou de duree ne se mesure pas depuis le '
-                          'dernier appel reel a keep() : un pipeline de plus de '
-                          '10 minutes perd sa zone en plein chantier -- c est '
-                          'exactement le run du 29/11 (0 en attente, chargeur au '
-                          'repos, 50408 colonnes nues).')
+                          'dernier appel reel a keep(), sur l horloge de chantier '
+                          '(ModeJeu.maintenantMs) : en solo une pause du jeu suffit '
+                          'a rendre la zone en plein chantier -- c est exactement '
+                          'le run du 29/11 (0 en attente, chargeur au repos, '
+                          '50408 colonnes nues).')
         if not re.search(r'if\s*\(\s*sinceCall\s*>', keep_txt):
             echecs.append('V18 : le garde-fou de duree ne teste pas sinceCall.')
         # b) un pipeline vivant rappelle keep() : il doit REARMER le compte, et la

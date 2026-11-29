@@ -196,6 +196,21 @@ public class DeepLuckyBlockMod {
 	@SubscribeEvent
 	public void onServerStarted(net.neoforged.neoforge.event.server.ServerStartedEvent event) {
 		serverThread = Thread.currentThread();
+		// T509 : DANS QUEL MODE TOURNE-T-ON ? Dit UNE fois, au demarrage.
+		// En solo, le jeu se met en pause (menu, alt-tab) : les budgets du
+		// chantier se mesurent alors en temps de JEU, pas en temps reel, sinon
+		// ils brulent pendant que rien ne tourne. Sur serveur dedie, la pause
+		// n'existe pas et l'horloge reste le temps reel. Cette ligne permet au
+		// prochain journal de trancher sans supposition.
+		if (event.getServer().isDedicatedServer()) {
+			deepluckyblock.util.DebugLog.alerte(
+					"mode SERVEUR DEDIE : horloges du chantier en temps reel (pas de pause possible).");
+		} else {
+			deepluckyblock.util.DebugLog.alerte(
+					"mode SOLO (serveur integre) : horloges du chantier en temps de JEU -- "
+							+ "une pause du jeu (menu, alt-tab) ne consomme plus les budgets "
+							+ "du chantier. Rien n'est traite comme sur un serveur dedie.");
+		}
 		deepluckyblock.util.DeepEnchant.rememberServerAccess(event.getServer().registryAccess());
 		net.minecraft.server.level.ServerLevel overworld = event.getServer().overworld();
 		if (overworld != null) {

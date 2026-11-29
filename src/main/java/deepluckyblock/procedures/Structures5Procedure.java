@@ -2755,7 +2755,7 @@ public class Structures5Procedure {
 
         // Deblocage de securite : une generation qui n'a jamais signale sa fin
         // ne doit pas geler la file pour toujours.
-        if (GENERATION_BUSY && System.currentTimeMillis() - GENERATION_START_MS > GENERATION_TIMEOUT_MS) {
+        if (GENERATION_BUSY && deepluckyblock.util.ModeJeu.maintenantMs(level) - GENERATION_START_MS > GENERATION_TIMEOUT_MS) { // T509
             deepluckyblock.util.DebugLog.warn(LOGGER, "[STRUCT5] Generation precedente sans fin signalee apres {} s -- file debloquee",
                     GENERATION_TIMEOUT_MS / 1000);
             // T226 : la precedente n'a jamais abouti -> elle redevient tirable.
@@ -2801,7 +2801,7 @@ public class Structures5Procedure {
     private static void beginGeneration(ServerLevel level, BlockPos origin, int id) {
         GENERATION_BUSY = true;
         CURRENT_STRUCTURE_ID = id;
-        GENERATION_START_MS = System.currentTimeMillis();
+        GENERATION_START_MS = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
         FOOTPRINT_LOAD_RETRIES = 0;
         REJECTED_RUGGED_CENTERS.clear();
         DRY_PICK_SUGGESTED.clear();   // T233b : nouvelle recherche, nouvelles propositions

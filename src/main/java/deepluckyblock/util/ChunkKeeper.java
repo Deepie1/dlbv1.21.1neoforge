@@ -328,8 +328,8 @@ public final class ChunkKeeper {
         }
         // Avancement du depot : un rapport de temps en temps seulement.
         z.activeUntil = level.getGameTime() + GRACE_TICKS;
-        z.holdStartMs = z.holdStartMs == 0L ? System.currentTimeMillis() : z.holdStartMs;
-        z.lastKeepCallMs = System.currentTimeMillis();   // T507 : track() est un appel vivant
+        z.holdStartMs = z.holdStartMs == 0L ? deepluckyblock.util.ModeJeu.maintenantMs(level) : z.holdStartMs;
+        z.lastKeepCallMs = deepluckyblock.util.ModeJeu.maintenantMs(level);   // T507 : track() est un appel vivant
         // Rafraichissement AUTONOME : la zone est maintenue pendant TOUT le
         // pipeline (prepZone -> paste -> decorate), meme quand aucune passe ne
         // tourne. Sans ca, les tickets PORTAL (15 s) expiraient pendant un paste
@@ -393,7 +393,7 @@ public final class ChunkKeeper {
         // ci-dessous, une passe qui appelle keep() toutes les tranches pouvait
         // voir tous ses appels refuses (deja fait dans ce tick) et ne jamais
         // rearmer le garde-fou de duree.
-        if (preuveDeVie) z.lastKeepCallMs = System.currentTimeMillis();
+        if (preuveDeVie) z.lastKeepCallMs = deepluckyblock.util.ModeJeu.maintenantMs(level);
         // Multiple terrain passes and the autonomous ticker share one per-tick budget.
         if (z.lastWorkTick == now) return;
         z.lastWorkTick = now;
@@ -427,8 +427,10 @@ public final class ChunkKeeper {
         // depuis le dernier appel REEL a keep(). Un pipeline vivant rappelle
         // keep() a chaque tranche : il rearme le compte sans rien changer, et
         // il ne peut plus voir sa zone disparaitre sous ses pieds.
-        long sinceCall = System.currentTimeMillis() - z.lastKeepCallMs;
-        long heldMs = System.currentTimeMillis() - z.holdStartMs;
+        // T509 : horloge du chantier (temps de jeu en solo, temps reel sur
+        // serveur dedie). Une pause du solo ne fait plus expirer la zone.
+        long sinceCall = deepluckyblock.util.ModeJeu.maintenantMs(level) - z.lastKeepCallMs;
+        long heldMs = deepluckyblock.util.ModeJeu.maintenantMs(level) - z.holdStartMs;
         if (sinceCall > HOLD_TIMEOUT_MS) {
             deepluckyblock.util.DebugLog.alerte(
                     "[DLB-CHUNKS] zone tenue en memoire depuis {} s sans le moindre appel a keep() "
@@ -476,7 +478,7 @@ public final class ChunkKeeper {
                 z.activeRequests.add(cp);
                 submitted++;
                 z.requested++;
-                z.lastProgressMs = System.currentTimeMillis();   // T501 : une demande est un progres
+                z.lastProgressMs = deepluckyblock.util.ModeJeu.maintenantMs(level);   // T501 : une demande est un progres
                 // T60 : la demande passe par SafeSurface, qui tient le registre PENDING/READY.
                 // Sans ca, les chunks demandes ici etaient "en vol" du point de vue du registre :
                 // une lecture de terrain croyait le chunk jamais demande et interrogeait la
@@ -518,7 +520,7 @@ public final class ChunkKeeper {
             it.remove();
             z.pinned.add(cp);
             z.progressSerial++;                              // T501 : un chunk de plus en memoire
-            z.lastProgressMs = System.currentTimeMillis();    // T501
+            z.lastProgressMs = deepluckyblock.util.ModeJeu.maintenantMs(level);    // T501
             try {
                 level.getChunkSource().addRegionTicket(TicketType.PORTAL, cp, 0, cp.getWorldPosition());
                 pinnedNow++;
@@ -601,7 +603,7 @@ public final class ChunkKeeper {
             z.relances.put(cp, deja + 1);
             z.activeRequests.add(cp);
             z.inFlight.incrementAndGet();
-            z.lastProgressMs = System.currentTimeMillis();   // T501 : une relance est un progres
+            z.lastProgressMs = deepluckyblock.util.ModeJeu.maintenantMs(level);   // T501 : une relance est un progres
             SafeSurface.requestThen(level, cp.x, cp.z, () -> {
                 z.activeRequests.remove(cp);
                 z.inFlight.decrementAndGet();
@@ -657,7 +659,7 @@ public final class ChunkKeeper {
         // reRequestMissingPinned. On exclut ceux dont le budget de relance est
         // epuise : eux ne viendront plus, l'attente doit cesser.
         if (missingPinnedCount(level) > lostPinnedCount(level)) return true;
-        long silence = System.currentTimeMillis() - z.lastProgressMs;
+        long silence = deepluckyblock.util.ModeJeu.maintenantMs(level) - z.lastProgressMs;
         return z.progressSerial > 0L && silence < Math.max(1L, quietMs);
     }
 

@@ -506,8 +506,8 @@ public class CrimsonLakeStructureSpawnProcedure {
                 // l'echeance, les quelques blocs restants sont abandonnes
                 // explicitement (comptes et annonces) et la pose SE TERMINE :
                 // un lac a 1 359 489 blocs moins une poignee >> un blocage infini.
-                if (j.deferSinceMs == 0L) j.deferSinceMs = System.currentTimeMillis();
-                long waiting = System.currentTimeMillis() - j.deferSinceMs;
+                if (j.deferSinceMs == 0L) j.deferSinceMs = deepluckyblock.util.ModeJeu.maintenantMs(j.level); // T509
+                long waiting = deepluckyblock.util.ModeJeu.maintenantMs(j.level) - j.deferSinceMs;
                 if (waiting > LAKE_PASTE_DEFER_MS) {
                     deepluckyblock.util.DebugLog.err("[DLB-LAKE] T234 : " + j.defer.size() + " bloc(s) differes abandonnes apres "
                             + waiting / 1000 + " s (chunk definitidement indisponible) -- la pose se termine quand meme");
@@ -526,7 +526,7 @@ public class CrimsonLakeStructureSpawnProcedure {
             }
             // T234 : borne globale de construction, meme pendant la pose. Couper
             // AVANT le garde-fou ChunkKeeper (600 s), jamais apres.
-            if (lakeBuildT0Ms > 0 && System.currentTimeMillis() - lakeBuildT0Ms > LAKE_TOTAL_DEADLINE_MS
+            if (lakeBuildT0Ms > 0 && deepluckyblock.util.ModeJeu.maintenantMs(j.level) - lakeBuildT0Ms > LAKE_TOTAL_DEADLINE_MS // T509
                     && !(j.idx >= j.blocks.size() && j.defer.isEmpty())) {
                 abortLakeBuild(j.level, "pose toujours en cours a la deadline globale ("
                         + (System.currentTimeMillis() - lakeBuildT0Ms) / 1000 + " s)");
@@ -797,7 +797,7 @@ public class CrimsonLakeStructureSpawnProcedure {
         // toutes les deadlines T234 (global + par phase) s'y referent.
         if (lakeBuildT0Ms == 0L) {
             StructureTerrainPrep.clearPastedStructureContext();
-            lakeBuildT0Ms = System.currentTimeMillis();
+            lakeBuildT0Ms = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
             lakeLastAnnounceMs = lakeBuildT0Ms;
             lakeProbeAnnounced = false;
             // T465 : etat marin remis a zero au demarrage d'une construction
@@ -1605,8 +1605,8 @@ public class CrimsonLakeStructureSpawnProcedure {
             ccx0 = rx0 >> 4; ccz0 = rz0 >> 4;
             ccw = (rx1 >> 4) - ccx0 + 1; ccd = (rz1 >> 4) - ccz0 + 1;
             chunkFait = new boolean[ccw * ccd];
-            t0 = System.currentTimeMillis();
-            dernierLogMs = t0;
+            t0 = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
+            dernierLogMs = System.currentTimeMillis();
         }
 
         private int idx(int x, int z) {
@@ -1635,7 +1635,7 @@ public class CrimsonLakeStructureSpawnProcedure {
         private void attendreZone() {
             try {
                 deepluckyblock.util.ChunkKeeper.keep(level);
-                if (System.currentTimeMillis() - t0 < TALUS_PRECHARGE_MS
+                if (deepluckyblock.util.ModeJeu.maintenantMs(level) - t0 < TALUS_PRECHARGE_MS // T509
                         && !deepluckyblock.util.ChunkKeeper.zoneComplete(level)) {
                     if (System.currentTimeMillis() - dernierLogMs >= 20_000L) {
                         dernierLogMs = System.currentTimeMillis();
@@ -1690,7 +1690,7 @@ public class CrimsonLakeStructureSpawnProcedure {
         }
 
         private void pasMesureGuarde() {
-            if (System.currentTimeMillis() - t0 > TALUS_DEADLINE_MS) { finirMesure(); return; }
+            if (deepluckyblock.util.ModeJeu.maintenantMs(level) - t0 > TALUS_DEADLINE_MS) { finirMesure(); return; } // T509
             deepluckyblock.util.ChunkKeeper.keep(level);
             long deadline = System.nanoTime() + 40_000_000L;
             int total = ccw * ccd;
@@ -1977,7 +1977,7 @@ public class CrimsonLakeStructureSpawnProcedure {
         }
 
         private void pasApplicationGuarde() {
-            if (System.currentTimeMillis() - t0 > TALUS_DEADLINE_MS) {
+            if (deepluckyblock.util.ModeJeu.maintenantMs(level) - t0 > TALUS_DEADLINE_MS) { // T509
                 announceLakeProgress(level, "blending timed out, pasting now...");
                 finirApplication();
                 return;
@@ -2218,7 +2218,7 @@ public class CrimsonLakeStructureSpawnProcedure {
         }
 
         private void stepGuarded() {
-            long nowMs = System.currentTimeMillis();
+            long nowMs = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
             // T234 — borne globale de construction : couper AVANT le garde-fou
             // ChunkKeeper (600 s) eut ete ; le garde-fou relachait la zone puis
             // le clear attendait ses chunks A JAMAIS (log du 11/10, 1 h 30).
