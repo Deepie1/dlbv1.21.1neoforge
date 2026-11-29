@@ -240,12 +240,30 @@ public class DeepLuckyBlockMod {
 	private static int sondeEntitesMax;
 	private static String sondePhasePire = "-";
 	private static long sondeProchainRapportMs;
-	private static final Logger LOGGER_SONDE = LogManager.getLogger("deepluckyblock/ticks");
+	// T520 : logger nomme "lag" et non "ticks", et surtout AUCUN libelle de la sonde
+	// ne contient le mot « serveur » : le dev lit ce journal pour savoir si le jeu se
+	// croit en serveur, et c'est nous qui lui en donnions l'impression.
+	private static final Logger LOGGER_SONDE = LogManager.getLogger("deepluckyblock/lag");
 
 	private static void surveillerTick(net.minecraft.server.MinecraftServer server) {
 		long maintenant = System.currentTimeMillis();
 		if (sondeDernierMs == 0L) {
 			sondeDernierMs = maintenant;
+			return;
+		}
+		// T520 : LE JEU EN PAUSE N'EST PAS UN LAG.
+		// Mesure du run du 29/11 : la sonde a annonce « pire 183749 ms » en pleine
+		// fenetre de pause (22:05:11 -> 22:08:15, menu ouvert). C'est une duree ou le
+		// jeu ne tournait pas, pas un ralentissement. On la jette et on repart : la
+		// sonde ne doit jamais accuser le mod d'un temps mort qui n'existe pas.
+		boolean enPause = false;
+		try { enPause = server.getPlayerList().getPlayerCount() > 0 && server.isPaused(); }
+		catch (Throwable ignored) { }
+		if (enPause) {
+			sondeDernierMs = maintenant;
+			sondeTicks = 0; sondeTicksLents = 0; sondeTicksArretes = 0; sondePireMs = 0L;
+			sondePhasePire = "-";
+			sondeProchainRapportMs = maintenant;
 			return;
 		}
 		long periode = maintenant - sondeDernierMs;
@@ -283,7 +301,11 @@ public class DeepLuckyBlockMod {
 		int intervalle = chantier ? 60_000 : 15_000;
 		if (maintenant - sondeProchainRapportMs >= intervalle) {
 			sondeProchainRapportMs = maintenant;
-			boolean pb = sondeTicksLents > 0;
+			// T520 : le SEUIL du WARN, c'est la vraie gene (tick > 1 s), pas 100 ms.
+			// « 6 > 100 ms » sur 3 500 ticks n'est pas un probleme : c'est un monde
+			// qui travaille. Ecrire ca en WARN toutes les 15 s noyait le journal du
+			// dev et lui faisait croire a une panne permanente.
+			boolean pb = sondeTicksArretes > 0 || sondePireMs >= 2000L;
 			if (pb) {
 				// T517 : ecriture DIRECTE sur le logger, pas via DebugLog : celui-ci
 				// est muet tant que DebugLog.ENABLED est faux, et c'est exactement
@@ -293,10 +315,17 @@ public class DeepLuckyBlockMod {
 								+ "(entites {}, phase \u00ab {} \u00bb) -- fenetre de {} s",
 						sondeTicks, sondeTicksLents, sondeTicksArretes, sondePireMs,
 						sondeEntitesMax, sondePhasePire, intervalle / 1000);
-			} else {
+			} else if (sondeTicksLents > 0) {
 				LOGGER_SONDE.info(
-						"[DLB-TICKS] {} tick(s) mesure(s), aucun au-dela de 100 ms (fenetre de {} s)",
-						sondeTicks, intervalle / 1000);
+						"[DLB-TICKS] {} tick(s) mesure(s) : {} un peu lent(s) (>100 ms), "
+								+ "aucun au-dela de 1 s, pire {} ms -- fenetre de {} s",
+						sondeTicks, sondeTicksLents, sondePireMs, intervalle / 1000);
+			} else {
+				// Silence total au repos : un journal qui parle pour ne rien dire est
+				// un journal que le dev cesse de lire.
+				if (sondeTicks > 0 && deepluckyblock.util.DebugLog.ENABLED) {
+					LOGGER_SONDE.info("[DLB-TICKS] {} tick(s) mesure(s), tous sous 100 ms", sondeTicks);
+				}
 			}
 			sondeTicks = 0; sondeTicksLents = 0; sondeTicksArretes = 0; sondePireMs = 0L;
 			sondePhasePire = "-";

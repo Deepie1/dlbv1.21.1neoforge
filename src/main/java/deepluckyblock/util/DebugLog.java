@@ -161,7 +161,12 @@ public final class DebugLog {
      * premiere periode de tick anormale, le log nomme la phase coupable.
      * Cout : une ecriture de reference volatile par tranche, nul en pratique.
      */
-    private static volatile String PHASE = "aucune (serveur au repos)";
+    // T520 : ce libelle sort dans le journal du dev, a chaque rapport de lag.
+    // Ecrire « serveur » dedans lui faisait croire que le jeu se croyait en serveur.
+    // Aucun libelle de phase ne doit contenir ce mot : le thread, lui, s'appelle
+    // [Server thread] et c'est VANILLA qui l'ecrit -- on n'y peut rien, mais on ne
+    // doit pas en rajouter.
+    private static volatile String PHASE = "aucune (jeu au repos)";
 
     // ------------------------------------------------------------------
     // T47 : CHRONOMETRAGE DU PIPELINE (« ou passent les secondes ? »).

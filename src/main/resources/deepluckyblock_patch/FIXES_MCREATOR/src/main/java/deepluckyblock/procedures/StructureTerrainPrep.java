@@ -1586,6 +1586,54 @@ public class StructureTerrainPrep {
      * uniquement une face superieure pleine (isFaceFull UP), un feuillage (T266) ou un bloc
      * du tag vanilla {@code SNOW_LAYER_CAN_SURVIVE_ON}.
      */
+    /**
+     * T519 : LA NEIGE POUDREE N'A PAS PLUS DE RAISON DE FLOTTER QU'UNE COUCHE.
+     *
+     * <p>Consigne dev, run du 29/11 22:13:15 : « je vois toujours de la powder snow
+     * en l'air ». Le balayage final la traite enfin (T515), mais un balayage final
+     * arrive APRES l'habillage : ce qui flotte a deja ete vu par le joueur, et la
+     * correction ne s'applique qu'aux chunks qu'il visite.
+     *
+     * <p>La bonne regle est celle de la couche de neige, deja ecrite juste en
+     * dessous ({@link #canSupportSnowLayer}) : un bloc pose en l'air tombe ou
+     * disparait. On applique donc la MEME regle a la poudree, mais DESCENDUE
+     * jusqu'a son support quand il y en a un : une colonne de 1 a 3 blocs de
+     * poudree sur une pente raide est remontee au lieu d'etre effacee, parce que
+     * c'est un bloc solide qui appartient au relief.
+     *
+     * @return nombre de blocs deplace(e)s ou retires (bilan du dev)
+     */
+    private static int reposerNeigePoudree(ServerLevel level,
+                                           net.minecraft.world.level.chunk.LevelChunk lc,
+                                           BlockPos.MutableBlockPos mut, int x, int y, int z,
+                                           long[] mask) {
+        if (lc == null) return 0;
+        int posY = y;
+        int garde = 0;
+        // Descendre la colonne de poudree de proche en proche jusqu'a rencontrer
+        // un support valide, sans jamais traverser autre chose.
+        while (posY > lc.getMinBuildHeight() + 1 && garde++ < 48) {
+            BlockState dessous = lc.getBlockState(mut.set(x, posY - 1, z));
+            if (canSupportSnowLayer(lc, mut, x, posY - 1, z)) return 0;      // deja pose sur du solide
+            if (!dessous.isAir()) {
+                // support d'un autre genre (eau, glace, decor) : on ne juge pas ici,
+                // le balayage final et les passes d'eau traitent ces cas.
+                return 0;
+            }
+            posY--;
+        }
+        if (posY <= lc.getMinBuildHeight() + 1) {
+            // Rien en dessous de toute la colonne : elle ne peut pas se poser.
+            setPaletteBlockInChunk(level, lc, x, y, z, Blocks.AIR.defaultBlockState(), mask);
+            return 1;
+        }
+        // On a trouve une hauteur ou le support existe : on y deplace la poudree.
+        BlockState poudreuse = lc.getBlockState(mut.set(x, y, z));
+        setPaletteBlockInChunk(level, lc, x, y, z, Blocks.AIR.defaultBlockState(), mask);
+        setPaletteBlockInChunk(level, lc, x, posY, z, poudreuse, mask);
+        return 1;
+    }
+
     private static boolean canSupportSnowLayer(ChunkAccess chunk, BlockPos.MutableBlockPos pos,
                                                int x, int supportY, int z) {
         if (chunk == null || supportY < chunk.getMinBuildHeight() || supportY >= chunk.getMaxBuildHeight()) return false;
@@ -1606,6 +1654,8 @@ public class StructureTerrainPrep {
                 below.getCollisionShape(chunk, pos), net.minecraft.core.Direction.UP);
     }
 
+    /** T519 : neige poudree flottante reposee sur son support (ou retiree faute de support). */
+    static int poudreeReposee;
     /** T516 : minerais affleurants laisses en place, avec la peau repassee dessous. */
     static int levresOre;
     /** T515 : bilan de ce que la coupe detruit au-dessus de la nouvelle surface. */
@@ -1895,22 +1945,18 @@ public class StructureTerrainPrep {
                                     continue;
                                 }
                                 if (s.is(Blocks.POWDER_SNOW)) {
-                                    // T515 : UN BLOC SOLIDE N'EST PAS UN DECOR.
-                                    // Il n'est retire que si ce qui le porte a disparu : de
-                                    // l'air ou un decor (herbe, fleur) a la place du sol.
-                                    // Il n'est JAMAIS retire parce qu'il est "de la neige",
-                                    // et il porte la poudree du dessus : une pile de 1 a 3
-                                    // blocs reste une pile, elle ne se fait pas effeuiller.
+                                    // T515 -> T519 : CE N'EST PAS UN DECOR, C'EST UN BLOC.
+                                    // Il n'est jamais retire parce que « c'est de la neige ».
+                                    // S'il flotte, il est REPOSE sur le premier support libre
+                                    // en dessous (pente raide), et seulement retire si la
+                                    // colonne n'a aucun support jusqu'au plancher.
+                                    // C'est la meme regle que la couche de neige juste
+                                    // au-dessus : `canSupportSnowLayer`.
                                     BlockState belowP = lc.getBlockState(mut.set(wx, wy - 1, wz));
-                                    // On ne teste PAS via isSurfaceDecor : il classe les BUCHES
-                                    // en decor, et une poudree posee sur une souche se ferait
-                                    // effacer. Le critere est celui du bloc porteur, rien d'autre.
                                     boolean neigeDessous = belowP.is(Blocks.SNOW)
                                             || belowP.is(Blocks.POWDER_SNOW) || belowP.is(Blocks.SNOW_BLOCK);
-                                    boolean porte = belowP.blocksMotion() || !belowP.getFluidState().isEmpty();
-                                    if (!porte && !neigeDessous) {
-                                        setPaletteBlockInChunk(level, lc, wx, wy, wz, air, mask);
-                                        clearedSnow++;
+                                    if (!neigeDessous && !canSupportSnowLayer(lc, mut, wx, wy - 1, wz)) {
+                                        poudreeReposee += reposerNeigePoudree(level, lc, mut, wx, wy, wz, mask);
                                     }
                                     continue;
                                 }
@@ -2005,8 +2051,8 @@ public class StructureTerrainPrep {
                 }
             }
         }
-        LOGGER.info( "[DLB-STRUCTURE] T304-FINAL-FLYING-PASS : {} flying snow carpet(s) supprimees, {} plantes/tapis/souches supprimes, {} snowy=true gris corriges en {} ms",
-                clearedSnow, clearedOther, fixedGrey, System.currentTimeMillis() - tic);
+        LOGGER.info( "[DLB-STRUCTURE] T304-FINAL-FLYING-PASS : {} flying snow carpet(s) supprimees, {} plantes/tapis/souches supprimes, {} snowy=true gris corriges, {} neige(s) poudree(s) reposee(s) sur leur support, en {} ms",
+                clearedSnow, clearedOther, fixedGrey, poudreeReposee, System.currentTimeMillis() - tic);
     }
 
     /**
@@ -6697,6 +6743,7 @@ public class StructureTerrainPrep {
      */
     private static void clearDressingCaches() {
         resetComptesCoupe();   // T515 : le bilan de coupe est par structure
+        poudreeReposee = 0;    // T519 : le bilan de poudree est par structure, lui aussi
         clearPaletteCache();
         clearSnowCellCache();
         RESCUE.clear();
@@ -10999,22 +11046,29 @@ public class StructureTerrainPrep {
      * </ol>
      */
     private static boolean isOreForSurfacePaint(BlockState s) {
-        // T516 : `BlockTags.ORES` N'EXISTE PAS en 1.21 -- ORES est un tag d'ITEMS.
-        // Premier jet : je l'avais ecrit quand meme, et la compilation a echoue sur
-        // "cannot find symbol" (run CI du commit baf0805). Le critere de bloc est
-        // donc : les deux tags de remplacement de filon (qui couvrent la pierre et
-        // l'ardoise des profondeurs, vanilla comme moddee) ET la liste nominative
-        // des minerais vanilla, qui restent des blocs nommes.
-        return s.is(net.minecraft.tags.BlockTags.STONE_ORE_REPLACEABLES)
-                || s.is(net.minecraft.tags.BlockTags.DEEPSLATE_ORE_REPLACEABLES)
-                || s.is(Blocks.COAL_ORE) || s.is(Blocks.IRON_ORE) || s.is(Blocks.COPPER_ORE)
+        // T516 -> T518 : DEUX ERREURS SUCCESSIVES ICI, ET LA SECONDE ETAIT PIRES.
+        //
+        // 1. J'avais ecrit `BlockTags.ORES`, qui n'existe pas en 1.21 (ORES est un
+        //    tag d'ITEMS). La compilation du commit baf0805 a echoue la-dessus.
+        // 2. J'ai alors ajoute STONE_ORE_REPLACEABLES et DEEPSLATE_ORE_REPLACEABLES
+        //    en croyant couvrir les filons. Or ces tags ne contiennent AUCUN
+        //    minerai : ce sont les ROCHES dans lesquelles le jeu plante un filon
+        //    (stone, granite, diorite, andesite, tuff, deepslate...).
+        //    Consequence mesuree dans le run du 29/11 a 22:11:53 :
+        //      « 11152 minerai(s) affleurant(s) laisse(s) a nu »
+        //    soit 11 152 colonnes de pierre declarees « minerai » et donc JAMAIS
+        //    repeintes. Le sol reste gris par plaques sur toute la surface.
+        // Le critere correct est donc la liste nominative seule, plus les blocs de
+        // minerai brut de 1.17+ que le jeu laisse affleurer.
+        return s.is(Blocks.COAL_ORE) || s.is(Blocks.IRON_ORE) || s.is(Blocks.COPPER_ORE)
                 || s.is(Blocks.GOLD_ORE) || s.is(Blocks.REDSTONE_ORE) || s.is(Blocks.LAPIS_ORE)
                 || s.is(Blocks.DIAMOND_ORE) || s.is(Blocks.EMERALD_ORE)
-                || s.is(Blocks.DEEPSLATE) || s.is(Blocks.TUFF)
                 || s.is(Blocks.DEEPSLATE_COAL_ORE) || s.is(Blocks.DEEPSLATE_IRON_ORE)
                 || s.is(Blocks.DEEPSLATE_COPPER_ORE) || s.is(Blocks.DEEPSLATE_GOLD_ORE)
                 || s.is(Blocks.DEEPSLATE_REDSTONE_ORE) || s.is(Blocks.DEEPSLATE_LAPIS_ORE)
-                || s.is(Blocks.DEEPSLATE_DIAMOND_ORE) || s.is(Blocks.DEEPSLATE_EMERALD_ORE);
+                || s.is(Blocks.DEEPSLATE_DIAMOND_ORE) || s.is(Blocks.DEEPSLATE_EMERALD_ORE)
+                || s.is(Blocks.RAW_IRON_BLOCK) || s.is(Blocks.RAW_COPPER_BLOCK)
+                || s.is(Blocks.RAW_GOLD_BLOCK);
     }
 
     /**
@@ -11049,10 +11103,16 @@ public class StructureTerrainPrep {
                 || naturalSurface.is(Blocks.SAND) || naturalSurface.is(Blocks.SANDSTONE)
                 || naturalSurface.is(Blocks.RED_SAND) || naturalSurface.is(Blocks.SNOW_BLOCK)) return 0;
         long paintSeed = level.getSeed() ^ 0x6A09E667F3BCC909L;
-        int depth = 1 + Math.min(3, (int) (driftHash01(paintSeed, x, z) * 4.0));
+        // T518 : 1 a 4 blocs SOUS la surface, et pas 2 a 4.
+        // Consigne dev (run du 29/11, 22:14:57) : « varie la profondeur de 1-4 et
+        // non 1-3 maintenant ». Le `min(3, ...)` bornait a depth<=4 puis la boucle
+        // demarrait a layer=1 et s'arretait AVANT depth : une colonne tiree a 1 ne
+        // recevait donc aucun bloc de terre. On tire maintenant 1..4 explicitement.
+        int profondeur = 1 + (int) (driftHash01(paintSeed, x, z) * 4.0);   // 1..4
+        if (profondeur > 4) profondeur = 4;
         int painted = 0;
         BlockPos.MutableBlockPos mut = new BlockPos.MutableBlockPos();
-        for (int layer = 1; layer < depth; layer++) {
+        for (int layer = 1; layer <= profondeur; layer++) {
             int y = surfaceY - layer;
             if (y <= level.getMinBuildHeight()
                     || (!PASTED_OCCUPIED.isEmpty() && PASTED_OCCUPIED.contains(BlockPos.asLong(x, y, z)))) break;

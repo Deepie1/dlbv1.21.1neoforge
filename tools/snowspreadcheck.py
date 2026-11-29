@@ -127,20 +127,43 @@ def static_errors(root: Path) -> list[str]:
         errors.append("T515 : la neige poudree manque au balayage des blocs volants -- "
                       "elle reste accrochee en l'air quand le terrain baisse")
     powder = body(prep, "if (s.is(Blocks.POWDER_SNOW)) {")
-    # Le critere doit etre celui du BLOC PORTEUR (blocksMotion / fluide) et pas un
-    # classement de decor : isSurfaceDecor range les buchEs en decor, et une
-    # poudree posee sur une souche se ferait effacer. Un premier jet testait
-    # "belowP.blocksMotion()" et passait au vert sur une version qui effacait
-    # justement cette poudree-la.
-    if "belowP.blocksMotion() || !belowP.getFluidState().isEmpty()" not in powder:
-        errors.append("T515 : la neige poudree doit se soutenir sur un bloc porteur "
-                      "(blocksMotion ou fluide), pas sur un decor ni via isSurfaceDecor")
+    # T515 -> T519 : le critere de support est desormais celui de la COUCHE DE NEIGE
+    # (canSupportSnowLayer), pas un simple blocksMotion. C'est le meme juge pour les
+    # deux : une poudree sur une feuille ou sur un tapis n'est pas « posee ».
+    if "canSupportSnowLayer(lc, mut, wx, wy - 1, wz)" not in powder:
+        errors.append("T519 : le support de la neige poudree doit etre juge par "
+                      "canSupportSnowLayer, comme une couche de neige")
+    if "reposerNeigePoudree" not in powder:
+        errors.append("T519 : une poudree flottante doit etre reposee, pas seulement effacee")
     if "neigeDessous" not in powder:
         errors.append("T515 : une pile de neige poudree doit se porter elle-meme "
                       "(1 a 3 blocs) au lieu de s'effeuiller")
     if "levresOre++" not in dress or "GRASS_BLOCK.defaultBlockState(), chunkMask)" not in dress:
         errors.append("T516 : un minerai affleurant doit laisser sa peau de sol reposes dessous "
                       "(le peint ne doit plus jeter la colonne)")
+    # T518 : STONE_ORE_REPLACEABLES n'est PAS un tag de minerai, c'est celui de la
+    # roche qui heberge un filon (stone, granite, diorite, tuff, deepslate). L'avoir
+    # mis dans isOreForSurfacePaint a produit, dans le run du 29/11 a 22:11:53,
+    # « 11152 minerai(s) affleurant(s) laisse(s) a nu » : 11 152 colonnes de pierre
+    # declarees minerai et donc JAMAIS repeintes.
+    ore = body(prep, "private static boolean isOreForSurfacePaint")
+    if "STONE_ORE_REPLACEABLES" in ore or "DEEPSLATE_ORE_REPLACEABLES" in ore:
+        errors.append("T518 : un tag de ROCHE (STONE_ORE_REPLACEABLES / "
+                      "DEEPSLATE_ORE_REPLACEABLES) est traite comme un minerai : "
+                      "toute la pierre affleurante devient non-peignable")
+    # T518 : profondeur de terre 1..4 SOUS la surface, explicitement.
+    if "int profondeur = 1 + (int) (driftHash01(paintSeed, x, z) * 4.0);" not in paint:
+        errors.append("T518 : la profondeur de terre doit etre tiree 1..4 explicitement "
+                      "(le min(3,...) d'avant bornait a 4 par le haut et laissait des "
+                      "colonnes SANS terre : consigne dev du 29/11 22:14)")
+    if "layer <= profondeur" not in paint:
+        errors.append("T518 : la boucle de terre doit aller JUSQU'A profondeur incluse")
+    # T519 : une poudree qui flotte est reposee sur son support, pas seulement effacee.
+    if "reposerNeigePoudree" not in prep:
+        errors.append("T519 : la neige poudree flottante doit etre reposee sur son support "
+                      "(consigne dev « je vois toujours de la powder snow en l'air »)")
+    if "poudreeReposee" not in prep:
+        errors.append("T519 : le nombre de poudrees reposees doit etre dit dans le bilan")
 
     # T501 : le scan de terrain (DevTerrainScan.java) a ete retire du mod a la
     # demande du dev -- « cette fonction ne devait servir qu'a toi ». Les deux
