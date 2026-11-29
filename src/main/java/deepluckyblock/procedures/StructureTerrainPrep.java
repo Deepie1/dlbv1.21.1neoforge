@@ -4816,7 +4816,7 @@ public class StructureTerrainPrep {
         final java.util.function.Consumer<net.minecraft.world.level.ChunkPos> onChunkReady;
         final java.util.Set<Long> delivered = new java.util.HashSet<>();
         final long budgetMs;
-        final long t0 = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
+        final long t0;   // T509 : horloge de chantier, posee dans le constructeur (level n'existe pas encore ici)
         int total, coreTotal;
         long lastReport;
         long coreDoneAtMs = 0L;
@@ -4827,6 +4827,7 @@ public class StructureTerrainPrep {
         boolean forceAllowed = true;
         PreloadState(ServerLevel level, long budgetMs, java.util.function.Consumer<net.minecraft.world.level.ChunkPos> onChunkReady, Runnable onReady) {
             this.level = level; this.budgetMs = budgetMs; this.onChunkReady = onChunkReady; this.onReady = onReady;
+            this.t0 = deepluckyblock.util.ModeJeu.maintenantMs(level);
         }
         /** T47 : applique un budget de temps recalibre (zone geante). */
         PreloadState withBudget(long ms) {
@@ -5221,7 +5222,7 @@ public class StructureTerrainPrep {
         final int perSlice;
         final ColumnAction action;
         final Runnable onDone;
-        final long t0 = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
+        final long t0;   // T509 : horloge de chantier, posee dans le constructeur (level n'existe pas encore ici)
         int cursor = 0;
         int scheduledTick = 0;
         boolean warned = false;
@@ -5230,6 +5231,7 @@ public class StructureTerrainPrep {
                    ColumnAction action, Runnable onDone) {
             this.level = level; this.label = label; this.cols = cols;
             this.perSlice = perSlice; this.action = action; this.onDone = onDone;
+            this.t0 = deepluckyblock.util.ModeJeu.maintenantMs(level);
         }
 
         /** Report tant que la zone suivie n'est pas entierement chargee (borne). */
@@ -9515,7 +9517,7 @@ public class StructureTerrainPrep {
         private final int maxStep;
         private final Runnable onDone;
         private final int x0, z0, w, h;
-        private final long t0 = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
+        private final long t0;   // T509 : horloge de chantier, posee dans le constructeur (level n'existe pas encore ici)
 
         /** Heightmap de la passe courante (reconstruite a chaque passe, comme avant). */
         private int[][] hm;
@@ -9525,6 +9527,7 @@ public class StructureTerrainPrep {
         GapStepPass(ServerLevel level, BlockPos min, BlockPos max, int maxStep, Runnable onDone) {
             this.level = level; this.min = min; this.max = max;
             this.maxStep = maxStep; this.onDone = onDone;
+            this.t0 = deepluckyblock.util.ModeJeu.maintenantMs(level);
             int ring = terrainRing();
             this.x0 = min.getX() - ring;
             this.z0 = min.getZ() - ring;
@@ -9670,7 +9673,7 @@ public class StructureTerrainPrep {
         private final Runnable onDone;
         private final int x0, z0, x1, z1;
         private final long seed;
-        private final long t0 = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
+        private final long t0;   // T509 : horloge de chantier, posee dans le constructeur (level n'existe pas encore ici)
         private final BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         private final BlockPos.MutableBlockPos n = new BlockPos.MutableBlockPos();
         private final List<int[]> leaks = new ArrayList<>();
@@ -9681,6 +9684,7 @@ public class StructureTerrainPrep {
         SealLeaksPass(ServerLevel level, BlockPos min, BlockPos max, int maxIter, Runnable onDone) {
             this.level = level; this.min = min; this.max = max;
             this.maxIter = maxIter; this.onDone = onDone;
+            this.t0 = deepluckyblock.util.ModeJeu.maintenantMs(level);
             // Only protect the building; exterior cut ponds are restored by fixLiquids.
             int ring = 6;
             this.x0 = min.getX() - ring; this.x1 = max.getX() + ring;
@@ -10261,10 +10265,11 @@ public class StructureTerrainPrep {
         int ci, cj;                // curseur de la correction (colonnes)
         boolean scanDone, corrDone, scanLogged;
         int chunks, ground, changed, filled, shaved, holes, holesDone, scanned, ticks;
-        final long t0 = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
+        final long t0;   // T509 : horloge de chantier, posee dans le constructeur (level n'existe pas encore ici)
         final Runnable onDone;
         FinalState(ServerLevel l, BlockPos mn, BlockPos mx, int x0, int z0, int x1, int z1, int ring, Runnable od) {
             level = l; min = mn; max = mx;
+            this.t0 = deepluckyblock.util.ModeJeu.maintenantMs(l);   // T509 : apres level
             this.x0 = x0; this.z0 = z0; this.x1 = x1; this.z1 = z1; this.ring = ring;
             w = x1 - x0 + 1; h = z1 - z0 + 1;
             hm = new int[w][h]; skip = new boolean[w][h];
@@ -11094,10 +11099,11 @@ public class StructureTerrainPrep {
          * Un arbre n'est abandonne que lorsque le monde est au repos.
          */
         private int silences;
-        private final long depart = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509
+        private final long depart;   // T509 : horloge de chantier, posee dans le constructeur
 
         ReplantJob(ServerLevel level, List<SavedTree> trees, BlockPos min, BlockPos max, Runnable onDone) {
             this.level = level; this.trees = trees; this.min = min; this.max = max; this.onDone = onDone;
+            this.depart = deepluckyblock.util.ModeJeu.maintenantMs(level);
         }
 
         void slice() {
@@ -11824,7 +11830,7 @@ public class StructureTerrainPrep {
         private final BlockPos.MutableBlockPos side = new BlockPos.MutableBlockPos();
         private final java.util.Set<Long> seen = new java.util.HashSet<>();
         private final java.util.ArrayDeque<Long> queue = new java.util.ArrayDeque<>();
-        private final long t0 = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
+        private final long t0;   // T509 : horloge de chantier, posee dans le constructeur (level n'existe pas encore ici)
         private int round = 1, scanX, scanZ, changed, skippedChunk, slices;
         /** T505 : passes autorisees (2 par defaut, 3 pour la phase finale). */
         private final int maxRounds;
@@ -11867,6 +11873,7 @@ public class StructureTerrainPrep {
 
         FixWaterJob(ServerLevel level, BlockPos min, BlockPos max, int radius, String phase, Runnable onDone) {
             this.level = level; this.radius = radius; this.phase = phase; this.onDone = onDone;
+            this.t0 = deepluckyblock.util.ModeJeu.maintenantMs(level);
             // T505 : la phase FINALE (apres peinture) garde une passe de plus ; les phases
             // de preparation n'en meritent que deux. Voir FIXWATER_RESCAN_ROUNDS.
             this.maxRounds = phase != null && phase.startsWith("3/3") ? FIXWATER_FINAL_ROUNDS : FIXWATER_RESCAN_ROUNDS;
@@ -14316,7 +14323,7 @@ public class StructureTerrainPrep {
      * relief legitime.
      */
     public static void sweepFloatingNaturalPass(ServerLevel level, BlockPos min, BlockPos max, Runnable onDone) {
-        final long t0 = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
+        final long t0 = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier : horloge de chantier, posee dans le constructeur (level n'existe pas encore ici)
         SWEPT_NAT.set(0);
         CLUSTER_TIMEOUTS.set(0);  // T69 : nouveau balayage, nouveaux amas
         SWEEP_ANCHORED.clear();
