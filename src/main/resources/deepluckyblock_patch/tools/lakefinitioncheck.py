@@ -367,44 +367,42 @@ def controler(racine):
             or 'terrainRing() + NATURALIZE_EXTRA_RING' not in prep):
         echecs.append('V15 : la marge autonome n inclut pas le ring de peinture et le halo des arbres.')
 
-    # ---- V16 : une passe d'eau qui n'a pas tout vu ne s'annonce pas TERMINE ----
+    # ---- V16 : le fixwater couvre TOUTE l'emprise, ou le dit ----
     # Reproche du dev, run du 29/11 : « ah ! le fixwater a manque une zone ! ».
-    # Son log disait pourtant « TERMINE » : la phase 2/3 etait coupee par le
-    # plafond FIXWATER_SEEN_MAX apres 1 000 001 cellules et 211 767 cellules
-    # hors chunk charge, et rien ne le signalait.
+    # Son log disait pourtant « TERMINE » : la phase 2/3 avait ete coupee par un
+    # plafond de securite apres 1 000 001 cellules, avec 211 767 cellules hors
+    # chunk charge jetees en silence.
     #
-    # Le defaut n'est pas une faute d'orthographe dans un message, c'est une
-    # PROPRIETE absente : la phase pouvait s'arreter en laissant du terrain non
-    # vu SANS le declarer. C'est donc cette propriete qu'on verrouille.
+    # Le dev a ete clair : pas de securite supplementaire, il veut que le lac
+    # soit draine en entier. Le verrou interdit donc tout compteur qui arrete la
+    # propagation -- ce n'est pas une orthographe qu'on verifie, c'est l'absence
+    # d'un plafond.
     fix = corps(prep, 'private static final class FixWaterJob') or ''
     if not fix:
         echecs.append('V16 : FixWaterJob introuvable.')
     else:
-        # a) le garde-fou doit etre dimensionne pour un lac, pas pour un bassin.
-        m = re.search(r'FIXWATER_SEEN_MAX\s*=\s*([\d_]+)\s*;', prep)
-        if not m:
-            echecs.append('V16 : FIXWATER_SEEN_MAX introuvable : la passe d eau n a plus '
-                          'de garde-fou anti-ocean.')
-        elif int(m.group(1).replace('_', '')) < 4_000_000:
-            echecs.append('V16 : FIXWATER_SEEN_MAX = %s. Un lac legitime de 122 346 '
-                          'sources le touche (mesure du 29/11 : plafond atteint a '
-                          '1 000 001 cellules) et la phase se coupe en silence.'
-                          % m.group(1))
-
-        # b) le plafond ne doit plus se compter en cumule sur plusieurs passes.
-        if re.search(r'visitedTotal\s*>\s*\(?long\)?\s*FIXWATER_SEEN_MAX\s*\*', fix):
-            echecs.append('V16 : le plafond est encore multiplie par le nombre de passes '
-                          '(re-scan aveugle). Le budget d une passe se compte par passe.')
-
-        # c) quand le plafond coupe, il doit marquer l etat -- pas seulement compter.
-        if not re.search(r'capped\+\+;[\s\S]{0,200}?plafondAtteint\s*=\s*true', fix):
-            echecs.append('V16 : le plafond incremente son compteur sans marquer '
-                          'plafondAtteint. La phase s arreterait alors que du terrain '
-                          'reste non visite, et « TERMINE » serait un mensonge.')
-        if 'arretOcean' not in fix:
-            echecs.append('V16 : aucun drapeau d arret anti-ocean : la coupure du garde-fou '
-                          'relancerait des re-scans complets sur une mer.')
-
+        # a) plus AUCUN plafond de cellules : ni constante, ni test qui coupe.
+        if re.search(r'FIXWATER_SEEN_MAX', prep + fix):
+            echecs.append('V16 : FIXWATER_SEEN_MAX est de retour. Ce plafond a coupe '
+                          'la phase 2/3 du 29/11 a 1 000 001 cellules sur un lac '
+                          'legitime de 122 346 sources, et la zone manquante est '
+                          'exactement le trou que le dev a vu.')
+        if re.search(r'if\s*\(\s*\w*(?:visite|visited|seen)\w*\s*[>\]]', fix):
+            echecs.append('V16 : le BFS compare encore son compteur de cellules a un '
+                          'seuil : la propagation peut s arreter avant la rive.')
+        # b) le budget de TEMPS, lui, est legitime : il ajourne et reprend.
+        if 'FIXWATER_PHASE_BUDGET_MS' not in fix:
+            echecs.append('V16 : plus de budget de temps par phase : une passe d eau '
+                          'pourrait faire tomber le serveur en « Can t keep up ! » '
+                          'et affamer la repeinture du sol.')
+        # c) une cellule ecartee faute de chunk force une passe de plus.
+        if not re.search(r'skipped\w*\+\+', fix):
+            echecs.append('V16 : les cellules ecartees faute de chunk charge ne sont '
+                          'plus comptees : une colonne sautee ne serait jamais reprise.')
+        if not re.search(r'resteADire\s*=\s*[^;]*skipped', fix):
+            echecs.append('V16 : la decision de refaire une passe ne regarde pas les '
+                          'cellules sautees. Les 211 767 cellules du 29/11 ne seraient '
+                          'jamais reprises.')
         # d) la sortie doit conditionner le verdict a l etat, et non l ignorer.
         if not re.search(r'if\s*\(\s*resteADire\s*\)\s*\{[\s\S]{0,300}?incomplete\s*=\s*true', fix):
             echecs.append('V16 : la sortie de phase ne teste pas resteADire avant de se '
@@ -413,19 +411,7 @@ def controler(racine):
         if not re.search(r'incomplete\s*\?', fix):
             echecs.append('V16 : le log final n affiche pas l etat incomplete : la phase '
                           'peut encore imprimer un succes sans mention contraire.')
-
-        # e) les cellules ecartees faute de chunk ne doivent pas etre jetees : la
-        #    file de rejeu est la seule facon de couvrir la zone manquante sans
-        #    elargir le rayon (la piste du dev : « radius 300 -> 500 »).
-        if 'rejouer' not in fix:
-            echecs.append('V16 : les cellules ecartees faute de chunk charge ne sont pas '
-                          'remises a rejouer. C est la zone que le dev a vue manquer au '
-                          'run du 29/11 (211 767 cellules hors chunk charge).')
-        elif not re.search(r'isLoadedAt\(level,\s*x,\s*z\)\)\s*\{[\s\S]{0,200}?rejouer\.add', fix):
-            echecs.append('V16 : la file de rejeu existe mais les cellules du BFS ecartees '
-                          'n y sont pas versees.')
-
-        # f) l arret incomplet doit CRIER. Les messages vivent dans des litteraux,
+        # e) l arret incomplet doit CRIER. Les messages vivent dans des litteraux,
         #    que sans_commentaires() blanchit : on relit la source BRUTE ici.
         brut = corps(open(pprep, encoding='utf-8').read(),
                      'private static final class FixWaterJob') or ''

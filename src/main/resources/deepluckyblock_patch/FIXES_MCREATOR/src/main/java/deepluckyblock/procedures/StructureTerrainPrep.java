@@ -11439,19 +11439,6 @@ public class StructureTerrainPrep {
      * T505 ils ne sont plus payes a l'aveugle : une passe de verification qui ne
      * trouve aucune graine s'arrete d'elle-meme.
      */
-    /**
-     * T505 : garde-fou anti-ocean, PAS le budget d'une passe.
-     *
-     * <p>Mesure du 29/11 sur le lac du dev : 1 000 001 cellules visitees pour
-     * 122 346 sources et 400 099 remplissages. Le lac etait parfaitement dans
-     * son droit -- c'etait le plafond qui etait trop bas. Il est porte a 8 M :
-     * un ocean depasse ca en quelques secondes, un lac de cette taille ne le
-     * touche jamais. Quand il se declenche vraiment, la phase se declare
-     * INCOMPLETE au lieu d'imprimer « TERMINE ».
-     */
-    private static final int FIXWATER_SEEN_MAX = 8_000_000;
-    /** T505 : cellules remises au tour suivant (chunks pas encore charges). */
-    private static final int FIXWATER_REPLAY_MAX = 2_000_000;
     /** T90 : profondeur de recherche de la graine sous la surface. */
     private static final int FIXWATER_SEED_DEPTH = 48;
     /** T112 : largeur de la bande exterieure scannee autour de la zone, en chunks. */
@@ -11517,31 +11504,9 @@ public class StructureTerrainPrep {
         private final java.util.Set<Long> seen = new java.util.HashSet<>();
         private final java.util.ArrayDeque<Long> queue = new java.util.ArrayDeque<>();
         private final long t0 = System.currentTimeMillis();
-        private int round = 1, scanX, scanZ, changed, capped, skippedChunk, slices;
-        /**
-         * T505 : cellules Ecartees faute de chunk charge, a rejouer.
-         *
-         * <p>Run du 29/11 : la phase 2/3 a saute 211 767 cellules « hors chunk
-         * charge » -- une cellule sur cinq de l'emprise -- et le joueur a vu
-         * exactement ca : « ah ! le fixwater a manque une zone ! ». Ces cellules
-         * ne sont pas perdues, elles n'etaient pas encore mesurables : on les
-         * remet en file pour le tour suivant au lieu de les jeter.
-         */
-        private final java.util.Set<Long> rejouer = new java.util.HashSet<>();
-        /** T505 : vrai quand la passe a ete tronquee par le plafond et doit reprendre. */
-        private boolean plafondAtteint;
-        /**
-         * T505 : vrai quand le garde-fou anti-ocean a coupe la propagation.
-         *
-         * <p>La, on ne relance pas de passe : on a affaire a une mer, pas a un lac.
-         * Rejouer 8 M de cellules ne rendrait pas le lac plus etanche, ca mangerait
-         * juste le budget de la repeinture. La phase se declare INCOMPLETE et s'arrete.
-         */
-        private boolean arretOcean;
+        private int round = 1, scanX, scanZ, changed, skippedChunk, slices;
         /** T505 : passes autorisees (2 par defaut, 3 pour la phase finale). */
         private final int maxRounds;
-        /** T505 : cellules visitees DANS LA PASSE COURANTE (le plafond est par passe). */
-        private long visitePasse;
         /** T505 : cellules/colonnes ecartees DANS LA PASSE COURANTE (le compteur global cumule). */
         private int skippedPasse;
         /** T501 : true si la phase a ete coupee par son budget de temps. */
@@ -11617,10 +11582,8 @@ public class StructureTerrainPrep {
                         long packed = BlockPos.asLong(x, y, z);
                         // T505 : plus de plafond ici. Une graine ecartee a la source
                         // n'etait jamais rejouee : la nappe ne perdait pas seulement
-                        // des cellules, elle perdait son point de depart. Le seul
-                        // plafond qui reste est celui de la passe (visitePasse), et il
-                        // AJOURNE au lieu de fermer.
-                        if (seen.add(packed)) { queue.add(packed); sourceSeeds++; visitePasse++; }
+                        // des cellules, elle perdait son point de depart.
+                        if (seen.add(packed)) { queue.add(packed); sourceSeeds++; }
                         return; // une seule graine par colonne; le BFS couvre la nappe
                     }
                     continue; // couche courante au-dessus d'une éventuelle source
@@ -12038,26 +12001,17 @@ public class StructureTerrainPrep {
                 long packed = queue.poll();
                 int x = BlockPos.getX(packed), y = BlockPos.getY(packed), z = BlockPos.getZ(packed);
                 visitedTotal++;
-                visitePasse++;
-                // T505 : ce plafond n'est plus le budget de la passe -- c'est le
-                // garde-fou anti-ocean. Il ne se declenche plus sur un lac : la phase
-                // 2/3 du dev visitait 1 000 001 cellules pour 122 346 sources, et ce
-                // seul chiffre la faisait passer pour un ocean. C'est le BUDGET DE
-                // TEMPS qui ajourne une passe, jamais ce compteur.
-                if (visitePasse > FIXWATER_SEEN_MAX) {
-                    capped++;
-                    plafondAtteint = true;
-                    arretOcean = true;
-                    queue.clear();
-                    break;
-                }
+                // T505 : plus aucun compteur n'arrete la propagation. Le lac du dev
+                // faisait 1 000 001 cellules pour 122 346 sources : ce n'est pas un
+                // ocean, c'est un lac, et il doit etre draine en entier. Seul le
+                // budget de temps ajourne une passe -- et la passe reprend ensuite
+                // exactement ou elle s'est arretee.
                 // T505 : chunk pas encore charge -- la cellule n'est pas perdue, elle
                 // n'est pas encore mesurable. On la remet en file pour le tour suivant
                 // au lieu de la jeter (c'est la zone manquante du run du 29/11).
                 if (!deepluckyblock.util.SafeSurface.isLoadedAt(level, x, z)) {
                     skippedChunk++;
                     skippedPasse++;
-                    if (rejouer.size() < FIXWATER_REPLAY_MAX) rejouer.add(packed);
                     continue;
                 }
                 BlockState source = level.getBlockState(mut.set(x, y, z));
@@ -12075,7 +12029,6 @@ public class StructureTerrainPrep {
                     if (!deepluckyblock.util.SafeSurface.isLoadedAt(level, nx, nz)) {
                         skippedChunk++;
                         skippedPasse++;
-                        if (rejouer.size() < FIXWATER_REPLAY_MAX) rejouer.add(BlockPos.asLong(nx, y, nz));
                         continue;
                     }
                     BlockState neighbor = level.getBlockState(side.set(nx, y, nz));
@@ -12103,52 +12056,44 @@ public class StructureTerrainPrep {
             }
 
             // T505 : ce qui n'a pas pu etre vu commande la suite.
-            boolean resteADire = plafondAtteint || !rejouer.isEmpty() || skippedPasse > 0;
+            // Chaque passe rescanne l'emprise depuis x0 : une colonne dont le chunk
+            // est arrive entre-temps est re-semee, et le BFS repart de la. Il suffit
+            // donc de savoir qu'une cellule a ete sautee pour refaire une passe.
+            boolean resteADire = skippedPasse > 0;
             // La premiere verification du monde MODIFIE (T490) reste due : c'est elle
             // qui voit les sources que la passe vient de creer. Au-dela, une passe
             // n'est payee que si la precedente a laisse un angle mort -- cellules non
-            // visitees (chunk pas encore charge) ou plafond touche. Une passe qui a
-            // tout vu n'a plus rien a verifier : la propagation est exhaustive, elle
-            // ne peut pas « decouvrir » une nappe qu'elle a deja drainee.
+            // visitees (chunk pas encore charge). Une passe qui a tout vu n'a plus
+            // rien a verifier : la propagation est exhaustive, elle ne peut pas
+            // « decouvrir » une nappe qu'elle a deja drainee.
             boolean verificationDue = round == 1 && maxRounds >= 2;
-            boolean doitRejouer = round < maxRounds && !arretOcean
-                    && (resteADire || verificationDue);
+            boolean doitRejouer = round < maxRounds && (resteADire || verificationDue);
 
             if (doitRejouer) {
+                final int sautees = skippedPasse;
                 round++;
                 seen.clear();
                 queue.clear();
-                queue.addAll(rejouer);
-                rejouer.clear();
                 sourceSeeds = 0;
-                visitePasse = 0L;
                 skippedPasse = 0;
-                plafondAtteint = false;
-                for (long seed : queue) seen.add(seed);
                 scanX = x0;
                 scanZ = z0;
                 lastProgressLogMs = 0L;
-                LOGGER.info("[DLB-WATER] phase='{}' passe {} terminee : {} cellule(s) modifiee(s), {} cellule(s) a rejouer ; "
-                                + "re-scan complet du terrain courant avant la passe {}/{}",
-                        phase, round - 1, changed, queue.size(), round, maxRounds);
+                LOGGER.info("[DLB-WATER] phase='{}' passe {} terminee : {} cellule(s) modifiee(s), {} cellule(s) "
+                                + "hors chunk charge ; re-scan complet du terrain courant avant la passe {}/{}",
+                        phase, round - 1, changed, sautees, round, maxRounds);
                 resume(2);
                 return;
             }
 
             // T505 : une phase qui s'arrete sans avoir pu tout voir est une phase INCOMPLETE.
-            // Le run du 29/11 a imprime « TERMINE » sur un plafond atteint ; c'est
-            // comme ca qu'un trou est passe inapercu. Maintenant ca crie.
+            // Le run du 29/11 a imprime « TERMINE » sur une phase qui n'avait pas fini ;
+            // c'est comme ca qu'un trou est passe inapercu. Maintenant ca crie.
             if (resteADire) {
                 incomplete = true;
-                if (arretOcean) {
-                    LOGGER.error("[DLB-ALERTE] phase='{}' INCOMPLETE : garde-fou anti-ocean atteint ({} cellules visitees "
-                                    + "dans la passe, limite {}). De l'eau n'est pas nivelee. Ce n'est PAS un succes.",
-                            phase, visitePasse, FIXWATER_SEEN_MAX);
-                } else {
-                    LOGGER.error("[DLB-ALERTE] phase='{}' INCOMPLETE : {} cellule(s) hors chunk charge, {} remise(s) "
-                                    + "a rejouer en {} passes. De l'eau n'est pas nivelee. Ce n'est PAS un succes.",
-                            phase, skippedPasse, rejouer.size(), maxRounds);
-                }
+                LOGGER.error("[DLB-ALERTE] phase='{}' INCOMPLETE : {} cellule(s) hors chunk charge apres {} passes. "
+                                + "De l'eau n'est pas nivelee. Ce n'est PAS un succes.",
+                        phase, skippedPasse, maxRounds);
             }
 
             LOGGER.info("[DLB-WATER] phase='{}' TERMINE : rayon {}, {} passes, {} sources re-scannees, {} cellules visitees, "

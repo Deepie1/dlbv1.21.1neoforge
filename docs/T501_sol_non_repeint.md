@@ -211,67 +211,70 @@ phase='2/3 apres talus et lissage' … 122346 sources, 1000001 cellules visitees
 plafond de securite atteint (109 tranches, 25787 ms)
 ```
 
-et, dans la même ligne, **`TERMINE`**. Un lac légitime — 122 346 sources — avait
-été pris pour un océan par `FIXWATER_SEEN_MAX = 1 000 000`, coupé net, et
-annoncé comme un succès. La phase 3/3, elle, était propre (1 cellule modifiée) :
-ce n'était donc **pas** un problème de rayon (`FIXWATER_RADIUS = 300`). La piste
-« 300 → 500 » proposée par le dev aurait déplacé le plafond, pas supprimé le
-mensonge.
+et, dans la même ligne, **`TERMINE`**. La phase 2/3 a été **coupée** par
+`FIXWATER_SEEN_MAX = 1 000 000` : le lac est resté à moitié drainé, et le
+journal a annoncé un succès. La phase 3/3, elle, était propre (1 cellule
+modifiée) — ce n'était donc **pas** un problème de rayon. Passer
+`FIXWATER_RADIUS` de 300 à 500 n'aurait fait que déplacer le plafond.
 
-Quatre défauts, un seul thème : **une phase qui n'a pas tout vu s'annonçait
-terminée.**
+### Le correctif : plus aucun compteur n'arrête la propagation
 
-1. **Le plafond fermait la phase au lieu de l'ajourner.** Il est devenu un
-   simple garde-fou anti-océan, porté à 8 M — un océan le franchit en quelques
-   secondes, un lac de cette taille jamais. Quand il se déclenche vraiment, la
-   propagation s'arrête (`arretOcean`) : relancer 8 M de cellules sur une mer ne
-   rendrait pas le lac plus étanche, ça mangerait le budget de la repeinture.
-2. **Le plafond se comptait en cumulé** (`visitedTotal > MAX * maxRounds`), donc
-   le nombre de passes autorisées servait d'unité de mesure à un compteur qui,
-   lui, ne se remettait jamais à zéro. Il se compte maintenant **par passe**.
-3. **Les cellules écartées faute de chunk chargé étaient jetées** — 211 767 au
-   run du 29/11, une cellule sur cinq de l'emprise. C'est exactement la zone que
-   le dev a vue manquer. Elles sont désormais réinscrites (`rejouer`) et la
-   passe suivante les reprend ; s'il en reste, la phase se déclare `INCOMPLETE`
-   et lève une alerte au niveau **erreur**.
-4. **La graine d'une nappe était plafonnée à la source.** Une graine écartée
-   n'était jamais rejouée : la nappe ne perdait pas seulement des cellules, elle
-   perdait son point de départ. Ce plafond-là est supprimé.
+`FIXWATER_SEEN_MAX` est **supprimé**. Pas remonté, pas contourné : supprimé,
+avec `FIXWATER_REPLAY_MAX` et le compteur `capped` qui n'avaient plus d'objet.
+Un lac de 122 346 sources n'est pas une anomalie à brider, c'est un lac, et il
+doit être drainé en entier.
 
-Le nombre de passes suit la couverture, pas l'inverse : la première vérification
-du monde modifié (T490) reste due, et une passe supplémentaire n'est payée que
-si la précédente a laissé un angle mort. Une passe dont les chunks n'étaient pas
-chargés force donc le tour suivant ; une passe qui a tout vu s'arrête d'elle-même.
+Ce qui reste pour tenir le serveur, et c'était déjà là avant (T501) :
 
-`lakefinitioncheck` **V16** verrouille la propriété, pas l'orthographe : le
-garde-fou doit être dimensionné pour un lac, le plafond ne doit plus être
-multiplié par le nombre de passes, la coupure doit marquer l'état, la sortie doit
-tester `resteADire`, le log final doit porter le verdict, la file de rejeu doit
-recevoir les cellules écartées, et l'arrêt incomplet doit lever une alerte
-`INCOMPLETE` en niveau erreur. Cinq mutations du correctif (plafond à 1 M,
-coupure muette, sortie inconditionnelle, file vide, alerte rétrogradée en `info`,
-verdict retiré du log) sont **toutes** attrapées.
+- **le budget de temps** (`FIXWATER_PHASE_BUDGET_MS = 90 s` par phase) sort de
+  la tranche, le journal dit où la passe s'est arrêtée, et la passe suivante
+  reprend **exactement** au même endroit — `scanX`/`scanZ` et la file du BFS sont
+  conservés dans l'état du job, comme les tranches de 45 ms qui les découpent
+  déjà.
+- Plus aucun `break` ne vide la file (`queue.clear()` a disparu avec le plafond).
 
-Empreinte : `539e28390c8c` / 224 fichiers.
+### Ce qui manquait vraiment : les cellules sautées étaient perdues
 
+211 767 cellules écartées « hors chunk charge » au run du 29/11 — une cellule sur
+cinq de l'emprise — et **jamais reprises** : le re-scan complet d'une passe
+suivante n'avait lieu que si la phase décidait d'une passe suivante, ce que rien
+ne forçait. C'est exactement la zone que le dev a vue manquer.
 
-### Le prix d'un rebasage : deux cycles CI pour une declaration
+- `skippedPasse` compte les cellules sautées **dans la passe courante** ;
+- `resteADire = skippedPasse > 0` force une passe de plus ;
+- chaque passe rescanne l'emprise depuis `x0`, donc une colonne dont le chunk est
+  arrivé entre-temps est ré-ensemencée et le BFS repart de là ;
+- si le budget de passes est épuisé avec des cellules encore sautées, la phase se
+  déclare **`INCOMPLETE`** et lève une alerte au niveau **erreur** — plus jamais
+  un `TERMINE` sur une phase qui n'a pas tout vu.
 
-Le premier envoi du correctif a echoue sur neuf `cannot find symbol`. Ce n'était
-pas le correctif : la résolution de conflit du rebasage avait gardé le **corps**
-en version corrigée et un bloc de **déclarations** en version d'origine, qui
-citait encore `FIXWATER_MAX_ROUNDS`. Le fichier restait équilibré, les 18 bancs
-Python étaient verts — aucun ne compile — et seule la CI a vu la faute.
+`lakefinitioncheck` **V16** verrouille cela : `FIXWATER_SEEN_MAX` ne doit
+**pas** réapparaître, aucun test du BFS ne doit comparer son compteur à un
+seuil, le budget de temps doit rester, les cellules sautées doivent compter et
+forcer une passe, la sortie doit tester `resteADire`, le log final doit porter le
+verdict, et l'arrêt incomplet doit crier au niveau erreur. Cinq mutations sont
+toutes attrapées, dont la réintroduction du plafond à 1 M et un `break` sur
+compteur.
+
+Empreinte : `41a675ee3d40` / 224 fichiers.
+
+### Le prix d'un rebasage : deux cycles CI pour une déclaration
+
+Le premier envoi a échoué sur neuf `cannot find symbol`. Ce n'était pas le
+correctif : la résolution de conflit du rebasage avait gardé le **corps** en
+version corrigée et un bloc de **déclarations** en version d'origine, qui citait
+encore `FIXWATER_MAX_ROUNDS`. Le fichier restait équilibré, les 18 bancs Python
+étaient verts — aucun ne compile — et seule la CI a vu la faute.
 
 Un conflit ne se juge pas hunk par hunk, il se juge sur l'ensemble des noms que
-le fichier emploie. `tools/symbolescheck.py` fait exactement cela, en **bloquant**
-et non en avertissement : marqueurs de conflit, équilibrage, chaque constante
-`FIXWATER_*` / `DRESS_*` / `SNOW_*` employée doit être déclarée dans le fichier,
-et le miroir `FIXES_MCREATOR` doit être identique à la source. Contre-épreuve
-faite : il est **rouge** sur le commit exact qui a cassé la CI, vert sur le
-correctif.
+le fichier emploie. `tools/symbolescheck.py` fait exactement cela, en
+**bloquant** et non en avertissement : marqueurs de conflit, équilibrage, chaque
+constante `FIXWATER_*` / `DRESS_*` / `SNOW_*` employée doit être déclarée dans le
+fichier, et le miroir `FIXES_MCREATOR` doit être identique à la source.
+Contre-épreuve faite : il est **rouge** sur le commit exact qui a cassé la CI,
+vert sur le correctif.
 
 Il ne prétend pas vérifier les champs ni les locaux : une première version le
 tentait par expression régulière et produisait vingt faux positifs sur du code
-sain. Un garde qui crie au loup finit désactivé, et un garde désactivé ne
-protège rien.
+sain. Un garde qui crie au loup finit désactivé, et un garde désactivé ne protège
+rien.
