@@ -11518,10 +11518,43 @@ public class StructureTerrainPrep {
         private final java.util.ArrayDeque<Long> queue = new java.util.ArrayDeque<>();
         private final long t0 = System.currentTimeMillis();
         private int round = 1, scanX, scanZ, changed, capped, skippedChunk, slices;
-        /** T501 : passes autorisees (1 pour les phases de preparation, 2 pour la finale). */
+        /**
+         * T505 : cellules Ecartees faute de chunk charge, a rejouer.
+         *
+         * <p>Run du 29/11 : la phase 2/3 a saute 211 767 cellules « hors chunk
+         * charge » -- une cellule sur cinq de l'emprise -- et le joueur a vu
+         * exactement ca : « ah ! le fixwater a manque une zone ! ». Ces cellules
+         * ne sont pas perdues, elles n'etaient pas encore mesurables : on les
+         * remet en file pour le tour suivant au lieu de les jeter.
+         */
+        private final java.util.Set<Long> rejouer = new java.util.HashSet<>();
+        /** T505 : vrai quand la passe a ete tronquee par le plafond et doit reprendre. */
+        private boolean plafondAtteint;
+        /**
+         * T505 : vrai quand le garde-fou anti-ocean a coupe la propagation.
+         *
+         * <p>La, on ne relance pas de passe : on a affaire a une mer, pas a un lac.
+         * Rejouer 8 M de cellules ne rendrait pas le lac plus etanche, ca mangerait
+         * juste le budget de la repeinture. La phase se declare INCOMPLETE et s'arrete.
+         */
+        private boolean arretOcean;
+        /** T505 : passes autorisees (2 par defaut, 3 pour la phase finale). */
         private final int maxRounds;
+        /** T505 : cellules visitees DANS LA PASSE COURANTE (le plafond est par passe). */
+        private long visitePasse;
+        /** T505 : cellules/colonnes ecartees DANS LA PASSE COURANTE (le compteur global cumule). */
+        private int skippedPasse;
         /** T501 : true si la phase a ete coupee par son budget de temps. */
         private boolean budgetDepasse;
+        /**
+         * T505 : vrai si la phase s'arrete en laissant du terrain non vu.
+         *
+         * <p>Une phase d'eau n'a que deux issues honnetes : elle a tout couvert,
+         * ou elle dit qu'elle n'a pas pu. « TERMINE » avec un plafond atteint
+         * n'etait ni l'un ni l'autre -- c'est le mensonge qui a laisse un trou
+         * dans le lac du dev.
+         */
+        private boolean incomplete;
         private int sourceSeeds, airWaterPlaced, flowingWaterPromoted;
         private int airSkippedNoWaterReference; // T112 legacy path, non appelé par la passe T490
         private long visitedTotal, lastProgressLogMs;
@@ -11548,9 +11581,9 @@ public class StructureTerrainPrep {
 
         FixWaterJob(ServerLevel level, BlockPos min, BlockPos max, int radius, String phase, Runnable onDone) {
             this.level = level; this.radius = radius; this.phase = phase; this.onDone = onDone;
-            // T501 : la phase FINALE (apres peinture) garde ses deux passes ; les phases
-            // de preparation n'en meritent qu'une. Voir FIXWATER_RESCAN_ROUNDS.
-            this.maxRounds = phase != null && phase.startsWith("3/3") ? FIXWATER_MAX_ROUNDS : FIXWATER_RESCAN_ROUNDS;
+            // T505 : la phase FINALE (apres peinture) garde une passe de plus ; les phases
+            // de preparation n'en meritent que deux. Voir FIXWATER_RESCAN_ROUNDS.
+            this.maxRounds = phase != null && phase.startsWith("3/3") ? FIXWATER_FINAL_ROUNDS : FIXWATER_RESCAN_ROUNDS;
             int margin = Math.max(1, radius);
             this.x0 = min.getX() - margin; this.x1 = max.getX() + margin;
             this.z0 = min.getZ() - margin; this.z1 = max.getZ() + margin;
@@ -11950,7 +11983,7 @@ public class StructureTerrainPrep {
                         "[DLB-WATER] phase='{}' ARRETEE sur budget : {} ms pour {} (limite {} ms), "
                                 + "{} cellule(s) visitee(s) sur {} tranches. L'eau restante n'est pas "
                                 + "nivelee ; la repeinture du sol, elle, est preservee.",
-                        phase, phaseAge, maxRounds == FIXWATER_MAX_ROUNDS ? "2 passes" : "1 passe",
+                        phase, phaseAge, maxRounds + " passes",
                         FIXWATER_PHASE_BUDGET_MS, visitedTotal, slices);
                 LOGGER.info("[DLB-WATER] phase='{}' TERMINE sur budget de temps : rayon {}, {} passes, "
                                 + "{} sources re-scannees, {} cellules visitees, {} air remplis, "

@@ -252,5 +252,26 @@ recevoir les cellules écartées, et l'arrêt incomplet doit lever une alerte
 coupure muette, sortie inconditionnelle, file vide, alerte rétrogradée en `info`,
 verdict retiré du log) sont **toutes** attrapées.
 
-Empreinte : `0985402e2002` / 224 fichiers.
+Empreinte : `539e28390c8c` / 224 fichiers.
 
+
+### Le prix d'un rebasage : deux cycles CI pour une declaration
+
+Le premier envoi du correctif a echoue sur neuf `cannot find symbol`. Ce n'était
+pas le correctif : la résolution de conflit du rebasage avait gardé le **corps**
+en version corrigée et un bloc de **déclarations** en version d'origine, qui
+citait encore `FIXWATER_MAX_ROUNDS`. Le fichier restait équilibré, les 18 bancs
+Python étaient verts — aucun ne compile — et seule la CI a vu la faute.
+
+Un conflit ne se juge pas hunk par hunk, il se juge sur l'ensemble des noms que
+le fichier emploie. `tools/symbolescheck.py` fait exactement cela, en **bloquant**
+et non en avertissement : marqueurs de conflit, équilibrage, chaque constante
+`FIXWATER_*` / `DRESS_*` / `SNOW_*` employée doit être déclarée dans le fichier,
+et le miroir `FIXES_MCREATOR` doit être identique à la source. Contre-épreuve
+faite : il est **rouge** sur le commit exact qui a cassé la CI, vert sur le
+correctif.
+
+Il ne prétend pas vérifier les champs ni les locaux : une première version le
+tentait par expression régulière et produisait vingt faux positifs sur du code
+sain. Un garde qui crie au loup finit désactivé, et un garde désactivé ne
+protège rien.

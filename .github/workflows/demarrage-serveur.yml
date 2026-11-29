@@ -173,6 +173,16 @@ jobs:
           echo "Script de reparation installe :"
           ls -l ~/.gradle/init.d/
 
+      - name: Ce que la compilation dirait, dit avant elle
+        # BLOQUANT, et volontairement hors de la liste des 18 bancs.
+        #
+        # Run 46204686409 : la CI a echoue sur neuf « cannot find symbol » apres
+        # qu'un rebasage eut ramene un bloc de DECLARATIONS dans sa version
+        # d'origine -- corps corrige, declarations perimees. Le fichier etait
+        # equilibre, les 18 bancs etaient verts, et un cycle CI complet a ete
+        # perdu pour un champ manquant. Ce controle la coute une seconde.
+        run: python3 tools/symbolescheck.py .
+
       - name: Controles statiques (les 18 bancs)
         # Ils ne prouvent rien en jeu, mais ils sont rapides et cadrent le
         # diagnostic : si un banc mord ICI, on sait avant meme de compiler.
