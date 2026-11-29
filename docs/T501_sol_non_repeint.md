@@ -178,3 +178,79 @@ est pire qu'un script qui échoue.
 et kit périmés, `.class`, dossier vide) et exige six engagements, dont l'absence
 de toute erreur de chemin. `ps1asciicheck` vérifiait le texte ; il ne pouvait pas
 voir un échec à la 334e ligne.
+
+---
+
+## T504 — le script s'arrêtait à la 334e ligne (28/11)
+
+Dernier verrou de la série : `Expand-Archive` lève `MethodCountCouldNotFindBest`
+sous PowerShell 5.1, et le script mourait **après** avoir installé les sources
+mais **avant** d'avoir prouvé quoi que ce soit. Trois défauts, tous dans le même
+angle mort : l'échec d'un outil pris pour l'échec de l'opération.
+
+- extraction par `[System.IO.Compression.ZipFile]::ExtractToDirectory`, avec
+  `Expand-Archive` en simple repli ;
+- message d'abandon explicite (« le workspace n'a PAS été modifié ») ;
+- le banc Windows ré-émet **chaque** ligne du journal en annotation
+  `::error::[$i/$n]`, sinon la troncature à 10 annotations cache la vraie ligne.
+
+Run `46199599543` : les deux tâches vertes, `18dbdb7bc727` / 224 fichiers, et le
+kit restauré conforme. Le dev a exécuté le script dans MCreator :
+`[DLB-PATCH] empreinte des sources Java : 18dbdb7bc727 (224 fichiers)`, puis
+`61 fichiers restaurés`.
+
+---
+
+## T505 — « ah ! le fixwater a manqué une zone ! » (29/11)
+
+Le log du dev désignait le coupable sans ambiguïté :
+
+```
+phase='2/3 apres talus et lissage' … 122346 sources, 1000001 cellules visitees,
+400099 remplis, 110471 eaux sourcees, Y 47..62,
+plafond de securite atteint (109 tranches, 25787 ms)
+```
+
+et, dans la même ligne, **`TERMINE`**. Un lac légitime — 122 346 sources — avait
+été pris pour un océan par `FIXWATER_SEEN_MAX = 1 000 000`, coupé net, et
+annoncé comme un succès. La phase 3/3, elle, était propre (1 cellule modifiée) :
+ce n'était donc **pas** un problème de rayon (`FIXWATER_RADIUS = 300`). La piste
+« 300 → 500 » proposée par le dev aurait déplacé le plafond, pas supprimé le
+mensonge.
+
+Quatre défauts, un seul thème : **une phase qui n'a pas tout vu s'annonçait
+terminée.**
+
+1. **Le plafond fermait la phase au lieu de l'ajourner.** Il est devenu un
+   simple garde-fou anti-océan, porté à 8 M — un océan le franchit en quelques
+   secondes, un lac de cette taille jamais. Quand il se déclenche vraiment, la
+   propagation s'arrête (`arretOcean`) : relancer 8 M de cellules sur une mer ne
+   rendrait pas le lac plus étanche, ça mangerait le budget de la repeinture.
+2. **Le plafond se comptait en cumulé** (`visitedTotal > MAX * maxRounds`), donc
+   le nombre de passes autorisées servait d'unité de mesure à un compteur qui,
+   lui, ne se remettait jamais à zéro. Il se compte maintenant **par passe**.
+3. **Les cellules écartées faute de chunk chargé étaient jetées** — 211 767 au
+   run du 29/11, une cellule sur cinq de l'emprise. C'est exactement la zone que
+   le dev a vue manquer. Elles sont désormais réinscrites (`rejouer`) et la
+   passe suivante les reprend ; s'il en reste, la phase se déclare `INCOMPLETE`
+   et lève une alerte au niveau **erreur**.
+4. **La graine d'une nappe était plafonnée à la source.** Une graine écartée
+   n'était jamais rejouée : la nappe ne perdait pas seulement des cellules, elle
+   perdait son point de départ. Ce plafond-là est supprimé.
+
+Le nombre de passes suit la couverture, pas l'inverse : la première vérification
+du monde modifié (T490) reste due, et une passe supplémentaire n'est payée que
+si la précédente a laissé un angle mort. Une passe dont les chunks n'étaient pas
+chargés force donc le tour suivant ; une passe qui a tout vu s'arrête d'elle-même.
+
+`lakefinitioncheck` **V16** verrouille la propriété, pas l'orthographe : le
+garde-fou doit être dimensionné pour un lac, le plafond ne doit plus être
+multiplié par le nombre de passes, la coupure doit marquer l'état, la sortie doit
+tester `resteADire`, le log final doit porter le verdict, la file de rejeu doit
+recevoir les cellules écartées, et l'arrêt incomplet doit lever une alerte
+`INCOMPLETE` en niveau erreur. Cinq mutations du correctif (plafond à 1 M,
+coupure muette, sortie inconditionnelle, file vide, alerte rétrogradée en `info`,
+verdict retiré du log) sont **toutes** attrapées.
+
+Empreinte : `0985402e2002` / 224 fichiers.
+
