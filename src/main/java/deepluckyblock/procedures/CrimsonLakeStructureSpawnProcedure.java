@@ -798,7 +798,11 @@ public class CrimsonLakeStructureSpawnProcedure {
         if (lakeBuildT0Ms == 0L) {
             StructureTerrainPrep.clearPastedStructureContext();
             lakeBuildT0Ms = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
-            lakeLastAnnounceMs = lakeBuildT0Ms;
+            // T510 : l'annonce se mesure en temps REEL (voir announceLakeProgress).
+            // Copier ici l'horloge de chantier bloquait TOUTES les annonces du lac
+            // pendant des heures : le robinet de 20 s comparait une date a un temps
+            // de jeu. C'est la minute de silence du 29/11, 20:14 -> 20:15:47.
+            lakeLastAnnounceMs = System.currentTimeMillis();
             lakeProbeAnnounced = false;
             // T465 : etat marin remis a zero au demarrage d'une construction
             // NEUVE seulement. Un relogement repasse par la branche else, donc

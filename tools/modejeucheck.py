@@ -147,6 +147,22 @@ def verifier(verbose: bool = True) -> list[str]:
                     f"pose a l'horloge de chantier. La valeur affichee serait "
                     f"une date (log du dev : 1795979627570 ms pour 34 tranches).")
 
+    # T510 : un champ d'annonce/throttle reste en temps REEL. Il est compare a
+    # System.currentTimeMillis() par construction ; lui donner une valeur de
+    # chantier bloquait toutes les annonces du lac (minute de silence du 29/11).
+    for rel in ("deepluckyblock/procedures/CrimsonLakeStructureSpawnProcedure.java",
+                "deepluckyblock/procedures/Structures5Procedure.java",
+                "deepluckyblock/procedures/StructureTerrainPrep.java"):
+        txt = lire(rel)
+        if not txt:
+            continue
+        for m in re.finditer(r"([a-zA-Z]+(?:LastAnnounce|AnnounceMs|LastLog|denierLog)[A-Za-z]*)\s*=\s*[^;]*ModeJeu\.maintenantMs", txt):
+            ligne = txt.count("\n", 0, m.start()) + 1
+            echecs.append(
+                f"{rel}:{ligne} : le champ d'annonce {m.group(1)} recoit une valeur "
+                f"d'horloge de chantier alors qu'il se compare au temps reel -- "
+                f"les annonces seraient bloquees.")
+
     # Le nom doit dire l'horloge : plus aucun champ de chantier ne s'appelle t0.
     for rel in ("deepluckyblock/procedures/StructureTerrainPrep.java",
                 "deepluckyblock/procedures/Structures5Procedure.java"):
