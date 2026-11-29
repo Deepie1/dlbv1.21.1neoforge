@@ -7450,7 +7450,10 @@ public class StructureTerrainPrep {
         // 7 (T492) sautees FAUTE DE CHUNK CHARGE -- sous-ensemble de 5, compte a part
         // 8 appels au peintre | 9 couches de neige posées | 10 refus de neige
         final int[] stats = new int[11];
-        final long[] lastDressProgressMs = {t0};
+        // T513 : ce compteur est une cadence de JOURNAL, il reste sur l'horloge reelle.
+        // Le poser sur t0 (devenu tChantier) faisait afficher une progression puis un
+        // silence, et surtout ne compilait plus -- t0 n'existe plus ici.
+        final long[] lastDressProgressMs = {System.currentTimeMillis()};
         // T492 : colonnes a repasser quand leur chunk sera arrive, et emprise en Z
         // des manques (pour dire OU le travail n'a pas ete fait, pas seulement combien).
         final java.util.List<int[]> manques = new java.util.ArrayList<>();
@@ -10996,7 +10999,14 @@ public class StructureTerrainPrep {
      * </ol>
      */
     private static boolean isOreForSurfacePaint(BlockState s) {
-        return s.is(net.minecraft.tags.BlockTags.ORES)
+        // T516 : `BlockTags.ORES` N'EXISTE PAS en 1.21 -- ORES est un tag d'ITEMS.
+        // Premier jet : je l'avais ecrit quand meme, et la compilation a echoue sur
+        // "cannot find symbol" (run CI du commit baf0805). Le critere de bloc est
+        // donc : les deux tags de remplacement de filon (qui couvrent la pierre et
+        // l'ardoise des profondeurs, vanilla comme moddee) ET la liste nominative
+        // des minerais vanilla, qui restent des blocs nommes.
+        return s.is(net.minecraft.tags.BlockTags.STONE_ORE_REPLACEABLES)
+                || s.is(net.minecraft.tags.BlockTags.DEEPSLATE_ORE_REPLACEABLES)
                 || s.is(Blocks.COAL_ORE) || s.is(Blocks.IRON_ORE) || s.is(Blocks.COPPER_ORE)
                 || s.is(Blocks.GOLD_ORE) || s.is(Blocks.REDSTONE_ORE) || s.is(Blocks.LAPIS_ORE)
                 || s.is(Blocks.DIAMOND_ORE) || s.is(Blocks.EMERALD_ORE)

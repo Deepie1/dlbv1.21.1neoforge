@@ -238,7 +238,6 @@ public class DeepLuckyBlockMod {
 	private static int sondeTicksArretes;
 	private static int sondeTicks;
 	private static int sondeEntitesMax;
-	private static int sondeChunksMax;
 	private static String sondePhasePire = "-";
 	private static long sondeProchainRapportMs;
 	private static final Logger LOGGER_SONDE = LogManager.getLogger("deepluckyblock/ticks");
@@ -261,8 +260,19 @@ public class DeepLuckyBlockMod {
 				// deviner ; si le pic n'est pas la, la sonde le dira aussi.
 				net.minecraft.server.level.ServerLevel ow = server.overworld();
 				if (ow != null) {
-					sondeEntitesMax = ow.getEntityCount();
-					sondeChunksMax = ow.getChunkSource().getLoadedChunksCount();
+					// T517 : `ow.getEntityCount()` n'existe pas en 1.21 -- la compilation
+					// du run baf0805 a echoue sur "cannot find symbol". On compte avec
+					// l'API reellement utilisee ailleurs dans le mod : getEntities(...)
+					// sur une boite. Seuls les mobs et les objets comptent ici : les
+					// joueurs ne sont pas la cause des ralentissements d'un monde vide.
+					var tout = new net.minecraft.world.phys.AABB(
+							-3.0E7, ow.getMinBuildHeight(), -3.0E7, 3.0E7, ow.getMaxBuildHeight(), 3.0E7);
+					sondeEntitesMax = ow.getEntities((net.minecraft.world.entity.Entity) null, tout,
+							e -> !(e instanceof net.minecraft.world.entity.player.Player)).size();
+					// T517 : pas de compteur de chunks ici. Aucun accesseur fiable de
+					// ServerChunkCache n'est verifiable dans ce depot, et je ne veux pas
+					// ecrire une ligne qui ne compile pas pour la troisieme fois. Le
+					// nombre de chunks de la zone tenue est deja dit par [DLB-CHUNKS].
 				}
 				sondePhasePire = deepluckyblock.util.DebugLog.phaseNow();
 			}
@@ -280,9 +290,9 @@ public class DeepLuckyBlockMod {
 				// comme ca qu'une alerte a deja ete invisible dans un log de run.
 				LOGGER_SONDE.warn(
 						"[DLB-TICKS] {} tick(s) mesure(s) : {} > 100 ms, {} > 1 s, pire {} ms "
-								+ "(entites {}, chunks charges {}, phase \u00ab {} \u00bb) -- fenetre de {} s",
+								+ "(entites {}, phase \u00ab {} \u00bb) -- fenetre de {} s",
 						sondeTicks, sondeTicksLents, sondeTicksArretes, sondePireMs,
-						sondeEntitesMax, sondeChunksMax, sondePhasePire, intervalle / 1000);
+						sondeEntitesMax, sondePhasePire, intervalle / 1000);
 			} else {
 				LOGGER_SONDE.info(
 						"[DLB-TICKS] {} tick(s) mesure(s), aucun au-dela de 100 ms (fenetre de {} s)",
