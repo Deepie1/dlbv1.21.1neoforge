@@ -4909,7 +4909,7 @@ public class StructureTerrainPrep {
         // chantier travaillait ensuite sur un monde decharge -- exactement ce
         // qui se voit comme « le sud n'est pas fini ». Horloge de chantier.
         long now = deepluckyblock.util.ModeJeu.maintenantMs(st.level);
-        long elapsed = now - st.t0;
+        long elapsed = now - st.tChantier;
 
         int ready = 0, coreReady = 0;
         long[] firstCoreMissing = null;
@@ -10267,6 +10267,9 @@ public class StructureTerrainPrep {
         int chunks, ground, changed, filled, shaved, holes, holesDone, scanned, ticks;
         private final long tChantier;   // T509 : horloge de chantier (temps de jeu en solo)
         final Runnable onDone;
+        /** T509/T510 : duree ecoulee sur l'horloge de chantier (temps de jeu en solo). */
+        long elapsedMs() { return deepluckyblock.util.ModeJeu.maintenantMs(level) - tChantier; }
+
         FinalState(ServerLevel l, BlockPos mn, BlockPos mx, int x0, int z0, int x1, int z1, int ring, Runnable od) {
             level = l; min = mn; max = mx;
             this.tChantier = deepluckyblock.util.ModeJeu.maintenantMs(l);   // T509 : apres level
@@ -10354,7 +10357,7 @@ public class StructureTerrainPrep {
         // ---------- 3. bilan ----------
         deepluckyblock.util.DebugLog.structure(
                 "passe finale terrain (sol uniquement, vue de haut) : {} colonnes retouchees sur {} examinees en {} ms et {} tick(s) ({} cuvettes comblees, {} saillies rabotees, {} TROUS PROFONDS rebouches sur {} detectes -- ecart max {} blocs)",
-                st.changed, st.scanned, deepluckyblock.util.ModeJeu.maintenantMs(st.level) - st.t0, st.ticks,
+                st.changed, st.scanned, st.elapsedMs(), st.ticks,
                 st.filled, st.shaved, st.holesDone, st.holes, FINAL_MAX_DELTA);
         if (st.onDone != null) st.onDone.run();
     }
