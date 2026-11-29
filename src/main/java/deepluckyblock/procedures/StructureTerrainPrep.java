@@ -1606,8 +1606,28 @@ public class StructureTerrainPrep {
                 below.getCollisionShape(chunk, pos), net.minecraft.core.Direction.UP);
     }
 
+    /** T516 : minerais affleurants laisses en place, avec la peau repassee dessous. */
+    static int levresOre;
+    /** T515 : bilan de ce que la coupe detruit au-dessus de la nouvelle surface. */
+    static int poudreuseCoupee, neigeCoupee, decorCoupe;
+    /** T515 : remise a zero en tete de chaine (le bilan est par structure). */
+    static void resetComptesCoupe() { poudreuseCoupee = 0; neigeCoupee = 0; decorCoupe = 0; levresOre = 0; }
+    /** T515 : ligne de bilan, imprimee avec le reste de l'habillage. */
+    static String bilanCoupe() {
+        return poudreuseCoupee + " neige(s) poudree(s), " + neigeCoupee + " couche(s)/bloc(s) de neige, "
+                + decorCoupe + " decor(s) detruits par l'abaissement, "
+                + levresOre + " minerai(s) affleurant(s) laisse(s) a nu";
+    }
+
     private static final java.util.function.Predicate<BlockState> HAS_FLYING_CANDIDATE = s ->
             s.is(Blocks.SNOW)
+                    // T515 : la neige POUDREE manquait dans ce balayage. Elle vient d'un
+                    // seau, donc aucun code ne la voyait comme un decor : quand le
+                    // lissage abaissait la montagne, sa colonne de 1 a 3 blocs restait
+                    // accrochee a l'air. C'est aussi un bloc SOLIDE pour le terrain
+                    // (il bloque le mouvement), donc il se lisse et se soutient comme
+                    // les autres -- voir POWDER_SNOW_MARKER plus bas.
+                    || s.is(Blocks.POWDER_SNOW)
                     || s.getBlock() instanceof net.minecraft.world.level.block.CarpetBlock
                     || s.getBlock() instanceof net.minecraft.world.level.block.PinkPetalsBlock
                     || s.getBlock() instanceof net.minecraft.world.level.block.BushBlock
@@ -1869,6 +1889,26 @@ public class StructureTerrainPrep {
 
                                 if (s.is(Blocks.SNOW)) {
                                     if (!canSupportSnowLayer(lc, mut, wx, wy - 1, wz)) {
+                                        setPaletteBlockInChunk(level, lc, wx, wy, wz, air, mask);
+                                        clearedSnow++;
+                                    }
+                                    continue;
+                                }
+                                if (s.is(Blocks.POWDER_SNOW)) {
+                                    // T515 : UN BLOC SOLIDE N'EST PAS UN DECOR.
+                                    // Il n'est retire que si ce qui le porte a disparu : de
+                                    // l'air ou un decor (herbe, fleur) a la place du sol.
+                                    // Il n'est JAMAIS retire parce qu'il est "de la neige",
+                                    // et il porte la poudree du dessus : une pile de 1 a 3
+                                    // blocs reste une pile, elle ne se fait pas effeuiller.
+                                    BlockState belowP = lc.getBlockState(mut.set(wx, wy - 1, wz));
+                                    // On ne teste PAS via isSurfaceDecor : il classe les BUCHES
+                                    // en decor, et une poudree posee sur une souche se ferait
+                                    // effacer. Le critere est celui du bloc porteur, rien d'autre.
+                                    boolean neigeDessous = belowP.is(Blocks.SNOW)
+                                            || belowP.is(Blocks.POWDER_SNOW) || belowP.is(Blocks.SNOW_BLOCK);
+                                    boolean porte = belowP.blocksMotion() || !belowP.getFluidState().isEmpty();
+                                    if (!porte && !neigeDessous) {
                                         setPaletteBlockInChunk(level, lc, wx, wy, wz, air, mask);
                                         clearedSnow++;
                                     }
@@ -6656,6 +6696,7 @@ public class StructureTerrainPrep {
      * prepZone, juste apres scanTrees -- AVANT le premier setBlock de la chaine.
      */
     private static void clearDressingCaches() {
+        resetComptesCoupe();   // T515 : le bilan de coupe est par structure
         clearPaletteCache();
         clearSnowCellCache();
         RESCUE.clear();
@@ -7384,7 +7425,7 @@ public class StructureTerrainPrep {
     private static void dressAndPlant(ServerLevel level, BlockPos min, BlockPos max,
                                       boolean postPaste, Runnable onDone) {
         if (!dressingEnabled()) { if (onDone != null) onDone.run(); return; }
-        final long t0 = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
+        final long tChantier = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
         final int outerRing = terrainRing() + NATURALIZE_EXTRA_RING;
         SNOW_ZONE_MIN = min; SNOW_ZONE_MAX = max; SNOW_ZONE_RING = Math.max(1, outerRing);
         final ChunkMajorZone zone = new ChunkMajorZone(level, new BlockPos(
@@ -7548,8 +7589,32 @@ public class StructureTerrainPrep {
 
                 BlockState actualSurface = readBlock(level, curCa, mut, x, surfY, z);
                 if (isIceFamily(actualSurface) || !actualSurface.getFluidState().isEmpty()) continue;
-                if (!isNaturalTerrain(actualSurface) || !actualSurface.blocksMotion()
-                        || isOreForSurfacePaint(actualSurface)) {
+                // T516 : LE FILON AFFLEURANT RESTE, LA TERRE SE REPEINT AUTOUR.
+                // Avant, la colonne entiere etait jetee (`continue`) : le sommet gardait
+                // son minerai -- ca, c'etait voulu -- mais le SOUS-SOL restait de la
+                // pierre de coupe, et la bordure du filon n'etait jamais repassee. Le
+                // dev voit un ilot de pierre au milieu d'une plaine verte : c'est
+                // exactement « le peint oublie les minerais en surface ».
+                if (isOreForSurfacePaint(actualSurface)) {
+                    Block belowOre = readBlock(level, curCa, mut, x, surfY - 1, z).getBlock();
+                    levresOre++;
+                    if (belowOre == Blocks.GRASS_BLOCK || belowOre == Blocks.DIRT) {
+                        // Deja habille : rien a faire, le filon ne doit pas etre recouvert.
+                    } else if (belowOre == Blocks.STONE || belowOre == Blocks.DEEPSLATE
+                            || belowOre == Blocks.TUFF || belowOre == Blocks.ANDESITE
+                            || belowOre == Blocks.GRANITE || belowOre == Blocks.DIORITE) {
+                        // Sous le filon : la peau naturelle du chunk, jamais percee.
+                        // setPaletteBlockInChunk ignore un chunk absent (null) : pas de
+                        // generation declenchee ici, la colonne sera reprise au tour suivant.
+                        setPaletteBlockInChunk(level, curLc, x, surfY - 1, z,
+                                Blocks.GRASS_BLOCK.defaultBlockState(), chunkMask);
+                        stats[3]++;
+                        stats[8]++;
+                    }
+                    stats[5]++;
+                    continue;
+                }
+                if (!isNaturalTerrain(actualSurface) || !actualSurface.blocksMotion()) {
                     stats[5]++;
                     continue;
                 }
@@ -7675,7 +7740,7 @@ public class StructureTerrainPrep {
                 TestProcedure.schedule(level, TestProcedure.currentTick(level) + 1, stepSlice[0]);
             } else if (!manques.isEmpty() && tours[0] < DRESS_RETRY_TOURS
                     && silences[0] < DRESS_RETRY_STAGNATION_MAX
-                    && deepluckyblock.util.ModeJeu.maintenantMs(level) - t0 < DRESS_RETRY_HARD_DEADLINE_MS) { // T509
+                    && deepluckyblock.util.ModeJeu.maintenantMs(level) - tChantier < DRESS_RETRY_HARD_DEADLINE_MS) { // T509
                 // T492 -- ON REPASSE SUR LES MANQUES.
                 // Les chunks du sud n'etaient pas absents pour toujours : ils
                 // n'etaient pas ENCORE arrives. L'habillage les traversait une seule
@@ -7760,9 +7825,10 @@ public class StructureTerrainPrep {
                 LOGGER.info(
                         "dressAndPlant (T304 direct-sections) : {} chunks rapides / {} melanges, {} surfaces, "
                                 + "{} appels paint / {} blocs de sous-sol peints, {} couches de neige posees / {} refus neige, {} plantes, {} colonnes sautees, "
-                                + "{} replis de palette en {} ms",
+                                + "{} replis de palette ({}) en {} ms",
                         stats[0], stats[1], stats[2], stats[8], stats[3], stats[9], stats[10], stats[4], stats[5],
-                        paletteFallbacksSoFar(), System.currentTimeMillis() - t0);   // duree d'habillage en temps de calcul
+                        paletteFallbacksSoFar(), bilanCoupe(),   // T515 : ce que l'abaissement a detruit
+                        deepluckyblock.util.ModeJeu.maintenantMs(level) - tChantier); // T513 : une seule horloge
                 // T492 : le reliquat est dit a voix haute, avec son emprise. Un habillage
                 // incomplet qui se tait se lit comme un habillage complet -- c'est ce
                 // silence qui a laisse partir un lac au sol nu au sud.
@@ -10577,6 +10643,14 @@ public class StructureTerrainPrep {
             for (int y = targetY + 1; y <= topClear; y++) {
                 BlockState s = chunk.getBlockState(mut.set(cx, y, cz));
                 if (!s.isAir() && !s.is(Blocks.BEDROCK)) {
+                    // T515 : CE QUE LA COUPE DETRUIT, ELLE LE DIT.
+                    // Le dev voit « ils restent en l'air » ; ici, l'inverse se produit
+                    // aussi en silence : quand le lissage abaisse la montagne, tout ce
+                    // qui depassait est efface, neige poudree comprise. Un compte a voix
+                    // haute remplace une croyance par une mesure.
+                    if (s.is(Blocks.POWDER_SNOW)) poudreuseCoupee++;
+                    else if (s.is(Blocks.SNOW) || s.is(Blocks.SNOW_BLOCK)) neigeCoupee++;
+                    else if (deepluckyblock.procedures.StructureTerrainPrep.isSurfaceDecor(s)) decorCoupe++;
                     setPaletteBlockInChunk(level, chunk, cx, y, cz, air, chunkMask);
                 }
             }
@@ -10906,10 +10980,27 @@ public class StructureTerrainPrep {
     }
 
     /** Ne jamais detruire un filon en repeignant le sous-sol. */
+    /**
+     * T516 : LE PEINT S'ARRETE AU MINERAI, IL NE DOIT PAS JETER LA COLONNE.
+     *
+     * <p>Consigne dev (run du 29/11) : « le peint du sol oublie de repeindre les
+     * minerais en surface ». La liste ci-dessous etait ecrite a la main et la passe
+     * d'habillage faisait {@code continue} des qu'elle la reconnaissait : la colonne
+     * entiere -- sommet ET sous-sol -- restait dans son etat de coupe, pierre nue
+     * au milieu d'une plaine repeinte. Deux causes, les voici nommees :
+     * <ol>
+     *   <li>la liste oubliait les TAGS du jeu, donc tout minerai modde ou ajoute
+     *       par un datapack passait pour du sol naturel et se faisait recouvrir ;</li>
+     *   <li>un minerai en SURFACE condamnait sa colonne au lieu d'y laisser le
+     *       filon visible et de repeindre AUTOUR (voir la passe d'habillage).</li>
+     * </ol>
+     */
     private static boolean isOreForSurfacePaint(BlockState s) {
-        return s.is(Blocks.COAL_ORE) || s.is(Blocks.IRON_ORE) || s.is(Blocks.COPPER_ORE)
+        return s.is(net.minecraft.tags.BlockTags.ORES)
+                || s.is(Blocks.COAL_ORE) || s.is(Blocks.IRON_ORE) || s.is(Blocks.COPPER_ORE)
                 || s.is(Blocks.GOLD_ORE) || s.is(Blocks.REDSTONE_ORE) || s.is(Blocks.LAPIS_ORE)
                 || s.is(Blocks.DIAMOND_ORE) || s.is(Blocks.EMERALD_ORE)
+                || s.is(Blocks.DEEPSLATE) || s.is(Blocks.TUFF)
                 || s.is(Blocks.DEEPSLATE_COAL_ORE) || s.is(Blocks.DEEPSLATE_IRON_ORE)
                 || s.is(Blocks.DEEPSLATE_COPPER_ORE) || s.is(Blocks.DEEPSLATE_GOLD_ORE)
                 || s.is(Blocks.DEEPSLATE_REDSTONE_ORE) || s.is(Blocks.DEEPSLATE_LAPIS_ORE)
@@ -11839,6 +11930,22 @@ public class StructureTerrainPrep {
         private final int maxRounds;
         /** T505 : cellules/colonnes ecartees DANS LA PASSE COURANTE (le compteur global cumule). */
         private int skippedPasse;
+        /**
+         * T514 : cellules non chargees qui ne bordent AUCUNE nappe suivie.
+         *
+         * <p>Compteur separe : il ne commande AUCUNE passe (voir doitRejouer).
+         *
+         * <p>Compteur separe, et c'est le coeur du correctif. Le rayon de 300 gonfle
+         * l'emprise a 1 411 200 colonnes alors que le serveur en charge 25 chunks de
+         * rayon : les anneaux exterieurs ne seront JAMAIS charges. Chacune de leurs
+         * colonnes incrementait {@code skippedPasse}, donc commandait une passe de plus,
+         * qui repartait de x0 et repayait le meme scan. Mesure du 29/11 : six re-scans
+         * a « 0 source(s) collectees », dont trois en 3/3, et « PHASE INCOMPLETE »
+         * annoncee sur une nappe deja drainee.
+         */
+        private int horsZone;
+        /** T514 : chunks charges dans l'emprise au moment de la passe precedente (-1 = inconnu). */
+        private int chunksChargesPasse = -1;
         /** T501 : true si la phase a ete coupee par son budget de temps. */
         private boolean budgetDepasse;
         /**
@@ -11892,6 +11999,24 @@ public class StructureTerrainPrep {
         }
 
         /** Graine: première source pure visible depuis la surface de la colonne. */
+        /**
+         * T514 : nombre de chunks charges dans l'emprise suivie.
+         *
+         * <p>Une requete par chunk (~7 700 ici) : assez bon marche pour etre payee au
+         * passage de passe, et suffisant pour repondre a une seule question binaire --
+         * le monde a-t-il ENCORE progresse depuis la passe precedente ? Si non,
+         * re-scanner la meme emprise avec les memes chunks ne peut rien trouver.
+         */
+        private int chunksChargesEmprise() {
+            int n = 0;
+            for (int cx = x0 >> 4; cx <= (x1 >> 4); cx++) {
+                for (int cz = z0 >> 4; cz <= (z1 >> 4); cz++) {
+                    if (deepluckyblock.util.SafeSurface.isLoadedAt(level, (cx << 4) + 8, (cz << 4) + 8)) n++;
+                }
+            }
+            return n;
+        }
+
         private void seedColumn(int x, int z) {
             // T505 : colonne pas encore chargee -- meme regle que la file : on la
             // remet au tour suivant au lieu de la perdre. C'est une COLONNE entiere
@@ -11899,8 +12024,16 @@ public class StructureTerrainPrep {
             // La colonne sera re-balayee au tour suivant (le scan repart de x0), mais
             // il faut que ce tour ait lieu : skippedPasse le force.
             if (!deepluckyblock.util.SafeSurface.isLoadedAt(level, x, z)) {
+                // T514 : une colonne du SCAN ne commande plus une passe a elle seule.
+                // Son angle mort eventuel est mesure EXACTEMENT ailleurs, pendant le
+                // BFS : la, on sait si la cellule voisine non chargee borde vraiment
+                // la nappe (voir plus bas). Ici, on gonflait l'emprise de 300 blocs
+                // et chaque colonne des anneaux jamais charges -- 1 411 200 colonnes
+                // scannees pour 2 500 chunks charges -- forcait un re-scan complet
+                // depuis x0. Mesure du 29/11 : trois re-scans a « 0 source(s)
+                // collectees » et « PHASE INCOMPLETE » sur une nappe deja drainee.
+                horsZone++;
                 skippedChunk++;
-                skippedPasse++;
                 return;
             }
             int surf = deepluckyblock.util.SafeSurface.height(level, Heightmap.Types.WORLD_SURFACE, x, z);
@@ -12398,7 +12531,17 @@ public class StructureTerrainPrep {
             // rien a verifier : la propagation est exhaustive, elle ne peut pas
             // « decouvrir » une nappe qu'elle a deja drainee.
             boolean verificationDue = round == 1 && maxRounds >= 2;
-            boolean doitRejouer = round < maxRounds && (resteADire || verificationDue);
+            // T514 : UNE PASSE DE PLUS NE PEUT TROUVER QU'UNE CHOSE DE PLUS -- un chunk
+            // arrive entre-temps. Le re-scan repart du meme x0, sur la meme emprise : si
+            // aucun chunk ne s'est charge, il rendra exactement le meme resultat.
+            // La verification du monde modifie (round 1 -> 2) reste due : c'est elle qui
+            // voit les sources creees par la passe precedente. Au-dela, la passe n'est
+            // payee que si la LOADEDNESS a bouge. Mesure du 29/11, phase 3/3 : trois
+            // scans, « 0 source(s) collectees » chacun, 1 850 ms, verdict INCOMPLETE.
+            final int chargesMaintenant = chunksChargesEmprise();
+            final boolean chunksOntAugmente = chargesMaintenant > chunksChargesPasse;
+            chunksChargesPasse = chargesMaintenant;
+            boolean doitRejouer = round < maxRounds && (verificationDue || chunksOntAugmente);
 
             if (doitRejouer) {
                 final int sautees = skippedPasse;
@@ -12432,7 +12575,10 @@ public class StructureTerrainPrep {
                     phase, radius, maxRounds, sourceSeeds, visitedTotal, airWaterPlaced, flowingWaterPromoted,
                     minWaterEditY == Integer.MAX_VALUE ? "n/a" : Integer.toString(minWaterEditY),
                     maxWaterEditY == Integer.MIN_VALUE ? "n/a" : Integer.toString(maxWaterEditY),
-                    skippedChunk > 0 ? ", " + skippedChunk + " cellules hors chunk charge" : "",
+                    skippedChunk > 0
+                            ? ", " + skippedChunk + " cellules hors chunk charge (dont " + horsZone
+                              + " en anneau exterieur, hors de portee du chargement)"
+                            : "",
                     incomplete ? ", PHASE INCOMPLETE (cellules non visitees)"
                             : ", emprise COUVERTE en entier",
                     slices, deepluckyblock.util.ModeJeu.maintenantMs(level) - tChantier);
@@ -14326,7 +14472,7 @@ public class StructureTerrainPrep {
      * relief legitime.
      */
     public static void sweepFloatingNaturalPass(ServerLevel level, BlockPos min, BlockPos max, Runnable onDone) {
-        final long t0 = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier : horloge de chantier, posee dans le constructeur (level n'existe pas encore ici)
+        final long tChantier = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier
         SWEPT_NAT.set(0);
         CLUSTER_TIMEOUTS.set(0);  // T69 : nouveau balayage, nouveaux amas
         SWEEP_ANCHORED.clear();
@@ -14383,8 +14529,8 @@ public class StructureTerrainPrep {
                 deepluckyblock.util.DebugLog.structure(
                         "balayage etendu T304 TERMINE : {} bloc(s) naturel(s) flottant(s) retire(s) sur {} colonnes en {} ms"
                                 + (to > 0 ? " ({} amas non verifies faute de temps -- CONSERVES)" : ""),
-                        to > 0 ? new Object[]{SWEPT_NAT.get(), cols.size(), System.currentTimeMillis() - t0, to}
-                               : new Object[]{SWEPT_NAT.get(), cols.size(), System.currentTimeMillis() - t0});
+                        to > 0 ? new Object[]{SWEPT_NAT.get(), cols.size(), deepluckyblock.util.ModeJeu.maintenantMs(level) - tChantier, to}
+                               : new Object[]{SWEPT_NAT.get(), cols.size(), deepluckyblock.util.ModeJeu.maintenantMs(level) - tChantier});
                 if (onDone != null) onDone.run();
             }
         };

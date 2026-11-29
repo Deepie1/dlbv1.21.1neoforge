@@ -110,6 +110,38 @@ def static_errors(root: Path) -> list[str]:
             or blend_done < 0 or paint_call < blend_done
             or (ecotone_gate >= 0 and paint_call < ecotone_gate)):
         errors.append("dressAndPlant paint must be independently invoked, counted and ore-safe")
+    # T515/T516 : la neige poudree est un BLOC SOLIDE et le peint ne jette plus
+    # la colonne d'un minerai affleurant. Deux regles, deux mesures :
+    #  - la poudree figure dans le balayage des blocs volants ET s'y soutient par
+    #    un critere de bloc plein (pas "c'est une neige donc on retire") ;
+    #  - un minerai en surface n'est plus un `continue` sec : la peau est reposee
+    #    dessous. La regle du banc qui exige "isOreForSurfacePaint(actualSurface)"
+    #    dans dress reste vraie (le filon est protege), mais elle ne suffit plus.
+    # ATTENTION au piege : ce fichier travaille sur une copie SANS COMMENTAIRES
+    # (no_comments ci-dessus), et `body()` cherche la premiere accolade. Le
+    # predicate est donc cherche tel qu'il apparait APRES nettoyage, pas avec le
+    # commentaire T515 intercale. Premier essai : la regle cherchait dans le vide
+    # et passait au vert sans rien verifier -- un banc menteur de plus.
+    FLYING = "java.util.function.Predicate<BlockState> HAS_FLYING_CANDIDATE"
+    if "s.is(Blocks.POWDER_SNOW)" not in prep[prep.find(FLYING):prep.find(FLYING) + 600]:
+        errors.append("T515 : la neige poudree manque au balayage des blocs volants -- "
+                      "elle reste accrochee en l'air quand le terrain baisse")
+    powder = body(prep, "if (s.is(Blocks.POWDER_SNOW)) {")
+    # Le critere doit etre celui du BLOC PORTEUR (blocksMotion / fluide) et pas un
+    # classement de decor : isSurfaceDecor range les buchEs en decor, et une
+    # poudree posee sur une souche se ferait effacer. Un premier jet testait
+    # "belowP.blocksMotion()" et passait au vert sur une version qui effacait
+    # justement cette poudree-la.
+    if "belowP.blocksMotion() || !belowP.getFluidState().isEmpty()" not in powder:
+        errors.append("T515 : la neige poudree doit se soutenir sur un bloc porteur "
+                      "(blocksMotion ou fluide), pas sur un decor ni via isSurfaceDecor")
+    if "neigeDessous" not in powder:
+        errors.append("T515 : une pile de neige poudree doit se porter elle-meme "
+                      "(1 a 3 blocs) au lieu de s'effeuiller")
+    if "levresOre++" not in dress or "GRASS_BLOCK.defaultBlockState(), chunkMask)" not in dress:
+        errors.append("T516 : un minerai affleurant doit laisser sa peau de sol reposes dessous "
+                      "(le peint ne doit plus jeter la colonne)")
+
     # T501 : le scan de terrain (DevTerrainScan.java) a ete retire du mod a la
     # demande du dev -- « cette fonction ne devait servir qu'a toi ». Les deux
     # regles qui portaient sur son rapport (carte de neige observee, absence du

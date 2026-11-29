@@ -63,7 +63,7 @@ ATTENDUS = [
      "ModeJeu.maintenantMs(level) - tChantier",
      "le budget des phases d'eau est sur l'horloge de chantier"),
     ("deepluckyblock/procedures/StructureTerrainPrep.java",
-     "ModeJeu.maintenantMs(level) - t0 < DRESS_RETRY_HARD_DEADLINE_MS",
+     "ModeJeu.maintenantMs(level) - tChantier < DRESS_RETRY_HARD_DEADLINE_MS",
      "la deadline de l'habillage est sur l'horloge de chantier"),
     ("deepluckyblock/procedures/StructureTerrainPrep.java",
      "ModeJeu.maintenantMs(level) - departChantier < DRESS_RETRY_HARD_DEADLINE_MS",
@@ -163,6 +163,25 @@ def verifier(verbose: bool = True) -> list[str]:
                 f"d'horloge de chantier alors qu'il se compare au temps reel -- "
                 f"les annonces seraient bloquees.")
 
+    # T513 : le nom doit dire l'horloge, y compris pour une LOCALE.
+    # Huitieme occurrence du meme defaut : `final long t0 = ModeJeu.maintenantMs(...)`
+    # dans dressAndPlant, puis une duree affichee en System.currentTimeMillis().
+    # La valeur imprimee etait une date (1795984077790 ms). Le controle porte
+    # desormais sur toute DECLARATION, champ ou variable locale.
+    for rel in ("deepluckyblock/procedures/StructureTerrainPrep.java",
+                "deepluckyblock/procedures/CrimsonLakeStructureSpawnProcedure.java",
+                "deepluckyblock/procedures/Structures5Procedure.java"):
+        txt = lire(rel)
+        if not txt:
+            continue
+        for m in re.finditer(r"long\s+(t0|depart)\s*=\s*(?:deepluckyblock\.util\.)?ModeJeu\.maintenantMs", txt):
+            ligne = txt.count("\n", 0, m.start()) + 1
+            echecs.append(
+                f"{rel}:{ligne} : une variable d'horloge de chantier s'appelle "
+                f"encore {m.group(1)}. Le nom doit dire l'horloge (tChantier), "
+                f"sinon la prochaine relecture la compare au temps reel et "
+                f"affiche une date.")
+
     # Le nom doit dire l'horloge : plus aucun champ de chantier ne s'appelle t0.
     for rel in ("deepluckyblock/procedures/StructureTerrainPrep.java",
                 "deepluckyblock/procedures/Structures5Procedure.java"):
@@ -197,17 +216,22 @@ def mutants() -> list[tuple[str, dict[str, tuple[str, str]], str]]:
          {"deepluckyblock/util/ModeJeu.java":
           ("if (estSolo(level)) return level.getGameTime() * 50L;   // 20 ticks/s",
            "// mutant : plus de temps de jeu, tout en temps reel")},
-         "return level.getGameTime() * 50L;"),
+         "temps de JEU, pas le temps reel"),
         ("M2 budget eau en temps reel",
          {"deepluckyblock/procedures/StructureTerrainPrep.java":
           ("ModeJeu.maintenantMs(level) - tChantier",
            "System.currentTimeMillis() - tChantier")},
-         "ModeJeu.maintenantMs(level) - tChantier"),
+         "duree melangeant deux horloges"),
+        ("M4 horloge de chantier renommee t0",
+         {"deepluckyblock/procedures/StructureTerrainPrep.java":
+          ("final long tChantier = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier\n        final int outerRing",
+           "final long t0 = deepluckyblock.util.ModeJeu.maintenantMs(level); // T509 : horloge de chantier\n        final int outerRing")},
+         "une variable d'horloge de chantier s'appelle"),
         ("M3 garde-fou de zone en temps reel",
          {"deepluckyblock/util/ChunkKeeper.java":
           ("ModeJeu.maintenantMs(level) - z.lastKeepCallMs",
            "System.currentTimeMillis() - z.lastKeepCallMs")},
-         "ModeJeu.maintenantMs(level) - z.lastKeepCallMs"),
+         "garde-fou de zone"),
     ]
 
 
@@ -229,11 +253,13 @@ def main() -> int:
                 if avant not in txt:
                     print(f"  ECHEC  mutant {nom} : motif absent dans {rel}")
                     return 1
-                p.write_text(txt.replace(avant, apres, 1), encoding="utf-8")
-            detecte = any(temoin in e for e in verifier(verbose=False)) or bool(verifier(verbose=False))
+                p.write_text(txt.replace(avant, apres), encoding="utf-8")
+            erreurs = verifier(verbose=False)
+            detecte = any(temoin in e for e in erreurs)
             print(f"  {'OK' if detecte else 'ECHEC'}  mutant {nom} : "
                   f"{'detecte' if detecte else 'PAS DETECTE'}")
             if not detecte:
+                print(f"        erreurs vues : {erreurs}")
                 return 1
             for p, data in sauvegardes.items():
                 p.write_bytes(data)
@@ -242,7 +268,8 @@ def main() -> int:
         for p, data in sauvegardes.items():
             p.write_bytes(data)
 
-    print("T509 VERT : la garde est en place, 3 mutants sur 3 detectes")
+    total = len(mutants())
+    print(f"T509 VERT : la garde est en place, {total} mutants sur {total} detectes")
     return 0
 
 

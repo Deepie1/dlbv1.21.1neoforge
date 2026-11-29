@@ -229,11 +229,82 @@ public class DeepLuckyBlockMod {
 
 	// ServerTickEvent.Post (Forge) -> ServerTickEvent.Post (NeoForge).
 	// L'ancien code verifiait phase == END ; .Post fait exactement ca.
+	// ==================================================================
+	// T517 : SONDE DE TICK PERMANENTE (hors chantier)
+	// ==================================================================
+	private static long sondeDernierMs;
+	private static long sondePireMs;
+	private static int sondeTicksLents;
+	private static int sondeTicksArretes;
+	private static int sondeTicks;
+	private static int sondeEntitesMax;
+	private static int sondeChunksMax;
+	private static String sondePhasePire = "-";
+	private static long sondeProchainRapportMs;
+	private static final Logger LOGGER_SONDE = LogManager.getLogger("deepluckyblock/ticks");
+
+	private static void surveillerTick(net.minecraft.server.MinecraftServer server) {
+		long maintenant = System.currentTimeMillis();
+		if (sondeDernierMs == 0L) {
+			sondeDernierMs = maintenant;
+			return;
+		}
+		long periode = maintenant - sondeDernierMs;
+		sondeDernierMs = maintenant;
+		sondeTicks++;
+		if (periode >= 100L) {
+			sondeTicksLents++;
+			if (periode > sondePireMs) {
+				sondePireMs = periode;
+				// Qui etait en tete au moment du pic : nombre d'entites et de chunks
+				// charges. Ce sont les deux seules grandeurs que le mod peut lire sans
+				// deviner ; si le pic n'est pas la, la sonde le dira aussi.
+				net.minecraft.server.level.ServerLevel ow = server.overworld();
+				if (ow != null) {
+					sondeEntitesMax = ow.getEntityCount();
+					sondeChunksMax = ow.getChunkSource().getLoadedChunksCount();
+				}
+				sondePhasePire = deepluckyblock.util.DebugLog.phaseNow();
+			}
+		}
+		if (periode >= 1000L) sondeTicksArretes++;
+		String phase = deepluckyblock.util.DebugLog.phaseNow();
+		boolean chantier = phase != null && !phase.startsWith("aucune");
+		int intervalle = chantier ? 60_000 : 15_000;
+		if (maintenant - sondeProchainRapportMs >= intervalle) {
+			sondeProchainRapportMs = maintenant;
+			boolean pb = sondeTicksLents > 0;
+			if (pb) {
+				// T517 : ecriture DIRECTE sur le logger, pas via DebugLog : celui-ci
+				// est muet tant que DebugLog.ENABLED est faux, et c'est exactement
+				// comme ca qu'une alerte a deja ete invisible dans un log de run.
+				LOGGER_SONDE.warn(
+						"[DLB-TICKS] {} tick(s) mesure(s) : {} > 100 ms, {} > 1 s, pire {} ms "
+								+ "(entites {}, chunks charges {}, phase \u00ab {} \u00bb) -- fenetre de {} s",
+						sondeTicks, sondeTicksLents, sondeTicksArretes, sondePireMs,
+						sondeEntitesMax, sondeChunksMax, sondePhasePire, intervalle / 1000);
+			} else {
+				LOGGER_SONDE.info(
+						"[DLB-TICKS] {} tick(s) mesure(s), aucun au-dela de 100 ms (fenetre de {} s)",
+						sondeTicks, intervalle / 1000);
+			}
+			sondeTicks = 0; sondeTicksLents = 0; sondeTicksArretes = 0; sondePireMs = 0L;
+			sondePhasePire = "-";
+		}
+	}
+
 	@SubscribeEvent
 	public void tick(ServerTickEvent.Post event) {
 		serverThread = Thread.currentThread();
 		deepluckyblock.util.DeepEnchant.rememberServerAccess(event.getServer().overworld().registryAccess());
 		int currentTick = event.getServer().getTickCount();
+		// T517 : MESURER LE TICK EN PERMANENCE, PAS SEULEMENT PENDANT LE CHANTIER.
+		// Le run du 29/11 montre 7 « Can't keep up ! » entre 21:31:19 et 21:35:23,
+		// tous APRES la fin du pipeline -- et pas une seule ligne du mod pour les
+		// expliquer. Ce n'est donc ni le chantier ni l'eau qui ralentissent ici :
+		// c'est autre chose, et personne ne le mesurait. Rapport borne : 1 ligne
+		// toutes les 15 s au pire, 1 toutes les 60 s au mieux, et rien au repos.
+		surveillerTick(event.getServer());
 		IntObjectPair<Runnable> work;
 		while ((work = workToBeScheduled.poll()) != null) {
 			workQueue.add(new TickTask(currentTick + work.leftInt(), work.right()));

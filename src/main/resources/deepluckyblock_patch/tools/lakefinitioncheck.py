@@ -549,11 +549,18 @@ def controler(racine):
                           'relance est epuise, sinon la zone ne sera plus jamais '
                           'declaree au repos.')
     # c) les deux rattrapages doivent REDEMANDER a chaque tour, pas seulement attendre.
-    prep = open(pprep, encoding='utf-8').read()
+    # ATTENTION : ne PAS relire le fichier brut dans `prep`. La version d'avant
+    # ecrasait ici la copie sans commentaires par le texte brut (ligne 552), si
+    # bien que TOUTES les regles suivantes -- V17 comme V18/V19/V20 -- lisaient
+    # les commentaires. Un `skippedPasse++` cite dans un COMMENTAIRE suffisait a
+    # faire echouer V20, et un correctif annonce en commentaire aurait suffi a la
+    # faire passer : un banc qui juge les commentaires ne juge pas le code.
+    prep_brut = open(pprep, encoding='utf-8').read()
     if prep.count('reRequestMissingPinned') < 2:
         echecs.append('V17 : la repeinture et la replantation doivent toutes deux '
                       'redemander leurs chunks manquants a chaque tour de rattrapage '
                       '(trouve %d appel(s)).' % prep.count('reRequestMissingPinned'))
+    # (prep_brut ne sert qu'aux chaines litterales, jamais au code.)
 
     # ---- V18 : une zone tenue ne se relache pas SOUS le chantier ----
     # Run du 29/11 : la repeinture et la replantation etaient deja instrumentees
@@ -680,12 +687,45 @@ def controler(racine):
                       'neige : les passes qui cherchent le sol sous les couvertures '
                       'la prennent pour du terrain.')
 
+    # ---- V20 : UNE PASSE D'EAU NE S'ACHETE QUE SI ELLE PEUT TROUVER QUELQUE CHOSE
+    # Run du 29/11 : phase 3/3, trois scans a « 0 source(s) collectees », 1 850 ms,
+    # et « PHASE INCOMPLETE » annoncee sur une nappe deja drainee. Cause : le rayon
+    # de 300 gonfle l'emprise a 1 411 200 colonnes (min -292, max +300) alors que
+    # le serveur ne charge que 25 chunks de rayon ; chaque colonne non chargee
+    # forcait un re-scan complet depuis x0. Deux garde-fous sont exiges ici.
+    # `corps()` renvoie None sur une CLASSE (il renvoie None des que le nom cherche
+    # n'est pas suivi d'une accolade ouvrable ; ici il s'arretait au premier '}'
+    # interieur). On mesure donc sur le fichier deja nettoye : `chunksOntAugmente`
+    # n'apparait que dans la decision de rejouer.
+    if 'chunksChargesEmprise()' not in prep:
+        echecs.append('V20 : aucun comptage des chunks charges avant de rejouer une passe : '
+                      'le re-scan est paye a l aveugle sur la meme emprise.')
+    # La COMPARAISON, pas le nom : un premier jet testait la seule presence de
+    # `chunksOntAugmente`, donc un `= true;` (mutant evident) passait au vert.
+    if 'chargesMaintenant > chunksChargesPasse' not in prep:
+        echecs.append('V20 : la decision de rejouer ne COMPARE pas les chunks charges a ceux '
+                      'de la passe precedente. Une passe de plus sur une emprise inchangee '
+                      'rend le meme resultat.')
+    scan = corps(prep, 'private void seedColumn') or ''
+    # La presence de `horsZone++` ne suffit pas : un `skippedPasse++` ajoute a cote
+    # laissait le compte d'angles morts repartir. Le scan ne doit RIEN decider.
+    if 'horsZone++' not in scan or 'skippedPasse' in scan:
+        echecs.append('V20 : une colonne du scan non chargee compte encore comme angle mort. '
+                      'Les anneaux jamais charges (rayon 300 contre 25 chunks simules) '
+                      'commandent donc des passes infinies.')
+    # Le TEXTE du bilan vit dans une chaine litterale, que `sans_commentaires` blanchit
+    # aussi : cette regle-la doit lire la source brute. C'est le seul cas ou c'est
+    # voulu -- on verifie un message destine au dev, pas une instruction.
+    if 'hors de portee du chargement' not in prep_brut or 'horsZone' not in prep_brut:
+        echecs.append('V20 : le bilan doit distinguer les cellules hors de portee du chargement '
+                      'des vrais angles morts, sinon INCOMPLETE ne veut plus rien dire.')
+
     if echecs:
         for e in echecs:
             print('!! ' + e)
         print('!! lakefinitioncheck : %d probleme(s)' % len(echecs))
         return 1
-    print('lakefinitioncheck : OK (19 verrous)')
+    print('lakefinitioncheck : OK (20 verrous)')
     return 0
 
 
