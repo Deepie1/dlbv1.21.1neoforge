@@ -507,12 +507,60 @@ def controler(racine):
                               'tick. Des que les files du lac se vident, le reliquat de '
                               'chunks ne serait plus jamais diffuse.')
 
+    # ---- V17 : un chunk epingle mais sorti de memoire est REDEMANDE ----
+    # Run du 29/11 : la repeinture a abandonne 42960 colonnes « z 384..527 » en
+    # annoncant « le chargeur est au repos depuis plus de 20 s (0 en attente) ».
+    # Les deux affirmations etaient exactes et se contredisaient : `keep()` ne
+    # demande que les chunks JAMAIS epingles ; un chunk epingle puis evince (vu :
+    # par lots de 2 a 4, la signature du pipeline vanilla) n'etait redemande par
+    # personne. La zone se croyait au repos, le rattrapage la croyait, et le sol
+    # restait nu.
+    keep = corps(open(os.path.join(racine, 'src', 'main', 'java', 'deepluckyblock',
+                                   'util', 'ChunkKeeper.java'), encoding='utf-8').read(),
+                 'public static boolean progressing') or ''
+    if not keep:
+        echecs.append('V17 : ChunkKeeper.progressing introuvable.')
+    else:
+        # a) le juge du repos doit regarder les chunks epingles manquants.
+        if not re.search(r'\bpinned\b', keep) and 'missingPinned' not in keep:
+            echecs.append('V17 : progressing ne regarde QUE la file `pending`. Un chunk '
+                          'epingle puis decharge n y figure plus : la zone se declare '
+                          'au repos avec des chunks absents, et le rattrapage conclut '
+                          '(c est le run du 29/11).')
+    ck = open(os.path.join(racine, 'src', 'main', 'java', 'deepluckyblock',
+                           'util', 'ChunkKeeper.java'), encoding='utf-8').read()
+    if 'reRequestMissingPinned' not in ck:
+        echecs.append('V17 : aucune re-demande des chunks epingles sortis de memoire. '
+                      'Un ticket re-arme maintient un chunk present, il ne regenere '
+                      'jamais un chunk absent.')
+    else:
+        relance = corps(ck, 'public static int reRequestMissingPinned') or ''
+        if 'requestThen' not in relance:
+            echecs.append('V17 : la re-demande doit passer par SafeSurface.requestThen, '
+                          'qui rend le compteur d appels en vol ; sans lui le debit '
+                          'finit par tomber a zero et plus RIEN ne se charge.')
+        # b) l effort doit etre BORNE, sinon on remplace un abandon par une attente infinie.
+        if 'MAX_RELANCE_PAR_CHUNK' not in relance:
+            echecs.append('V17 : les relances ne sont pas bornees par chunk. Redemander '
+                          'sans compter transforme un abandon premature en attente sans '
+                          'fin : le rattrapage ne conclurait plus jamais.')
+        if not re.search(r'lostPinnedCount', keep):
+            echecs.append('V17 : le repos doit exclure les chunks dont le budget de '
+                          'relance est epuise, sinon la zone ne sera plus jamais '
+                          'declaree au repos.')
+    # c) les deux rattrapages doivent REDEMANDER a chaque tour, pas seulement attendre.
+    prep = open(pprep, encoding='utf-8').read()
+    if prep.count('reRequestMissingPinned') < 2:
+        echecs.append('V17 : la repeinture et la replantation doivent toutes deux '
+                      'redemander leurs chunks manquants a chaque tour de rattrapage '
+                      '(trouve %d appel(s)).' % prep.count('reRequestMissingPinned'))
+
     if echecs:
         for e in echecs:
             print('!! ' + e)
         print('!! lakefinitioncheck : %d probleme(s)' % len(echecs))
         return 1
-    print('lakefinitioncheck : OK (16 verrous)')
+    print('lakefinitioncheck : OK (17 verrous)')
     return 0
 
 

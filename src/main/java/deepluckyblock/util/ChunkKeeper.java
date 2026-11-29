@@ -110,6 +110,15 @@ public final class ChunkKeeper {
     // T304-PERF : soumission concentrique cadencee (safetyRadius -> x0,6 -> emprise -> prepZone)
     // sans inonder l'anneau externe avant les 16 chunks centraux, avec pool background >= 4 threads.
     private static final int REQUEST_PER_TICK = Math.max(12, Math.min(24, Integer.getInteger("dlb.requestPerTick", CPUS * 6)));
+    /**
+     * T506 : relances maximales d'un chunk EPINGLE qui n'est plus en memoire.
+     *
+     * <p>20 relances, une par tour de rattrapage (2 s), soit ~40 s d'efforts avant
+     * de declarer le chunk perdu. En dessous, on abandonnerait une generation
+     * lente (mesure : plusieurs secondes par chunk sur le lac du dev) ; au-dela,
+     * on masquerait une vraie perte derriere une attente sans fin.
+     */
+    private static final int MAX_RELANCE_PAR_CHUNK = 20;
     private static int savedBgParallelism = -1;
     private static final int PIN_PER_TICK = 256;
     /**
@@ -186,6 +195,16 @@ public final class ChunkKeeper {
         boolean pinEnabled = true;
         final List<ChunkPos> pending = new ArrayList<>();
         final List<ChunkPos> pinned = new ArrayList<>();
+        /**
+         * T506 : relances deja emises par chunk epingle absent.
+         *
+         * <p>Redemander sans compter, c'est remplacer un abandon premature par une
+         * attente sans fin : le rattrapage ne conclurait plus jamais. Un chunk a
+         * donc un budget de relances ; epuise, il est declare perdu et le journal
+         * le dit. « Ca arrive encore » et « c'est perdu » restent deux choses
+         * distinctes.
+         */
+        final java.util.Map<ChunkPos, Integer> relances = new java.util.HashMap<>();
 
         Zone(ServerLevel level) { this.level = level; }
     }
@@ -481,6 +500,64 @@ public final class ChunkKeeper {
     }
 
     /**
+     * T506 : REDEMANDER NOS CHUNKS EPINGLES QUI SONT SORTIS DE MEMOIRE.
+     *
+     * <p>LE DEFAUT, mesure sur le run du 29/11 : la repeinture a rendu la main en
+     * annoncant « 42960 colonne(s) NON HABILLEES ... z 384..527, le chargeur est
+     * au repos depuis plus de 20 s (0 en attente) ». « 0 en attente » etait vrai
+     * et c'etait le probleme : dans {@link #keep}, les demandes ne partent que
+     * pour les chunks encore dans {@code pending}, c'est-a-dire pour ceux qui
+     * n'ont JAMAIS ete epingles. Un chunk epingle puis evince de la memoire --
+     * j'ai vu le fragment z 384..527 (4 chunks sur 12) puis z 391..527 (2 sur 7)
+     * ; une region de 4 chunks d'un coup, ce qui ressemble au lot de pipeline
+     * vanilla -- n'etait plus jamais redemande par personne. Il restait dans
+     * {@code pinned}, son ticket etait re-arme toutes les 5 s, mais le ticket
+     * seul ne RE-GENERE pas un chunk absent : il le maintient une fois revenu.
+     * La zone se declarait donc « au repos » alors qu'il lui manquait des chunks,
+     * et le rattrapage -- qui a raison de croire le keeper -- concluait.
+     *
+     * <p>CORRECTIF : un chunk epingle absent de la memoire est redemande. On
+     * utilise {@link SafeSurface#requestThen} (et non {@code reRequest}) pour
+     * que le compteur d'appels en vol soit rendu a la fin, comme pour toutes les
+     * autres demandes de cette classe.
+     *
+     * @return nombre de chunks redemandes
+     */
+    public static int reRequestMissingPinned(ServerLevel level) {
+        Zone z = ZONES.get(level);
+        if (z == null || z.pinned.isEmpty()) return 0;
+        int n = z.pinned.size();
+        int budget = Math.min(REQUEST_PER_TICK, Math.max(0, MAX_IN_FLIGHT - z.inFlight.get()));
+        if (budget <= 0) return 0;
+        int relances = 0;
+        for (int i = 0; i < n && relances < budget; i++) {
+            if (z.refreshCursor >= n) z.refreshCursor = 0;
+            ChunkPos cp = z.pinned.get(z.refreshCursor);
+            if (z.activeRequests.contains(cp) || SafeSurface.loaded(level, cp.x, cp.z)) {
+                z.relances.remove(cp);        // T506 : revenu, le compteur repart a zero
+                z.refreshCursor = (z.refreshCursor + 1) % n;
+                continue;
+            }
+            int deja = z.relances.getOrDefault(cp, 0);
+            if (deja >= MAX_RELANCE_PAR_CHUNK) {
+                z.refreshCursor = (z.refreshCursor + 1) % n;
+                continue;                     // T506 : budget epuise, on ne s'acharne plus
+            }
+            z.relances.put(cp, deja + 1);
+            z.activeRequests.add(cp);
+            z.inFlight.incrementAndGet();
+            z.lastProgressMs = System.currentTimeMillis();   // T501 : une relance est un progres
+            SafeSurface.requestThen(level, cp.x, cp.z, () -> {
+                z.activeRequests.remove(cp);
+                z.inFlight.decrementAndGet();
+            });
+            relances++;
+            z.refreshCursor = (z.refreshCursor + 1) % n;
+        }
+        return relances;
+    }
+
+    /**
      * Retain a liquid frontier chunk without generating the rectangular area between
      * unrelated frontier points. Base bounds remain unchanged: a later track() can
      * still expand the full rectangular terrain zone normally. Server thread only.
@@ -519,8 +596,55 @@ public final class ChunkKeeper {
         Zone z = ZONES.get(level);
         if (z == null) return false;
         if (!z.pending.isEmpty()) return true;                    // des chunks manquent encore
+        // T506 : un chunk EPINGLE sorti de memoire est un manque que `pending` ne
+        // voit pas (il n'y est plus depuis l'epinglage). Sans cette ligne, la zone
+        // se declarait « au repos » avec des chunks absents -- voir
+        // reRequestMissingPinned. On exclut ceux dont le budget de relance est
+        // epuise : eux ne viendront plus, l'attente doit cesser.
+        if (missingPinnedCount(level) > lostPinnedCount(level)) return true;
         long silence = System.currentTimeMillis() - z.lastProgressMs;
         return z.progressSerial > 0L && silence < Math.max(1L, quietMs);
+    }
+
+    /**
+     * T506 : y a-t-il des chunks EPINGLES qui ne sont plus en memoire ?
+     *
+     * <p>Sans cette question, « le chargeur est au repos » et « des chunks de la
+     * zone manquent » pouvaient etre vrais EN MEME TEMPS -- c'est exactement ce
+     * que le run du 29/11 a imprime (« 0 en attente, chargeur au repos » sous
+     * 42960 colonnes non habillees). Un rattrapage ne doit jamais conclure sur
+     * un faux repos : il lit cette methode avec {@link #progressing}.
+     */
+    public static int missingPinnedCount(ServerLevel level) {
+        Zone z = ZONES.get(level);
+        if (z == null || z.pinned.isEmpty()) return 0;
+        int n = z.pinned.size();
+        int manquants = 0;
+        for (int i = 0; i < n; i++) {
+            ChunkPos cp = z.pinned.get(i);
+            if (!SafeSurface.loaded(level, cp.x, cp.z)) manquants++;
+        }
+        return manquants;
+    }
+
+    /**
+     * T506 : chunks epingles absents DONT LE BUDGET DE RELANCE EST EPUISE.
+     *
+     * <p>C'est la seule reponse honnete a « est-ce que ca arrive encore ? ». Tant
+     * que ce compte est nul, la zone n'est pas au repos : elle attend des chunks
+     * qu'on redemande. Des qu'il est non nul, ces chunks ne viendront pas, et le
+     * pipeline doit le dire au lieu d'attendre un progres qui n'aura pas lieu.
+     */
+    public static int lostPinnedCount(ServerLevel level) {
+        Zone z = ZONES.get(level);
+        if (z == null || z.pinned.isEmpty()) return 0;
+        int perdus = 0;
+        for (int i = 0; i < z.pinned.size(); i++) {
+            ChunkPos cp = z.pinned.get(i);
+            if (!SafeSurface.loaded(level, cp.x, cp.z)
+                    && z.relances.getOrDefault(cp, 0) >= MAX_RELANCE_PAR_CHUNK) perdus++;
+        }
+        return perdus;
     }
 
     /** T501 : chunks de la zone encore absents (0 si aucune zone tenue). */

@@ -7511,14 +7511,21 @@ public class StructureTerrainPrep {
                 }
                 restantsPrec[0] = restants;
                 deepluckyblock.util.ChunkKeeper.keep(level);
+                // T506 : LE CHUNK EST EPINGLE, PAS ARRIVE -- ON LE REDEMANDE.
+                // `keep()` ne demande que les chunks jamais epingles. Ceux qui ont
+                // ete epingles puis evinces n'etaient redemandes par personne : la
+                // zone se croyait au repos, et le run du 29/11 a abandonne 42960
+                // colonnes en declarant « 0 en attente ».
+                final int relances =
+                        deepluckyblock.util.ChunkKeeper.reRequestMissingPinned(level);
                 deepluckyblock.util.DebugLog.structure(
                         "dressAndPlant : tour de rattrapage {}/{} sur {} colonne(s) dont le chunk "
                                 + "n'etait pas charge (z {}..{}), stagnation colonnes {}/{}, "
-                                + "chargeur en progres {}, silences {}/{}",
+                                + "chargeur en progres {}, silences {}/{}, {} chunk(s) redemande(s)",
                         tours[0], DRESS_RETRY_TOURS, restants, manqueZ0[0], manqueZ1[0],
                         stagne[0], DRESS_RETRY_STAGNATION_MAX,
                         chargeurTravaille ? "OUI" : "NON",
-                        silences[0], DRESS_RETRY_STAGNATION_MAX);
+                        silences[0], DRESS_RETRY_STAGNATION_MAX, relances);
                 cols.clear();
                 cols.addAll(manques);
                 manques.clear();
@@ -10953,11 +10960,19 @@ public class StructureTerrainPrep {
                 // delai (T501) ; un plafond de tours et une date butoir garantissent
                 // seulement la terminaison, sans jamais bloquer un tick serveur.
                 deepluckyblock.util.ChunkKeeper.keep(level);
+                // T506 : meme defaut, meme correctif. Les 500 arbres non replantes du
+                // run du 29/11 avaient un halo EPINGLE mais plus en memoire : personne
+                // ne le redemandait, donc « le chargeur est au repos » etait a la fois
+                // vrai et faux.
+                final int relancesHalo =
+                        deepluckyblock.util.ChunkKeeper.reRequestMissingPinned(level);
                 deepluckyblock.util.DebugLog.structure(
                         "replantTrees : tour de rattrapage {}/{} sur {} arbre(s) dont le halo "
-                                + "n'etait pas charge (chargeur en progres {}, silences {}/{})",
+                                + "n'etait pas charge (chargeur en progres {}, silences {}/{}, "
+                                + "{} chunk(s) redemande(s))",
                         tourRattrapage, REPLANT_RETRY_TOURS, n,
-                        silences == 0 ? "OUI" : "NON", silences, DRESS_RETRY_STAGNATION_MAX);
+                        silences == 0 ? "OUI" : "NON", silences, DRESS_RETRY_STAGNATION_MAX,
+                        relancesHalo);
                 trees.clear();
                 trees.addAll(aReprendre);
                 aReprendre.clear();
