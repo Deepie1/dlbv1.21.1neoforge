@@ -2553,7 +2553,7 @@ public class Structures5Procedure {
             return;
         }
         long totalMs = GENERATION_START_MS == 0L ? -1L
-                : System.currentTimeMillis() - GENERATION_START_MS;
+                : deepluckyblock.util.ModeJeu.maintenantMs(level) - GENERATION_START_MS; // T510 : une seule horloge
         deepluckyblock.util.DebugLog.info(LOGGER, "[STRUCT5] {} entièrement terminé (recherche, pose, terrain, végétation et arbres) en {} ms : FIFO libérée",
                 name, totalMs);
         // T255 (retour client 13/10 « j'ai pas eu le message de fini ? ») :
@@ -2621,7 +2621,7 @@ public class Structures5Procedure {
         //  (2) marqueur de fin TOUJOURS visible (console + joueurs), quelle
         //      que soit la branche d'abandon : fin du trou noir.
         long totalMs = GENERATION_START_MS == 0L ? -1L
-                : System.currentTimeMillis() - GENERATION_START_MS;
+                : deepluckyblock.util.ModeJeu.maintenantMs(level) - GENERATION_START_MS; // T510 : une seule horloge
         String abortedName = abortedId >= 0 ? structureDisplayName(nbtNameForId(abortedId)) : "?";
         deepluckyblock.util.DebugLog.info(LOGGER, "[DLB] generation {} ABANDONNEE proprement{} -- aucune emission silencieuse possible desormais (T298)",
                 abortedName, totalMs > 0 ? " apres " + (totalMs / 1000) + " s" : "");
@@ -3558,7 +3558,7 @@ public class Structures5Procedure {
             logLoadedTierDigest(c.cx(), c.cz());   // T296
             deepluckyblock.util.DebugLog.info(LOGGER, "[STRUCT5-FLAT] Zone choisie a {},{} (candidat #{}/{}) : flat={}%, pente={} (score={}, terrain reel exhaustif x0,6, Y reel={}, {} candidat(s) rejetes, {} s de recherche)",
                     c.cx(), c.cz(), i + 1, maxVerified, (int)(realFq.flatExtent() * 100), realFq.slope(), (int) c.total(), realY, phantomRejected,
-                    GENERATION_START_MS == 0L ? -1L : (System.currentTimeMillis() - GENERATION_START_MS) / 1000);
+                    GENERATION_START_MS == 0L ? -1L : (deepluckyblock.util.ModeJeu.maintenantMs(lvl) - GENERATION_START_MS) / 1000); // T510
             return new BlockPos(c.cx(), candidateGround.maxY(), c.cz());
         }
         // T182 : une tranche courte ne signifie PAS « cercle épuisé ». On
@@ -3597,7 +3597,7 @@ public class Structures5Procedure {
             logLoadedTierDigest(c.cx(), c.cz());   // T296
             deepluckyblock.util.DebugLog.info(LOGGER, "[STRUCT5-FLAT] Zone choisie a {},{} (seconde passe T49, terrain reel verifie, Y reel={}, {} s de recherche)",
                     c.cx(), c.cz(), realY2,
-                    GENERATION_START_MS == 0L ? -1L : (System.currentTimeMillis() - GENERATION_START_MS) / 1000);
+                    GENERATION_START_MS == 0L ? -1L : (deepluckyblock.util.ModeJeu.maintenantMs(lvl) - GENERATION_START_MS) / 1000); // T510
             return new BlockPos(c.cx(), candidateGround2.maxY(), c.cz());
         }
         // T230 : le drain tourne deja en tete de findFlat ; on ne bloque plus
@@ -3780,7 +3780,7 @@ public class Structures5Procedure {
             logLoadedTierDigest(c.getX(), c.getZ());   // T296
             deepluckyblock.util.DebugLog.info(LOGGER, "[STRUCT5-FLAT] Zone choisie a {},{} (candidat differe pret apres chargement fond, relief={}, flat={}%, Y sol={}, {} s de recherche)",
                     c.getX(), c.getZ(), relief, (int) (q.flatExtent() * 100), dg.maxY(),
-                    GENERATION_START_MS == 0L ? -1L : (System.currentTimeMillis() - GENERATION_START_MS) / 1000);
+                    GENERATION_START_MS == 0L ? -1L : (deepluckyblock.util.ModeJeu.maintenantMs(lvl) - GENERATION_START_MS) / 1000); // T510
             return new BlockPos(c.getX(), dg.maxY(), c.getZ());
         }
         if (!SEARCH_DEFERRED.isEmpty() && drainReady == 0) {

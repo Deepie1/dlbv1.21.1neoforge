@@ -130,7 +130,7 @@ public class CrimsonLakeStructureSpawnProcedure {
      * lac de nouveau tirable (comme T228 pour Structures5) et le dit au joueur.
      */
     private static void abortLakeBuild(ServerLevel level, String reason) {
-        long waited = lakeBuildT0Ms > 0 ? (System.currentTimeMillis() - lakeBuildT0Ms) : -1;
+        long waited = lakeBuildT0Ms > 0 ? (deepluckyblock.util.ModeJeu.maintenantMs(level) - lakeBuildT0Ms) : -1; // T510 : une seule horloge
         deepluckyblock.util.DebugLog.err("[DLB-LAKE] ABORT T234 : " + reason
                 + (waited >= 0 ? " (construction abandonnee apres " + waited / 1000 + " s)" : "")
                 + " -- aucun blocage infini, terrain/clear non termine laisse en l'etat, le lac redevient tirable");
@@ -529,7 +529,7 @@ public class CrimsonLakeStructureSpawnProcedure {
             if (lakeBuildT0Ms > 0 && deepluckyblock.util.ModeJeu.maintenantMs(j.level) - lakeBuildT0Ms > LAKE_TOTAL_DEADLINE_MS // T509
                     && !(j.idx >= j.blocks.size() && j.defer.isEmpty())) {
                 abortLakeBuild(j.level, "pose toujours en cours a la deadline globale ("
-                        + (System.currentTimeMillis() - lakeBuildT0Ms) / 1000 + " s)");
+                        + (deepluckyblock.util.ModeJeu.maintenantMs(j.level) - lakeBuildT0Ms) / 1000 + " s)"); // T510
                 return;
             }
             if (j.idx >= j.blocks.size()) {
@@ -665,7 +665,7 @@ public class CrimsonLakeStructureSpawnProcedure {
                     int cy = Math.floorDiv(cMin.getY() + cMax.getY(), 2);
                     int cz = Math.floorDiv(cMin.getZ() + cMax.getZ(), 2);
                     String dur = String.format(java.util.Locale.ROOT, "%.1f",
-                            (System.currentTimeMillis() - j.t0) / 1000.0);
+                            (System.currentTimeMillis() - j.t0) / 1000.0);   // j.t0 est pose en temps REEL a la creation du PasteJob
                     Component discovered = Component.literal(
                             "§6§l✦ STRUCTURE DISCOVERED ✦ §r"
                                     + "§e§l" + Structures5Procedure.structureDisplayName(NBT_NAME)
@@ -809,7 +809,7 @@ public class CrimsonLakeStructureSpawnProcedure {
             // Borne globale : au-dela, meme une simple relance n'a plus lieu
             // d'etre (la zone tenue serait de toute facon coupee par le
             // garde-fou ChunkKeeper a 600 s) : abandon propre, jamais infini.
-            long lived = System.currentTimeMillis() - lakeBuildT0Ms;
+            long lived = deepluckyblock.util.ModeJeu.maintenantMs(level) - lakeBuildT0Ms; // T510 : une seule horloge, sinon 'lived' est une date
             if (lived > LAKE_TOTAL_DEADLINE_MS) {
                 abortLakeBuild(level, "deadline globale depassee (" + lived / 1000 + " s)");
                 return;
@@ -909,7 +909,7 @@ public class CrimsonLakeStructureSpawnProcedure {
                 // serveur par tentative, observe en jeu a 22:54:09/22:54:10).
                 // Desormais : cadence 2 s, filtrage reutilise, deadline dure,
                 // progression annoncee, abandon propre au-dela.
-                long waiting = lakeBuildT0Ms > 0 ? System.currentTimeMillis() - lakeBuildT0Ms : 0L;
+                long waiting = lakeBuildT0Ms > 0 ? deepluckyblock.util.ModeJeu.maintenantMs(level) - lakeBuildT0Ms : 0L; // T510
                 if (waiting > LAKE_PROBE_DEADLINE_MS) {
                     abortLakeBuild(level, "sonde terrain non chargee apres " + waiting / 1000
                             + " s (deadline " + LAKE_PROBE_DEADLINE_MS / 1000 + " s)");

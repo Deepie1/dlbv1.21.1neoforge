@@ -60,13 +60,13 @@ ATTENDUS = [
      "ModeJeu.maintenantMs(level) - z.lastKeepCallMs",
      "le garde-fou de zone ne compte plus les pauses du solo"),
     ("deepluckyblock/procedures/StructureTerrainPrep.java",
-     "ModeJeu.maintenantMs(level) - t0; // T509",
+     "ModeJeu.maintenantMs(level) - tChantier",
      "le budget des phases d'eau est sur l'horloge de chantier"),
     ("deepluckyblock/procedures/StructureTerrainPrep.java",
      "ModeJeu.maintenantMs(level) - t0 < DRESS_RETRY_HARD_DEADLINE_MS",
      "la deadline de l'habillage est sur l'horloge de chantier"),
     ("deepluckyblock/procedures/StructureTerrainPrep.java",
-     "ModeJeu.maintenantMs(level) - depart < DRESS_RETRY_HARD_DEADLINE_MS",
+     "ModeJeu.maintenantMs(level) - departChantier < DRESS_RETRY_HARD_DEADLINE_MS",
      "la deadline de la replantation est sur l'horloge de chantier"),
     ("deepluckyblock/procedures/CrimsonLakeStructureSpawnProcedure.java",
      "ModeJeu.maintenantMs(level) - t0 > TALUS_DEADLINE_MS",
@@ -116,6 +116,45 @@ def verifier(verbose: bool = True) -> list[str]:
         if extrait in txt:
             echecs.append(f"{rel} : horloge restee en temps reel nu -> {extrait!r}")
 
+    # T510 : UNE DUREE NE MELANGE PAS DEUX HORLOGES.
+    #
+    # Faute commise en T509 : un champ passe a l'horloge de chantier (temps de
+    # jeu en solo) etait encore compare a System.currentTimeMillis(). Dans le log
+    # du dev, la phase d'eau annoncait « 34 tranches, 1795979627570 ms » : une
+    # DATE, pas une duree. Pire, ligne 812 du lac, une deadline comparait cette
+    # date a un budget -- elle se croyait depassee des l'ouverture.
+    #
+    # La regle est simple et verifiable : tout champ d'horloge de chantier porte
+    # un nom qui le dit (tChantier, departChantier, holdStartMs...). Tout ce qui
+    # s'appelle `t0` reste en temps reel local, donc comparable a
+    # System.currentTimeMillis(). Le controle refuse la rencontre des deux.
+    CHANTIER = ("tChantier", "departChantier", "lakeBuildT0Ms", "GENERATION_START_MS",
+                "holdStartMs", "lastKeepCallMs", "lastProgressMs", "deferSinceMs")
+    for rel in ("deepluckyblock/procedures/StructureTerrainPrep.java",
+                "deepluckyblock/procedures/CrimsonLakeStructureSpawnProcedure.java",
+                "deepluckyblock/procedures/Structures5Procedure.java",
+                "deepluckyblock/util/ChunkKeeper.java"):
+        txt = lire(rel)
+        if not txt:
+            continue
+        for nom in CHANTIER:
+            for m in re.finditer(r"System\.currentTimeMillis\(\)\s*-\s*(?:[a-zA-Z_][a-zA-Z0-9_]*\.)?"
+                                 + nom + r"\b", txt):
+                ligne = txt.count("\n", 0, m.start()) + 1
+                echecs.append(
+                    f"{rel}:{ligne} : duree melangeant deux horloges -- "
+                    f"System.currentTimeMillis() - {nom} alors que {nom} est "
+                    f"pose a l'horloge de chantier. La valeur affichee serait "
+                    f"une date (log du dev : 1795979627570 ms pour 34 tranches).")
+
+    # Le nom doit dire l'horloge : plus aucun champ de chantier ne s'appelle t0.
+    for rel in ("deepluckyblock/procedures/StructureTerrainPrep.java",
+                "deepluckyblock/procedures/Structures5Procedure.java"):
+        txt = lire(rel)
+        if re.search(r"final long t0;\s*//\s*T509 heur|final long t0;\s*//\s*horloge", txt):
+            echecs.append(f"{rel} : un champ d'horloge de chantier s'appelle encore "
+                          f"t0 -- le nom doit dire l'horloge.")
+
     # Le miroir doit etre identique a la source : le dev installe le miroir.
     for rel in FICHIERS_GARDES:
         a = SRC / rel
@@ -145,9 +184,9 @@ def mutants() -> list[tuple[str, dict[str, tuple[str, str]], str]]:
          "return level.getGameTime() * 50L;"),
         ("M2 budget eau en temps reel",
          {"deepluckyblock/procedures/StructureTerrainPrep.java":
-          ("ModeJeu.maintenantMs(level) - t0; // T509",
-           "System.currentTimeMillis() - t0;")},
-         "ModeJeu.maintenantMs(level) - t0; // T509"),
+          ("ModeJeu.maintenantMs(level) - tChantier",
+           "System.currentTimeMillis() - tChantier")},
+         "ModeJeu.maintenantMs(level) - tChantier"),
         ("M3 garde-fou de zone en temps reel",
          {"deepluckyblock/util/ChunkKeeper.java":
           ("ModeJeu.maintenantMs(level) - z.lastKeepCallMs",
