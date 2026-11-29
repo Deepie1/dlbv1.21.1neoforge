@@ -163,6 +163,8 @@ public final class ChunkKeeper {
         final ServerLevel level;
         int cx0, cz0, cx1, cz1;
         long lastRefresh, activeUntil, holdStartMs;
+        /** T507 : date du dernier appel a keep(), toutes passes confondues. */
+        long lastKeepCallMs;
         int requested;
         long lastWorkTick = Long.MIN_VALUE;
         /**
@@ -227,7 +229,7 @@ public final class ChunkKeeper {
                 deepluckyblock.procedures.TestProcedure.currentTick(level) + delay, () -> {
                     TICKING.remove(level);
                     if (!ZONES.containsKey(level)) return;
-                    keep(level);
+                    keep(level, false);   // T507 : la pompe ne s'auto-rearme pas le garde-fou
                     if (ZONES.containsKey(level)) ensureTicker(level);
                 });
     }
@@ -327,6 +329,7 @@ public final class ChunkKeeper {
         // Avancement du depot : un rapport de temps en temps seulement.
         z.activeUntil = level.getGameTime() + GRACE_TICKS;
         z.holdStartMs = z.holdStartMs == 0L ? System.currentTimeMillis() : z.holdStartMs;
+        z.lastKeepCallMs = System.currentTimeMillis();   // T507 : track() est un appel vivant
         // Rafraichissement AUTONOME : la zone est maintenue pendant TOUT le
         // pipeline (prepZone -> paste -> decorate), meme quand aucune passe ne
         // tourne. Sans ca, les tickets PORTAL (15 s) expiraient pendant un paste
@@ -368,18 +371,70 @@ public final class ChunkKeeper {
     }
 
     public static void keep(ServerLevel level) {
+        keep(level, true);
+    }
+
+    /**
+     * T507 : {@code preuveDeVie == false} pour la pompe autonome (ensureTicker).
+     *
+     * <p>Le garde-fou de duree doit distinguer « le pipeline travaille encore »
+     * de « la pompe se parle a elle-meme ». Si le ticker rearmait le compte, le
+     * garde-fou ne pourrait plus jamais se declencher et une zone orphelinee
+     * resterait epinglee pour toujours ; s'il ne le rearmer pas, il retrouve son
+     * sens premier (pipeline casse -> on rend les chunks) sans jamais couper un
+     * chantier vivant, qui rappelle keep() a chaque tranche.
+     */
+    private static void keep(ServerLevel level, boolean preuveDeVie) {
         Zone z = ZONES.get(level);
         if (z == null) return;
         long now = level.getGameTime();
+        // T507 : un appel de keep() est une PREUVE DE VIE, meme s'il tombe dans un
+        // tick deja travaille par une autre passe. Sans cette ligne AVANT le garde
+        // ci-dessous, une passe qui appelle keep() toutes les tranches pouvait
+        // voir tous ses appels refuses (deja fait dans ce tick) et ne jamais
+        // rearmer le garde-fou de duree.
+        if (preuveDeVie) z.lastKeepCallMs = System.currentTimeMillis();
         // Multiple terrain passes and the autonomous ticker share one per-tick budget.
         if (z.lastWorkTick == now) return;
         z.lastWorkTick = now;
-        // Zone TENUE jusqu'a release() explicite (fin de pipeline) : l'ancienne
-        // expiration a 10 s relachait la zone pendant le paste.
+        // =====================================================================
+        // T507 : UNE ZONE TENUE N'EST PAS UNE ZONE ABANDONNEE.
+        // =====================================================================
+        // Ce garde-fou relachait la zone au bout de 10 minutes de detention
+        // TOTALE, sans regarder si le pipeline travaillait encore. Or le
+        // pipeline du lac dure bien plus que ca : a 600 s, la zone etait rendue
+        // au chunk system au MILIEU du chantier, le ticker autonome s'arretait
+        // avec elle (ensureTicker rend la main quand ZONES ne contient plus le
+        // niveau), et TOUTES les passes suivantes -- eau, habillage, arbres --
+        // demandaient a un keeper vide. Resultat exact du run du 29/11 :
+        // « 50408 colonne(s) NON HABILLEES ... (0 en attente, chargeur au
+        // repos) », « 549 arbre(s) NON REPLANTES (0 en attente) » et trois
+        // phases d'eau a ~0 cellule modifiee pour ~430000 hors chunk. Le
+        // journal ne pouvait rien dire : la liberation passait par warn(), qui
+        // est muet tant que DebugLog.ENABLED est faux.
+        //
+        // CE QUI EXPLIQUE AUSSI « SURTOUT AU SUD ». Le joueur etait au nord de
+        // l'emprise (z=39, soit le chunk 2) avec une vue de 26 chunks ; le bord
+        // sud de la zone tombe vers le chunk 32 -- HORS de portee de ses
+        // tickets. La ou ses propres chunks restaient charges, l'habillage
+        // trouvait de quoi travailler ; au sud, seul ChunkKeeper tenait les
+        // chunks, et c'est la seule partie qui s'est retrouvee nue. Une zone
+        // rendue ne fait pas un degat uniforme : elle fait un degat invisible
+        // pres du joueur et total au loin -- exactement le symptome rapporte.
+        //
+        // Le garde-fou garde son sens -- une zone que PLUS PERSONNE n'appelle ne
+        // doit pas rester epinglee eternellement -- mais il se mesure desormais
+        // depuis le dernier appel REEL a keep(). Un pipeline vivant rappelle
+        // keep() a chaque tranche : il rearme le compte sans rien changer, et
+        // il ne peut plus voir sa zone disparaitre sous ses pieds.
+        long sinceCall = System.currentTimeMillis() - z.lastKeepCallMs;
         long heldMs = System.currentTimeMillis() - z.holdStartMs;
-        if (heldMs > HOLD_TIMEOUT_MS) {
-            deepluckyblock.util.DebugLog.warn(LOGGER, "[DLB-CHUNKS] zone tenue en memoire depuis {} s sans fin de pipeline -- "
-                    + "relachee par garde-fou ({} chunks)", heldMs / 1000, z.pinned.size());
+        if (sinceCall > HOLD_TIMEOUT_MS) {
+            deepluckyblock.util.DebugLog.alerte(
+                    "[DLB-CHUNKS] zone tenue en memoire depuis {} s sans le moindre appel a keep() "
+                            + "-- personne ne la demande plus, relachee par garde-fou ({} chunks). "
+                            + "Si le chantier etait encore en cours, c'est que la passe s'est arretee.",
+                    heldMs / 1000, z.pinned.size());
             release(level);
             return;
         }

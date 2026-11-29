@@ -555,12 +555,99 @@ def controler(racine):
                       'redemander leurs chunks manquants a chaque tour de rattrapage '
                       '(trouve %d appel(s)).' % prep.count('reRequestMissingPinned'))
 
+    # ---- V18 : une zone tenue ne se relache pas SOUS le chantier ----
+    # Run du 29/11 : la repeinture et la replantation etaient deja instrumentees
+    # et ont pourtant annonce « 50408 colonne(s) NON HABILLEES (0 en attente,
+    # chargeur au repos) ». Zero en attente ET au repos ne peut vouloir dire
+    # qu'une chose : ChunkKeeper ne tient plus de zone pour ce niveau. Le
+    # garde-fou de duree de keep() rendait la zone au bout de 10 minutes de
+    # detention TOTALE, sans regarder si le pipeline travaillait encore, et le
+    # faisait par warn() -- muet tant que DebugLog.ENABLED est faux.
+    keep_txt = corps(ck, 'private static void keep(ServerLevel level, boolean preuveDeVie)') or ''
+    if not keep_txt:
+        echecs.append('V18 : keep() n a plus sa variante preuveDeVie : la pompe '
+                      'autonome et les passes ne peuvent plus etre distinguees, et '
+                      'le garde-fou de duree ne peut plus rien mesurer de juste.')
+    else:
+        # a) la mesure doit partir du DERNIER APPEL, pas du debut de la detention.
+        #    (Verifier la seule presence du champ ne suffit pas : il peut n'etre
+        #    qu'affecte, pendant que le garde-fou continue de lire holdStartMs.)
+        if not re.search(r'sinceCall\s*=\s*System\.currentTimeMillis\(\)\s*-\s*z\.lastKeepCallMs',
+                         keep_txt):
+            echecs.append('V18 : le garde-fou de duree ne se mesure pas depuis le '
+                          'dernier appel reel a keep() : un pipeline de plus de '
+                          '10 minutes perd sa zone en plein chantier -- c est '
+                          'exactement le run du 29/11 (0 en attente, chargeur au '
+                          'repos, 50408 colonnes nues).')
+        if not re.search(r'if\s*\(\s*sinceCall\s*>', keep_txt):
+            echecs.append('V18 : le garde-fou de duree ne teste pas sinceCall.')
+        # b) un pipeline vivant rappelle keep() : il doit REARMER le compte, et la
+        #    pompe autonome ne doit PAS le rearmer (sinon le garde-fou ne se
+        #    declencherait plus jamais sur une zone orphelinee).
+        if 'preuveDeVie' not in keep_txt:
+            echecs.append('V18 : rien ne distingue l appel des passes de celui de la '
+                          'pompe autonome : soit la pompe s auto-rearme (le garde-fou '
+                          'ne se declenche plus jamais), soit les passes ne rearment '
+                          'pas (la zone meurt sous le chantier).')
+        if 'keep(level, false)' not in ck:
+            echecs.append('V18 : la pompe autonome ne s declare pas comme telle '
+                          '(keep(level, false) introuvable) : elle rearme le '
+                          'garde-fou et la zone orphelinee ne serait plus jamais '
+                          'relachee.')
+        if re.search(r'DebugLog\.warn\(LOGGER,\s*"\[DLB-CHUNKS\] zone tenue', keep_txt):
+            echecs.append('V18 : le relachement de la zone passe par warn(), muet par '
+                          'defaut -- c est le silence qui a fait chercher le defaut '
+                          'ailleurs pendant deux runs. Il doit alerter.')
+    if 'lastKeepCallMs' not in ck:
+        echecs.append('V18 : le champ lastKeepCallMs n existe pas dans ChunkKeeper.')
+    # cote passes : on ne juge pas une zone qu on ne tient plus.
+    # ET il doit la retablir si elle a disparu : constater le vide sans le combler
+    # laisserait la passe lire un monde decharge en le signalant poliment.
+    if not re.search(r'ChunkKeeper\.held\(\s*level\s*\)', prep):
+        echecs.append('V18 : l habillage ne verifie pas que la zone est encore tenue '
+                      'avant de juger le chargeur.')
+    elif not re.search(r'if\s*\(\s*deepluckyblock\.util\.ChunkKeeper\.held\(', prep):
+        echecs.append('V18 : la verification de zone ne sort pas tot quand la zone '
+                      'est encore tenue.')
+    if prep.count('retenirZone(') < 3:
+        echecs.append('V18 : retenirZone n est pas appele par les DEUX rattrapages '
+                      '(repeinture + replantation) : trouve %d reference(s).'
+                      % prep.count('retenirZone('))
+    if 'ChunkKeeper.held(' not in prep:
+        echecs.append('V18 : l habillage ne verifie pas que la zone est encore tenue '
+                      'avant de juger le chargeur.')
+    # e) un chunk deja demande qui n arrive pas a ete DECHARGE : le re-demander.
+    #    Attendre passivement un chunk decharge ne le ramene jamais (voir les 12
+    #     tours du run du 29/11 passes a attendre que quelque chose revienne).
+    dm = corps(prep, 'private static int demanderChunksManquants') or ''
+    if not dm:
+        echecs.append('V18 : demanderChunksManquants est absent : au-dela du premier '
+                      'tour, le rattrapage attend encore des chunks qu il a deja '
+                      'demandes et qui ne reviendront pas.')
+    else:
+        if 'reRequest' not in dm:
+            echecs.append('V18 : le rattrapage ne RE-DEMANDE pas les chunks qu il a '
+                          'deja demandes : attendre un chunk decharge ne le ramene '
+                          'jamais.')
+        if 'DRESS_DEMANDES_PAR_TOUR' not in dm:
+            echecs.append('V18 : les demandes de chunks ne sont pas bornees : elles '
+                          'noyaderaient le chunk system (deja vu, gel de plusieurs '
+                          'secondes).')
+        if 'vus.add' not in dm:
+            echecs.append('V18 : les demandes comptent des COLONNES au lieu de chunks : '
+                          '256 colonnes consecutives partagent un chunk, le debit '
+                          'reel serait 256 fois trop faible.')
+    if 'demanderChunksManquants(' not in prep.replace(
+            'private static int demanderChunksManquants(', ''):
+        echecs.append('V18 : le tour de rattrapage de la repeinture n utilise pas '
+                      'demanderChunksManquants.')
+
     if echecs:
         for e in echecs:
             print('!! ' + e)
         print('!! lakefinitioncheck : %d probleme(s)' % len(echecs))
         return 1
-    print('lakefinitioncheck : OK (17 verrous)')
+    print('lakefinitioncheck : OK (18 verrous)')
     return 0
 
 

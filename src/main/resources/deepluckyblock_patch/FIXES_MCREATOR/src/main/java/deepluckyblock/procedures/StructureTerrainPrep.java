@@ -107,6 +107,15 @@ public class StructureTerrainPrep {
     private static final int DRESS_RETRY_ATTENTE_TICKS = 40;
     /** T492 : plafond de colonnes memorisees pour rattrapage (garde-fou memoire). */
     private static final int DRESS_RETRY_MAX_COLS = 300_000;
+    /**
+     * T507 : combien de chunks on demande par tour de rattrapage.
+     *
+     * <p>Le debit du chunk system est borne (REQUEST_PER_TICK cote ChunkKeeper) :
+     * demander 50 000 chunks d'un coup le noierait, et c'est precisement ce qui
+     * avait provoque des gels par le passe. On demande donc par petits paquets a
+     * chaque tour, et le journal dit combien.
+     */
+    private static final int DRESS_DEMANDES_PAR_TOUR = 512;
     /** T492 : au-dela, on rend la main meme s'il reste des manques -- et on le DIT. */
     private static final long DRESS_RETRY_DEADLINE_MS = 240_000L;
 
@@ -1430,9 +1439,19 @@ public class StructureTerrainPrep {
         deepluckyblock.util.DebugLog.structure(
                 "decorateFinish (POST-POSE, apres TOUS les fixwater) : decors + arbres + naturalisation (aucun smooth) -- T75");
         pulseStart(level, "decorateFinish");   // T291 (B) : pouls anti-silence, eteint dans le lambda de relachement
+        // T507 : LA ZONE TENUE DOIT COUVRIR TOUT CE QUE L'HABILLAGE TRAVAILLE.
+        // Elle s'arretait a terrainRing() (36) alors que dressAndPlant couvre
+        // terrainRing() + NATURALIZE_EXTRA_RING (48) : les 12 chunks de la bande
+        // exterieure n'etaient dans AUCUNE zone tenue. Or track() ne fait
+        // qu'ETENDRE un rectangle : un chunk hors rectangle n'est ni epingle, ni
+        // en attente, ni demande. Le keeper n'avait donc rien a signaler sur eux,
+        // et le rattrapage -- qui ne juge que sur ce que le keeper connait --
+        // annoncait « 0 en attente, chargeur au repos » sans mentir sur son
+        // propre perimetre. C'est la bande sud qui manquait au run du 29/11.
+        final int keepMarginFinish = terrainRing() + NATURALIZE_EXTRA_RING;
         deepluckyblock.util.ChunkKeeper.track(level,
-                new BlockPos(min.getX() - terrainRing(), min.getY(), min.getZ() - terrainRing()),
-                new BlockPos(max.getX() + terrainRing(), max.getY(), max.getZ() + terrainRing()));
+                new BlockPos(min.getX() - keepMarginFinish, min.getY(), min.getZ() - keepMarginFinish),
+                new BlockPos(max.getX() + keepMarginFinish, max.getY(), max.getZ() + keepMarginFinish));
         protectFootprint(min, max);   // keep the pasted building out of cleanup/grass passes
         // T304-ORDER-GLACIS : fusion sol/structure + glacis continu tournent EN PREMIER (AVANT habillage,
         // replantation des arbres et balayage des flottants) !
@@ -7178,6 +7197,174 @@ public class StructureTerrainPrep {
         return plantOn(level, mut, x, surfY, z, ground, vegSeed, densityScale);
     }
 
+    /**
+     * T507 : les chunks d'une colonne et de son halo, tels que la zone d'habillage
+     * les definit -- et dont le chargement MANQUE.
+     *
+     * <p>Run du 29/11 (2e passe T506) : la repeinture a de nouveau abandonne
+     * 50408 colonnes « z 336..513 » avec « 0 en attente, chargeur au repos ».
+     * T506 avait rendu visibles les chunks EPINGLES absents ; il restait un trou
+     * plus bete : {@code ChunkKeeper.track()} ne fait QUE ETENDRE un rectangle.
+     * Si une colonne de l'habillage tombe hors de ce rectangle, son chunk n'est
+     * ni epingle, ni en attente, ni demande -- il sort donc du monde de
+     * ChunkKeeper, et le keeper n'a strictement rien a dire sur lui. C'est ce
+     * troisieme cas que cette methode rend visible : les chunks que PERSONNE ne
+     * tient et qui manquent.
+     */
+    private static java.util.List<long[]> missingHaloChunks(ServerLevel level, int x, int z, int halo) {
+        java.util.List<long[]> out = new java.util.ArrayList<>(9);
+        int cx0 = (x - halo) >> 4, cx1 = (x + halo) >> 4;
+        int cz0 = (z - halo) >> 4, cz1 = (z + halo) >> 4;
+        for (int cx = cx0; cx <= cx1; cx++) {
+            for (int cz = cz0; cz <= cz1; cz++) {
+                if (deepluckyblock.util.SafeSurface.loaded(level, cx, cz)) continue;
+                out.add(new long[]{cx, cz});
+            }
+        }
+        return out;
+    }
+
+    /**
+     * T507 : DEMANDE EXPLICITE DU CHUNK D'UNE COLONNE QUI VIENT D'ECHOUER.
+     *
+     * <p>Un chunk hors de la zone tenue n'est jamais demande par ChunkKeeper --
+     * il ne le connait pas. Quand une colonne de l'habillage a ete sautee faute
+     * de chunk, on demande donc son chunk NOUS-MEMES, et on l'ajoute a la zone
+     * pour que les tours suivants le suivent. Sans ca, le rattrapage attend un
+     * chunk que personne n'a jamais demande : exactement les 50408 colonnes du
+     * run du 29/11.
+     */
+    private static boolean demanderChunkDeColonne(ServerLevel level, int x, int z) {
+        boolean auKeeper = false;
+        int cx = x >> 4, cz = z >> 4;
+        // trackAdditionalChunk ajoute a `pending` si la zone ne le connait pas ; il
+        // rend false quand elle le connait deja (epingle ou en attente).
+        if (deepluckyblock.util.ChunkKeeper.trackAdditionalChunk(level, cx, cz)) {
+            // Nouveau pour le keeper : il passera dans `pending` au prochain keep().
+            // On ne l'appelle PAS ici -- keep() balaie toute la zone, l'appeler
+            // pour chaque colonne couterait des milliers de balayages par tour.
+            auKeeper = true;
+        } else {
+            // Connu mais absent : c'est un epingle evince, T506 le redemande.
+            deepluckyblock.util.SafeSurface.reRequest(level, cx, cz);
+        }
+        // true : le chunk vient d'entrer dans la zone, il faut un balayage keep()
+        // pour qu'il passe de `pending` a une demande. L'appelant en fait UN SEUL
+        // pour tout son paquet -- keep() balaie la zone entiere.
+        return auKeeper;
+    }
+
+    /**
+     * T507 : COMPTER, PARMI LES CHUNKS DES COLONNES MANQUEES, CEUX QUI SONT EN
+     * MEMOIRE ET CEUX QUI MANQUENT -- ET DIRE SI LA ZONE EST ENCORE TENUE.
+     *
+     * <p>POURQUOI CE DIAGNOSTIC. Les deux runs du 29/11 ont accuse la meme
+     * chose : « 50408 colonne(s) NON HABILLEES ... (0 en attente, chargeur au
+     * repos) ». Cette phrase est un cul-de-sac : elle affirme que rien ne
+     * manque et que rien ne travaille, donc elle n'oriente vers AUCUNE cause.
+     * Il faut nommer l'etat du monde, pas seulement celui du keeper.
+     *
+     * <p>Trois reponses possibles, trois causes differentes :
+     * <ul>
+     *   <li>zone NON tenue : le pipeline a rendu la zone, les chunks se sont
+     *       decharges -> c'est la panne (garde-fou de duree de keep()).</li>
+     *   <li>zone tenue et chunks PRESENTS : le chunk est en memoire, c'est la
+     *       LECTURE de la colonne qui echoue (section ou palette).</li>
+     *   <li>zone tenue et chunks ABSENTS : la demande n'aboutit pas.</li>
+     * </ul>
+     * Sans cette ligne, le prochain run repartirait encore sur une fausse piste.
+     */
+    private static String etatDesManques(ServerLevel level, List<int[]> manques) {
+        java.util.Set<Long> vus = new java.util.HashSet<>();
+        int presents = 0, absents = 0;
+        for (int[] col : manques) {
+            int cx = col[0] >> 4, cz = col[1] >> 4;
+            if (!vus.add(net.minecraft.world.level.ChunkPos.asLong(cx, cz))) continue;
+            if (deepluckyblock.util.SafeSurface.loaded(level, cx, cz)) presents++;
+            else absents++;
+        }
+        return "zone tenue " + (deepluckyblock.util.ChunkKeeper.held(level) ? "OUI" : "NON")
+                + ", " + vus.size() + " chunk(s) distinct(s) : " + presents
+                + " en memoire, " + absents + " absent(s)";
+    }
+
+    /**
+     * T507 : DEMANDER (OU RE-DEMANDER) LES CHUNKS DES COLONNES MANQUEES.
+     *
+     * <p>Le premier tour demande, comme avant. Les tours suivants sont le vrai
+     * sujet : si des colonnes manquent encore alors que la file d'attente du
+     * keeper est vide, ce n'est PAS que les chunks vont arriver -- c'est qu'ils
+     * ont ete demandes puis decharges, ou que leur demande s'est perdue. Une
+     * attente passive ne les ramene jamais. On re-demande donc, comme le fait
+     * deja ChunkKeeper pour ses chunks epingles (T506), mais ici pour les chunks
+     * de colonnes, y compris ceux qui sortent de la zone tenue.
+     *
+     * <p>Le debit est borne par {@link #DRESS_DEMANDES_PAR_TOUR} : les colonnes
+     * sont en ordre chunk-major, donc 256 colonnes consecutives partagent UN
+     * chunk. Compter les colonnes demanderait ~2 chunks par tour et rendrait le
+     * rattrapage illusoire.
+     *
+     * @param tour numero du tour de rattrapage (0 = premiere passe)
+     * @return nombre de chunks demandes
+     */
+    private static int demanderChunksManquants(ServerLevel level, List<int[]> manques, int tour) {
+        int demandes = 0;
+        boolean balayage = false;
+        java.util.Set<Long> vus = new java.util.HashSet<>();
+        for (int k = 0; k < manques.size() && demandes < DRESS_DEMANDES_PAR_TOUR; k++) {
+            int[] col = manques.get(k);
+            int cx = col[0] >> 4, cz = col[1] >> 4;
+            if (!vus.add(net.minecraft.world.level.ChunkPos.asLong(cx, cz))) continue;
+            if (tour > 0) {
+                // Les tours suivants ne peuvent pas se contenter d'attendre : le
+                // chunk a deja ete demande une fois et n'est pas la.
+                balayage |= demanderChunkDeColonne(level, col[0], col[1]);
+                deepluckyblock.util.SafeSurface.reRequest(level, cx, cz);
+            } else {
+                balayage |= demanderChunkDeColonne(level, col[0], col[1]);
+            }
+            demandes++;
+        }
+        if (balayage) deepluckyblock.util.ChunkKeeper.keep(level);
+        return demandes;
+    }
+
+    /**
+     * T507 : LA ZONE EST-ELLE ENCORE TENUE ? SI NON, LA RETABLIR.
+     *
+     * <p>Le run du 29/11 a reproduit le defaut alors que la repeinture ET la
+     * replantation etaient deja instrumentees : « 50408 colonne(s) NON HABILLEES
+     * ... (0 en attente, chargeur au repos) » et « 549 arbre(s) NON REPLANTES
+     * (0 en attente) ». Zero en attente ET au repos, c'est le seul etat ou
+     * l'attente est sans espoir : aucun chunk ne manque, donc ils sont tous en
+     * memoire -- et pourtant {@code dressAndPlant} n'en lit aucun. Les deux
+     * faits ne sont compatibles que si {@code ChunkKeeper} ne tient PLUS de zone
+     * pour ce niveau du tout (il repond alors 0 et « au repos » a toutes les
+     * questions) : le chantier lit un monde decharge.
+     *
+     * <p>Cause : le garde-fou de duree de {@code keep()} rendait la zone au bout
+     * de 10 minutes de detention, sans regarder si le pipeline travaillait
+     * encore -- et le faisait par un warn() muet. Corrige cote ChunkKeeper
+     * (mesure depuis le dernier appel reel, alerte non muette). Ici, on ne se
+     * contente pas de le supposer : avant de juger le chargeur, on verifie que
+     * la zone existe, et on la retablit si elle a disparu. Une passe ne doit
+     * jamais conclure sur l'etat d'une zone qu'elle ne tient plus.
+     *
+     * @return true si la zone a du etre retablie
+     */
+    private static boolean retenirZone(ServerLevel level, BlockPos min, BlockPos max, int marge) {
+        if (deepluckyblock.util.ChunkKeeper.held(level)) return false;
+        deepluckyblock.util.DebugLog.alerte(
+                "aucune zone de chunks n'est tenue pour ce niveau : le pipeline l'a rendue "
+                        + "(garde-fou de duree) et cette passe allait lire un monde decharge. "
+                        + "Zone retablie sur {} bloc(s) de marge, le travail continue.",
+                marge);
+        deepluckyblock.util.ChunkKeeper.track(level,
+                new BlockPos(min.getX() - marge, min.getY(), min.getZ() - marge),
+                new BlockPos(max.getX() + marge, max.getY(), max.getZ() + marge));
+        return true;
+    }
+
     private static void dressAndPlant(ServerLevel level, BlockPos min, BlockPos max,
                                       boolean postPaste, Runnable onDone) {
         if (!dressingEnabled()) { if (onDone != null) onDone.run(); return; }
@@ -7497,8 +7684,11 @@ public class StructureTerrainPrep {
                 // Desormais : tant que ChunkKeeper fait entrer des chunks en memoire
                 // ou emet des demandes, on continue. On ne rend la main que sur un
                 // vrai repos du monde, et le journal dit lequel des deux a parle.
-                final boolean chargeurTravaille =
-                        deepluckyblock.util.ChunkKeeper.progressing(level, DRESS_QUIET_MS);
+                // T507 : on ne juge JAMAIS le chargeur d'une zone qu'on ne tient plus.
+                final boolean zoneRetablie =
+                        retenirZone(level, min, max, terrainRing() + NATURALIZE_EXTRA_RING);
+                final boolean chargeurTravaille = zoneRetablie
+                        || deepluckyblock.util.ChunkKeeper.progressing(level, DRESS_QUIET_MS);
                 if (chargeurTravaille || tours[0] <= DRESS_RETRY_GRACE_TOURS) {
                     stagne[0] = 0;              // T494 : latence de chargement, pas stagnation
                     silences[0] = 0;
@@ -7518,14 +7708,29 @@ public class StructureTerrainPrep {
                 // colonnes en declarant « 0 en attente ».
                 final int relances =
                         deepluckyblock.util.ChunkKeeper.reRequestMissingPinned(level);
+                // T507 : DEMANDER LE CHUNK DE CHAQUE COLONNE QUI VIENT D'ECHOUER.
+                // Un chunk hors de la zone tenue n'est jamais demande par le keeper :
+                // il ne le connait pas. Attendre son arrivee sans l'avoir demande,
+                // c'est attendre indefiniment -- et conclure au repos.
+                //
+                // ET SI RIEN N'EST ARRIVE ALORS QUE TOUT ETAIT DEMANDE, LE MONDE N'A
+                // PLUS NOS CHUNKS : il faut les RE-GENERER, pas les attendre. C'est le
+                // discernement qui manquait. Le run du 29/11 : 12 tours, 0 en attente,
+                // chargeur au repos, 50408 colonnes nues. Les chunks etaient demandes
+                // (pending vide) et jamais arrives -- parce que la zone avait ete
+                // rendue, les chunks decharges, et que rien ne demandait leur
+                // REGENERATION. Attendre un chunk decharge ne le ramene pas ; le
+                // re-demander, oui.
+                final int demandes = demanderChunksManquants(level, manques, tours[0]);
                 deepluckyblock.util.DebugLog.structure(
                         "dressAndPlant : tour de rattrapage {}/{} sur {} colonne(s) dont le chunk "
                                 + "n'etait pas charge (z {}..{}), stagnation colonnes {}/{}, "
-                                + "chargeur en progres {}, silences {}/{}, {} chunk(s) redemande(s)",
+                                + "chargeur en progres {}, silences {}/{}, {} chunk(s) redemande(s), "
+                                + "{} chunk(s) de colonne(s) demande(s)",
                         tours[0], DRESS_RETRY_TOURS, restants, manqueZ0[0], manqueZ1[0],
                         stagne[0], DRESS_RETRY_STAGNATION_MAX,
                         chargeurTravaille ? "OUI" : "NON",
-                        silences[0], DRESS_RETRY_STAGNATION_MAX, relances);
+                        silences[0], DRESS_RETRY_STAGNATION_MAX, relances, demandes);
                 cols.clear();
                 cols.addAll(manques);
                 manques.clear();
@@ -7565,6 +7770,8 @@ public class StructureTerrainPrep {
                                         + "pas un chunk perdu.",
                                 manques.size(), DRESS_RETRY_HARD_DEADLINE_MS / 1000L, enAttente,
                                 manqueZ0[0], manqueZ1[0]);
+                        deepluckyblock.util.DebugLog.alerte("etat reel des manques : {}",
+                                etatDesManques(level, manques));
                     } else {
                         deepluckyblock.util.DebugLog.alerte(
                                 "{} colonne(s) NON HABILLEES apres {} tour(s) : leur chunk "
@@ -7573,6 +7780,8 @@ public class StructureTerrainPrep {
                                         + "laisse par la coupe -- c'est le defaut « sol non repeint ».",
                                 manques.size(), tours[0], manqueZ0[0], manqueZ1[0],
                                 DRESS_QUIET_MS / 1000L, enAttente);
+                        deepluckyblock.util.DebugLog.alerte("etat reel des manques : {}",
+                                etatDesManques(level, manques));
                     }
                 }
                 clearDressingCaches();
@@ -10950,6 +11159,10 @@ public class StructureTerrainPrep {
                     silences++;
                 }
             }
+            // T507 : meme regle qu'a l'habillage -- on ne juge pas une zone qu'on ne tient plus.
+            if (!aReprendre.isEmpty()) {
+                retenirZone(level, min, max, terrainRing() + NATURALIZE_EXTRA_RING);
+            }
             if (!aReprendre.isEmpty() && silences < DRESS_RETRY_STAGNATION_MAX
                     && tourRattrapage < REPLANT_RETRY_TOURS
                     && System.currentTimeMillis() - depart < DRESS_RETRY_HARD_DEADLINE_MS) {
@@ -10966,13 +11179,33 @@ public class StructureTerrainPrep {
                 // vrai et faux.
                 final int relancesHalo =
                         deepluckyblock.util.ChunkKeeper.reRequestMissingPinned(level);
+                // T507 : ET DEMANDER LE HALO DES ARBRES QUI ATTENDENT.
+                // Meme trou que pour la repeinture : un halo hors de la zone tenue
+                // n'est jamais demande par personne. 549 arbres du run du 29/11
+                // attendaient un chunk que le keeper ne connaissait pas.
+                // T507 : au-dela du premier tour, attendre ne suffit plus -- un chunk
+                // deja demande qui n'est pas la a ete decharge. On le RE-DEMANDE.
+                final boolean reTour = tourRattrapage > 1;
+                int haloDemande = 0;
+                boolean balayageHalo = false;
+                for (int k = 0; k < aReprendre.size() && haloDemande < DRESS_DEMANDES_PAR_TOUR; k++) {
+                    SavedTree arbre = aReprendre.get(k);
+                    // halo 16 comme la zone testee : au-dela c'est une autre histoire
+                    for (long[] cc : missingHaloChunks(level, arbre.baseX(), arbre.baseZ(), 16)) {
+                        if (haloDemande >= DRESS_DEMANDES_PAR_TOUR) break;
+                        balayageHalo |= demanderChunkDeColonne(level, (int) cc[0] << 4, (int) cc[1] << 4);
+                        if (reTour) deepluckyblock.util.SafeSurface.reRequest(level, (int) cc[0], (int) cc[1]);
+                        haloDemande++;
+                    }
+                }
+                if (balayageHalo) deepluckyblock.util.ChunkKeeper.keep(level);
                 deepluckyblock.util.DebugLog.structure(
                         "replantTrees : tour de rattrapage {}/{} sur {} arbre(s) dont le halo "
                                 + "n'etait pas charge (chargeur en progres {}, silences {}/{}, "
-                                + "{} chunk(s) redemande(s))",
+                                + "{} chunk(s) redemande(s), {} chunk(s) demandes)",
                         tourRattrapage, REPLANT_RETRY_TOURS, n,
                         silences == 0 ? "OUI" : "NON", silences, DRESS_RETRY_STAGNATION_MAX,
-                        relancesHalo);
+                        relancesHalo, haloDemande);
                 trees.clear();
                 trees.addAll(aReprendre);
                 aReprendre.clear();
