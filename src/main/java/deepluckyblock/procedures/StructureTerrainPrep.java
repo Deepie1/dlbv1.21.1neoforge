@@ -6314,7 +6314,11 @@ public class StructureTerrainPrep {
 
     /** Couverture a traverser sans conclure : air, eau, neige fine, vegetation. */
     private static boolean isSkippableCover(BlockState s) {
-        return s.isAir() || s.is(Blocks.WATER) || s.is(Blocks.SNOW)
+        // T508 : la neige poudree BLOQUE le mouvement, donc `!blocksMotion()` ne la
+        // voyait pas : l'echantillonneur de palette s'arretait sur elle sans rien
+        // conclure, et la colonne perdait son vote de sol. C'est une couverture,
+        // exactement comme la neige fine deja listee.
+        return s.isAir() || s.is(Blocks.WATER) || s.is(Blocks.SNOW) || s.is(Blocks.POWDER_SNOW)
                 || isLeaf(s) || isLog(s) || !s.blocksMotion();
     }
 
@@ -7354,10 +7358,15 @@ public class StructureTerrainPrep {
      */
     private static boolean retenirZone(ServerLevel level, BlockPos min, BlockPos max, int marge) {
         if (deepluckyblock.util.ChunkKeeper.held(level)) return false;
+        // On enonce le FAIT, pas une cause supposee : le run du 29/11 a montre que
+        // la zone manquait sans que le garde-fou de duree soit en cause (chantier
+        // de 100 s, garde-fou a 600 s). Nommer un coupable non prouve enverrait le
+        // prochain diagnostic sur une fausse piste -- c'est exactement ce que ce
+        // projet reproche deja a ses journaux.
         deepluckyblock.util.DebugLog.alerte(
-                "aucune zone de chunks n'est tenue pour ce niveau : le pipeline l'a rendue "
-                        + "(garde-fou de duree) et cette passe allait lire un monde decharge. "
-                        + "Zone retablie sur {} bloc(s) de marge, le travail continue.",
+                "aucune zone de chunks n'est tenue pour ce niveau : cette passe allait "
+                        + "lire un monde decharge. Zone retablie sur {} bloc(s) de marge, "
+                        + "le travail continue.",
                 marge);
         deepluckyblock.util.ChunkKeeper.track(level,
                 new BlockPos(min.getX() - marge, min.getY(), min.getZ() - marge),
@@ -8034,7 +8043,7 @@ public class StructureTerrainPrep {
             || s.is(Blocks.ROOTED_DIRT) || s.is(Blocks.PODZOL) || s.is(Blocks.MYCELIUM)
             || s.is(Blocks.MOSS_BLOCK) || s.is(Blocks.SAND) || s.is(Blocks.RED_SAND)
             || s.is(Blocks.GRAVEL) || s.is(Blocks.CLAY) || s.is(Blocks.MUD)
-            || s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.SNOW);
+            || s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.SNOW) || s.is(Blocks.POWDER_SNOW);
     }
 
     /** Compteur global du balayage (rapporte a la fin de la passe). */
@@ -8662,6 +8671,26 @@ public class StructureTerrainPrep {
         // (83 %) de la zone decrite par une carte fantome, puis rattrapees a
         // l'aveugle par le despeckle (mediane des voisins).
         int[][] orig = deepluckyblock.util.SafeSurface.captureHeightmap(level, x0, z0, w, h);
+        // =====================================================================
+        // T508 : LA NEIGE POUDREE N'EST PAS DU SOL.
+        // =====================================================================
+        // Consigne dev (run du 29/11, en jeu) : « lors du smooth tu n'inclus pas
+        // la powdered snow ».
+        //
+        // Cause : captureHeightmap mesure MOTION_BLOCKING_NO_LEAVES - 1. Or
+        // PowderSnowBlock BLOQUE LE MOUVEMENT (on marche dessus). La heightmap
+        // s'arrete donc SUR la neige poudree, et le lissage prend son sommet
+        // pour le terrain : il lisse une croute de 1 a 3 blocs au lieu du sol,
+        // puis la conserve comme s'il s'agissait de relief. La neige poudree se
+        // retrouve comptee dans la pente, epaissie par le remblai, et le sol
+        // dessous n'est jamais ni vu ni reconstruit.
+        //
+        // Elle est pourtant une COUVERTURE, exactement comme la couche de neige
+        // que ce meme code traverse deja partout ailleurs (isSkippableCover,
+        // waterColumns, dressAndPlant) : on lit donc la surface SOUS elle, comme
+        // on le fait pour Blocks.SNOW. Meme profondeur de descente (24) que les
+        // autres descentes de neige du fichier.
+        descendreNeigePoudree(level, orig, x0, z0, w, h);
         // Despeckle : sur certaines colonnes (typiquement le coin min/min de chaque
         // chunk) la heightmap renvoie une valeur corrompue (souvent le minBuildHeight).
         // Sans correction, le blur tire la cible vers le bas et rebuildColumn remonte
@@ -10461,6 +10490,45 @@ public class StructureTerrainPrep {
     // T305-PALETTE : reconstruction ultra-rapide dans la palette de section du LevelChunk
     // (0 blockChanged / 0 relumiere par bloc ; recalcBlockCounts + primeHeightmaps une seule fois par chunk)
     // + habillage direct GRASS_BLOCK + DIRT sur les colonnes excavees !
+    /**
+     * T508 : redescend la hauteur d'une colonne SOUS sa neige poudree.
+     *
+     * <p>La neige poudree bloque le mouvement : {@code MOTION_BLOCKING_NO_LEAVES}
+     * s'arrete sur elle, et le lissage prenait son sommet pour le terrain. On
+     * descend donc jusqu'au premier bloc qui n'est plus de la neige poudree :
+     * c'est le vrai sol que le lissage doit voir, et celui que
+     * {@code rebuildColumnSection} doit reconstruire.
+     *
+     * <p>Si toute la colonne est de la neige poudree jusqu'au plancher (cas
+     * absurde, mais un monde modde peut en produire), on laisse la hauteur
+     * d'origine : mieux vaut ne rien faire que de raboter une colonne qu'on ne
+     * comprend pas.
+     */
+    private static void descendreNeigePoudree(ServerLevel level, int[][] hm, int x0, int z0, int w, int h) {
+        final int floor = level.getMinBuildHeight() + 1;
+        int n = 0;
+        for (int i = 0; i < w; i++) {
+            for (int j = 0; j < h; j++) {
+                int y = hm[i][j];
+                int depart = y;
+                for (int depth = 0; depth < 24 && y > floor; depth++) {
+                    net.minecraft.world.level.block.state.BlockState s =
+                            deepluckyblock.util.SafeSurface.state(level, x0 + i, y, z0 + j);
+                    // null = chunk absent : on ne conclut pas, on garde la mesure.
+                    if (s == null || !s.is(Blocks.POWDER_SNOW)) break;
+                    y--;
+                }
+                if (y != depart) { hm[i][j] = y; n++; }
+            }
+        }
+        if (n > 0) {
+            deepluckyblock.util.DebugLog.structure(
+                    "smooth {}x{} : {} colonne(s) de neige poudree redescendues a leur vrai sol "
+                            + "(la neige poudree bloque le mouvement, la heightmap s'y arretait : "
+                            + "le lissage lissait la croute au lieu du terrain)", w, h, n);
+        }
+    }
+
     private static void rebuildColumnSection(ServerLevel level, net.minecraft.world.level.chunk.LevelChunk chunk,
                                              BlockPos.MutableBlockPos mut, int cx, int cz, int targetY, int origY,
                                              long[] chunkMask) {
@@ -12824,7 +12892,12 @@ public class StructureTerrainPrep {
          || s.is(net.minecraft.tags.BlockTags.REPLACEABLE_BY_TREES)) return true;
         // --- cas nommes restants (blocs non couverts par les categories) ---
         if (isLog(s) || isLeaf(s)) return true;
-        return s.is(Blocks.SNOW) || s.is(Blocks.VINE)
+        // T508 : la neige poudree est un DECOR de surface, de la meme famille que
+        // Blocks.SNOW et SnowLayerBlock listes plus haut. Sans elle ici, elle etait
+        // traitee comme du SOL par les passes qui cherchent le terrain sous les
+        // couvertures (habillage, sweep, palettes) : le sol dessous n'etait jamais
+        // ni vu ni repeint.
+        return s.is(Blocks.SNOW) || s.is(Blocks.POWDER_SNOW) || s.is(Blocks.VINE)
             || s.is(Blocks.SEAGRASS) || s.is(Blocks.TALL_SEAGRASS)
             || s.is(Blocks.SUGAR_CANE) || s.is(Blocks.BAMBOO) || s.is(Blocks.CACTUS)
             || s.is(Blocks.SWEET_BERRY_BUSH) || s.is(Blocks.LILY_PAD)

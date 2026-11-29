@@ -642,12 +642,43 @@ def controler(racine):
         echecs.append('V18 : le tour de rattrapage de la repeinture n utilise pas '
                       'demanderChunksManquants.')
 
+    # ---- V19 : la neige poudree n'est pas du sol ----
+    # Consigne dev (run du 29/11, en jeu) : « lors du smooth tu n'inclus pas la
+    # powdered snow ». PowderSnowBlock BLOQUE LE MOUVEMENT : la heightmap
+    # (MOTION_BLOCKING_NO_LEAVES) s'arrete donc SUR elle, et le lissage prenait
+    # son sommet pour le terrain. Elle est une COUVERTURE, pas un sol.
+    if not re.search(r'descendreNeigePoudree\(\s*level\s*,\s*orig', prep):
+        echecs.append('V19 : la heightmap du lissage n est pas redescendue sous la '
+                      'neige poudree : elle bloque le mouvement, le lissage lisse '
+                      'donc la croute au lieu du sol (consigne dev du 29/11).')
+    nb = corps(prep, 'private static void descendreNeigePoudree') or ''
+    if not nb:
+        echecs.append('V19 : descendreNeigePoudree est absent.')
+    else:
+        if 'POWDER_SNOW' not in nb:
+            echecs.append('V19 : la descente ne teste pas POWDER_SNOW.')
+        if 'SafeSurface.state' not in nb:
+            echecs.append('V19 : la descente lit un bloc sans passer par SafeSurface : '
+                          'un chunk absent rendrait null et on conclurait sur du vide.')
+    # la neige poudree doit etre une COUVERTURE traversable, comme la neige fine
+    cov = corps(prep, 'private static boolean isSkippableCover') or ''
+    if 'POWDER_SNOW' not in cov:
+        echecs.append('V19 : isSkippableCover ignore la neige poudree. Elle bloque le '
+                      'mouvement, donc `!blocksMotion()` ne la voit pas : l '
+                      'echantillonneur de palette s arrete dessus sans conclure.')
+    # ... et un DECOR de surface, pas du sol
+    if not re.search(r'POWDER_SNOW[^\n]*VINE|VINE[^\n]*POWDER_SNOW',
+                     corps(prep, 'private static boolean isSurfaceDecor') or ''):
+        echecs.append('V19 : isSurfaceDecor ne classe pas la neige poudree avec la '
+                      'neige : les passes qui cherchent le sol sous les couvertures '
+                      'la prennent pour du terrain.')
+
     if echecs:
         for e in echecs:
             print('!! ' + e)
         print('!! lakefinitioncheck : %d probleme(s)' % len(echecs))
         return 1
-    print('lakefinitioncheck : OK (18 verrous)')
+    print('lakefinitioncheck : OK (19 verrous)')
     return 0
 
 
