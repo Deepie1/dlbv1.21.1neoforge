@@ -245,6 +245,28 @@ public class DeepLuckyBlockMod {
 	// croit en serveur, et c'est nous qui lui en donnions l'impression.
 	private static final Logger LOGGER_SONDE = LogManager.getLogger("deepluckyblock/lag");
 
+	// ---- T522 : chronometre du tick ----
+	private static long tickPireNs;
+	private static long tickDerniereFinNs;
+
+	/**
+	 * Chronometre la fin d'un tick et retient le pire de la fenetre.
+	 *
+	 * <p>Ce que ca mesure : l'ecart entre deux fins de tick, c'est-a-dire le travail
+	 * du tick PLUS le temps ou le thread serveur a ete retenu par autre chose. Ce que
+	 * ca ne mesure pas separement : le detail interne d'un tick. C'est neanmoins la
+	 * seule mesure qui, dans ce jeu, additionne tout ce qui pese sur le fil du monde
+	 * -- et c'est exactement ce que `Can't keep up` reproche.
+	 */
+	private static void chronometrerTick(net.minecraft.server.MinecraftServer server) {
+		long fin = System.nanoTime();
+		if (tickDerniereFinNs != 0L) {
+			long duree = fin - tickDerniereFinNs;
+			if (duree > tickPireNs) tickPireNs = duree;
+		}
+		tickDerniereFinNs = fin;
+	}
+
 	private static void surveillerTick(net.minecraft.server.MinecraftServer server) {
 		long maintenant = System.currentTimeMillis();
 		if (sondeDernierMs == 0L) {
@@ -256,12 +278,19 @@ public class DeepLuckyBlockMod {
 		// fenetre de pause (22:05:11 -> 22:08:15, menu ouvert). C'est une duree ou le
 		// jeu ne tournait pas, pas un ralentissement. On la jette et on repart : la
 		// sonde ne doit jamais accuser le mod d'un temps mort qui n'existe pas.
+		// T522 : PRENDRE LE POULS DU TICK LUI-MEME, ET LE DIRE.
+		// Le dev ne demande plus « est-ce un serveur » -- il a raison, le solo EST un
+		// serveur -- mais ce que ca lui coute. `Can't keep up` de vanilla ne dit qu'un
+		// total ; il ne dit jamais OU. Ici on chronometre chaque tick de l'interieur
+		// (fin a fin) et on retient le pire de la fenetre.
+		chronometrerTick(server);
 		boolean enPause = false;
 		try { enPause = server.getPlayerList().getPlayerCount() > 0 && server.isPaused(); }
 		catch (Throwable ignored) { }
 		if (enPause) {
 			sondeDernierMs = maintenant;
 			sondeTicks = 0; sondeTicksLents = 0; sondeTicksArretes = 0; sondePireMs = 0L;
+			tickPireNs = 0L;
 			sondePhasePire = "-";
 			sondeProchainRapportMs = maintenant;
 			return;
@@ -311,10 +340,10 @@ public class DeepLuckyBlockMod {
 				// est muet tant que DebugLog.ENABLED est faux, et c'est exactement
 				// comme ca qu'une alerte a deja ete invisible dans un log de run.
 				LOGGER_SONDE.warn(
-						"[DLB-TICKS] {} tick(s) mesure(s) : {} > 100 ms, {} > 1 s, pire {} ms "
-								+ "(entites {}, phase \u00ab {} \u00bb) -- fenetre de {} s",
+						"[DLB-TICKS] {} tick(s) mesure(s) : {} > 100 ms, {} > 1 s, pire intervalle {} ms, "
+								+ "pire tick execute {} ms (entites {}, phase \u00ab {} \u00bb) -- fenetre de {} s",
 						sondeTicks, sondeTicksLents, sondeTicksArretes, sondePireMs,
-						sondeEntitesMax, sondePhasePire, intervalle / 1000);
+						tickPireNs / 1_000_000L, sondeEntitesMax, sondePhasePire, intervalle / 1000);
 			} else if (sondeTicksLents > 0) {
 				LOGGER_SONDE.info(
 						"[DLB-TICKS] {} tick(s) mesure(s) : {} un peu lent(s) (>100 ms), "
@@ -328,6 +357,7 @@ public class DeepLuckyBlockMod {
 				}
 			}
 			sondeTicks = 0; sondeTicksLents = 0; sondeTicksArretes = 0; sondePireMs = 0L;
+			tickPireNs = 0L;
 			sondePhasePire = "-";
 		}
 	}

@@ -11454,11 +11454,27 @@ public class StructureTerrainPrep {
                 aReprendre.clear();
                 cursor = 0;
                 unloadedSkipped = 0;
+                // T521 : cette branche REPLANIFIE au lieu de finir. Sans ces deux
+                // lignes, l'etiquette « replantTrees 0/73 » restait affichee pendant
+                // toute l'attente du halo -- et sur le run du 29/11 c'est ce qui m'a
+                // fait croire a un gel de la replantation. Une attente doit dire
+                // qu'elle attend, pas faire croire qu'elle travaille.
+                deepluckyblock.util.DebugLog.setPhase(
+                        "replantTrees : attente du halo (" + trees.size() + " arbre(s) en file)");
                 TestProcedure.schedule(level,
                         TestProcedure.currentTick(level) + REPLANT_RETRY_ATTENTE_TICKS, this::slice);
                 return;
             }
             done = true;
+            // T521 : LA PHASE DOIT SE TERMINER, ELLE AUSSI.
+            // Mesure du run du 29/11 : la sonde a rapporte « replantTrees 0/73 » a
+            // 22:12:15, 22:13:16 ET 22:14:16 -- trois minutes plus tard. Or aucun
+            // setPhase() ne remet l'etiquette a zero : la phase reste collee jusqu'a
+            // la fin du monde. J'ai d'abord conclu que la replantation gelait ; c'est
+            // faux, c'est l'ETIQUETTE qui mentait. Une phase qui ne dit pas qu'elle
+            // est finie fait accuser la mauvaise chose, et c'est exactement le genre
+            // d'instrument qui m'a deja fait perdre des tours.
+            deepluckyblock.util.DebugLog.setPhase("aucune (jeu au repos)");
             deepluckyblock.util.DebugLog.structure(
                     "replantTrees: {} trees planted ({} shrunken small-halo T261, {} refused by feature), "
                             + "{} duplicate columns ignored, {} covered footprint columns skipped (T92), {} skipped unloaded halo (T157)",

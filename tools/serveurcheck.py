@@ -158,12 +158,45 @@ def main() -> int:
     if 'getLogger("deepluckyblock/ticks")' in mod:
         echecs.append("le logger de la sonde garde l'ancien nom « ticks » sans rapport")
 
+    # 4) TOUTE PHASE DOIT SAVOIR SE TERMINER (T521).
+    # Le run du 29/11 a rapporte « replantTrees 0/73 » a 22:12:15, 22:13:16 ET
+    # 22:14:16 -- trois minutes d'affilee. Rien ne gelait : aucun setPhase() ne
+    # remettait l'etiquette a zero, elle restait collee sur la derniere chose
+    # faite. Un instrument qui ne dit jamais « c'est fini » fait accuser la
+    # mauvaise chose, et c'est exactement ce qui s'est produit.
+    prep = (RACINE / "procedures/StructureTerrainPrep.java").read_text(encoding="utf-8")
+    attendu = [
+        ("replantTrees se termine",
+         r'done = true;\s*(?://[^\n]*\n\s*)*deepluckyblock\.util\.DebugLog\.setPhase\('),
+        ("replantTrees en attente de halo le dit",
+         r'setPhase\(\s*\n?\s*"replantTrees : attente du halo'),
+    ]
+    for nom, motif in attendu:
+        if not re.search(motif, prep):
+            echecs.append(
+                f"{nom} : la phase reste collee apres la fin du travail, donc la sonde "
+                f"attribue a la replantation des minutes ou elle ne fait rien")
+
+    # 5) Le chronometre de tick doit exister et etre branche, pas seulement declare.
+    if "chronometrerTick(server);" not in mod:
+        echecs.append(
+            "le chronometre de tick n'est pas appele dans la sonde : on mesurerait "
+            "l'ecart entre deux rapports sans jamais dire ou passe le temps")
+    if "tickPireNs" not in mod:
+        echecs.append("le chronometre de tick n'est pas implemente")
+    # Mesurer sans publier ne sert a rien : la valeur doit sortir dans le rapport.
+    if not re.search(r'tickPireNs\s*/\s*1_000_000L', mod):
+        echecs.append(
+            "le pire tick execute n'est pas publie dans le rapport : on chronometre "
+            "dans le vide, et le dev n'a toujours aucun chiffre a me montrer")
+
     if echecs:
         for e in echecs:
             print("!! " + e)
         print(f"!! serveurcheck : {len(echecs)} probleme(s)")
         return 1
-    print("serveurcheck : OK (libelle de phase neutre, sonde muette au repos, pause hors mesure)")
+    print("serveurcheck : OK (libelle neutre, sonde muette au repos, pause hors mesure, "
+          "phases qui se terminent, tick chronometre)")
     return 0
 
 
