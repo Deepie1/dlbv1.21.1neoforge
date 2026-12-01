@@ -62,7 +62,34 @@ def main() -> int:
     elif "catch (Throwable" not in m.group(1):
         echecs.append("onServerStopping peut lever : une sonde doit etre inoffensive")
 
-    # 5) Pas d'API inventee : les accesseurs existent dans ChunkKeeper.
+    # 5) La fenetre vanilla doit etre bornee : entre l'arret demande et l'arret
+    # effectif, il n'y a que l'ecriture des chunks. Sans ce chiffre on ne peut pas
+    # distinguer « le mod retient » de « il y a trop de chunks a ecrire ».
+    # Le depart doit etre POSE dans la sonde, pas seulement declare.
+    if not re.search(r"arretDebutNs\s*=\s*t0", mod):
+        echecs.append("le debut de la fermeture n'est pas enregistre : la duree vanilla"
+                      " ne peut pas etre calculee")
+    # Et la fin doit etre calculee a partir de ce depart, pas d'une valeur en l'air.
+    if not re.search(r"System\.nanoTime\(\)\s*-\s*arretDebutNs", mod):
+        echecs.append("la duree de la sauvegarde vanilla n'est pas calculee depuis le depart")
+    if "sauvegarde vanilla terminee" not in mod:
+        echecs.append("la duree de la sauvegarde vanilla n'est pas publiee")
+
+    # 6) T524 : une pause ne doit JAMAIS entrer dans le pire tick.
+    # Mesure du 1er/12 : « pire tick execute 370879 ms » a 05:05:48 alors que le jeu
+    # etait en pause depuis 04:59:37 et que vanilla n'avait rien signale.
+    # La barriere doit etre POSEE dans la branche de pause, pas seulement declaree.
+    if not re.search(r"tickApresPause\s*=\s*true", mod):
+        echecs.append(
+            "aucune barriere de pause posee : la duree du menu ouvert atterrit dans "
+            "« pire tick » (370879 ms mesures le 1er/12)")
+    # ... et consommee par le chronometre, sinon elle ne sert a rien.
+    if not re.search(r"tickApresPause\)\s*\{", mod):
+        echecs.append(
+            "le chronometre de tick n'utilise pas la barriere de pause : le premier "
+            "tick apres le menu compterait toute la duree du menu")
+
+    # 7) Pas d'API inventee : les accesseurs existent dans ChunkKeeper.
     for nom in ("pinnedCount", "inFlightCount", "heldAny"):
         if not re.search(rf"public static \w+ {nom}\(", keeper):
             echecs.append(f"ChunkKeeper n'expose pas {nom}() : la sonde appelle du vide")
@@ -72,7 +99,8 @@ def main() -> int:
             print("!! " + e)
         print(f"!! arretcheck : {len(echecs)} probleme(s)")
         return 1
-    print("arretcheck : OK (sonde de fermeture branchee, inoffensive, chronometree)")
+    print("arretcheck : OK (sonde de fermeture branchee, inoffensive, chronometree, "
+          "fenetre vanilla bornee, pause hors chronometre)")
     return 0
 
 

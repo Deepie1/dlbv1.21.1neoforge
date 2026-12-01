@@ -195,6 +195,7 @@ public class DeepLuckyBlockMod {
 	@SubscribeEvent
 	public void onServerStopping(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
 		long t0 = System.nanoTime();
+		arretDebutNs = t0;
 		try {
 			java.lang.StringBuilder sb = new java.lang.StringBuilder();
 			int epingles = 0;
@@ -222,6 +223,20 @@ public class DeepLuckyBlockMod {
 
 	@SubscribeEvent
 	public void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+		// T524 : BORNER LA SAUVEGARDE VANILLA.
+		// La sonde de fermeture a etabli que le mod ne tenait plus rien au moment
+		// de la croix (0 chunk epingle, 0 chargement en vol). Reste a mesurer ce
+		// qui se passe ENTRE ces deux evenements : c'est exactement la fenetre ou
+		// vanilla ecrit ses chunks. Si ce nombre est enorme, la cause est la
+		// quantite de chunks charges, pas le mod -- et c'est enfin chiffre.
+		try {
+			if (arretDebutNs != 0L) {
+				long ms = (System.nanoTime() - arretDebutNs) / 1_000_000L;
+				LOGGER_SONDE.info("[DLB-ARRET] sauvegarde vanilla terminee : {} ms entre"
+						+ " l'arret demande et l'arret effectif (ecriture des chunks et des joueurs)",
+						ms);
+			}
+		} catch (Throwable ignored) { }
 		deepluckyblock.util.DeepEnchant.clearServerAccess();
 		serverThread = null;
 	}
@@ -289,6 +304,10 @@ public class DeepLuckyBlockMod {
 	// ---- T522 : chronometre du tick ----
 	private static long tickPireNs;
 	private static long tickDerniereFinNs;
+	/** Pose a chaque tour de sonde en pause : le tick suivant repart de zero. */
+	private static boolean tickApresPause;
+	/** T524 : debut de la fermeture, pour borner la sauvegarde vanilla. */
+	private static long arretDebutNs;
 
 	/**
 	 * Chronometre la fin d'un tick et retient le pire de la fenetre.
@@ -301,10 +320,20 @@ public class DeepLuckyBlockMod {
 	 */
 	private static void chronometrerTick(net.minecraft.server.MinecraftServer server) {
 		long fin = System.nanoTime();
-		if (tickDerniereFinNs != 0L) {
-			long duree = fin - tickDerniereFinNs;
-			if (duree > tickPireNs) tickPireNs = duree;
+		// T524 : UNE PAUSE N'EST PAS UN TICK.
+		// Mesure du run du 1er/12 : la sonde a annonce « pire tick execute 370879 ms »
+		// a 05:05:48. Or le jeu etait en pause depuis 04:59:37 (Saving and pausing
+		// game...), et vanilla n'a signale AUCUN « Can't keep up » pendant ce temps :
+		// il n'y avait rien a rattraper. Les 370 s sont le temps passe menu ouvert,
+		// que mon propre chronometre a additionne faute d'avoir ete remis a zero.
+		// On l'oublie : le premier tick qui suit une pause ne compte pas.
+		if (tickDerniereFinNs == 0L || tickApresPause) {
+			tickDerniereFinNs = fin;
+			tickApresPause = false;
+			return;
 		}
+		long duree = fin - tickDerniereFinNs;
+		if (duree > tickPireNs) tickPireNs = duree;
 		tickDerniereFinNs = fin;
 	}
 
@@ -329,6 +358,10 @@ public class DeepLuckyBlockMod {
 		try { enPause = server.getPlayerList().getPlayerCount() > 0 && server.isPaused(); }
 		catch (Throwable ignored) { }
 		if (enPause) {
+			// T524 : en pause il n'y a pas de tick a chronometrer. On oublie la
+			// mesure en cours, sinon la duree du menu atterrit dans « pire tick ».
+			tickApresPause = true;
+			tickDerniereFinNs = 0L;
 			sondeDernierMs = maintenant;
 			sondeTicks = 0; sondeTicksLents = 0; sondeTicksArretes = 0; sondePireMs = 0L;
 			tickPireNs = 0L;
