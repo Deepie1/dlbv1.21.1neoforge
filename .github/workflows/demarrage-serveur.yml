@@ -227,6 +227,19 @@ jobs:
           set -euo pipefail
           python3 tools/ps1asciicheck.py
 
+      - name: La revision epinglee par le script EXISTE, et porte ce colis
+        # BLOQUANT. Le 1er/12, METTRE-A-JOUR.ps1 a ete livre avec un $Revision de
+        # trente-huit caracteres qui ne designait aucun commit : le dev a lance le
+        # script, il a trouve son workspace, affiche son empreinte, puis
+        #     [ECHEC] telechargement impossible : 404: Not Found
+        # et rien n'a ete installe. Les autres controles etaient verts, parce
+        # qu'aucun d'eux ne regardait cette valeur. Celui-ci la regarde : le commit
+        # doit exister, contenir le colis, et ce colis doit etre octet pour octet
+        # celui de l'arbre.
+        run: |
+          set -euo pipefail
+          python3 tools/revcheck.py
+
       - name: COMPILER le mod
         # L'etape qui manquait depuis le debut du projet.
         #

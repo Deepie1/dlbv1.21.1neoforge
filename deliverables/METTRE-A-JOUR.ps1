@@ -52,11 +52,18 @@ param(
     # Revision immuable dont le colis DLB_sync.zip a ete construit et verifie par CI.
     # Pour changer de livraison, utiliser le script telecharge depuis le SHA correspondant.
     #
-    # NOTE DE LIVRAISON -- cette valeur est celle du commit qui porte ce fichier.
-    # Un fichier ne peut pas contenir son propre sha : cette ligne designe donc le
-    # commit PARENT. Le colis DLB_sync.zip, lui, est construit a partir de l'arbre
-    # et n'embarque aucun .ps1 : l'empreinte qu'il annonce est deja la bonne.
-    [string] $Revision  = "59fdaa7f0c2b6f9d31e4a3c3c5b8b3d3eb1d1b45",
+    # NOTE DE LIVRAISON -- cette valeur n'est PAS celle du commit qui porte ce
+    # fichier (un fichier ne peut pas contenir son propre sha) : c'est celle du
+    # dernier commit dont l'arbre contient le colis DLB_sync.zip annonce.
+    #
+    # T531 -- ELLE A ETE INVENTEE UNE FOIS, ET LE SCRIPT A ECHOUE EN 404.
+    # Le 1er/12, cette ligne portait 59fdaa7f0c2b... : trente-huit caracteres
+    # plausibles, aucun commit derriere. PowerShell a donc tape sur une adresse
+    # inexistante et le dev n'a rien pu installer. Un SHA ne se TAPE pas : il se
+    # lit. La ligne ci-dessous a ete relevee par git rev-parse, et le banc
+    # tools/revcheck.py refuse desormais toute livraison dont la revision
+    # n'existe pas dans ce depot.
+    [string] $Revision  = "59fdaa74fb1313341ce1c2ecd1119e0940ebb459",
     [switch] $PasDeSauvegarde,
     # Pour un appel automatise, ou la fenetre ne doit pas attendre.
     [switch] $SansPause,
