@@ -726,6 +726,25 @@ public final class ChunkKeeper {
         return z == null ? 0 : z.pinned.size();
     }
 
+    /**
+     * T528 : CE CHUNK REVIENDRA-T-IL UN JOUR ?
+     *
+     * <p>Une passe qui n'a pas pu lire une cellule doit savoir si c'est un retard
+     * ou une impossibilite. Jusqu'ici elle ne pouvait pas : elle traitait tout
+     * angle mort comme un retard et se declarait INCOMPLETE -- y compris sur
+     * l'anneau exterieur d'un rayon de 300, que le serveur ne chargera jamais.
+     *
+     * <p>Vrai si le chunk est dans la zone tenue (il est demande ou le sera),
+     * donc si l'angle mort peut se refermer. Faux s'il n'est suivi par personne :
+     * attendre ne changera rien, il faut aller voir AILLEURS -- dans les chunks
+     * charges -- et ne plus rien promettre sur celui-la.
+     */
+    public static boolean chunkSeraCharge(ServerLevel level, int cx, int cz) {
+        Zone z = ZONES.get(level);
+        if (z == null) return false;
+        return cx >= z.cx0 && cx <= z.cx1 && cz >= z.cz0 && cz <= z.cz1;
+    }
+
     /** Vrai si au moins une zone est tenue, toutes dimensions confondues. */
     public static boolean heldAny() {
         return !ZONES.isEmpty();
