@@ -192,6 +192,53 @@ public class DeepLuckyBlockMod {
 	// encore en vol. Si les deux sont a zero au moment de la croix, la cause est
 	// ailleurs et je le dirai au lieu d'inventer un correctif.
 	// ---------------------------------------------------------------------
+	/**
+	 * T526 : LAISSER LA JVM SORTIR.
+	 *
+	 * <p>MESURE DU RUN DU 1er/12 (la plus nette depuis le debut) : le serveur
+	 * s'arrete, la sauvegarde se termine (« All dimensions are saved »), puis
+	 * plus rien -- ni « ServerStoppedEvent », ni sortie du processus. Le dev a
+	 * devant lui un ecran noir qui ne finit pas.
+	 *
+	 * <p>Un processus Java ne sort pas tant qu'un fil NON-daemon est vivant, et
+	 * une tache en file dans un pool peut le retenir. Les pools du mod sont tous
+	 * en daemon (verifie), mais Minecraft cree son executeur de sauvegarde en
+	 * NORM_PRIORITY via Util.makeExecutor -- et mon ChunkKeeper elargit
+	 * Util.backgroundExecutor() pendant les chantiers. Un pool elargi qui garde
+	 * des taches en file apres la sauvegarde retient la sortie.
+	 *
+	 * <p>Cette tache se lance apres l'arret du serveur : elle chronometre, elle
+	 * publie, et si des fils non-daemon vivent encore, elle les nomme. C'est la
+	 * seule facon de ne plus deviner.
+	 */
+	private static void auditerSortieProcessus() {
+		java.util.concurrent.CompletableFuture.runAsync(() -> {
+			try {
+				// Laisse la pile d'arret se derouler avant de photographier.
+				Thread.sleep(5_000L);
+				java.util.Set<String> vivants = new java.util.TreeSet<>();
+				for (Thread t : Thread.getAllStackTraces().keySet()) {
+					if (t.isAlive() && !t.isDaemon()
+							&& t != Thread.currentThread()
+							&& !"DestroyJavaVM".equals(t.getName())) {
+						vivants.add(t.getName());
+					}
+				}
+				if (vivants.isEmpty()) {
+					LOGGER_SONDE.info("[DLB-SORTIE] aucun fil non-daemon vivant :"
+							+ " la JVM n'est pas retenue par un fil du jeu ni du mod");
+				} else {
+					LOGGER_SONDE.warn("[DLB-SORTIE] {} fil(s) non-daemon vivant(s) apres"
+							+ " l'arret, qui retiennent la JVM : {}", vivants.size(), vivants);
+				}
+				LOGGER_SONDE.info("[DLB-SORTIE] parallelisme du chargeur a cet instant : {}",
+						deepluckyblock.util.ChunkKeeper.parallelismeActuel());
+			} catch (Throwable t) {
+				LOGGER_SONDE.warn("[DLB-SORTIE] audit impossible : {}", t.toString());
+			}
+		});
+	}
+
 	@SubscribeEvent
 	public void onServerStopping(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
 		long t0 = System.nanoTime();
@@ -244,6 +291,8 @@ public class DeepLuckyBlockMod {
 						ms);
 			}
 		} catch (Throwable ignored) { }
+		// T526 : le serveur est arrete ; on regarde maintenant ce qui retient la JVM.
+		auditerSortieProcessus();
 		deepluckyblock.util.DeepEnchant.clearServerAccess();
 		serverThread = null;
 	}

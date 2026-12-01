@@ -93,13 +93,40 @@ def main() -> int:
     # Le mod elargit Util.backgroundExecutor a CPUS pendant un chantier. S'il ne le
     # rend pas, la sauvegarde de fin tourne sur un executeur encore elargi, et c'est
     # un candidat serieux pour un blocage de fermeture qui dure des minutes.
-    if "parallelisme du chargeur" not in mod:
+    # ATTENTION : la chaine « parallelisme du chargeur » apparait deux fois depuis
+    # T526 (sonde d'arret ET audit de sortie). Une regle sur le seul libelle ne
+    # prouvait donc plus rien -- constate par mutation (M10 passait). On exige la
+    # forme exacte du rapport d'arret.
+    if not re.search(r'append\(", parallelisme du chargeur "\)', mod):
         echecs.append(
             "l'arret n'audite pas le parallelisme du chargeur : impossible de savoir "
             "si la sauvegarde de fin tourne sur un executeur elargi par le mod")
     for nom in ("parallelismeActuel", "parallelismeRendu"):
         if not re.search(rf"public static \w+ {nom}\(", keeper):
             echecs.append(f"ChunkKeeper n'expose pas {nom}()")
+
+    # T526 : une JVM ne sort pas tant qu'un fil NON-daemon vit. L'audit de sortie
+    # doit exister, ne retenir personne lui-meme, et etre lance APRES l'arret du
+    # serveur -- pas avant, sinon il photographie un etat qui n'est pas le bon.
+    if "auditerSortieProcessus" not in mod:
+        echecs.append(
+            "aucun audit de sortie : on ne sait pas si un fil non-daemon retient la JVM "
+            "apres « All dimensions are saved »")
+    m2 = re.search(r"private static void auditerSortieProcessus\(\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
+    if not m2:
+        echecs.append("corps de auditerSortieProcessus introuvable")
+    else:
+        corps = m2.group(1)
+        if "isDaemon()" not in corps:
+            echecs.append("l'audit de sortie ne distingue pas les fils daemon des non-daemon")
+        if "catch (Throwable" not in corps:
+            echecs.append("l'audit de sortie peut lever : il doit etre inoffensif")
+    # Il doit etre DECLENCHE dans onServerStopped (apres l'arret), pas ailleurs.
+    m3 = re.search(r"onServerStopped\s*\([^)]*\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
+    if not m3 or "auditerSortieProcessus()" not in m3.group(1):
+        echecs.append(
+            "l'audit de sortie n'est pas lance depuis onServerStopped : il doit "
+            "photographier l'etat APRES l'arret, pas avant")
 
     # 7) Pas d'API inventee : les accesseurs existent dans ChunkKeeper.
     for nom in ("pinnedCount", "inFlightCount", "heldAny"):
