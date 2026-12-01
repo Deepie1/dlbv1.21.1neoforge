@@ -179,6 +179,47 @@ public class DeepLuckyBlockMod {
 		deepluckyblock.util.DeepEnchant.rememberServerAccess(event.getServer().registryAccess());
 	}
 
+	// ---------------------------------------------------------------------
+	// T523 : POURQUOI LA FERMETURE PREND UN TEMPS FOU.
+	//
+	// Mesure du run du 1er/12 : le dernier rapport de la sonde avant la croix
+	// (04:38:18) annoncait encore « replantTrees 662/914 », puis a 04:38:28 la
+	// fermeture commence et le journal s'arrete sur « Saving worlds » -- jamais
+	// de « All chunks are saved ». Quelque chose empeche la sauvegarde de finir.
+	//
+	// Je ne veux pas deviner : a la fermeture je publie les deux suspects
+	// mesurables, les chunks que le mod epingle et les taches de chargement
+	// encore en vol. Si les deux sont a zero au moment de la croix, la cause est
+	// ailleurs et je le dirai au lieu d'inventer un correctif.
+	// ---------------------------------------------------------------------
+	@SubscribeEvent
+	public void onServerStopping(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
+		long t0 = System.nanoTime();
+		try {
+			java.lang.StringBuilder sb = new java.lang.StringBuilder();
+			int epingles = 0;
+			int dimensions = 0;
+			for (net.minecraft.server.level.ServerLevel lvl : event.getServer().getAllLevels()) {
+				dimensions++;
+				epingles += deepluckyblock.util.ChunkKeeper.pinnedCount(lvl);
+			}
+			sb.append("chunks epingles ").append(epingles)
+					.append(" sur ").append(dimensions).append(" dimension(s)");
+			sb.append(", chargements en vol ").append(deepluckyblock.util.ChunkKeeper.inFlightCount());
+			sb.append(", zone tenue ").append(
+					deepluckyblock.util.ChunkKeeper.heldAny() ? "OUI" : "non");
+			LOGGER_SONDE.info("[DLB-ARRET] fermeture demandee : {}", sb);
+			if (epingles > 0 || deepluckyblock.util.ChunkKeeper.inFlightCount() > 0) {
+				LOGGER_SONDE.warn("[DLB-ARRET] du travail du mod est encore en cours au moment de la croix :"
+						+ " c'est ce que la sauvegarde de fin va devoir attendre");
+			}
+		} catch (Throwable t) {
+			LOGGER_SONDE.warn("[DLB-ARRET] la sonde de fermeture a echoue : {}", t.toString());
+		}
+		long ms = (System.nanoTime() - t0) / 1_000_000L;
+		LOGGER_SONDE.info("[DLB-ARRET] sonde terminee en {} ms", ms);
+	}
+
 	@SubscribeEvent
 	public void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
 		deepluckyblock.util.DeepEnchant.clearServerAccess();

@@ -715,6 +715,29 @@ public final class ChunkKeeper {
         return level != null && ZONES.containsKey(level);
     }
 
+    // ---- T523 : de quoi mesurer ce que la fermeture doit attendre ----
+
+    /**
+     * Nombre de chunks que le mod maintient en memoire par un ticket pour ce
+     * niveau. C'est le travail que la sauvegarde de fin doit attendre.
+     */
+    public static int pinnedCount(ServerLevel level) {
+        Zone z = ZONES.get(level);
+        return z == null ? 0 : z.pinned.size();
+    }
+
+    /** Vrai si au moins une zone est tenue, toutes dimensions confondues. */
+    public static boolean heldAny() {
+        return !ZONES.isEmpty();
+    }
+
+    /** Chargements de chunks encore en vol, toutes dimensions confondues. */
+    public static int inFlightCount() {
+        int n = 0;
+        for (Zone z : ZONES.values()) n += Math.max(0, z.inFlight.get());
+        return n;
+    }
+
     /** Libere les tickets de la zone du niveau (fin de pipeline). */
     public static void release(ServerLevel level) {
         Zone z = ZONES.remove(level);
