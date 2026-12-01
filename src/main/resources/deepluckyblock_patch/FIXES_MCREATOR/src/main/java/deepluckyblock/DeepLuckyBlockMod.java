@@ -212,16 +212,41 @@ public class DeepLuckyBlockMod {
 	 * seule facon de ne plus deviner.
 	 */
 	private static void auditerSortieProcessus() {
+		// T527 : L'ECHEC ET LE JUMEAU.
+		// Le run du 1er/12 a rendu le verdict : 6 fils non-daemon vivants apres
+		// l'arret -- [IO-Worker-2/4/6/8/9, Render thread] -- et la JVM est restee
+		// bloquee. Mais un demarrage de jeu normal, Fermer la fenetre, produit les
+		// MEMES fils : « Render thread » est non-daemon sur Minecraft client, et
+		// l'executeur de disque de Java (IO-Worker-N) l'est aussi. Une liste ne
+		// prouve rien tant qu'aucun repere ne dit qui retient vraiment le processus.
+		// Un fil epingle qui retient la sortie est dans un etat de blocage, pas en
+		// train d'attendre son tour : NEW, RUNNABLE sur un wait epingle, ou
+		// WAITING/TIMED_WAITING. On ne nomme donc PAS tous les vivants : on nomme
+		// ceux dont l'etat est celui d'un blocage, avec leur pile.
 		java.util.concurrent.CompletableFuture.runAsync(() -> {
 			try {
 				// Laisse la pile d'arret se derouler avant de photographier.
 				Thread.sleep(5_000L);
 				java.util.Set<String> vivants = new java.util.TreeSet<>();
-				for (Thread t : Thread.getAllStackTraces().keySet()) {
-					if (t.isAlive() && !t.isDaemon()
-							&& t != Thread.currentThread()
-							&& !"DestroyJavaVM".equals(t.getName())) {
-						vivants.add(t.getName());
+				java.util.Set<String> bloques = new java.util.TreeSet<>();
+				for (java.util.Map.Entry<Thread, StackTraceElement[]> e
+						: Thread.getAllStackTraces().entrySet()) {
+					Thread t = e.getKey();
+					if (!t.isAlive() || t.isDaemon()
+							|| t == Thread.currentThread()
+							|| "DestroyJavaVM".equals(t.getName())) {
+						continue;
+					}
+					vivants.add(t.getName());
+					Thread.State etat = t.getState();
+					boolean attente = etat == Thread.State.WAITING
+							|| etat == Thread.State.TIMED_WAITING
+							|| etat == Thread.State.BLOCKED;
+					if (attente || etat == Thread.State.NEW) {
+						StackTraceElement[] pile = e.getValue();
+						String ou = (pile == null || pile.length == 0)
+								? "pile vide" : pile[0].toString();
+						bloques.add(t.getName() + " [" + etat + "] " + ou);
 					}
 				}
 				if (vivants.isEmpty()) {
@@ -229,7 +254,14 @@ public class DeepLuckyBlockMod {
 							+ " la JVM n'est pas retenue par un fil du jeu ni du mod");
 				} else {
 					LOGGER_SONDE.warn("[DLB-SORTIE] {} fil(s) non-daemon vivant(s) apres"
-							+ " l'arret, qui retiennent la JVM : {}", vivants.size(), vivants);
+							+ " l'arret : {}", vivants.size(), vivants);
+				}
+				if (bloques.isEmpty()) {
+					LOGGER_SONDE.info("[DLB-SORTIE] aucun d'eux n'est en attente :"
+							+ " ils travaillent, aucun ne retient la sortie");
+				} else {
+					LOGGER_SONDE.warn("[DLB-SORTIE] EN ATTENTE (candidats au blocage"
+							+ " de sortie), avec la premiere ligne de leur pile : {}", bloques);
 				}
 				LOGGER_SONDE.info("[DLB-SORTIE] parallelisme du chargeur a cet instant : {}",
 						deepluckyblock.util.ChunkKeeper.parallelismeActuel());

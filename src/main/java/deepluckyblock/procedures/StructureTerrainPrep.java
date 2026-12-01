@@ -12030,6 +12030,17 @@ public class StructureTerrainPrep {
          * annoncee sur une nappe deja drainee.
          */
         private int horsZone;
+        /**
+         * T528 : cellules non chargees qui ne le seront JAMAIS (chunk suivi par
+         * personne : hors de la zone tenue par ChunkKeeper).
+         *
+         * <p>Le run du 1er/12 a crie INCOMPLETE sur 372 puis 410 cellules de
+         * l'anneau exterieur -- 862 736 cellules hors de portee du chargement.
+         * Aucune passe supplementaire ne les ouvrira : le serveur ne charge pas
+         * un rayon de 300 blocs. Les compter comme un retard, c'etait promettre
+         * un travail impossible, et noyer les vrais angles morts dedans.
+         */
+        private int horsAtteinte;
         /** T514 : chunks charges dans l'emprise au moment de la passe precedente (-1 = inconnu). */
         private int chunksChargesPasse = -1;
         /** T501 : true si la phase a ete coupee par son budget de temps. */
@@ -12120,6 +12131,9 @@ public class StructureTerrainPrep {
                 // collectees » et « PHASE INCOMPLETE » sur une nappe deja drainee.
                 horsZone++;
                 skippedChunk++;
+                // T528 : colonne d'un chunk que PERSONNE ne suit -> aucun re-scan ne
+                // la rendra. Elle compte comme impossible, pas comme un retard.
+                if (!deepluckyblock.util.ChunkKeeper.chunkSeraCharge(level, x >> 4, z >> 4)) horsAtteinte++;
                 return;
             }
             int surf = deepluckyblock.util.SafeSurface.height(level, Heightmap.Types.WORLD_SURFACE, x, z);
@@ -12561,7 +12575,16 @@ public class StructureTerrainPrep {
                 // au lieu de la jeter (c'est la zone manquante du run du 29/11).
                 if (!deepluckyblock.util.SafeSurface.isLoadedAt(level, x, z)) {
                     skippedChunk++;
-                    skippedPasse++;
+                    // T528 : impossible a charger -> on ne force pas une passe de plus
+                    // pour lui, mais on ne rend pas la nappe pour autant : on va voir
+                    // AILLEURS, dans les chunks charges, ce que la propagation n'a pas
+                    // encore atteint. Un re-scan identique depuis x0 ne trouverait rien ;
+                    // une source atteignable ailleurs, si.
+                    if (deepluckyblock.util.ChunkKeeper.chunkSeraCharge(level, x >> 4, z >> 4)) {
+                        skippedPasse++;
+                    } else {
+                        horsAtteinte++;
+                    }
                     continue;
                 }
                 BlockState source = level.getBlockState(mut.set(x, y, z));
@@ -12578,7 +12601,11 @@ public class StructureTerrainPrep {
                     // sinon c'est un trou de plus dans la nappe.
                     if (!deepluckyblock.util.SafeSurface.isLoadedAt(level, nx, nz)) {
                         skippedChunk++;
-                        skippedPasse++;
+                        if (deepluckyblock.util.ChunkKeeper.chunkSeraCharge(level, nx >> 4, nz >> 4)) {
+                            skippedPasse++;
+                        } else {
+                            horsAtteinte++;   // T528 : ce voisin ne viendra jamais
+                        }
                         continue;
                     }
                     BlockState neighbor = level.getBlockState(side.set(nx, y, nz));
@@ -12649,24 +12676,34 @@ public class StructureTerrainPrep {
             // T505 : une phase qui s'arrete sans avoir pu tout voir est une phase INCOMPLETE.
             // Le run du 29/11 a imprime « TERMINE » sur une phase qui n'avait pas fini ;
             // c'est comme ca qu'un trou est passe inapercu. Maintenant ca crie.
+            // T528 : INCOMPLETE ne veut plus dire « des cellules n'ont pas ete lues ».
+            // Cela voulait dire les deux a la fois, et le run du 1er/12 a crie au
+            // succes manque sur 410 cellules de l'anneau exterieur -- un anneau que
+            // le serveur ne chargera jamais. Maintenant INCOMPLETE ne parle que des
+            // cellules d'un chunk SUIVI, celles qui peuvent encore arriver.
             if (resteADire) {
                 incomplete = true;
-                LOGGER.error("[DLB-ALERTE] phase='{}' INCOMPLETE : {} cellule(s) hors chunk charge apres {} passes. "
-                                + "De l'eau n'est pas nivelee. Ce n'est PAS un succes.",
+                LOGGER.error("[DLB-ALERTE] phase='{}' INCOMPLETE : {} cellule(s) d'un chunk SUIVI, encore hors memoire "
+                                + "apres {} passes. De l'eau n'est pas nivelee. Ce n'est PAS un succes.",
                         phase, skippedPasse, maxRounds);
             }
+            final String detailHorsAtteinte = horsAtteinte > 0
+                    ? ", " + horsAtteinte + " cellule(s) hors d'atteinte (aucun chunk suivi : jamais chargeables,"
+                      + " elles ne comptent pas comme un echec)"
+                    : "";
 
             LOGGER.info("[DLB-WATER] phase='{}' TERMINE : rayon {}, {} passes, {} sources re-scannees, {} cellules visitees, "
-                            + "{} air/blocs non pleins remplis, {} eaux courantes sourcees, Y edits {}..{}{}{} ({} tranches, {} ms)",
+                            + "{} air/blocs non pleins remplis, {} eaux courantes sourcees, Y edits {}..{}{}{}{} ({} tranches, {} ms)",
                     phase, radius, maxRounds, sourceSeeds, visitedTotal, airWaterPlaced, flowingWaterPromoted,
                     minWaterEditY == Integer.MAX_VALUE ? "n/a" : Integer.toString(minWaterEditY),
                     maxWaterEditY == Integer.MIN_VALUE ? "n/a" : Integer.toString(maxWaterEditY),
                     skippedChunk > 0
-                            ? ", " + skippedChunk + " cellules hors chunk charge (dont " + horsZone
-                              + " en anneau exterieur, hors de portee du chargement)"
+                            ? ", " + skippedChunk + " cellule(s) non lue(s) (dont " + horsZone
+                              + " en anneau exterieur)"
                             : "",
-                    incomplete ? ", PHASE INCOMPLETE (cellules non visitees)"
-                            : ", emprise COUVERTE en entier",
+                    detailHorsAtteinte,
+                    incomplete ? ", PHASE INCOMPLETE (cellules d'un chunk suivi non visitees)"
+                            : ", aucune cellule atteignable laissee de cote",
                     slices, deepluckyblock.util.ModeJeu.maintenantMs(level) - tChantier);
             if (onDone != null) onDone.run();
         }

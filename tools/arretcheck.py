@@ -121,6 +121,24 @@ def main() -> int:
             echecs.append("l'audit de sortie ne distingue pas les fils daemon des non-daemon")
         if "catch (Throwable" not in corps:
             echecs.append("l'audit de sortie peut lever : il doit etre inoffensif")
+        # T527 : NOMMER TOUS LES VIVANTS NE PROUVE RIEN. Un jeu qui demarre
+        # normalement a deja un « Render thread » non-daemon et des IO-Worker.
+        # L'audit doit separer ceux qui sont EN ATTENTE (etat de blocage, avec
+        # leur pile) de ceux qui travaillent.
+        if "Thread.State.WAITING" not in corps:
+            echecs.append(
+                "l'audit de sortie ne lit pas l'etat des fils : une liste de vivants "
+                "ne dit pas lequel retient la sortie")
+        if "TIMED_WAITING" not in corps or "BLOCKED" not in corps:
+            echecs.append(
+                "l'audit de sortie ne couvre pas WAITING/TIMED_WAITING/BLOCKED : "
+                "un fil epingle en attente passerait pour un fil au travail")
+        if ".getState()" not in corps:
+            echecs.append("l'audit de sortie ne lit jamais getState()")
+        if "getAllStackTraces" not in corps:
+            echecs.append("l'audit de sortie n'a aucune pile : il nomme sans preuve")
+        if "bloques" not in corps:
+            echecs.append("l'audit de sortie ne separe pas les fils bloques des fils vivants")
     # Il doit etre DECLENCHE dans onServerStopped (apres l'arret), pas ailleurs.
     m3 = re.search(r"onServerStopped\s*\([^)]*\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
     if not m3 or "auditerSortieProcessus()" not in m3.group(1):

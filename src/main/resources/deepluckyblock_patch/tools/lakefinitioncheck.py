@@ -720,12 +720,54 @@ def controler(racine):
         echecs.append('V20 : le bilan doit distinguer les cellules hors de portee du chargement '
                       'des vrais angles morts, sinon INCOMPLETE ne veut plus rien dire.')
 
+    # ---- V21 : INCOMPLETE NE PARLE QUE DES CELLULES QUI PEUVENT ENCORE ARRIVER
+    # Run du 1er/12 : « phase 3/3 INCOMPLETE : 410 cellule(s) hors chunk charge »,
+    # alors que 410 des 863 812 cellules non lues etaient de l'anneau exterieur,
+    # que le serveur ne chargera JAMAIS (rayon 300 contre 25 chunks simules).
+    # Une phase ne doit plus promettre un travail impossible, ni noyer un vrai
+    # angle mort dans 863 000 cellules hors d'atteinte.
+    if 'chunkSeraCharge' not in prep:
+        echecs.append('V21 : une passe d eau ne demande jamais si le chunk manquant '
+                      'reviendra un jour. Elle traite donc un anneau jamais charge comme '
+                      'un simple retard et crie INCOMPLETE dessus.')
+    # Trois sites de saut (colonne du scan, cellule du BFS, voisin du BFS) : un
+    # compteur incremente a un seul endroit laisse les deux autres en retard pur.
+    if prep.count('horsAtteinte++') < 3:
+        echecs.append('V21 : seules %d incrementation(s) du compteur hors d atteinte '
+                      'pour 3 sites de saut : INCOMPLETE melange encore « reviendra » '
+                      'et « ne reviendra jamais ».' % prep.count('horsAtteinte++'))
+    # La GARDE, pas la declaration : un compteur incremente sans conditionner la
+    # decision ne change rien au verdict.
+    # Chaque site de saut doit trier, pas seulement « un » site : un premier jet
+    # cherchait chunkSeraCharge n'importe ou, et un `if (true)` sur la cellule du
+    # BFS passait au vert parce que le tri du VOISIN, lui, restait en place.
+    sites = [
+        (r'isLoadedAt\(level, x, z\)\)\s*\{.{0,900}?chunkSeraCharge\(level, x >> 4, z >> 4\)',
+         'la cellule du BFS'),
+        (r'isLoadedAt\(level, nx, nz\)\)\s*\{.{0,500}?chunkSeraCharge\(level, nx >> 4, nz >> 4\)',
+         'le voisin du BFS'),
+        (r'isLoadedAt\(level, x, z\)\)\s*\{.{0,900}?horsAtteinte\+\+', 'la colonne du scan'),
+    ]
+    for motif, quoi in sites:
+        if not re.search(motif, prep, re.S):
+            echecs.append('V21 : %s n est pas triee par chunkSeraCharge : un angle mort '
+                          'impossible y compte encore comme un retard.' % quoi)
+    if not re.search(r'if\s*\(resteADire\)', prep):
+        echecs.append('V21 : le verdict INCOMPLETE a disparu -- on ne signale plus '
+                      'un vrai angle mort.')
+    if 'chunk SUIVI' not in prep_brut:
+        echecs.append('V21 : INCOMPLETE doit dire qu il parle des cellules d un chunk SUIVI, '
+                      'sinon il annonce un echec sur l anneau hors de portee.')
+    if "hors d'atteinte" not in prep_brut:
+        echecs.append('V21 : le bilan doit dire combien de cellules sont hors d atteinte '
+                      'et qu elles ne comptent pas comme un echec.')
+
     if echecs:
         for e in echecs:
             print('!! ' + e)
         print('!! lakefinitioncheck : %d probleme(s)' % len(echecs))
         return 1
-    print('lakefinitioncheck : OK (20 verrous)')
+    print('lakefinitioncheck : OK (21 verrous)')
     return 0
 
 
