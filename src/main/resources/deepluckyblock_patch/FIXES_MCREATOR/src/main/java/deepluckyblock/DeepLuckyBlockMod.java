@@ -211,64 +211,143 @@ public class DeepLuckyBlockMod {
 	 * publie, et si des fils non-daemon vivent encore, elle les nomme. C'est la
 	 * seule facon de ne plus deviner.
 	 */
+	/**
+	 * T530 : DEUX PHOTOS, PARCE QU'UNE NE TRANCHE PAS.
+	 *
+	 * <p>Le run du 1er/12 (13:33:25) a montre cinq IO-Worker en TIMED_WAITING sur
+	 * {@code Unsafe.park} -- un pool qui attend des taches, donc innocent -- et un
+	 * {@code Render thread} ABSENT de la liste des attentes, donc en train de
+	 * tourner 13 s apres « Stopping! ». Deux lectures possibles, incompatibles :
+	 * il travaille encore, ou il tourne a vide dans une boucle.
+	 *
+	 * <p>Une photo unique ne peut pas les distinguer. Deux photos a 20 s d'ecart,
+	 * si : si le sommet de pile est le meme et que l'etat n'a pas bouge, le fil
+	 * est FIGE la. On publie donc les deux, et on compare les sommets.
+	 */
 	private static void auditerSortieProcessus() {
-		// T527 : L'ECHEC ET LE JUMEAU.
-		// Le run du 1er/12 a rendu le verdict : 6 fils non-daemon vivants apres
-		// l'arret -- [IO-Worker-2/4/6/8/9, Render thread] -- et la JVM est restee
-		// bloquee. Mais un demarrage de jeu normal, Fermer la fenetre, produit les
-		// MEMES fils : « Render thread » est non-daemon sur Minecraft client, et
-		// l'executeur de disque de Java (IO-Worker-N) l'est aussi. Une liste ne
-		// prouve rien tant qu'aucun repere ne dit qui retient vraiment le processus.
-		// Un fil epingle qui retient la sortie est dans un etat de blocage, pas en
-		// train d'attendre son tour : NEW, RUNNABLE sur un wait epingle, ou
-		// WAITING/TIMED_WAITING. On ne nomme donc PAS tous les vivants : on nomme
-		// ceux dont l'etat est celui d'un blocage, avec leur pile.
 		java.util.concurrent.CompletableFuture.runAsync(() -> {
 			try {
-				// Laisse la pile d'arret se derouler avant de photographier.
-				Thread.sleep(5_000L);
-				java.util.Set<String> vivants = new java.util.TreeSet<>();
-				java.util.Set<String> bloques = new java.util.TreeSet<>();
-				for (java.util.Map.Entry<Thread, StackTraceElement[]> e
-						: Thread.getAllStackTraces().entrySet()) {
-					Thread t = e.getKey();
-					if (!t.isAlive() || t.isDaemon()
-							|| t == Thread.currentThread()
-							|| "DestroyJavaVM".equals(t.getName())) {
+				java.util.Map<String, String> premiere = null;
+				for (int tour = 0; tour < 2; tour++) {
+					Thread.sleep(tour == 0 ? 5_000L : 15_000L);
+					java.util.Map<String, String> photo = photographierFils(tour);
+					if (tour == 0) {
+						premiere = photo;
 						continue;
 					}
-					vivants.add(t.getName());
-					Thread.State etat = t.getState();
-					boolean attente = etat == Thread.State.WAITING
-							|| etat == Thread.State.TIMED_WAITING
-							|| etat == Thread.State.BLOCKED;
-					if (attente || etat == Thread.State.NEW) {
-						StackTraceElement[] pile = e.getValue();
-						String ou = (pile == null || pile.length == 0)
-								? "pile vide" : pile[0].toString();
-						bloques.add(t.getName() + " [" + etat + "] " + ou);
-					}
+					// Deuxieme photo : qui n'a pas bouge d'un pouce ?
+					deepluckyblock.util.DebugLog.out(
+							"[DLB-SORTIE] comparaison a 20 s d'ecart : " + comparerFils(premiere, photo));
 				}
-				if (vivants.isEmpty()) {
-					LOGGER_SONDE.info("[DLB-SORTIE] aucun fil non-daemon vivant :"
-							+ " la JVM n'est pas retenue par un fil du jeu ni du mod");
-				} else {
-					LOGGER_SONDE.warn("[DLB-SORTIE] {} fil(s) non-daemon vivant(s) apres"
-							+ " l'arret : {}", vivants.size(), vivants);
-				}
-				if (bloques.isEmpty()) {
-					LOGGER_SONDE.info("[DLB-SORTIE] aucun d'eux n'est en attente :"
-							+ " ils travaillent, aucun ne retient la sortie");
-				} else {
-					LOGGER_SONDE.warn("[DLB-SORTIE] EN ATTENTE (candidats au blocage"
-							+ " de sortie), avec la premiere ligne de leur pile : {}", bloques);
-				}
-				LOGGER_SONDE.info("[DLB-SORTIE] parallelisme du chargeur a cet instant : {}",
-						deepluckyblock.util.ChunkKeeper.parallelismeActuel());
 			} catch (Throwable t) {
 				LOGGER_SONDE.warn("[DLB-SORTIE] audit impossible : {}", t.toString());
 			}
 		});
+	}
+
+	/** Nombre de frames publiees par fil : assez pour nommer un point de blocage. */
+	private static final int FRAMES_PUBLIEES = 6;
+
+	/**
+	 * Une photo des fils non-daemon vivants : etat, tri par ce qui peut retenir la
+	 * sortie, et pour ceux qui tournent, le sommet de leur pile.
+	 *
+	 * @return nom du fil -> "etat|sommet de pile", pour la comparaison suivante
+	 */
+	private static java.util.Map<String, String> photographierFils(int tour) {
+		java.util.Set<String> vivants = new java.util.TreeSet<>();
+		java.util.Set<String> bloques = new java.util.TreeSet<>();
+		java.util.Set<String> actifs = new java.util.TreeSet<>();
+		java.util.Set<String> auRepos = new java.util.TreeSet<>();
+		java.util.Map<String, String> photo = new java.util.TreeMap<>();
+		for (java.util.Map.Entry<Thread, StackTraceElement[]> e
+				: Thread.getAllStackTraces().entrySet()) {
+			Thread t = e.getKey();
+			if (!t.isAlive() || t.isDaemon()
+					|| t == Thread.currentThread()
+					|| "DestroyJavaVM".equals(t.getName())) {
+				continue;
+			}
+			Thread.State st = t.getState();
+			StackTraceElement[] pile = e.getValue();
+			String sommet = sommetPile(pile);
+			photo.put(t.getName(), st + "|" + sommet);
+			vivants.add(t.getName());
+			// T529 : TRI PAR CE QUI RETIENT VRAIMENT, pas par « ca attend ».
+			//   BLOCKED   : il veut un verrou que quelqu'un tient -- coupable.
+			//   WAITING   : attente SANS limite (join, take, park indefini) -- coupable.
+			//   NEW       : jamais demarre -- coupable.
+			//   RUNNABLE  : il travaille -- a surveiller, on garde sa pile.
+			//   TIMED_WAITING : attente BORNEE (pool au repos, sleep) -- innocent.
+			if (st == Thread.State.BLOCKED || st == Thread.State.WAITING
+					|| st == Thread.State.NEW) {
+				bloques.add(t.getName() + " [" + st + "] " + sommet);
+			} else if (st == Thread.State.RUNNABLE) {
+				actifs.add(t.getName() + " -> " + sommet);
+			} else {
+				auRepos.add(t.getName());
+			}
+		}
+		String ou = tour == 0 ? "5 s" : "20 s";
+		if (vivants.isEmpty()) {
+			LOGGER_SONDE.info("[DLB-SORTIE] a {} apres l'arret : aucun fil non-daemon vivant",
+					ou);
+		} else {
+			LOGGER_SONDE.warn("[DLB-SORTIE] a {} apres l'arret : {} fil(s) non-daemon vivant(s) : {}",
+					ou, vivants.size(), vivants);
+		}
+		if (bloques.isEmpty()) {
+			LOGGER_SONDE.info("[DLB-SORTIE]   aucun fil BLOQUE ni en attente NON BORNEE :"
+					+ " rien ne retient la sortie du cote des fils");
+		} else {
+			LOGGER_SONDE.warn("[DLB-SORTIE]   RETIENNENT LA SORTIE (verrou tenu, attente sans"
+					+ " limite, ou fil jamais demarre) : {}", bloques);
+		}
+		if (!actifs.isEmpty()) {
+			LOGGER_SONDE.warn("[DLB-SORTIE]   AU TRAVAIL, six frames de leur pile : {}", actifs);
+		}
+		if (!auRepos.isEmpty()) {
+			LOGGER_SONDE.info("[DLB-SORTIE]   {} au repos (attente bornee, innocents) : {}",
+					auRepos.size(), auRepos);
+		}
+		LOGGER_SONDE.info("[DLB-SORTIE]   parallelisme du chargeur : {}",
+				deepluckyblock.util.ChunkKeeper.parallelismeActuel());
+		return photo;
+	}
+
+	/** Les {@value #FRAMES_PUBLIEES} premieres frames d'une pile, sur une ligne. */
+	private static String sommetPile(StackTraceElement[] pile) {
+		if (pile == null || pile.length == 0) return "pile vide";
+		java.lang.StringBuilder sb = new java.lang.StringBuilder();
+		int n = Math.min(FRAMES_PUBLIEES, pile.length);
+		for (int i = 0; i < n; i++) {
+			if (i > 0) sb.append(" < ");
+			sb.append(pile[i]);
+		}
+		if (pile.length > n) sb.append(" < ...");
+		return sb.toString();
+	}
+
+	/**
+	 * Compare deux photos et NOMME les fils dont le sommet de pile n'a pas bouge :
+	 * ceux-la ne travaillent pas, ils tournent en rond ou attendent.
+	 */
+	private static String comparerFils(java.util.Map<String, String> avant,
+			java.util.Map<String, String> apres) {
+		java.util.Set<String> figes = new java.util.TreeSet<>();
+		java.util.Set<String> bouges = new java.util.TreeSet<>();
+		for (java.util.Map.Entry<String, String> e : apres.entrySet()) {
+			String a = avant.get(e.getKey());
+			if (a == null) {
+				bouges.add(e.getKey() + " (apparu apres la premiere photo)");
+			} else if (a.equals(e.getValue())) {
+				figes.add(e.getKey());
+			} else {
+				bouges.add(e.getKey());
+			}
+		}
+		return (figes.isEmpty() ? "aucun fil fige" : "FIGES sur le meme point : " + figes)
+				+ (bouges.isEmpty() ? " ; aucun fil n'a bouge" : " ; ont bouge : " + bouges);
 	}
 
 	@SubscribeEvent

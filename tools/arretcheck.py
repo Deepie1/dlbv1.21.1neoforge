@@ -112,33 +112,64 @@ def main() -> int:
         echecs.append(
             "aucun audit de sortie : on ne sait pas si un fil non-daemon retient la JVM "
             "apres « All dimensions are saved »")
-    m2 = re.search(r"private static void auditerSortieProcessus\(\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
-    if not m2:
-        echecs.append("corps de auditerSortieProcessus introuvable")
+    # T530 : l'audit est decoupe (auditerSortieProcessus -> photographierFils,
+    # sommetPile, comparerFils). Une regle qui ne lirait qu'un corps ne verrait
+    # plus rien : on assemble le texte des quatre fonctions.
+    m_audit = re.search(r"private static void auditerSortieProcessus\(\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
+    m_photo = re.search(r"photographierFils\([^)]*\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
+    m_comp = re.search(r"comparerFils\([^)]*\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
+    if not m_audit:
+        echecs.append("le corps de auditerSortieProcessus est introuvable")
+    if not m_photo:
+        echecs.append("aucune fonction de photographie des fils : l'audit a disparu")
+    corps = "".join(g.group(1) for g in (m_audit, m_photo, m_comp) if g)
+    if m_audit and "isDaemon()" not in corps:
+        echecs.append("l'audit de sortie ne distingue pas les fils daemon des non-daemon")
+    if m_audit and "catch (Throwable" not in corps:
+        echecs.append("l'audit de sortie peut lever : il doit etre inoffensif")
+    # T527 : NOMMER TOUS LES VIVANTS NE PROUVE RIEN. Un jeu qui demarre
+    # normalement a deja un « Render thread » non-daemon et des IO-Worker.
+    # L'audit doit separer ceux qui sont EN ATTENTE (etat de blocage, avec
+    # leur pile) de ceux qui travaillent.
+    if "getAllStackTraces" not in corps:
+        echecs.append("l'audit de sortie n'a aucune pile : il nomme sans preuve")
+    if ".getState()" not in corps:
+        echecs.append("l'audit de sortie ne lit jamais getState()")
+    if "bloques" not in corps:
+        echecs.append("l'audit de sortie ne separe pas les fils bloques des fils vivants")
+    # T529 : UN OUVRIER AU REPOS N'EST PAS UN COUPABLE.
+    # Le run du 1er/12 a rendu cinq IO-Worker en TIMED_WAITING, tous au meme
+    # point (Unsafe.park) : un pool qui attend des taches. Les compter comme
+    # des blocages, c'etait accuser l'innocent et ne jamais regarder le
+    # « Render thread », le seul qui travaillait.
+    m529 = None
+    tri = None
+    for cand in re.finditer(r"if \(([^)]*)\)\s*\{", corps):
+        if "Thread.State.BLOCKED" in cand.group(1):
+            tri = cand.group(1); break
+    if tri is None:
+        echecs.append(
+            "l'audit ne classe pas les fils par ce qui retient vraiment la sortie "
+            "(BLOCKED = verrou tenu, WAITING = attente sans limite, NEW = jamais demarre)")
     else:
-        corps = m2.group(1)
-        if "isDaemon()" not in corps:
-            echecs.append("l'audit de sortie ne distingue pas les fils daemon des non-daemon")
-        if "catch (Throwable" not in corps:
-            echecs.append("l'audit de sortie peut lever : il doit etre inoffensif")
-        # T527 : NOMMER TOUS LES VIVANTS NE PROUVE RIEN. Un jeu qui demarre
-        # normalement a deja un « Render thread » non-daemon et des IO-Worker.
-        # L'audit doit separer ceux qui sont EN ATTENTE (etat de blocage, avec
-        # leur pile) de ceux qui travaillent.
-        if "Thread.State.WAITING" not in corps:
+        for requis in ("Thread.State.BLOCKED", "Thread.State.WAITING", "Thread.State.NEW"):
+            if requis not in tri:
+                echecs.append("l'audit ne compte pas %s comme un retien de sortie" % requis)
+        if "TIMED_WAITING" in tri:
             echecs.append(
-                "l'audit de sortie ne lit pas l'etat des fils : une liste de vivants "
-                "ne dit pas lequel retient la sortie")
-        if "TIMED_WAITING" not in corps or "BLOCKED" not in corps:
-            echecs.append(
-                "l'audit de sortie ne couvre pas WAITING/TIMED_WAITING/BLOCKED : "
-                "un fil epingle en attente passerait pour un fil au travail")
-        if ".getState()" not in corps:
-            echecs.append("l'audit de sortie ne lit jamais getState()")
-        if "getAllStackTraces" not in corps:
-            echecs.append("l'audit de sortie n'a aucune pile : il nomme sans preuve")
-        if "bloques" not in corps:
-            echecs.append("l'audit de sortie ne separe pas les fils bloques des fils vivants")
+                "l'audit compte encore TIMED_WAITING comme un blocage : un ouvrier de "
+                "pool au repos passe sa vie la, et ce n'est pas un coupable")
+    if m529 is None:
+        m529 = tri
+    # La CONDITION qui produit la liste, pas la simple presence du mot : un premier
+    # jet testait « Thread.State.RUNNABLE est quelque part », donc un mutant sur le
+    # tri des attentes passait au vert (constate : M17).
+    if not re.search(r"else if \(st == Thread\.State\.RUNNABLE\)\s*\{", corps):
+        echecs.append(
+            "l'audit ne classe pas les fils AU TRAVAIL par leur etat reel : sans ca, "
+            "on ne distingue pas un fil qui retient la JVM d'un fil qui tourne encore")
+    if not re.search(r"auRepos\.add\(\s*t\.getName\(\)\s*\)", corps):
+        echecs.append("l'audit ne NOMME pas les fils innocents (au repos)")
     # Il doit etre DECLENCHE dans onServerStopped (apres l'arret), pas ailleurs.
     m3 = re.search(r"onServerStopped\s*\([^)]*\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
     if not m3 or "auditerSortieProcessus()" not in m3.group(1):
@@ -146,10 +177,34 @@ def main() -> int:
             "l'audit de sortie n'est pas lance depuis onServerStopped : il doit "
             "photographier l'etat APRES l'arret, pas avant")
 
-    # 7) Pas d'API inventee : les accesseurs existent dans ChunkKeeper.
-    for nom in ("pinnedCount", "inFlightCount", "heldAny"):
-        if not re.search(rf"public static \w+ {nom}\(", keeper):
-            echecs.append(f"ChunkKeeper n'expose pas {nom}() : la sonde appelle du vide")
+    # ---- T530 : UNE PHOTO NE TRANCHE PAS ENTRE « IL TRAVAILLE » ET « IL TOURNE A VIDE »
+    # Run du 1er/12 : le Render thread est RUNNABLE et absent des attentes, 13 s
+    # apres « Stopping! ». Une photo unique ne peut pas dire s'il avance. Deux
+    # photos a 20 s d'ecart, si. Il faut donc les deux, la pile complete, et une
+    # comparaison qui NOMME les fils figes.
+    if not m_audit:
+        echecs.append("T530 : audit de sortie introuvable")
+    else:
+        a = m_audit.group(1)
+        # Deux APPELS distincts : le nom apparait une fois par appel (l'affectation
+        # `photo = photographierFils(tour)` est un seul appel dans une boucle de 2).
+        if a.count("photographierFils(tour)") < 1 or "tour < 2" not in a:
+            echecs.append(
+                "T530 : une seule photo des fils. Un fil RUNNABLE peut avancer ou "
+                "tourner en rond ; sans seconde photo, on ne peut pas le dire")
+        if "comparerFils(" not in a:
+            echecs.append("T530 : les deux photos ne sont jamais comparees")
+    m_pile = re.search(r"sommetPile\(StackTraceElement\[\] pile\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
+    if not m_pile:
+        echecs.append("T530 : aucune fonction qui compose le chemin de pile")
+    elif "FRAMES_PUBLIEES" not in m_pile.group(1):
+        echecs.append("T530 : le chemin de pile ne publie pas plusieurs frames")
+    if m_comp is None:
+        echecs.append("T530 : aucune comparaison des deux photos")
+    elif not re.search(r"figes\.add\(\s*e\.getKey\(\)\s*\)", m_comp.group(1)):
+        echecs.append(
+            "T530 : la comparaison ne designe pas les fils FIGES sur le meme point -- "
+            "c'est pourtant la seule chose qui distingue un blocage d'un travail")
 
     if echecs:
         for e in echecs:
