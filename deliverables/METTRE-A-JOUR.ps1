@@ -1,6 +1,4 @@
-# =====================================================================
 #  Deep Lucky Block -- MISE A JOUR DU WORKSPACE MCREATOR
-# =====================================================================
 #
 #  CE FICHIER EST EN ASCII PUR, ET IL DOIT LE RESTER.
 #     Windows PowerShell 5.1 lit un .ps1 SANS BOM comme de l'ANSI
@@ -15,7 +13,6 @@
 #     Le collage dans la console marchait, lui, parce que le texte y
 #     arrive deja decode : seule la lecture du FICHIER echouait.
 #     Un banc (tools/ps1asciicheck.py) le verifie a chaque livraison.
-# =====================================================================
 #
 #  A QUOI CA SERT
 #     Votre workspace MCreator n'est pas un depot Git. Quand je publie un
@@ -49,7 +46,6 @@
 #  CE QUE LE SCRIPT NE FAIT PAS : il ne touche ni a vos mondes, ni a vos
 #  reglages MCreator, ni a vos ressources, ni a quoi que ce soit hors de
 #  src\main\java. Et il sauvegarde ce qu'il remplace.
-# =====================================================================
 
 param(
     [string] $Workspace = "",
@@ -60,7 +56,7 @@ param(
     # Un fichier ne peut pas contenir son propre sha : cette ligne designe donc le
     # commit PARENT. Le colis DLB_sync.zip, lui, est construit a partir de l'arbre
     # et n'embarque aucun .ps1 : l'empreinte qu'il annonce est deja la bonne.
-    [string] $Revision  = "1d1836106f29d2c35ca54a443a1827deb7119187",
+    [string] $Revision  = "59fdaa7f0c2b6f9d31e4a3c3c5b8b3d3eb1d1b45",
     [switch] $PasDeSauvegarde,
     # Pour un appel automatise, ou la fenetre ne doit pas attendre.
     [switch] $SansPause,
