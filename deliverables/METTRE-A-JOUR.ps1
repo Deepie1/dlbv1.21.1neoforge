@@ -60,7 +60,7 @@ param(
     # Un fichier ne peut pas contenir son propre sha : cette ligne designe donc le
     # commit PARENT. Le colis DLB_sync.zip, lui, est construit a partir de l'arbre
     # et n'embarque aucun .ps1 : l'empreinte qu'il annonce est deja la bonne.
-    [string] $Revision  = "ca87aaf49554652e99a65e111bb6b0cd983d5bef",
+    [string] $Revision  = "7375d0e812eaccc652253fd66439b5b4990da2c1",
     [switch] $PasDeSauvegarde,
     # Pour un appel automatise, ou la fenetre ne doit pas attendre.
     [switch] $SansPause,
