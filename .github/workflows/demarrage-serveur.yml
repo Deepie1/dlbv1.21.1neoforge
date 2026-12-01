@@ -144,6 +144,12 @@ jobs:
         uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref || github.sha }}
+          # T531 : ce job verifie que la revision epinglee par METTRE-A-JOUR.ps1
+          # EXISTE. En profondeur 1 (le defaut), un commit pourtant valide du
+          # passe n'est pas dans le depot : git repond « Not a valid object
+          # name ». La premiere version du banc accusait donc un innocent --
+          # constate en CI le 1er/12, alors que le script etait juste.
+          fetch-depth: 0
 
       - name: Annoncer ce qui est eprouve
         run: |

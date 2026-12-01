@@ -20,10 +20,17 @@ CE QUE CE BANC REPARE (T531)
 
 CE QUE LE BANC EXIGE, ET POURQUOI CHAQUE POINT
 
+    0. Le depot doit contenir son histoire. Le 1er/12 encore : la CI clone en
+       PROFONDEUR 1 (actions/checkout par defaut). `59fdaa7` existe pourtant
+       vraiment -- sur le distant -- mais ce clone-la ne peut pas le savoir :
+       git repondait « Not a valid object name » et mon banc refusait A TORT.
+       Un banc qui accuse un innocent est pire qu'un banc muet : il apprend a
+       ignorer ses echecs. On fetch donc l'objet manquant avant de conclure,
+       et si c'est impossible, on le DIT au lieu d'accuser.
     1. La revision est un SHA de 40 caracteres hexadecimaux (forme seulement).
     2. Elle designe un commit QUI EXISTE dans ce depot (`git cat-file -e`).
     3. Ce commit contient bien deliverables/DLB_sync.zip.
-    4. Ce zip est OCTET POUR OCTET celui de l'arbre de travail : le developpeur
+    4. Ce zip est OCTET PAR OCTET celui de l'arbre de travail : le developpeur
        recoit le fichier qu'on a eprouve, pas un cousin.
     5. L'empreinte annoncee dans ce zip est celle de l'arbre de travail, et son
        nombre de fichiers aussi. Une revision valide qui porterait un colis
@@ -92,6 +99,24 @@ def main():
         echecs.append("revision epinglee mal formee : %r (40 hexadecimaux attendus)" % rev)
 
     if not echecs:
+        # 0) CLONE SUPERFICIEL : l'objet peut manquer sans que la revision soit
+        # fausse. On tente de le rapatrier avant de conclure quoi que ce soit.
+        if git("cat-file", "-e", rev + "^{commit}") is None:
+            for tentative in (["fetch", "--depth", "1", "origin", rev],
+                              ["fetch", "--depth", "1", "origin"]):
+                if git(*tentative) is not None:
+                    if git("cat-file", "-e", rev + "^{commit}") is not None:
+                        break
+            if git("cat-file", "-e", rev + "^{commit}") is None:
+                profond = git("rev-parse", "--is-shallow-repository")
+                if profond is not None and profond.strip() == "true":
+                    print("!! revcheck : impossible de conclure -- ce depot est un clone "
+                          "superficiel et l'objet %s n'a pas pu etre rapatrie. Ce n'est "
+                          "PAS une preuve que la revision est fausse." % rev[:12])
+                    print("!! revcheck : relancez avec un clone complet "
+                          "(actions/checkout fetch-depth: 0).")
+                    return 2
+
         # 2) le commit existe-t-il VRAIMENT dans ce depot ?
         if git("cat-file", "-e", rev + "^{commit}") is None:
             echecs.append(
