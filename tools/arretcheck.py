@@ -206,6 +206,39 @@ def main() -> int:
             "T530 : la comparaison ne designe pas les fils FIGES sur le meme point -- "
             "c'est pourtant la seule chose qui distingue un blocage d'un travail")
 
+    # ---- T532 : LA SONDE MESURAIT AVANT D'AGIR, ET LE MOD GARDAIT SES CHUNKS
+    # Run du 1er/12 (16:46:56) : « chunks epingles 604 sur 3 dimension(s), zone
+    # tenue OUI, parallelisme 8 (NON RENDU) », puis 17 s de silence avant la
+    # premiere ligne de sauvegarde et 29 216 ms en tout. Un second
+    # enregistrement de zone a eu lieu PENDANT la sauvegarde : le mod reprenait
+    # donc des chunks apres avoir annonce les siens.
+    m_stop = re.search(r"onServerStopping\s*\([^)]*\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
+    if not m_stop:
+        echecs.append("T532 : onServerStopping introuvable")
+    else:
+        corps_stop = m_stop.group(1)
+        if "rendreTout(" not in corps_stop:
+            echecs.append(
+                "T532 : l'arret ne rend pas les chunks du mod. 604 chunks epingles "
+                "au moment de la croix, c'est 29 s de sauvegarde et une zone que "
+                "personne ne viendra finir")
+        else:
+            # LA POSITION, pas la presence : rendre les chunks APRES le releve
+            # ne changerait rien a ce que la sauvegarde attend.
+            i_rendre = corps_stop.index("rendreTout(")
+            i_releve = corps_stop.index("pinnedCount(") if "pinnedCount(" in corps_stop else -1
+            if i_releve >= 0 and i_releve < i_rendre:
+                echecs.append(
+                    "T532 : le releve des epingles precede la liberation -- c'est "
+                    "exactement le defaut du 1er/12 : la sonde publie l'etat d'AVANT "
+                    "sa propre action, puis la sauvegarde demontre le contraire")
+        if "restants" not in corps_stop:
+            echecs.append(
+                "T532 : le releve ne dit pas qu'il parle des epingles RESTANTS apres "
+                "liberation -- le chiffre publie doit decrire le monde apres l'action")
+    if not re.search(r"public static int rendreTout\(String", keeper):
+        echecs.append("T532 : ChunkKeeper n'expose pas rendreTout(String)")
+
     if echecs:
         for e in echecs:
             print("!! " + e)

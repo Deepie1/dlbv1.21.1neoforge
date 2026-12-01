@@ -718,6 +718,35 @@ public final class ChunkKeeper {
     // ---- T523 : de quoi mesurer ce que la fermeture doit attendre ----
 
     /**
+     * T532 : LE MOD DOIT RENDRE SES CHUNKS AVANT QUE LA SAUVEGARDE COMMENCE.
+     *
+     * <p>Le 1er/12, a la croix : « chunks epingles 604 sur 3 dimension(s), zone
+     * tenue OUI », puis un silencieux de 17 s avant la premiere ligne de
+     * sauvegarde et 29 216 ms en tout. Le mod retenait donc activement 604
+     * chunks que le jeu devait ecrire un par un.
+     *
+     * <p>Ce n'est pas une fuite : c'est une zone vivante interrompue par la
+     * fermeture. Mais a l'arret, personne ne viendra la finir. La rendre
+     * franchement est la seule reponse honnete, et c'est exactement ce que le
+     * garde-fou de duree fait deja au bout de dix minutes -- on applique la meme
+     * decision, tout de suite, au bon moment.
+     *
+     * @return le nombre de chunks rendus au chunk system
+     */
+    public static int rendreTout(String pourquoi) {
+        int total = 0;
+        for (java.util.Map.Entry<ServerLevel, Zone> e : new java.util.ArrayList<>(ZONES.entrySet())) {
+            total += Math.max(0, e.getValue().pinned.size());
+            release(e.getKey());
+        }
+        if (total > 0) {
+            LOGGER.info("[DLB-CHUNKS] {} chunk(s) rendus au chunk system avant l'arret ({})",
+                    total, pourquoi);
+        }
+        return total;
+    }
+
+    /**
      * Nombre de chunks que le mod maintient en memoire par un ticket pour ce
      * niveau. C'est le travail que la sauvegarde de fin doit attendre.
      */

@@ -354,6 +354,17 @@ public class DeepLuckyBlockMod {
 	public void onServerStopping(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
 		long t0 = System.nanoTime();
 		arretDebutNs = t0;
+		// T532 : RENDRE LES CHUNKS AVANT LA SAUVEGARDE, PAS PENDANT.
+		// Mesure du 1er/12 : 604 chunks epingles et une zone encore tenue au
+		// moment de la croix, puis 17 s de silence avant la premiere ligne de
+		// sauvegarde et 29 216 ms en tout. Aucun pipeline ne viendra finir cette
+		// zone : on la rend tout de suite, comme le ferait le garde-fou de duree.
+		int rendus = 0;
+		try {
+			rendus = deepluckyblock.util.ChunkKeeper.rendreTout("fermeture demandee");
+		} catch (Throwable t) {
+			LOGGER_SONDE.warn("[DLB-ARRET] impossible de rendre les chunks : {}", t.toString());
+		}
 		try {
 			java.lang.StringBuilder sb = new java.lang.StringBuilder();
 			int epingles = 0;
@@ -362,7 +373,17 @@ public class DeepLuckyBlockMod {
 				dimensions++;
 				epingles += deepluckyblock.util.ChunkKeeper.pinnedCount(lvl);
 			}
-			sb.append("chunks epingles ").append(epingles)
+			// T532 : LA SONDE MESURAIT AVANT D'AGIR.
+			// Le 1er/12 elle a publie « chunks epingles 604 ... zone tenue OUI »,
+			// c'est-a-dire l'etat d'AVANT sa propre liberation -- puis un second
+			// enregistrement de zone a eu lieu pendant la sauvegarde, ce qui
+			// prouvait que le mod reprenait des chunks APRES l'avoir dit. Un
+			// releve publie doit decrire le monde APRES l'action, jamais avant.
+			for (net.minecraft.server.level.ServerLevel lvl : event.getServer().getAllLevels()) {
+				epingles += deepluckyblock.util.ChunkKeeper.pinnedCount(lvl);
+			}
+			deepluckyblock.util.DebugLog.out("[DLB-ARRET] chunks rendus avant sauvegarde : " + rendus);
+			sb.append("chunks epingles restants ").append(epingles)
 					.append(" sur ").append(dimensions).append(" dimension(s)");
 			sb.append(", chargements en vol ").append(deepluckyblock.util.ChunkKeeper.inFlightCount());
 			sb.append(", zone tenue ").append(
