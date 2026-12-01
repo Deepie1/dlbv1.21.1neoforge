@@ -89,6 +89,18 @@ def main() -> int:
             "le chronometre de tick n'utilise pas la barriere de pause : le premier "
             "tick apres le menu compterait toute la duree du menu")
 
+    # T525 : le parallelisme elargi doit etre audite a l'arret.
+    # Le mod elargit Util.backgroundExecutor a CPUS pendant un chantier. S'il ne le
+    # rend pas, la sauvegarde de fin tourne sur un executeur encore elargi, et c'est
+    # un candidat serieux pour un blocage de fermeture qui dure des minutes.
+    if "parallelisme du chargeur" not in mod:
+        echecs.append(
+            "l'arret n'audite pas le parallelisme du chargeur : impossible de savoir "
+            "si la sauvegarde de fin tourne sur un executeur elargi par le mod")
+    for nom in ("parallelismeActuel", "parallelismeRendu"):
+        if not re.search(rf"public static \w+ {nom}\(", keeper):
+            echecs.append(f"ChunkKeeper n'expose pas {nom}()")
+
     # 7) Pas d'API inventee : les accesseurs existent dans ChunkKeeper.
     for nom in ("pinnedCount", "inFlightCount", "heldAny"):
         if not re.search(rf"public static \w+ {nom}\(", keeper):

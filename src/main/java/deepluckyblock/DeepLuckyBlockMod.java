@@ -209,6 +209,13 @@ public class DeepLuckyBlockMod {
 			sb.append(", chargements en vol ").append(deepluckyblock.util.ChunkKeeper.inFlightCount());
 			sb.append(", zone tenue ").append(
 					deepluckyblock.util.ChunkKeeper.heldAny() ? "OUI" : "non");
+			// T525 : LE PARALLELISME DU CHARGEUR A-T-IL ETE RENDU ?
+			// Le mod elargit Util.backgroundExecutor a CPUS pendant un chantier et doit
+			// le rendre a la fin. S'il ne l'a pas rendu, la sauvegarde de fin tourne sur
+			// un executeur encore elargi -- suspect numero un du blocage de fermeture.
+			sb.append(", parallelisme du chargeur ").append(
+					deepluckyblock.util.ChunkKeeper.parallelismeActuel())
+			  .append(deepluckyblock.util.ChunkKeeper.parallelismeRendu() ? " (rendu)" : " (NON RENDU)");
 			LOGGER_SONDE.info("[DLB-ARRET] fermeture demandee : {}", sb);
 			if (epingles > 0 || deepluckyblock.util.ChunkKeeper.inFlightCount() > 0) {
 				LOGGER_SONDE.warn("[DLB-ARRET] du travail du mod est encore en cours au moment de la croix :"

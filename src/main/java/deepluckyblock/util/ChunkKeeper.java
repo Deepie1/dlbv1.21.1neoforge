@@ -731,6 +731,26 @@ public final class ChunkKeeper {
         return !ZONES.isEmpty();
     }
 
+    // ---- T525 : le parallelisme elargi a-t-il ete rendu ? ----
+
+    /** Taille actuelle du pool de fond du jeu, -1 si inconnue. */
+    public static int parallelismeActuel() {
+        try {
+            if (net.minecraft.Util.backgroundExecutor() instanceof java.util.concurrent.ForkJoinPool fjp) {
+                return fjp.getParallelism();
+            }
+        } catch (Throwable ignored) { }
+        return -1;
+    }
+
+    /**
+     * Vrai si le mod n'a plus aucune raison de garder le pool elargi, c'est-a-dire
+     * si aucune zone n'est tenue et qu'aucune valeur n'est encore retenue.
+     */
+    public static boolean parallelismeRendu() {
+        return ZONES.isEmpty() && savedBgParallelism < 0;
+    }
+
     /** Chargements de chunks encore en vol, toutes dimensions confondues. */
     public static int inFlightCount() {
         int n = 0;
