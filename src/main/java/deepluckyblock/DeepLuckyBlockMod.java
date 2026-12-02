@@ -236,8 +236,12 @@ public class DeepLuckyBlockMod {
 						continue;
 					}
 					// Deuxieme photo : qui n'a pas bouge d'un pouce ?
-					deepluckyblock.util.DebugLog.out(
-							"[DLB-SORTIE] comparaison a 20 s d'ecart : " + comparerFils(premiere, photo));
+					// T533 : PAR LE LOGGER, PAS PAR DebugLog. Le run du 2/12 a montre
+					// que cette ligne n'apparaissait JAMAIS : DebugLog.out est muet
+					// tant que ENABLED est faux, et il l'est par defaut. Une mesure
+					// reservee a un mode de debogage n'est pas une mesure.
+					LOGGER_SONDE.warn("[DLB-SORTIE] comparaison a 20 s d'ecart : {}",
+							comparerFils(premiere, photo));
 				}
 			} catch (Throwable t) {
 				LOGGER_SONDE.warn("[DLB-SORTIE] audit impossible : {}", t.toString());
@@ -382,7 +386,8 @@ public class DeepLuckyBlockMod {
 			for (net.minecraft.server.level.ServerLevel lvl : event.getServer().getAllLevels()) {
 				epingles += deepluckyblock.util.ChunkKeeper.pinnedCount(lvl);
 			}
-			deepluckyblock.util.DebugLog.out("[DLB-ARRET] chunks rendus avant sauvegarde : " + rendus);
+			// T533 : meme defaut, meme correction -- la ligne doit exister dans latest.log.
+		LOGGER_SONDE.info("[DLB-ARRET] chunks rendus avant sauvegarde : {}", rendus);
 			sb.append("chunks epingles restants ").append(epingles)
 					.append(" sur ").append(dimensions).append(" dimension(s)");
 			sb.append(", chargements en vol ").append(deepluckyblock.util.ChunkKeeper.inFlightCount());

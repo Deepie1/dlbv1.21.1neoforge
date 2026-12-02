@@ -212,6 +212,25 @@ def main() -> int:
     # premiere ligne de sauvegarde et 29 216 ms en tout. Un second
     # enregistrement de zone a eu lieu PENDANT la sauvegarde : le mod reprenait
     # donc des chunks apres avoir annonce les siens.
+    # ---- T533 : UNE MESURE QUI NE S'IMPRIME PAS N'EST PAS UNE MESURE
+    # Run du 2/12 : ni « chunks rendus avant sauvegarde » ni « comparaison a 20 s
+    # d'ecart » n'apparaissaient dans latest.log. Les deux passaient par
+    # DebugLog.out, muet tant que ENABLED est faux -- et il l'est par defaut.
+    # J'ai annonce ces lignes au dev comme la preuve attendue, puis livre une
+    # version qui ne pouvait pas les ecrire. Regle : tout ce qu'une sonde
+    # d'arret publie passe par un LOGGER, jamais par DebugLog.
+    for nom_ligne in ("chunks rendus avant sauvegarde", "comparaison a 20 s",
+                      "a {} apres l'arret", "RETIENNENT LA SORTIE", "AU TRAVAIL",
+                      "aucun fil BLOQUE"):
+        for m_l in re.finditer(re.escape(nom_ligne), mod):
+            debut = mod.rfind("\n", 0, m_l.start())
+            ligne = mod[debut:m_l.start()]
+            if "DebugLog" in ligne:
+                echecs.append(
+                    "T533 : la ligne « %s » passe par DebugLog, muet par defaut : "
+                    "elle n'apparaitra jamais dans le journal du dev" % nom_ligne)
+                break
+
     m_stop = re.search(r"onServerStopping\s*\([^)]*\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
     if not m_stop:
         echecs.append("T532 : onServerStopping introuvable")
