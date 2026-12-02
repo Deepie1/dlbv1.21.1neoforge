@@ -279,7 +279,11 @@ def main() -> int:
                 echecs.append(
                     "T536 : la veille n'est pas un fil daemon -- un fil ajoute pour "
                     "mesurer retiendrait lui-meme la JVM, ce qui aggraverait le defaut")
-            if v.count("traceFichier(") < 2:
+            # T537 : l'ecriture est passee dans journaliserVeille. Compter les
+            # traceFichier DANS la veille ne mesure donc plus la bonne chose : on
+            # exige que la veille appelle le journal de fichier ET que ce
+            # journal ecrive vraiment dans dlb_arret.txt.
+            if "journaliserVeille(" not in v:
                 echecs.append(
                     "T536 : la veille n'ecrit pas dans le fichier : elle disparaitrait "
                     "avec le journal du jeu, exactement au moment ou il se tait")
@@ -288,11 +292,10 @@ def main() -> int:
             # la methode laisse passer le mutant : c'est la lecon M32 (un banc peut
             # valider un mutant quand il cherche une chaine plus faible que celle
             # que le mutant change).
-            if v.count("sommetFilServeur()") < 2:
+            if "etatFilServeur()" not in v:
                 echecs.append(
-                    "T536 : la veille ne nomme pas la cause a la fois dans l'alerte de "
-                    "10 s et dans les relances -- la premiere ligne lisible du fichier "
-                    "doit deja dire ou ca bloque")
+                    "T536 : la veille ne nomme pas la cause : chaque releve doit dire "
+                    "ou en est le fil serveur, sinon on ne sait que « c'est lent »")
             if "s <= 600" not in v:
                 echecs.append(
                     "T536 : la veille n'est pas bornee par un compteur de secondes "
@@ -301,10 +304,29 @@ def main() -> int:
                 echecs.append(
                     "T536 : la veille avale son interruption au lieu de la repropager : "
                     "le fil survivrait a l'arret qu'on lui demande")
-            if not re.search(r"s >= 10\s*\)\s*\{", v):
+            # T537 : une alerte UNIQUE ne tranche pas. Mesure des runs 7, 8 et 9 :
+            # il s'ecoule 27 s, 21,6 s et 31 s entre « Saving worlds » et la
+            # premiere ecriture de dimension. Cette attente est NORMALE ; ce qui
+            # distingue une attente normale d'un blocage, c'est une SUITE de
+            # releves, pas un seul. Le banc exige donc une photo par seconde.
+            if not re.search(r"Thread\.sleep\(1_000L\)", v):
                 echecs.append(
-                    "T536 : la veille n'alerte pas au seuil de 10 s : elle ne dirait rien "
-                    "avant la minute, alors que la sauvegarde bloquait deja a 35 s")
+                    "T537 : la veille ne releve pas chaque seconde -- un releve unique "
+                    "ne distingue pas une attente normale (21 a 31 s mesurees) d'un "
+                    "blocage definitif")
+            if "s <= 30" not in v:
+                echecs.append(
+                    "T537 : la veille ne releve pas TOUTE la fenetre normale (30 "
+                    "premieres secondes) : les mesures 7/8/9 montrent qu'elle dure "
+                    "jusqu'a 31 s, donc un releve s'arretant avant ne verrait rien")
+            if "t+" not in v or '" s : "' not in v:
+                echecs.append(
+                    "T537 : les releves ne sont pas horodates (attendu : \"t+\" + s) : sans "
+                    "le numero de seconde, un arret du fichier ne dit pas QUAND")
+            if "journaliserVeille" not in v:
+                echecs.append(
+                    "T537 : chaque ecriture de veille n'a pas son propre garde-fou : "
+                    "une exception d'ecriture tuerait la veille en silence")
             m_sommet = re.search(
                 r"private static String sommetFilServeur\(\)\s*\{(.*?)\n\t\}",
                 mod, flags=re.S)
@@ -318,13 +340,19 @@ def main() -> int:
             # Si l'alerte passait par LOGGER_SONDE, elle disparaitrait exactement
             # dans le scenario qu'on mesure (journal ferme). Le mutant qui
             # remplace traceFichier par LOGGER_SONDE doit tomber ici.
-            plat_alerte = re.sub(r"\s+", " ", v)
-            if not re.search(r'DebugLog\.traceFichier\( "ALERTE : la sauvegarde dure '
-                             r'encore apres " \+ s', plat_alerte):
+            m_jv = re.search(r"private static void journaliserVeille\(String msg\)\s*\{"
+                             r"(.*?)\n\t\}", mod, flags=re.S)
+            if not m_jv:
+                echecs.append("T537 : journaliserVeille est appelee mais absente")
+            elif not re.search(r"DebugLog\.traceFichier\(msg\)", m_jv.group(1)):
                 echecs.append(
-                    "T536 : l'alerte de sauvegarde ne passe pas par le fichier -- elle "
-                    "disparaitrait avec le journal du jeu, au moment precis ou celui-ci "
-                    "se tait")
+                    "T537 : journaliserVeille ne passe pas par DebugLog.traceFichier : "
+                    "la veille dependrait du logger du jeu, celui-la meme dont on "
+                    "soupconne qu'il ne repond plus")
+            elif "catch (Throwable" not in m_jv.group(1):
+                echecs.append(
+                    "T537 : journaliserVeille peut lever : une ecriture ratee tuerait "
+                    "la veille au lieu d'etre absorbee")
             if "LOGGER_SONDE" in v:
                 echecs.append(
                     "T536 : la veille utilise le logger du jeu : sa mesure depend de "

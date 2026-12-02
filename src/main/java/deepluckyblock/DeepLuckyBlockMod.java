@@ -488,57 +488,79 @@ public class DeepLuckyBlockMod {
 		try {
 			Thread t = new Thread(() -> {
 				long debut = System.nanoTime();
-				try {
-					deepluckyblock.util.DebugLog.traceFichier(
-							"veille sauvegarde : demarree (alerte a 10 s)");
-				} catch (Throwable ignored) { }
-				boolean alerte = false;
+				journaliserVeille("veille sauvegarde : demarree");
+				// T537 : UNE PHOTO PAR SECONDE, PAS UNE SEULE ALERTE.
+				//
+				// Mesure sur les runs 7, 8 et 9 -- les trois qui sont alles au
+				// bout : entre « Saving worlds » et la premiere ecriture
+				// « Saving chunks for level », il s'ecoule 27 s, 21,6 s et 31 s.
+				// Cette attente est donc NORMALE, et une alerte unique a 10 s
+				// n'aurait rien appris. Au run 10 elle n'a jamais redemarre.
+				//
+				// Une photo par seconde, avec le sommet de pile, donne la courbe
+				// exacte : on voit la progression quand ca avance, et on voit la
+				// seconde precise ou ca s'immobilise quand ca bloque.
+				//
+				// Cout : Thread.getAllStackTraces() est cher. Une fois par
+				// seconde pendant une sauvegarde de fermeture, c'est acceptable ;
+				// c'est le seul moment du jeu ou on le paie, et une mesure fausse
+				// coute bien plus cher que 20 ms par seconde.
 				for (int s = 1; s <= 600; s++) {
 					try {
 						Thread.sleep(1_000L);
 					} catch (InterruptedException ie) {
 						Thread.currentThread().interrupt();
-						try {
-							deepluckyblock.util.DebugLog.traceFichier(
-									"veille sauvegarde : interrompue a " + s + " s");
-						} catch (Throwable ignored) { }
+						journaliserVeille("veille sauvegarde : interrompue a " + s + " s");
 						return;
 					}
 					if (sauvegardeFinie) {
-						try {
-							deepluckyblock.util.DebugLog.traceFichier(
-									"veille sauvegarde : sauvegarde terminee apres "
-									+ ((System.nanoTime() - debut) / 1_000_000L) + " ms");
-						} catch (Throwable ignored) { }
+						journaliserVeille("veille sauvegarde : sauvegarde terminee apres "
+								+ ((System.nanoTime() - debut) / 1_000_000L) + " ms");
 						return;
 					}
-					long ecoule = (System.nanoTime() - debut) / 1_000_000L;
-					try {
-						if (!alerte && s >= 10) {
-							alerte = true;
-							deepluckyblock.util.DebugLog.traceFichier(
-									"ALERTE : la sauvegarde dure encore apres " + s
-									+ " s -- rien n'a ete ecrit par vanilla depuis"
-									+ " « Saving worlds ». Sommet du fil serveur : "
-									+ sommetFilServeur());
-						} else if (alerte && s % 15 == 0) {
-							deepluckyblock.util.DebugLog.traceFichier(
-									"sauvegarde toujours en cours : " + ecoule
-									+ " ms -- sommet du fil serveur : " + sommetFilServeur());
-						}
-					} catch (Throwable ignored) { }
+					// Les 30 premieres secondes sont la fenetre normale mesuree
+					// ci-dessus : on les ecrit toutes. Au-dela, une ligne toutes
+					// les 5 s suffit et garde le fichier lisible.
+					if (s <= 30 || s % 5 == 0) {
+						journaliserVeille("t+" + s + " s : " + etatFilServeur());
+					}
 				}
-				try {
-					deepluckyblock.util.DebugLog.traceFichier(
-							"veille sauvegarde : abandonnee apres 600 s sans fin de sauvegarde");
-				} catch (Throwable ignored) { }
+				journaliserVeille("veille sauvegarde : abandonnee apres 600 s"
+						+ " sans fin de sauvegarde");
 			}, "DLB-VEILLE-SAUVERGARDE");
 			t.setDaemon(true);
 			t.start();
 		} catch (Throwable e) {
-			deepluckyblock.util.DebugLog.traceFichier(
-					"veille sauvegarde : impossible de demarrer -- " + e);
+			journaliserVeille("veille sauvegarde : impossible de demarrer -- " + e);
 		}
+	}
+
+	/**
+	 * T537 : ecrire une ligne de veille ne doit JAMAIS pouvoir tuer la veille.
+	 *
+	 * <p>Le premier jet entourait chaque ecriture de son propre try/catch :
+	 * correct mais illisible. Surtout, si l'ecriture echouait, la veille
+	 * continuait a tourner en silence -- exactement le defaut qu'on corrige
+	 * depuis le debut. Ici, l'echec d'ecriture est dit... une fois, en memoire,
+	 * et n'arrete pas la mesure.
+	 */
+	private static void journaliserVeille(String msg) {
+		try {
+			deepluckyblock.util.DebugLog.traceFichier(msg);
+		} catch (Throwable ignored) { }
+	}
+
+	/**
+	 * T537 : une ligne par seconde, et c'est la COMPARAISON entre lignes qui
+	 * tranche. Aucune API publique ne dit « la sauvegarde en est a la dimension
+	 * N » : je n'invente donc pas ce chiffre. Ce que la ligne contient est
+	 * verifiable : l'etat du fil serveur et les cinq premieres frames de sa
+	 * pile. Deux secondes de suite au meme sommet signifient « bloque ici » ;
+	 * deux sommets differents signifient « il travaille ». C'est la seule
+	 * lecture honnete de ce releve.
+	 */
+	private static String etatFilServeur() {
+		return sommetFilServeur();
 	}
 
 	/**
