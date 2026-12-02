@@ -225,68 +225,76 @@ public class DeepLuckyBlockMod {
 	 * est FIGE la. On publie donc les deux, et on compare les sommets.
 	 */
 	private static void auditerSortieProcessus() {
-		// T535 : ce fichier repond a la seule question qui restait ouverte --
-		// « l'audit s'est-il tu, ou le journal du jeu s'est-il arrete avant lui ? »
-		// Il est ecrit depuis le dossier de jeu, se referme a chaque ligne, et ne
-		// passe par aucun logger. S'il est absent, aucun audit n'a demarre ; s'il
-		// s'arrete a « photo 5 s », le journal non plus n'ira pas plus loin.
-		deepluckyblock.util.DebugLog.traceFichier("=== audit de sortie : debut ===");
-		java.util.concurrent.CompletableFuture.runAsync(() -> {
-			// T534 : CHAQUE PHOTO EST INDEPENDANTE, ET CHACUNE ARRIVE MEME SI LA
-			// PRECEDENTE A ECHOUE.
-			//
-			// Le run du 2/12 05:59 a publie la photo de 5 s, puis PLUS RIEN : ni
-			// comparaison, ni la moindre ligne d'echec. Deux causes possibles, et
-			// dans les deux cas c'est ma faute :
-			//   - l'appel a compare la deuxieme photo avant de la publier, donc une
-			//     exception la a efface l'affichage de cette photo ;
-			//   - le journal du jeu s'arretait avant 20 s, et mon audit ne disait
-			//     pas qu'il avait ete coupe.
-			// Desormais : on PUBLIE la deuxieme photo, on tente la comparaison a
-			// part, et chaque echec est dit. Une sonde qui se tait est indistinguable
-			// d'une sonde qui n'a rien vu -- c'est le defaut qu'on corrige depuis
-			// le debut.
-			java.util.Map<String, String> premiere = null;
-			for (int tour = 0; tour < 2; tour++) {
-				try {
-					Thread.sleep(tour == 0 ? 5_000L : 15_000L);
-					java.util.Map<String, String> photo = photographierFils(tour);
-					deepluckyblock.util.DebugLog.traceFichier("photo " + (tour == 0 ? "5 s" : "20 s")
-							+ " prise : " + photo.size() + " fil(s) non-daemon, etats : " + photo.values());
-					if (tour == 0) {
-						premiere = photo;
-						continue;
-					}
-					if (premiere == null) {
-						LOGGER_SONDE.warn("[DLB-SORTIE] pas de premiere photo :"
-								+ " la comparaison n'a pas de reference");
-						continue;
-					}
-					try {
-						// T535 : la meme ligne part AUSSI dans dlb_arret.txt, qui ne
-						// depend ni du logger du jeu ni de sa fermeture.
-						String comparaison = comparerFils(premiere, photo);
-						LOGGER_SONDE.warn("[DLB-SORTIE] comparaison a 20 s d'ecart : {}", comparaison);
-						deepluckyblock.util.DebugLog.traceFichier(
-								"comparaison a 20 s d'ecart : " + comparaison);
-					} catch (Throwable t) {
-						LOGGER_SONDE.warn("[DLB-SORTIE] comparaison impossible : {}", t.toString());
-						deepluckyblock.util.DebugLog.traceFichier("comparaison impossible : " + t);
-					}
-				} catch (Throwable t) {
-					LOGGER_SONDE.warn("[DLB-SORTIE] photo a {} impossible : {}",
-							tour == 0 ? "5 s" : "20 s", t.toString());
-					deepluckyblock.util.DebugLog.traceFichier("photo a "
-							+ (tour == 0 ? "5 s" : "20 s") + " impossible : " + t);
-				}
-			}
-			LOGGER_SONDE.info("[DLB-SORTIE] audit termine");
-			deepluckyblock.util.DebugLog.traceFichier("audit termine");
-		});
+		// T538 : L'AUDIT TOURNAIT DANS UN POOL, ET C'EST POUR CA QU'IL N'A
+		// JAMAIS ETE LU.
+		//
+		// Comparaison des runs 7, 8, 9 et 11 : le journal s'arrete dans TOUS les
+		// cas a ~5,3 s apres la croix, avec les memes lignes, que la fermeture
+		// reussisse (7, 8) ou non (9, 11). Le fichier dlb_arret.txt, lui, n'a
+		// jamais contenu « photo 20 s » ni « audit termine » : les releases de
+		// 15 s apres l'arret par le pool commun n'ont pas eu lieu.
+		//
+		// Autrement dit : mes photos de 5 s et 20 s ne mesuraient pas la
+		// fermeture, elles mesuraient la duree de vie du pool qui herbergeait
+		// l'audit. Un diagnostic bati la-dessus -- « tel fil tient la sortie » --
+		// etait donc un artefact.
+		//
+		// Desormais chaque photo a LIEU DANS UN TICK du fil client, celui qui ne
+		// peut etre arrete (Minecraft.stop simule des ticks jusqu'a ce que le
+		// render thread signale sa fin ; s'il ne la signale pas, il ticke).
+		// Ce fil ne peut pas disparaitre : la sortie du jeu l'attend.
+		//
+		// Trois photos : a 3 s, 30 s, 90 s. Si le jeu se ferme normalement, les
+		// deux dernieres n'ont jamais lieu -- et c'est bien ainsi : c'est le CAS
+		// D'ECHEC qu'on cherche a photographier.
+		auditesRestants = 3;
+		prochainePhotoNs = System.nanoTime() + 3_000_000_000L;
+		prochainePhoto = 1;
+		deepluckyblock.util.DebugLog.traceFichier("=== audit de sortie : debut"
+				+ " (photos prevues a 3 s, 30 s et 90 s, dans un tick du fil client) ===");
 	}
 
-	/** Nombre de frames publiees par fil : assez pour nommer un point de blocage. */
-	private static final int FRAMES_PUBLIEES = 6;
+	/**
+	 * T538 : UN TICK DU FIL CLIENT N'EST PAS UN TIMER DE POOL.
+	 *
+	 * <p>Cette methode est appelee depuis le tick du fil client. Si elle n'est
+	 * jamais appelee, c'est que le fil client ne ticke plus -- ce qui est en soi
+	 * le blocage cherche, et dlb_arret.txt s'arretera alors sur la derniere photo
+	 * prise.
+	 */
+	public static void photoDeSortieDue() {
+		try {
+			if (auditesRestants <= 0 || System.nanoTime() < prochainePhotoNs) {
+				return;
+			}
+			java.util.Map<String, String> photo = photographierFils(prochainePhoto - 1);
+			String etiquette = prochainePhoto == 1 ? "3 s"
+					: (prochainePhoto == 2 ? "30 s" : "90 s");
+			deepluckyblock.util.DebugLog.traceFichier("photo " + etiquette
+					+ " prise : " + photo.size() + " fil(s) non-daemon, etats : " + photo.values());
+			if (prochainePhoto == 1) {
+				premierePhoto = photo;
+			} else if (premierePhoto != null) {
+				try {
+					String comparaison = comparerFils(premierePhoto, photo);
+					deepluckyblock.util.DebugLog.traceFichier(
+							"comparaison depuis 3 s : " + comparaison);
+				} catch (Throwable t) {
+					deepluckyblock.util.DebugLog.traceFichier("comparaison impossible : " + t);
+				}
+			}
+			auditesRestants--;
+			if (auditesRestants <= 0) {
+				deepluckyblock.util.DebugLog.traceFichier("audit termine");
+			} else {
+				prochainePhoto++;
+				prochainePhotoNs = System.nanoTime()
+						+ (prochainePhoto == 2 ? 27_000_000_000L : 60_000_000_000L);
+			}
+		} catch (Throwable t) {
+			deepluckyblock.util.DebugLog.traceFichier("photo de sortie impossible : " + t);
+		}
+	}
 
 	/**
 	 * Une photo des fils non-daemon vivants : etat, tri par ce qui peut retenir la
@@ -693,6 +701,40 @@ public class DeepLuckyBlockMod {
 	private static boolean tickApresPause;
 	/** T524 : debut de la fermeture, pour borner la sauvegarde vanilla. */
 	private static long arretDebutNs;
+
+	// ---- T538 : photos de sortie prises DANS UN TICK du fil client ----
+	/** Photos encore a prendre. A zero, l'audit ne fait plus rien. */
+	private static volatile int auditesRestants;
+	/** Instant (nanoTime) de la prochaine photo. */
+	private static volatile long prochainePhotoNs;
+	/** Numero de la prochaine photo : 1 = 3 s, 2 = 30 s, 3 = 90 s. */
+	private static volatile int prochainePhoto;
+	/** Photo de 3 s, reference de la comparaison suivante. */
+	private static java.util.Map<String, String> premierePhoto;
+
+	/**
+	 * T538 : LE BRANCHEMENT SUR LE FIL CLIENT.
+	 *
+	 * <p>Pourquoi ce fil et pas un pool : dans Minecraft.stop, la boucle de
+	 * fermeture simule des ticks tant que le render thread n'a pas signale sa
+	 * fin. Un blocage du fil client se traduit donc par une absence de tick --
+	 * pas par un silence de pool. Prendre la photo ICI a deux consequences :
+	 * elle a lieu si et seulement si le fil client est encore vivant, et
+	 * l'absence de ligne devient elle-meme une mesure.
+	 *
+	 * <p>La classe est en Dist.CLIENT : elle ne doit pas etre chargee sur un
+	 * serveur dedie, ou il n'y a pas de fil client du tout.
+	 */
+	@net.neoforged.fml.common.EventBusSubscriber(
+			modid = "deep_lucky_block", value = net.neoforged.api.distmarker.Dist.CLIENT)
+	public static final class PhotoDeSortieClient {
+		private PhotoDeSortieClient() { }
+
+		@net.neoforged.bus.api.SubscribeEvent
+		public static void onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent.Pre event) {
+			photoDeSortieDue();
+		}
+	}
 
 	/**
 	 * Chronometre la fin d'un tick et retient le pire de la fenetre.

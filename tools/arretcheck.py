@@ -127,10 +127,16 @@ def main() -> int:
         echecs.append("le corps de auditerSortieProcessus est introuvable")
     if not m_photo:
         echecs.append("aucune fonction de photographie des fils : l'audit a disparu")
+    # T538 : les photos vivent desormais dans photoDeSortieDue, appelee par un
+    # tick client. On la localise une seule fois, ici, pour tous les verrous.
+    m_pds = re.search(r"public static void photoDeSortieDue\(\)\s*\{(.*?)\n\t\}",
+                      mod, flags=re.S)
     corps = "".join(g.group(1) for g in (m_audit, m_photo, m_comp) if g)
     if m_audit and "isDaemon()" not in corps:
         echecs.append("l'audit de sortie ne distingue pas les fils daemon des non-daemon")
-    if m_audit and "catch (Throwable" not in corps:
+    # T538 : l'audit ne fait plus que poser une echeance ; c'est la fonction de
+    # photo qui touche aux piles de fils, donc qui doit etre inoffensive.
+    if m_pds and "catch (Throwable" not in m_pds.group(1):
         echecs.append("l'audit de sortie peut lever : il doit etre inoffensif")
     # T527 : NOMMER TOUS LES VIVANTS NE PROUVE RIEN. Un jeu qui demarre
     # normalement a deja un « Render thread » non-daemon et des IO-Worker.
@@ -187,25 +193,33 @@ def main() -> int:
     # apres « Stopping! ». Une photo unique ne peut pas dire s'il avance. Deux
     # photos a 20 s d'ecart, si. Il faut donc les deux, la pile complete, et une
     # comparaison qui NOMME les fils figes.
-    if not m_audit:
-        echecs.append("T530 : audit de sortie introuvable")
+    # T538 : les photos ne vivent plus dans auditerSortieProcessus mais dans
+    # photoDeSortieDue, appelee par un tick. L'intention du verrou ne change pas :
+    # plusieurs photos, et une comparaison qui NOMME les fils figes.
+    if not m_pds:
+        echecs.append("T530 : photoDeSortieDue introuvable : plus aucune photo des fils")
     else:
-        a = m_audit.group(1)
-        # Deux APPELS distincts : le nom apparait une fois par appel (l'affectation
-        # `photo = photographierFils(tour)` est un seul appel dans une boucle de 2).
-        if a.count("photographierFils(tour)") < 1 or "tour < 2" not in a:
+        a = m_pds.group(1)
+        if a.count("photographierFils(") < 1:
             echecs.append(
                 "T530 : une seule photo des fils. Un fil RUNNABLE peut avancer ou "
                 "tourner en rond ; sans seconde photo, on ne peut pas le dire")
         if "comparerFils(" not in a:
             echecs.append("T530 : les deux photos ne sont jamais comparees")
+        # La CONDITION, pas seulement l'appel : un mutant qui remplace
+        # « premierePhoto != null » par « false » laisse comparerFils( en place
+        # dans une branche morte. Constat : M51 survivait avec la version faible.
+        elif not re.search(r"\} else if \(premierePhoto != null\) \{", a):
+            echecs.append(
+                "T530 : la comparaison n'est pas branchee sur la premiere photo -- si "
+                "la reference manque, le code doit le dire, pas sauter en silence")
     # ---- T534 : CHAQUE PHOTO ARRIVE, MEME SI L'AUTRE ECHOUE
     # Run du 2/12 05:59 : la photo de 5 s est publiee, puis plus rien -- ni
     # comparaison, ni ligne d'echec. Un audit qui se tait ne se distingue pas
     # d'un audit qui n'a rien vu, et c'est ce qu'on reproche au mod depuis le
     # debut. Chaque tour doit avoir son propre essai, et la fin doit se dire.
-    if m_audit:
-        a2 = m_audit.group(1)
+    if m_pds:
+        a2 = m_pds.group(1)
         if a2.count("catch (Throwable") < 2:
             echecs.append(
                 "T534 : un seul essai pour les deux photos -- si la photo de 20 s "
@@ -215,7 +229,7 @@ def main() -> int:
             echecs.append(
                 "T534 : l'audit ne dit jamais qu'il est alle au bout -- une fin "
                 "silencieuse est exactement ce qu'on cherche a eliminer")
-        if "photo a {} impossible" not in a2:
+        if "photo de sortie impossible" not in a2:
             echecs.append(
                 "T534 : une photo qui echoue ne se signale pas : on confondrait "
                 "« le journal s'est arrete » avec « la mesure a leve »")
@@ -236,17 +250,21 @@ def main() -> int:
                 "de DebugLog.out, qui a deja avale deux lignes de mesure")
         if "catch (Throwable" not in corps_tf:
             echecs.append("T535 : la sortie fichier peut lever : elle doit etre inoffensive")
+    # T538 : les ecritures fichier ont migre vers photoDeSortieDue ; l'audit ne
+    # garde que la ligne de demarrage. On exige donc le debut ICI et les photos LA.
+    if m_pds and m_pds.group(1).count("traceFichier(") < 2:
+        echecs.append(
+            "T535 : les photos de sortie n'ecrivent pas dans le fichier -- elles "
+            "disparaiteraient avec le journal du jeu, au moment ou il se tait")
     if m_audit:
         a3 = m_audit.group(1)
         if "traceFichier(" not in a3:
             echecs.append(
                 "T535 : l'audit de sortie n'ecrit rien dans le fichier : sa mesure "
                 "depend entierement du logger du jeu")
-        elif a3.count("traceFichier(") < 4:
+        elif a3.count("traceFichier(") < 1:
             echecs.append(
-                "T535 : l'audit n'ecrit que %d ligne(s) dans le fichier -- il faut le "
-                "debut, les deux photos, la comparaison et la fin, sinon un arret du "
-                "fichier reste ambigu" % a3.count("traceFichier("))
+                "T535 : l'audit n'ecrit pas sa ligne de demarrage dans le fichier")
         if "audit de sortie : debut" not in a3:
             echecs.append(
                 "T535 : le fichier ne dit pas quand l'audit demarre : un fichier absent "
@@ -383,6 +401,51 @@ def main() -> int:
                 "qui est le seul evenement posterieur a l'ecriture des chunks")
     if not re.search(r"private static String sommetFilServeur\(\)", mod):
         echecs.append("T536 : sommetFilServeur est appelee mais absente")
+    # ---- T538 : L'AUDIT NE DOIT PAS VIVRE DANS UN POOL
+    # Runs 7, 8, 9, 11 : latest.log s'arrete dans TOUS les cas a ~5,3 s apres la
+    # croix, memes lignes, que la fermeture reussisse (7, 8) ou non (9, 11).
+    # dlb_arret.txt n'a JAMAIS recu « photo 20 s » ni « audit termine » : les
+    # releases de 15 s apres l'arret dans le pool commun n'ont pas eu lieu.
+    # Les photos de 5 s et 20 s mesuraient donc la duree de vie du pool, pas la
+    # fermeture. Un diagnostic bati la-dessus est un artefact.
+    if "CompletableFuture.runAsync" in mod:
+        echecs.append(
+            "T538 : l'audit de sortie tourne encore dans un pool (CompletableFuture"
+            ".runAsync) : ses releases n'ont pas lieu quand le jeu se ferme, donc ses "
+            "photos mesurent la duree de vie du pool et non celle de la fermeture")
+    else:
+        m_audit2 = re.search(r"private static void auditerSortieProcessus\(\)\s*\{(.*?)\n\t\}",
+                             mod, flags=re.S)
+        a4 = m_audit2.group(1) if m_audit2 else ""
+        if "Thread.sleep" in a4:
+            echecs.append(
+                "T538 : l'audit attend encore une duree fixe dans son propre fil : "
+                "c'est exactement ce qui ne peut pas etre publie si le jeu se ferme")
+        if not re.search(r"public static void photoDeSortieDue\(\)", mod):
+            echecs.append(
+                "T538 : aucune photo de sortie appelable depuis un tick : la mesure "
+                "doit avoir lieu DANS un fil vivant, pas dans un minuteur de pool")
+        m_tick = re.search(r"class PhotoDeSortieClient(.*?)\n\t\}", mod, flags=re.S)
+        if not m_tick:
+            echecs.append(
+                "T538 : aucune classe branchee sur ClientTickEvent : la photo ne serait "
+                "jamais prise")
+        else:
+            if "ClientTickEvent" not in m_tick.group(1):
+                echecs.append("T538 : la classe de branchement n'ecoute pas ClientTickEvent")
+            if "photoDeSortieDue()" not in m_tick.group(1):
+                echecs.append("T538 : le tick client n'appelle pas la photo de sortie")
+        if "Dist.CLIENT" not in mod:
+            echecs.append(
+                "T538 : le branchement client n'est pas restreint a Dist.CLIENT -- il "
+                "serait charge sur un serveur dedie, ou il n'y a pas de fil client")
+        if not re.search(r"auditesRestants = 3\s*;", a4):
+            echecs.append("T538 : le nombre de photos n'est pas fixe au demarrage de l'audit")
+        for seuil in ("3_000_000_000L", "27_000_000_000L", "60_000_000_000L"):
+            if seuil not in mod:
+                echecs.append(
+                    "T538 : l'echeance " + seuil + " manque -- les photos doivent tomber "
+                    "a 3 s, 30 s et 90 s pour distinguer un blocage court d'un blocage long")
     m_pile = re.search(r"sommetPile\(StackTraceElement\[\] pile\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
     if not m_pile:
         echecs.append("T530 : aucune fonction qui compose le chemin de pile")
