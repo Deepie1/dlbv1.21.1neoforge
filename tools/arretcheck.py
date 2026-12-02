@@ -446,6 +446,34 @@ def main() -> int:
                 echecs.append(
                     "T538 : l'echeance " + seuil + " manque -- les photos doivent tomber "
                     "a 3 s, 30 s et 90 s pour distinguer un blocage court d'un blocage long")
+    # ---- T538b : UN SYMBOLE EMPLOYE MAIS JAMAIS DECLARE
+    # Ma reecriture de l'audit a avale la declaration de FRAMES_PUBLIEES en
+    # remplacant un bloc de code. Le fichier restait EQUILIBRE : ni
+    # jparse/check.py ni symbolescheck ne pouvaient le voir, et le colis est
+    # parti avec. Seule la compilation l'a dit -- apres le push.
+    # On verifie donc ici, exactement, la seule chose qui compte : tout
+    # identifiant EN MAJUSCULES employe dans les fonctions de sortie est declare
+    # dans ce fichier. Perimetre volontairement etroit : un scan de tout l'arbre
+    # produit 224 faux positifs (noms de classes vanilla, constantes d'enum),
+    # et un garde qui crie au loup finit desactive.
+    zone = ""
+    for motif in (r"public static void photoDeSortieDue\(\)\s*\{(.*?)\n\t\}",
+                  r"private static String sommetPile\(StackTraceElement\[\] pile\)\s*\{(.*?)\n\t\}",
+                  r"private static String sommetFilServeur\(\)\s*\{(.*?)\n\t\}"):
+        mz = re.search(motif, mod, flags=re.S)
+        if mz:
+            zone += mz.group(1)
+    declarees = set(re.findall(r"\b(?:static\s+final|final\s+static)\s+[\w<>\[\],. ?]+\s+"
+                               r"([A-Z][A-Z0-9_]{2,})\s*=", mod))
+    if "FRAMES_PUBLIEES = " in mod:
+        declarees.add("FRAMES_PUBLIEES")
+    employees = set(re.findall(r"(?<![\.\w])([A-Z][A-Z0-9_]{3,})(?![\w])", zone))
+    orphelins = sorted(employees - declarees - {"DLB"})
+    if orphelins:
+        echecs.append(
+            "T538b : identifiant(s) employe(s) mais jamais declare(s) dans le fichier : "
+            + ", ".join(orphelins) + " -- c'est exactement le defaut qui a casse la "
+            "compilation apres le push (FRAMES_PUBLIEES)")
     m_pile = re.search(r"sommetPile\(StackTraceElement\[\] pile\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
     if not m_pile:
         echecs.append("T530 : aucune fonction qui compose le chemin de pile")

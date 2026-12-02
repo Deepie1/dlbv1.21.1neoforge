@@ -363,6 +363,9 @@ public class DeepLuckyBlockMod {
 		return photo;
 	}
 
+	/** Nombre de frames publiees par fil : assez pour nommer un point de blocage. */
+	private static final int FRAMES_PUBLIEES = 6;
+
 	/** Les {@value #FRAMES_PUBLIEES} premieres frames d'une pile, sur une ligne. */
 	private static String sommetPile(StackTraceElement[] pile) {
 		if (pile == null || pile.length == 0) return "pile vide";
