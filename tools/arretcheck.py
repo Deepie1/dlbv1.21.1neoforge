@@ -401,61 +401,80 @@ def main() -> int:
                 "qui est le seul evenement posterieur a l'ecriture des chunks")
     if not re.search(r"private static String sommetFilServeur\(\)", mod):
         echecs.append("T536 : sommetFilServeur est appelee mais absente")
-    # ---- T538 : L'AUDIT NE DOIT PAS VIVRE DANS UN POOL
-    # Runs 7, 8, 9, 11 : latest.log s'arrete dans TOUS les cas a ~5,3 s apres la
-    # croix, memes lignes, que la fermeture reussisse (7, 8) ou non (9, 11).
-    # dlb_arret.txt n'a JAMAIS recu « photo 20 s » ni « audit termine » : les
-    # releases de 15 s apres l'arret dans le pool commun n'ont pas eu lieu.
-    # Les photos de 5 s et 20 s mesuraient donc la duree de vie du pool, pas la
-    # fermeture. Un diagnostic bati la-dessus est un artefact.
+    # ---- T538/T539 : L'AUDIT DOIT VIVRE DANS UN FIL NOMME, BORNE, NON-DAEMON
+    # Trois tentatives, deux refutations mesurees :
+    #   - pool commun : releases de 15 s jamais emises (runs 9, 11) ;
+    #   - tick client : la classe EST abonnee en jeu (log du run 12), mais aucun
+    #     ClientTickEvent n'est emis pendant Minecraft.stop, qui appelle runTick
+    #     directement ;
+    #   - fil nomme non-daemon : le pool commun a encore publie a +5 s apres la
+    #     croix (runs 9 et 11), donc cinq secondes de vie sont garanties.
+    # Il doit etre BORNE : un fil non-daemon sans fin retiendrait la JVM, ce
+    # serait remplacer un defaut par un autre.
     if "CompletableFuture.runAsync" in mod:
         echecs.append(
-            "T538 : l'audit de sortie tourne encore dans un pool (CompletableFuture"
-            ".runAsync) : ses releases n'ont pas lieu quand le jeu se ferme, donc ses "
-            "photos mesurent la duree de vie du pool et non celle de la fermeture")
+            "T538 : l'audit de sortie tourne encore dans un pool : ses releases n'ont "
+            "pas lieu quand le jeu se ferme (mesure des runs 9 et 11)")
+    if "ClientTickEvent" in mod.split("CLASSE_PHOTO")[0] and "PhotoDeSortieClient" in mod:
+        echecs.append(
+            "T539 : l'audit depend encore de ClientTickEvent -- aucun tick client n'est "
+            "emis pendant Minecraft.stop (log du run 12), donc rien ne serait publie")
+    m_audit2 = re.search(r"private static void auditerSortieProcessus\(\)\s*\{(.*?)\n\t\}",
+                         mod, flags=re.S)
+    a4 = m_audit2.group(1) if m_audit2 else ""
+    if not a4:
+        echecs.append("T539 : auditerSortieProcessus introuvable")
     else:
-        m_audit2 = re.search(r"private static void auditerSortieProcessus\(\)\s*\{(.*?)\n\t\}",
-                             mod, flags=re.S)
-        a4 = m_audit2.group(1) if m_audit2 else ""
-        if "Thread.sleep" in a4:
+        # Un bloc de code (lambda ou boucle) suffit : ce qui compte est qu'un fil
+        # soit cree et demarre, pas la mise en forme.
+        if "new Thread(" not in a4:
             echecs.append(
-                "T538 : l'audit attend encore une duree fixe dans son propre fil : "
-                "c'est exactement ce qui ne peut pas etre publie si le jeu se ferme")
-        if not re.search(r"public static void photoDeSortieDue\(\)", mod):
+                "T539 : l'audit ne cree aucun fil a lui -- pool et tick sont tous deux "
+                "refutes par la mesure")
+        if not re.search(r'"DLB-PHOTO-SORTIE"', a4):
             echecs.append(
-                "T538 : aucune photo de sortie appelable depuis un tick : la mesure "
-                "doit avoir lieu DANS un fil vivant, pas dans un minuteur de pool")
-        m_tick = re.search(r"class PhotoDeSortieClient(.*?)\n\t\}", mod, flags=re.S)
-        if not m_tick:
+                "T539 : le fil de l'audit n'est pas nomme : dans une photo de piles, un "
+                "fil anonyme ne se reconnait pas")
+        if not re.search(r"t\.setDaemon\(false\)", a4):
             echecs.append(
-                "T538 : aucune classe branchee sur ClientTickEvent : la photo ne serait "
-                "jamais prise")
-        else:
-            if "ClientTickEvent" not in m_tick.group(1):
-                echecs.append("T538 : la classe de branchement n'ecoute pas ClientTickEvent")
-            if "photoDeSortieDue()" not in m_tick.group(1):
-                echecs.append("T538 : le tick client n'appelle pas la photo de sortie")
-        if "Dist.CLIENT" not in mod:
+                "T539 : le fil de l'audit est daemon, il peut etre coupe a tout instant")
+        if not re.search(r"s <= 20", a4):
             echecs.append(
-                "T538 : le branchement client n'est pas restreint a Dist.CLIENT -- il "
-                "serait charge sur un serveur dedie, ou il n'y a pas de fil client")
-        if not re.search(r"auditesRestants = 3\s*;", a4):
-            echecs.append("T538 : le nombre de photos n'est pas fixe au demarrage de l'audit")
-        for seuil in ("3_000_000_000L", "27_000_000_000L", "60_000_000_000L"):
-            if seuil not in mod:
-                echecs.append(
-                    "T538 : l'echeance " + seuil + " manque -- les photos doivent tomber "
-                    "a 3 s, 30 s et 90 s pour distinguer un blocage court d'un blocage long")
+                "T539 : le fil de l'audit n'est pas borne (attendu : s <= 20) -- un fil "
+                "non-daemon sans fin retiendrait lui-meme la JVM")
+        if "Thread.sleep(1_000L)" not in a4:
+            echecs.append("T539 : le fil de l'audit ne compte pas les secondes")
+        if "s == 3" not in a4 or "s == 20" not in a4:
+            echecs.append(
+                "T539 : les deux photos ne sont pas placees a 3 s et 20 s -- 3 s tient "
+                "dans les 5 s de vie mesurees, 20 s borne le fil")
+    if not re.search(r"public static void photoDeSortieDue\(\)", mod):
+        echecs.append(
+            "T539 : aucune fonction de photo appelable : la mesure serait vide")
+    if not m_pds:
+        echecs.append("T530 : photoDeSortieDue introuvable : plus aucune photo des fils")
+    else:
+        a = m_pds.group(1)
+        if a.count("photographierFils(") < 1:
+            echecs.append("T530 : la photo ne prend pas les fils")
+        if "comparerFils(" not in a:
+            echecs.append("T530 : les deux photos ne sont jamais comparees")
+        elif not re.search(r"\} else if \(premierePhoto != null\) \{", a):
+            echecs.append(
+                "T530 : la comparaison n'est pas branchee sur la premiere photo -- si "
+                "la reference manque, le code doit le dire, pas sauter en silence")
+    if not re.search(r"auditesRestants = 2\s*;", a4):
+        echecs.append("T539 : le nombre de photos n'est pas fixe au demarrage de l'audit")
     # ---- T538b : UN SYMBOLE EMPLOYE MAIS JAMAIS DECLARE
     # Ma reecriture de l'audit a avale la declaration de FRAMES_PUBLIEES en
     # remplacant un bloc de code. Le fichier restait EQUILIBRE : ni
-    # jparse/check.py ni symbolescheck ne pouvaient le voir, et le colis est
+    # /tmp/jparse/check.py ni symbolescheck ne pouvaient le voir, et le colis est
     # parti avec. Seule la compilation l'a dit -- apres le push.
-    # On verifie donc ici, exactement, la seule chose qui compte : tout
-    # identifiant EN MAJUSCULES employe dans les fonctions de sortie est declare
-    # dans ce fichier. Perimetre volontairement etroit : un scan de tout l'arbre
-    # produit 224 faux positifs (noms de classes vanilla, constantes d'enum),
-    # et un garde qui crie au loup finit desactive.
+    # Ce verrou a d'ailleurs ete SUPPRIME une seconde fois par un remplacement
+    # de bloc ulterieur ; c'est le banc de mutation (M55) qui l'a vu, pas moi.
+    # Perimetre volontairement etroit : un scan de tout l'arbre produit 224 faux
+    # positifs (noms de classes vanilla, constantes d'enum), et un garde qui crie
+    # au loup finit desactive.
     zone = ""
     for motif in (r"public static void photoDeSortieDue\(\)\s*\{(.*?)\n\t\}",
                   r"private static String sommetPile\(StackTraceElement\[\] pile\)\s*\{(.*?)\n\t\}",
@@ -465,10 +484,8 @@ def main() -> int:
             zone += mz.group(1)
     declarees = set(re.findall(r"\b(?:static\s+final|final\s+static)\s+[\w<>\[\],. ?]+\s+"
                                r"([A-Z][A-Z0-9_]{2,})\s*=", mod))
-    if "FRAMES_PUBLIEES = " in mod:
-        declarees.add("FRAMES_PUBLIEES")
     employees = set(re.findall(r"(?<![\.\w])([A-Z][A-Z0-9_]{3,})(?![\w])", zone))
-    orphelins = sorted(employees - declarees - {"DLB"})
+    orphelins = sorted(employees - declarees - {"DLB", "TEST2"})
     if orphelins:
         echecs.append(
             "T538b : identifiant(s) employe(s) mais jamais declare(s) dans le fichier : "

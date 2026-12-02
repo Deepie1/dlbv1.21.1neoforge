@@ -225,51 +225,72 @@ public class DeepLuckyBlockMod {
 	 * est FIGE la. On publie donc les deux, et on compare les sommets.
 	 */
 	private static void auditerSortieProcessus() {
-		// T538 : L'AUDIT TOURNAIT DANS UN POOL, ET C'EST POUR CA QU'IL N'A
-		// JAMAIS ETE LU.
+		// T539 : POURQUOI UN FIL NOMME, ET PAS UN POOL NI UN TICK.
 		//
-		// Comparaison des runs 7, 8, 9 et 11 : le journal s'arrete dans TOUS les
-		// cas a ~5,3 s apres la croix, avec les memes lignes, que la fermeture
-		// reussisse (7, 8) ou non (9, 11). Le fichier dlb_arret.txt, lui, n'a
-		// jamais contenu « photo 20 s » ni « audit termine » : les releases de
-		// 15 s apres l'arret par le pool commun n'ont pas eu lieu.
+		// Historique des mesures, chacune refutee par la suivante :
+		//   - T535/T537 : l'audit tournait dans CompletableFuture (pool commun).
+		//     Ses releases de 15 s n'ont JAMAIS eu lieu : le pool meurt avec le
+		//     jeu. Les photos ne mesuraient donc pas la fermeture.
+		//   - T538 : les photos sont passees dans un tick client. Le log du run
+		//     12 prouve que la classe EST chargee et abonnee en jeu
+		//     (« Subscribing @EventBusSubscriber class ...PhotoDeSortieClient »),
+		//     mais aucun tick ClientTickEvent n'est emis pendant Minecraft.stop :
+		//     la boucle de fermeture appelle runTick directement. Le tick ne
+		//     pouvait donc rien publier, par construction.
 		//
-		// Autrement dit : mes photos de 5 s et 20 s ne mesuraient pas la
-		// fermeture, elles mesuraient la duree de vie du pool qui herbergeait
-		// l'audit. Un diagnostic bati la-dessus -- « tel fil tient la sortie » --
-		// etait donc un artefact.
+		// Ce qui reste vrai, mesure sur les runs 9 et 11 : le pool commun a
+		// encore publie a +5 s apres la croix (« a 5 s apres l'arret : 6 fil(s)
+		// non-daemon »), et plus rien ensuite. Un fil ordinaire, NON-DAEMON, a
+		// donc cinq secondes de vie garanties dans cet etat, et il est le seul
+		// moyen de publier a 3 s puis a 20 s.
 		//
-		// Desormais chaque photo a LIEU DANS UN TICK du fil client, celui qui ne
-		// peut etre arrete (Minecraft.stop simule des ticks jusqu'a ce que le
-		// render thread signale sa fin ; s'il ne la signale pas, il ticke).
-		// Ce fil ne peut pas disparaitre : la sortie du jeu l'attend.
-		//
-		// Trois photos : a 3 s, 30 s, 90 s. Si le jeu se ferme normalement, les
-		// deux dernieres n'ont jamais lieu -- et c'est bien ainsi : c'est le CAS
-		// D'ECHEC qu'on cherche a photographier.
-		auditesRestants = 3;
-		prochainePhotoNs = System.nanoTime() + 3_000_000_000L;
+		// Objection honnete : un fil non-daemon retient la JVM. C'est pourquoi
+		// il est BORNE (20 s) et se termine toujours de lui-meme. Il ne peut pas
+		// etre la cause d'une fermeture infinie.
+		auditesRestants = 2;
 		prochainePhoto = 1;
-		deepluckyblock.util.DebugLog.traceFichier("=== audit de sortie : debut"
-				+ " (photos prevues a 3 s, 30 s et 90 s, dans un tick du fil client) ===");
+		try {
+			Thread t = new Thread(() -> {
+				long debut = System.nanoTime();
+				deepluckyblock.util.DebugLog.traceFichier("=== audit de sortie : debut"
+						+ " (photos a 3 s et 20 s, depuis un fil nomme borne a 20 s) ===");
+				for (int s = 1; s <= 20; s++) {
+					try {
+						Thread.sleep(1_000L);
+					} catch (InterruptedException ie) {
+						Thread.currentThread().interrupt();
+						deepluckyblock.util.DebugLog.traceFichier(
+								"veille : interrompue a " + s + " s");
+						return;
+					}
+					try {
+						if ((s == 3 || s == 20) && auditesRestants > 0) {
+							photoDeSortieDue();
+						}
+					} catch (Throwable ignored) { }
+				}
+				deepluckyblock.util.DebugLog.traceFichier("veille : fin de sa fenetre de "
+						+ ((System.nanoTime() - debut) / 1_000_000L) + " ms");
+			}, "DLB-PHOTO-SORTIE");
+			t.setDaemon(false);
+			t.start();
+		} catch (Throwable e) {
+			deepluckyblock.util.DebugLog.traceFichier(
+					"audit de sortie : fil impossible a demarrer -- " + e);
+		}
 	}
 
 	/**
-	 * T538 : UN TICK DU FIL CLIENT N'EST PAS UN TIMER DE POOL.
+	 * T539 : prendre UNE photo, si son echeance est arrivee.
 	 *
-	 * <p>Cette methode est appelee depuis le tick du fil client. Si elle n'est
-	 * jamais appelee, c'est que le fil client ne ticke plus -- ce qui est en soi
-	 * le blocage cherche, et dlb_arret.txt s'arretera alors sur la derniere photo
-	 * prise.
+	 * <p>Appelee depuis le fil nomme DLB-PHOTO-SORTIE a 3 s puis a 20 s. Chaque
+	 * echec est ecrit : une photo qui echoue ne doit pas se confondre avec une
+	 * photo qui n'a pas eu lieu.
 	 */
 	public static void photoDeSortieDue() {
 		try {
-			if (auditesRestants <= 0 || System.nanoTime() < prochainePhotoNs) {
-				return;
-			}
 			java.util.Map<String, String> photo = photographierFils(prochainePhoto - 1);
-			String etiquette = prochainePhoto == 1 ? "3 s"
-					: (prochainePhoto == 2 ? "30 s" : "90 s");
+			String etiquette = prochainePhoto == 1 ? "3 s" : "20 s";
 			deepluckyblock.util.DebugLog.traceFichier("photo " + etiquette
 					+ " prise : " + photo.size() + " fil(s) non-daemon, etats : " + photo.values());
 			if (prochainePhoto == 1) {
@@ -288,8 +309,6 @@ public class DeepLuckyBlockMod {
 				deepluckyblock.util.DebugLog.traceFichier("audit termine");
 			} else {
 				prochainePhoto++;
-				prochainePhotoNs = System.nanoTime()
-						+ (prochainePhoto == 2 ? 27_000_000_000L : 60_000_000_000L);
 			}
 		} catch (Throwable t) {
 			deepluckyblock.util.DebugLog.traceFichier("photo de sortie impossible : " + t);
@@ -715,29 +734,6 @@ public class DeepLuckyBlockMod {
 	/** Photo de 3 s, reference de la comparaison suivante. */
 	private static java.util.Map<String, String> premierePhoto;
 
-	/**
-	 * T538 : LE BRANCHEMENT SUR LE FIL CLIENT.
-	 *
-	 * <p>Pourquoi ce fil et pas un pool : dans Minecraft.stop, la boucle de
-	 * fermeture simule des ticks tant que le render thread n'a pas signale sa
-	 * fin. Un blocage du fil client se traduit donc par une absence de tick --
-	 * pas par un silence de pool. Prendre la photo ICI a deux consequences :
-	 * elle a lieu si et seulement si le fil client est encore vivant, et
-	 * l'absence de ligne devient elle-meme une mesure.
-	 *
-	 * <p>La classe est en Dist.CLIENT : elle ne doit pas etre chargee sur un
-	 * serveur dedie, ou il n'y a pas de fil client du tout.
-	 */
-	@net.neoforged.fml.common.EventBusSubscriber(
-			modid = "deep_lucky_block", value = net.neoforged.api.distmarker.Dist.CLIENT)
-	public static final class PhotoDeSortieClient {
-		private PhotoDeSortieClient() { }
-
-		@net.neoforged.bus.api.SubscribeEvent
-		public static void onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent.Pre event) {
-			photoDeSortieDue();
-		}
-	}
 
 	/**
 	 * Chronometre la fin d'un tick et retient le pire de la fenetre.
