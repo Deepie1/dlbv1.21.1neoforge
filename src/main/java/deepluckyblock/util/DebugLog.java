@@ -73,6 +73,35 @@ public final class DebugLog {
         System.out.println(msg);
     }
 
+    /**
+     * T535 : ECRIT TOUJOURS, QUE {@link #ENABLED} SOIT VRAI OU FAUX.
+     *
+     * <p>Nommee traceFichier et non trace : une trace d'exception existe deja
+     * sous ce nom (trace(Throwable)), et cette surcharge aurait ete choisie par
+     * megarde a chaque appel.
+     *
+     * <p>Reserve a ce qui doit survivre a la fermeture du jeu. Une sonde d'arret
+     * ne peut pas dependre d'un mode de debogage : j'ai livre deux fois une
+     * mesure que personne ne pouvait lire, et le journal du run du 2/12 s'est
+     * arrete juste avant la ligne decisive.
+     *
+     * <p>Pourquoi pas un LOGGER : le journal du jeu est ferme, ou en train de
+     * l'etre, quand la fermeture bloque -- c'est meme l'hypothese la plus
+     * probable. Un fichier ouvert par nous, ecrit et referme a chaque ligne,
+     * ne depend ni du logger de Minecraft ni de son cycle de vie.
+     */
+    public static void traceFichier(Object msg) {
+        try {
+            java.nio.file.Path p = java.nio.file.Paths.get("dlb_arret.txt");
+            String ligne = "[" + java.time.LocalDateTime.now()
+                    .format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss.SSS"))
+                    + "] " + msg + System.lineSeparator();
+            java.nio.file.Files.write(p, ligne.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                    java.nio.file.StandardOpenOption.CREATE,
+                    java.nio.file.StandardOpenOption.APPEND);
+        } catch (Throwable ignored) { }
+    }
+
     public static void err(Object msg) {
         if (!ENABLED) return;
         System.err.println(msg);

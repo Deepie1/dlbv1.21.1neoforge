@@ -22,6 +22,7 @@ from pathlib import Path
 RACINE = Path("src/main/java/deepluckyblock")
 MOD = RACINE / "DeepLuckyBlockMod.java"
 KEEPER = RACINE / "util/ChunkKeeper.java"
+DEBUGLOG = RACINE / "util/DebugLog.java"
 
 
 def sans_commentaires(src: str) -> str:
@@ -34,6 +35,10 @@ def main() -> int:
     echecs: list[str] = []
     mod = sans_commentaires(MOD.read_text(encoding="utf-8"))
     keeper = sans_commentaires(KEEPER.read_text(encoding="utf-8"))
+    if not DEBUGLOG.is_file():
+        print("!! DebugLog.java introuvable : %s" % DEBUGLOG)
+        return 1
+    debuglog = sans_commentaires(DEBUGLOG.read_text(encoding="utf-8"))
 
     # 1) La sonde ecoute le bon moment : ServerStoppingEvent, avant la sauvegarde.
     if "ServerStoppingEvent" not in mod:
@@ -214,6 +219,38 @@ def main() -> int:
             echecs.append(
                 "T534 : une photo qui echoue ne se signale pas : on confondrait "
                 "« le journal s'est arrete » avec « la mesure a leve »")
+    # ---- T535 : LA MESURE DOIT SURVIVRE AU JOURNAL
+    # Deux runs de suite, la ligne decisive n'est jamais arrivee : soit l'audit
+    # s'est tu, soit latest.log s'est arrete avant lui. Une mesure qui ne peut pas
+    # distinguer « rien vu » de « rien ecrit » ne vaut rien.
+    if not re.search(r"public static void traceFichier\(Object", debuglog):
+        echecs.append(
+            "T535 : DebugLog n'a pas de sortie fichier independante du journal du jeu : "
+            "si le logger se ferme, la mesure disparait avec lui")
+    else:
+        m_tf = re.search(r"public static void traceFichier\(Object msg\)\s*\{(.*?)\n    \}", debuglog, flags=re.S)
+        corps_tf = m_tf.group(1) if m_tf else ""
+        if "ENABLED" in corps_tf:
+            echecs.append(
+                "T535 : la sortie fichier depend encore de ENABLED -- c'est le defaut "
+                "de DebugLog.out, qui a deja avale deux lignes de mesure")
+        if "catch (Throwable" not in corps_tf:
+            echecs.append("T535 : la sortie fichier peut lever : elle doit etre inoffensive")
+    if m_audit:
+        a3 = m_audit.group(1)
+        if "traceFichier(" not in a3:
+            echecs.append(
+                "T535 : l'audit de sortie n'ecrit rien dans le fichier : sa mesure "
+                "depend entierement du logger du jeu")
+        elif a3.count("traceFichier(") < 4:
+            echecs.append(
+                "T535 : l'audit n'ecrit que %d ligne(s) dans le fichier -- il faut le "
+                "debut, les deux photos, la comparaison et la fin, sinon un arret du "
+                "fichier reste ambigu" % a3.count("traceFichier("))
+        if "audit de sortie : debut" not in a3:
+            echecs.append(
+                "T535 : le fichier ne dit pas quand l'audit demarre : un fichier absent "
+                "et un audit muet resteraient confondus")
     m_pile = re.search(r"sommetPile\(StackTraceElement\[\] pile\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
     if not m_pile:
         echecs.append("T530 : aucune fonction qui compose le chemin de pile")

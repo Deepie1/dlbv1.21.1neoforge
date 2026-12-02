@@ -225,6 +225,12 @@ public class DeepLuckyBlockMod {
 	 * est FIGE la. On publie donc les deux, et on compare les sommets.
 	 */
 	private static void auditerSortieProcessus() {
+		// T535 : ce fichier repond a la seule question qui restait ouverte --
+		// « l'audit s'est-il tu, ou le journal du jeu s'est-il arrete avant lui ? »
+		// Il est ecrit depuis le dossier de jeu, se referme a chaque ligne, et ne
+		// passe par aucun logger. S'il est absent, aucun audit n'a demarre ; s'il
+		// s'arrete a « photo 5 s », le journal non plus n'ira pas plus loin.
+		deepluckyblock.util.DebugLog.traceFichier("=== audit de sortie : debut ===");
 		java.util.concurrent.CompletableFuture.runAsync(() -> {
 			// T534 : CHAQUE PHOTO EST INDEPENDANTE, ET CHACUNE ARRIVE MEME SI LA
 			// PRECEDENTE A ECHOUE.
@@ -245,6 +251,8 @@ public class DeepLuckyBlockMod {
 				try {
 					Thread.sleep(tour == 0 ? 5_000L : 15_000L);
 					java.util.Map<String, String> photo = photographierFils(tour);
+					deepluckyblock.util.DebugLog.traceFichier("photo " + (tour == 0 ? "5 s" : "20 s")
+							+ " prise : " + photo.size() + " fil(s) non-daemon, etats : " + photo.values());
 					if (tour == 0) {
 						premiere = photo;
 						continue;
@@ -255,17 +263,25 @@ public class DeepLuckyBlockMod {
 						continue;
 					}
 					try {
-						LOGGER_SONDE.warn("[DLB-SORTIE] comparaison a 20 s d'ecart : {}",
-								comparerFils(premiere, photo));
+						// T535 : la meme ligne part AUSSI dans dlb_arret.txt, qui ne
+						// depend ni du logger du jeu ni de sa fermeture.
+						String comparaison = comparerFils(premiere, photo);
+						LOGGER_SONDE.warn("[DLB-SORTIE] comparaison a 20 s d'ecart : {}", comparaison);
+						deepluckyblock.util.DebugLog.traceFichier(
+								"comparaison a 20 s d'ecart : " + comparaison);
 					} catch (Throwable t) {
 						LOGGER_SONDE.warn("[DLB-SORTIE] comparaison impossible : {}", t.toString());
+						deepluckyblock.util.DebugLog.traceFichier("comparaison impossible : " + t);
 					}
 				} catch (Throwable t) {
 					LOGGER_SONDE.warn("[DLB-SORTIE] photo a {} impossible : {}",
 							tour == 0 ? "5 s" : "20 s", t.toString());
+					deepluckyblock.util.DebugLog.traceFichier("photo a "
+							+ (tour == 0 ? "5 s" : "20 s") + " impossible : " + t);
 				}
 			}
 			LOGGER_SONDE.info("[DLB-SORTIE] audit termine");
+			deepluckyblock.util.DebugLog.traceFichier("audit termine");
 		});
 	}
 
