@@ -194,6 +194,26 @@ def main() -> int:
                 "tourner en rond ; sans seconde photo, on ne peut pas le dire")
         if "comparerFils(" not in a:
             echecs.append("T530 : les deux photos ne sont jamais comparees")
+    # ---- T534 : CHAQUE PHOTO ARRIVE, MEME SI L'AUTRE ECHOUE
+    # Run du 2/12 05:59 : la photo de 5 s est publiee, puis plus rien -- ni
+    # comparaison, ni ligne d'echec. Un audit qui se tait ne se distingue pas
+    # d'un audit qui n'a rien vu, et c'est ce qu'on reproche au mod depuis le
+    # debut. Chaque tour doit avoir son propre essai, et la fin doit se dire.
+    if m_audit:
+        a2 = m_audit.group(1)
+        if a2.count("catch (Throwable") < 2:
+            echecs.append(
+                "T534 : un seul essai pour les deux photos -- si la photo de 20 s "
+                "echoue, le journal reste muet et on ne peut pas le distinguer "
+                "d'un audit qui n'a rien vu")
+        if "audit termine" not in a2:
+            echecs.append(
+                "T534 : l'audit ne dit jamais qu'il est alle au bout -- une fin "
+                "silencieuse est exactement ce qu'on cherche a eliminer")
+        if "photo a {} impossible" not in a2:
+            echecs.append(
+                "T534 : une photo qui echoue ne se signale pas : on confondrait "
+                "« le journal s'est arrete » avec « la mesure a leve »")
     m_pile = re.search(r"sommetPile\(StackTraceElement\[\] pile\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
     if not m_pile:
         echecs.append("T530 : aucune fonction qui compose le chemin de pile")

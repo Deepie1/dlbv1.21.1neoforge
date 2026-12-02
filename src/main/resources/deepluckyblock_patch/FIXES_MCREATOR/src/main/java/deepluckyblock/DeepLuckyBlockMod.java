@@ -226,26 +226,46 @@ public class DeepLuckyBlockMod {
 	 */
 	private static void auditerSortieProcessus() {
 		java.util.concurrent.CompletableFuture.runAsync(() -> {
-			try {
-				java.util.Map<String, String> premiere = null;
-				for (int tour = 0; tour < 2; tour++) {
+			// T534 : CHAQUE PHOTO EST INDEPENDANTE, ET CHACUNE ARRIVE MEME SI LA
+			// PRECEDENTE A ECHOUE.
+			//
+			// Le run du 2/12 05:59 a publie la photo de 5 s, puis PLUS RIEN : ni
+			// comparaison, ni la moindre ligne d'echec. Deux causes possibles, et
+			// dans les deux cas c'est ma faute :
+			//   - l'appel a compare la deuxieme photo avant de la publier, donc une
+			//     exception la a efface l'affichage de cette photo ;
+			//   - le journal du jeu s'arretait avant 20 s, et mon audit ne disait
+			//     pas qu'il avait ete coupe.
+			// Desormais : on PUBLIE la deuxieme photo, on tente la comparaison a
+			// part, et chaque echec est dit. Une sonde qui se tait est indistinguable
+			// d'une sonde qui n'a rien vu -- c'est le defaut qu'on corrige depuis
+			// le debut.
+			java.util.Map<String, String> premiere = null;
+			for (int tour = 0; tour < 2; tour++) {
+				try {
 					Thread.sleep(tour == 0 ? 5_000L : 15_000L);
 					java.util.Map<String, String> photo = photographierFils(tour);
 					if (tour == 0) {
 						premiere = photo;
 						continue;
 					}
-					// Deuxieme photo : qui n'a pas bouge d'un pouce ?
-					// T533 : PAR LE LOGGER, PAS PAR DebugLog. Le run du 2/12 a montre
-					// que cette ligne n'apparaissait JAMAIS : DebugLog.out est muet
-					// tant que ENABLED est faux, et il l'est par defaut. Une mesure
-					// reservee a un mode de debogage n'est pas une mesure.
-					LOGGER_SONDE.warn("[DLB-SORTIE] comparaison a 20 s d'ecart : {}",
-							comparerFils(premiere, photo));
+					if (premiere == null) {
+						LOGGER_SONDE.warn("[DLB-SORTIE] pas de premiere photo :"
+								+ " la comparaison n'a pas de reference");
+						continue;
+					}
+					try {
+						LOGGER_SONDE.warn("[DLB-SORTIE] comparaison a 20 s d'ecart : {}",
+								comparerFils(premiere, photo));
+					} catch (Throwable t) {
+						LOGGER_SONDE.warn("[DLB-SORTIE] comparaison impossible : {}", t.toString());
+					}
+				} catch (Throwable t) {
+					LOGGER_SONDE.warn("[DLB-SORTIE] photo a {} impossible : {}",
+							tour == 0 ? "5 s" : "20 s", t.toString());
 				}
-			} catch (Throwable t) {
-				LOGGER_SONDE.warn("[DLB-SORTIE] audit impossible : {}", t.toString());
 			}
+			LOGGER_SONDE.info("[DLB-SORTIE] audit termine");
 		});
 	}
 
