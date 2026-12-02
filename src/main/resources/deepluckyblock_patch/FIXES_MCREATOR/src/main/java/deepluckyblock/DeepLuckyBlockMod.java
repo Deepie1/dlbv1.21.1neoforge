@@ -446,6 +446,136 @@ public class DeepLuckyBlockMod {
 		}
 		long ms = (System.nanoTime() - t0) / 1_000_000L;
 		LOGGER_SONDE.info("[DLB-ARRET] sonde terminee en {} ms", ms);
+		// T536 : LA SONDE S'ARRETAIT JUSTE AVANT LE SEUL MOMENT INTERESSANT.
+		// Run du 2/12 15:36 : derniere ligne du journal « Saving worlds », puis
+		// plus rien, ecran noir infini. Or vanilla n'imprime STRICTEMENT RIEN
+		// entre « Saving worlds » et « All dimensions are saved » -- verifie sur
+		// les runs 1 a 9, ou les deux lignes sont separees par 17 a 35 s de
+		// silence. Mon audit, lui, ne demarrait qu'a ServerStoppedEvent,
+		// c'est-a-dire APRES cette fenetre : il ne pouvait donc rien en dire.
+		// On ouvre donc une veille qui ecrit dans dlb_arret.txt pendant la
+		// sauvegarde, et qui nomme le sommet de pile du fil serveur si elle dure.
+		demarrerVeilleSauvegarde();
+	}
+
+	// ---------------------------------------------------------------------
+	// T536 : MESURER LA SEULE FENETRE QUI N'ETAIT PAS MESUREE.
+	// ---------------------------------------------------------------------
+	/** Passe a vrai des que ServerStoppedEvent arrive, c'est-a-dire sauvegarde faite. */
+	private static volatile boolean sauvegardeFinie;
+
+	/**
+	 * T536 : VEILLE DE SAUVEGARDE.
+	 *
+	 * <p>Ce qu'elle repond, et que rien d'autre ne peut repondre : la sauvegarde
+	 * de fin avance-t-elle encore, ou est-elle arretee net ? Si le fichier
+	 * s'arrete sur « 10 s », la sauvegarde depassait 10 s ; sur « 60 s », elle
+	 * depassait une minute ; s'il ne contient aucune ligne de veille, c'est que
+	 * la veille elle-meme n'a pas pu demarrer -- trois situations distinctes,
+	 * trois causes distinctes.
+	 *
+	 * <p>Elle publie aussi le SOMMET DE PILE du fil serveur : c'est le seul
+	 * endroit ou la cause apparait en clair. Si la sauvegarde bloque, ce sommet
+	 * nomme la methode qui bloque (ecriture de region, gestionnaire de POI,
+	 * entite, ou une file du mod).
+	 *
+	 * <p>Elle est en daemon : elle ne peut pas, a elle seule, retenir la JVM.
+	 * Un fil non-daemon ajoute « pour mesurer » serait exactement le genre de
+	 * garde-fou invente qui a deja rallonge la fermeture.
+	 */
+	private static void demarrerVeilleSauvegarde() {
+		sauvegardeFinie = false;
+		try {
+			Thread t = new Thread(() -> {
+				long debut = System.nanoTime();
+				try {
+					deepluckyblock.util.DebugLog.traceFichier(
+							"veille sauvegarde : demarree (alerte a 10 s)");
+				} catch (Throwable ignored) { }
+				boolean alerte = false;
+				for (int s = 1; s <= 600; s++) {
+					try {
+						Thread.sleep(1_000L);
+					} catch (InterruptedException ie) {
+						Thread.currentThread().interrupt();
+						try {
+							deepluckyblock.util.DebugLog.traceFichier(
+									"veille sauvegarde : interrompue a " + s + " s");
+						} catch (Throwable ignored) { }
+						return;
+					}
+					if (sauvegardeFinie) {
+						try {
+							deepluckyblock.util.DebugLog.traceFichier(
+									"veille sauvegarde : sauvegarde terminee apres "
+									+ ((System.nanoTime() - debut) / 1_000_000L) + " ms");
+						} catch (Throwable ignored) { }
+						return;
+					}
+					long ecoule = (System.nanoTime() - debut) / 1_000_000L;
+					try {
+						if (!alerte && s >= 10) {
+							alerte = true;
+							deepluckyblock.util.DebugLog.traceFichier(
+									"ALERTE : la sauvegarde dure encore apres " + s
+									+ " s -- rien n'a ete ecrit par vanilla depuis"
+									+ " « Saving worlds ». Sommet du fil serveur : "
+									+ sommetFilServeur());
+						} else if (alerte && s % 15 == 0) {
+							deepluckyblock.util.DebugLog.traceFichier(
+									"sauvegarde toujours en cours : " + ecoule
+									+ " ms -- sommet du fil serveur : " + sommetFilServeur());
+						}
+					} catch (Throwable ignored) { }
+				}
+				try {
+					deepluckyblock.util.DebugLog.traceFichier(
+							"veille sauvegarde : abandonnee apres 600 s sans fin de sauvegarde");
+				} catch (Throwable ignored) { }
+			}, "DLB-VEILLE-SAUVERGARDE");
+			t.setDaemon(true);
+			t.start();
+		} catch (Throwable e) {
+			deepluckyblock.util.DebugLog.traceFichier(
+					"veille sauvegarde : impossible de demarrer -- " + e);
+		}
+	}
+
+	/**
+	 * T536 : ou en est le fil serveur, en une ligne. Le nom du fil est celui que
+	 * Minecraft donne ; s'il est absent, c'est en soi un fait (fil deja termine).
+	 * Les cinq premieres frames suffisent : au-dela, on lit la pile d'appel
+	 * generique de Minecraft et plus la methode qui bloque.
+	 */
+	private static String sommetFilServeur() {
+		try {
+			for (java.util.Map.Entry<Thread, StackTraceElement[]> e
+					: Thread.getAllStackTraces().entrySet()) {
+				Thread th = e.getKey();
+				if (th == null || !"Server thread".equals(th.getName())) {
+					continue;
+				}
+				StackTraceElement[] pile = e.getValue();
+				if (pile == null || pile.length == 0) {
+					return "fil serveur " + th.getState() + ", pile vide";
+				}
+				java.lang.StringBuilder sb = new java.lang.StringBuilder();
+				sb.append(th.getState()).append(" -> ");
+				int n = Math.min(5, pile.length);
+				for (int i = 0; i < n; i++) {
+					if (i > 0) {
+						sb.append(" <- ");
+					}
+					sb.append(pile[i].getClassName()).append('.')
+					  .append(pile[i].getMethodName()).append(':')
+					  .append(pile[i].getLineNumber());
+				}
+				return sb.toString();
+			}
+			return "aucun fil nomme « Server thread »";
+		} catch (Throwable t) {
+			return "sommet illisible : " + t;
+		}
 	}
 
 	@SubscribeEvent
@@ -456,6 +586,10 @@ public class DeepLuckyBlockMod {
 		// qui se passe ENTRE ces deux evenements : c'est exactement la fenetre ou
 		// vanilla ecrit ses chunks. Si ce nombre est enorme, la cause est la
 		// quantite de chunks charges, pas le mod -- et c'est enfin chiffre.
+		// T536 : la veille de sauvegarde s'arrete ICI -- cet evenement ne se
+		// produit qu'une fois l'ecriture des chunks achevee. Elle publie alors
+		// sa duree totale, ce qui borne enfin la fenetre qui etait muette.
+		sauvegardeFinie = true;
 		try {
 			if (arretDebutNs != 0L) {
 				long ms = (System.nanoTime() - arretDebutNs) / 1_000_000L;

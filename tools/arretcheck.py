@@ -251,6 +251,110 @@ def main() -> int:
             echecs.append(
                 "T535 : le fichier ne dit pas quand l'audit demarre : un fichier absent "
                 "et un audit muet resteraient confondus")
+    # ---- T536 : MESURER LA FENETRE QUI ETAIT MUETTE
+    # Run du 2/12 15:36 : derniere ligne du journal « Saving worlds », puis plus
+    # rien du tout. Vanilla n'imprime rien entre « Saving worlds » et « All
+    # dimensions are saved » (verifie sur les runs 1 a 9 : 17 a 35 s de silence).
+    # L'audit d'arret, lui, ne demarrait qu'a ServerStoppedEvent, donc APRES.
+    # La seule fenetre ou le jeu se bloque etait la seule qu'on ne regardait pas.
+    if "demarrerVeilleSauvegarde()" not in mod:
+        echecs.append(
+            "T536 : aucune veille pendant la sauvegarde de fin : la seule fenetre ou "
+            "le jeu se bloque (entre « Saving worlds » et « All dimensions are "
+            "saved ») reste non mesuree")
+    else:
+        m_stop = re.search(r"public void onServerStopping\([^)]*\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
+        if not m_stop:
+            echecs.append("T536 : onServerStopping illisible")
+        elif "demarrerVeilleSauvegarde()" not in m_stop.group(1):
+            echecs.append(
+                "T536 : la veille n'est pas lancee au debut de la fermeture -- "
+                "lancee plus tard, elle ne couvre pas la sauvegarde")
+        m_veille = re.search(r"private static void demarrerVeilleSauvegarde\(\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
+        if not m_veille:
+            echecs.append("T536 : demarrerVeilleSauvegarde est appelee mais absente")
+        else:
+            v = m_veille.group(1)
+            if "setDaemon(true)" not in v:
+                echecs.append(
+                    "T536 : la veille n'est pas un fil daemon -- un fil ajoute pour "
+                    "mesurer retiendrait lui-meme la JVM, ce qui aggraverait le defaut")
+            if v.count("traceFichier(") < 2:
+                echecs.append(
+                    "T536 : la veille n'ecrit pas dans le fichier : elle disparaitrait "
+                    "avec le journal du jeu, exactement au moment ou il se tait")
+            # Chaque verrou ci-dessous vise l'EXPRESSION EXACTE que le defaut
+            # produirait. Un verrou qui se contente d'un mot present ailleurs dans
+            # la methode laisse passer le mutant : c'est la lecon M32 (un banc peut
+            # valider un mutant quand il cherche une chaine plus faible que celle
+            # que le mutant change).
+            if v.count("sommetFilServeur()") < 2:
+                echecs.append(
+                    "T536 : la veille ne nomme pas la cause a la fois dans l'alerte de "
+                    "10 s et dans les relances -- la premiere ligne lisible du fichier "
+                    "doit deja dire ou ca bloque")
+            if "s <= 600" not in v:
+                echecs.append(
+                    "T536 : la veille n'est pas bornee par un compteur de secondes "
+                    "(attendu : s <= 600) : une veille sans fin ecrit sans limite")
+            if "Thread.currentThread().interrupt()" not in v:
+                echecs.append(
+                    "T536 : la veille avale son interruption au lieu de la repropager : "
+                    "le fil survivrait a l'arret qu'on lui demande")
+            if not re.search(r"s >= 10\s*\)\s*\{", v):
+                echecs.append(
+                    "T536 : la veille n'alerte pas au seuil de 10 s : elle ne dirait rien "
+                    "avant la minute, alors que la sauvegarde bloquait deja a 35 s")
+            m_sommet = re.search(
+                r"private static String sommetFilServeur\(\)\s*\{(.*?)\n\t\}",
+                mod, flags=re.S)
+            if not m_sommet:
+                echecs.append("T536 : sommetFilServeur est appelee mais absente")
+            elif not re.search(r"Math\.min\(5, pile\.length\)", m_sommet.group(1)):
+                echecs.append(
+                    "T536 : le sommet de pile ne publie pas ses frames (attendu : "
+                    "Math.min(5, pile.length)) : une pile vide ne nomme rien")
+            # Le point de T535 : la veille ne peut PAS dependre du logger du jeu.
+            # Si l'alerte passait par LOGGER_SONDE, elle disparaitrait exactement
+            # dans le scenario qu'on mesure (journal ferme). Le mutant qui
+            # remplace traceFichier par LOGGER_SONDE doit tomber ici.
+            plat_alerte = re.sub(r"\s+", " ", v)
+            if not re.search(r'DebugLog\.traceFichier\( "ALERTE : la sauvegarde dure '
+                             r'encore apres " \+ s', plat_alerte):
+                echecs.append(
+                    "T536 : l'alerte de sauvegarde ne passe pas par le fichier -- elle "
+                    "disparaitrait avec le journal du jeu, au moment precis ou celui-ci "
+                    "se tait")
+            if "LOGGER_SONDE" in v:
+                echecs.append(
+                    "T536 : la veille utilise le logger du jeu : sa mesure depend de "
+                    "l'objet dont on soupconne qu'il ne repond plus")
+            # Une concatenation peut etre coupee sur plusieurs lignes : on
+            # aplatit le corps de la methode avant de chercher la duree plutot
+            # que d'imposer une mise en forme (premier essai : regex trop
+            # stricte, le verrou a refuse du code correct).
+            plat = re.sub(r"\s+", " ", v)
+            m_term = re.search(
+                r'"veille sauvegarde : sauvegarde terminee apres "\s*\+\s*\(\s*'
+                r'\(System\.nanoTime\(\) - debut\) / 1_000_000L\s*\)\s*\+\s*" ms"',
+                plat)
+            if not m_term:
+                echecs.append(
+                    "T536 : la veille ne publie pas une duree CHIFFREE en ms (attendu : "
+                    "\"sauvegarde terminee apres \" + ((System.nanoTime() - debut) / "
+                    "1_000_000L) + \" ms\") : une ligne sans chiffre ne distingue pas "
+                    "3 s de 3 minutes")
+        if "sauvegardeFinie = true" not in mod:
+            echecs.append(
+                "T536 : rien n'arrete la veille quand la sauvegarde se termine -- "
+                "elle continuerait d'ecrire apres coup et brouillerait la lecture")
+        m_stopped = re.search(r"public void onServerStopped\([^)]*\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
+        if not m_stopped or "sauvegardeFinie = true" not in m_stopped.group(1):
+            echecs.append(
+                "T536 : la fin de sauvegarde n'est pas signalee dans onServerStopped, "
+                "qui est le seul evenement posterieur a l'ecriture des chunks")
+    if not re.search(r"private static String sommetFilServeur\(\)", mod):
+        echecs.append("T536 : sommetFilServeur est appelee mais absente")
     m_pile = re.search(r"sommetPile\(StackTraceElement\[\] pile\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
     if not m_pile:
         echecs.append("T530 : aucune fonction qui compose le chemin de pile")
