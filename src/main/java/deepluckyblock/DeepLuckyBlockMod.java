@@ -224,6 +224,81 @@ public class DeepLuckyBlockMod {
 	 * si : si le sommet de pile est le meme et que l'etat n'a pas bouge, le fil
 	 * est FIGE la. On publie donc les deux, et on compare les sommets.
 	 */
+	// ---------------------------------------------------------------------
+	// T541 : MESURER SANS RIEN ECRIRE, PUIS DECIDER.
+	// ---------------------------------------------------------------------
+	/**
+	 * T541 : TOUT CE QUE LA SONDE APPREND RESTE EN MEMOIRE.
+	 *
+	 * <p>Le developpeur a signale la faute : depuis T535 le jeu ecrivait un
+	 * fichier a CHAQUE fermeture, y compris normale. Un joueur se retrouvait
+	 * avec dlb_arret.txt dans son dossier apres avoir simplement quitte le jeu.
+	 * C'est inacceptable pour une publication.
+	 *
+	 * <p>Donc : les lignes s'accumulent ici, en memoire, et le disque n'est
+	 * touche QUE si la fermeture depasse SEUIL_ECRITURE_MS. Une fermeture
+	 * normale ne laisse rien ; une fermeture anormale laisse exactement le
+	 * dossier qui permet de la diagnostiquer.
+	 */
+	private static final java.util.List<String> MEMOIRE_SONDE =
+			java.util.Collections.synchronizedList(new java.util.ArrayList<>());
+
+	/** Au-dela, la fermeture n'est plus normale : le diagnostic s'ecrit. */
+	private static final long SEUIL_ECRITURE_MS = 10_000L;
+
+	/**
+	 * T541 : DELAI APRES LEQUEL UNE FERMETURE SILENCIEUSE EST TENUE POUR FIGEE.
+	 *
+	 * <p>Un blocage ne produit plus aucune ligne : le seuil ci-dessus, qui ne
+	 * s'evalue qu'a l'arrivee d'une ligne, ne serait donc jamais franchi et le
+	 * pire cas -- celui du run 10 -- resterait sans temoin. La veille de
+	 * sauvegarde, elle, continue de battre : c'est elle qui tranche au bout de
+	 * 30 s. Dans ce cas la le jeu ne se ferme pas, donc le fichier n'est pas un
+	 * dechet laisse chez le joueur : c'est le seul temoin qui reste.
+	 */
+	private static final long ECHEANCE_BLOCAGE_MS = 30_000L;
+
+	/** T541 : instant ou la fermeture sera tenue pour figee (nanoTime). */
+	private static volatile long echeanceBlocageNs;
+
+	/** T541 : instant de la derniere ligne produite par la sonde (nanoTime). */
+	private static volatile long sondeDerniereLigneNs;
+
+	/** Memoire remplie en permanence ; ecrite seulement si necessaire. */
+	private static void memoireSonde(Object msg) {
+		try {
+			MEMOIRE_SONDE.add(String.valueOf(msg));
+		} catch (Throwable ignored) { }
+		try {
+			// Le seuil est evalue a chaque ligne : des qu'il est franchi, on
+			// vide la memoire (donc on ecrit TOUT depuis le debut, pas seulement
+			// la fin) et le drapeau reste leve pour la suite.
+			if (!deepluckyblock.util.DebugLog.fichierAutorise()
+					&& arretDebutNs != 0L
+					&& (System.nanoTime() - arretDebutNs) / 1_000_000L > SEUIL_ECRITURE_MS) {
+				ecrireMemoireSonde();
+			}
+		} catch (Throwable ignored) { }
+	}
+
+	/**
+	 * T541 : vider la memoire dans le fichier, une seule fois, dans l'ordre.
+	 * Le drapeau est leve AVANT la premiere ecriture : une mesure qui commence
+	 * a s'ecrire ne doit pas s'interrompre au milieu.
+	 */
+	private static void ecrireMemoireSonde() {
+		try {
+			deepluckyblock.util.DebugLog.autoriserFichier();
+			deepluckyblock.util.DebugLog.traceFichier(
+					"=== fermeture anormalement longue : diagnostic conserve ===");
+			synchronized (MEMOIRE_SONDE) {
+				for (String ligne : MEMOIRE_SONDE) {
+					deepluckyblock.util.DebugLog.traceFichier(ligne);
+				}
+			}
+		} catch (Throwable ignored) { }
+	}
+
 	private static void auditerSortieProcessus() {
 		// T539 : POURQUOI UN FIL NOMME, ET PAS UN POOL NI UN TICK.
 		//
@@ -249,17 +324,22 @@ public class DeepLuckyBlockMod {
 		// etre la cause d'une fermeture infinie.
 		auditesRestants = 2;
 		prochainePhoto = 1;
+		// T541 : l'echeance du cas fige court des l'ouverture de la fermeture.
+		// Si dans 30 s la sauvegarde n'a pas dit qu'elle etait finie, la
+		// fermeture est arretee, pas seulement lente -- et on ecrit.
+		echeanceBlocageNs = System.nanoTime() + ECHEANCE_BLOCAGE_MS * 1_000_000L;
+		sondeDerniereLigneNs = System.nanoTime();
 		try {
 			Thread t = new Thread(() -> {
 				long debut = System.nanoTime();
-				deepluckyblock.util.DebugLog.traceFichier("=== audit de sortie : debut"
+				memoireSonde("=== audit de sortie : debut"
 						+ " (photos a 3 s et 20 s, depuis un fil nomme borne a 20 s) ===");
-				for (int s = 1; s <= 20; s++) {
+				for (int s = 1; s <= 60; s++) {
 					try {
 						Thread.sleep(1_000L);
 					} catch (InterruptedException ie) {
 						Thread.currentThread().interrupt();
-						deepluckyblock.util.DebugLog.traceFichier(
+						memoireSonde(
 								"veille : interrompue a " + s + " s");
 						return;
 					}
@@ -268,14 +348,28 @@ public class DeepLuckyBlockMod {
 							photoDeSortieDue();
 						}
 					} catch (Throwable ignored) { }
+					// T541 : LE SEUIL EST AUSSI VERIFIE PAR LE FIL LUI-MEME.
+					// memoireSonde() ne peut franchir le seuil que si une ligne est
+					// produite apres 10 s. Or le pire cas -- jeu bloque des le debut --
+					// n'en produit aucune : rien ne serait ecrit, et le diagnostic
+					// manquerait precisement quand il est le plus necessaire.
+					// Ce fil tourne, donc il peut trancher sans rien attendre d'autre.
+					try {
+						if (s >= 4 && !deepluckyblock.util.DebugLog.fichierAutorise()
+								&& arretDebutNs != 0L
+								&& (System.nanoTime() - arretDebutNs) / 1_000_000L
+										> SEUIL_ECRITURE_MS) {
+							ecrireMemoireSonde();
+						}
+					} catch (Throwable ignored) { }
 				}
-				deepluckyblock.util.DebugLog.traceFichier("veille : fin de sa fenetre de "
+				memoireSonde("veille : fin de sa fenetre de "
 						+ ((System.nanoTime() - debut) / 1_000_000L) + " ms");
 			}, "DLB-PHOTO-SORTIE");
 			t.setDaemon(false);
 			t.start();
 		} catch (Throwable e) {
-			deepluckyblock.util.DebugLog.traceFichier(
+			memoireSonde(
 					"audit de sortie : fil impossible a demarrer -- " + e);
 		}
 	}
@@ -291,27 +385,27 @@ public class DeepLuckyBlockMod {
 		try {
 			java.util.Map<String, String> photo = photographierFils(prochainePhoto - 1);
 			String etiquette = prochainePhoto == 1 ? "3 s" : "20 s";
-			deepluckyblock.util.DebugLog.traceFichier("photo " + etiquette
+			memoireSonde("photo " + etiquette
 					+ " prise : " + photo.size() + " fil(s) non-daemon, etats : " + photo.values());
 			if (prochainePhoto == 1) {
 				premierePhoto = photo;
 			} else if (premierePhoto != null) {
 				try {
 					String comparaison = comparerFils(premierePhoto, photo);
-					deepluckyblock.util.DebugLog.traceFichier(
+					memoireSonde(
 							"comparaison depuis 3 s : " + comparaison);
 				} catch (Throwable t) {
-					deepluckyblock.util.DebugLog.traceFichier("comparaison impossible : " + t);
+					memoireSonde("comparaison impossible : " + t);
 				}
 			}
 			auditesRestants--;
 			if (auditesRestants <= 0) {
-				deepluckyblock.util.DebugLog.traceFichier("audit termine");
+				memoireSonde("audit termine");
 			} else {
 				prochainePhoto++;
 			}
 		} catch (Throwable t) {
-			deepluckyblock.util.DebugLog.traceFichier("photo de sortie impossible : " + t);
+			memoireSonde("photo de sortie impossible : " + t);
 		}
 	}
 
@@ -345,7 +439,7 @@ public class DeepLuckyBlockMod {
 		try {
 			LOGGER_SONDE.info(texte);
 		} catch (Throwable ignored) { }
-		deepluckyblock.util.DebugLog.traceFichier(texte);
+		memoireSonde(texte);
 	}
 
 	/**
@@ -582,6 +676,19 @@ public class DeepLuckyBlockMod {
 						journaliserVeille("veille sauvegarde : interrompue a " + s + " s");
 						return;
 					}
+					// T541 : LE CAS FIGE. Si la fermeture est censee etre en cours et
+					// que son echeance est passee, elle est arretee : on ecrit.
+					// 30 s sans fin de sauvegarde n'est pas une fermeture lente, c'est
+					// un blocage -- dans ce cas le jeu ne se fermera pas, donc le
+					// fichier n'est pas un dechet : c'est le seul temoin qui reste.
+					try {
+						if (!deepluckyblock.util.DebugLog.fichierAutorise()
+								&& !sauvegardeFinie
+								&& echeanceBlocageNs != 0L
+								&& System.nanoTime() > echeanceBlocageNs) {
+							ecrireMemoireSonde();
+						}
+					} catch (Throwable ignored) { }
 					if (sauvegardeFinie) {
 						journaliserVeille("veille sauvegarde : sauvegarde terminee apres "
 								+ ((System.nanoTime() - debut) / 1_000_000L) + " ms");
@@ -615,7 +722,7 @@ public class DeepLuckyBlockMod {
 	 */
 	private static void journaliserVeille(String msg) {
 		try {
-			deepluckyblock.util.DebugLog.traceFichier(msg);
+			memoireSonde(msg);
 		} catch (Throwable ignored) { }
 	}
 

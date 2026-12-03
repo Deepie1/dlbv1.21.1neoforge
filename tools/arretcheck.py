@@ -256,17 +256,19 @@ def main() -> int:
             echecs.append("T535 : la sortie fichier peut lever : elle doit etre inoffensive")
     # T538 : les ecritures fichier ont migre vers photoDeSortieDue ; l'audit ne
     # garde que la ligne de demarrage. On exige donc le debut ICI et les photos LA.
-    if m_pds and m_pds.group(1).count("traceFichier(") < 2:
+    # T541 : l'ecriture ne se fait plus directement -- elle passe par la memoire,
+    # qui n'est videe que sur fermeture anormale. C'est ce chemin qu'on exige.
+    if m_pds and "memoireSonde(" not in m_pds.group(1):
         echecs.append(
-            "T535 : les photos de sortie n'ecrivent pas dans le fichier -- elles "
+            "T535 : les photos de sortie ne passent pas par la sonde -- elles "
             "disparaiteraient avec le journal du jeu, au moment ou il se tait")
     if m_audit:
         a3 = m_audit.group(1)
-        if "traceFichier(" not in a3:
+        if "memoireSonde(" not in a3:
             echecs.append(
-                "T535 : l'audit de sortie n'ecrit rien dans le fichier : sa mesure "
+                "T535 : l'audit de sortie ne passe pas par la sonde : sa mesure "
                 "depend entierement du logger du jeu")
-        elif a3.count("traceFichier(") < 1:
+        elif a3.count("memoireSonde(") < 1:
             echecs.append(
                 "T535 : l'audit n'ecrit pas sa ligne de demarrage dans le fichier")
         if "audit de sortie : debut" not in a3:
@@ -366,11 +368,11 @@ def main() -> int:
                              r"(.*?)\n\t\}", mod, flags=re.S)
             if not m_jv:
                 echecs.append("T537 : journaliserVeille est appelee mais absente")
-            elif not re.search(r"DebugLog\.traceFichier\(msg\)", m_jv.group(1)):
+            elif "memoireSonde(" not in m_jv.group(1):
                 echecs.append(
-                    "T537 : journaliserVeille ne passe pas par DebugLog.traceFichier : "
-                    "la veille dependrait du logger du jeu, celui-la meme dont on "
-                    "soupconne qu'il ne repond plus")
+                    "T537 : journaliserVeille ne passe pas par la sonde : la veille "
+                    "dependrait du logger du jeu, celui-la meme dont on soupconne "
+                    "qu'il ne repond plus")
             elif "catch (Throwable" not in m_jv.group(1):
                 echecs.append(
                     "T537 : journaliserVeille peut lever : une ecriture ratee tuerait "
@@ -442,10 +444,10 @@ def main() -> int:
         if not re.search(r"t\.setDaemon\(false\)", a4):
             echecs.append(
                 "T539 : le fil de l'audit est daemon, il peut etre coupe a tout instant")
-        if not re.search(r"s <= 20", a4):
+        if not re.search(r"s <= 60", a4):
             echecs.append(
-                "T539 : le fil de l'audit n'est pas borne (attendu : s <= 20) -- un fil "
-                "non-daemon sans fin retiendrait lui-meme la JVM")
+                "T539 : le fil de l'audit n'est pas borne a 60 s -- il doit vivre assez "
+                "pour franchir le seuil de 10 s, sans pour autant retenir la JVM")
         if "Thread.sleep(1_000L)" not in a4:
             echecs.append("T539 : le fil de l'audit ne compte pas les secondes")
         if "s == 3" not in a4 or "s == 20" not in a4:
@@ -469,6 +471,69 @@ def main() -> int:
                 "la reference manque, le code doit le dire, pas sauter en silence")
     if not re.search(r"auditesRestants = 2\s*;", a4):
         echecs.append("T539 : le nombre de photos n'est pas fixe au demarrage de l'audit")
+    # ---- T541 : AUCUN FICHIER POUR UN JOUEUR QUI FERME NORMALEMENT
+    # Le developpeur l'a signale : depuis T535 le jeu ecrivait dlb_arret.txt a
+    # CHAQUE fermeture, y compris normale. Le fichier doit devenir un dossier de
+    # diagnostic, pas un dechet laisse chez le joueur.
+    m_tf = re.search(r"public static void traceFichier\(Object msg\)\s*\{(.*?)\n    \}",
+                     debuglog, flags=re.S)
+    if not m_tf:
+        echecs.append("T541 : traceFichier introuvable")
+    else:
+        tf = m_tf.group(1)
+        if "ARROSAGE_AUTORISE" not in tf:
+            echecs.append(
+                "T541 : traceFichier ecrit sans condition -- un joueur qui ferme "
+                "normalement se retrouve avec un fichier de diagnostic dans son dossier")
+        elif tf.index("ARROSAGE_AUTORISE") > tf.index("Files.write"):
+            echecs.append(
+                "T541 : le drapeau est teste APRES l'ecriture : il ne sert a rien")
+    if not re.search(r"private static volatile boolean ARROSAGE_AUTORISE\s*;", debuglog):
+        echecs.append(
+            "T541 : le drapeau n'est pas declare a FAUX au demarrage -- le fichier "
+            "s'ecrirait des la premiere fermeture")
+    if "memoireSonde(" not in mod:
+        echecs.append(
+            "T541 : la sonde n'accumule rien en memoire : elle ne pourrait ecrire le "
+            "diagnostic qu'en direct, donc a chaque fermeture")
+    else:
+        m_mem = re.search(r"private static void memoireSonde\(Object msg\)\s*\{(.*?)\n\t\}",
+                          mod, flags=re.S)
+        mem = m_mem.group(1) if m_mem else ""
+        if "MEMOIRE_SONDE.add" not in mem:
+            echecs.append("T541 : memoireSonde n'accumule pas la ligne")
+        if "SEUIL_ECRITURE_MS" not in mem:
+            echecs.append(
+                "T541 : memoireSonde n'evalue aucun seuil : elle ecrirait tout, tout de "
+                "suite, ce qui est exactement le defaut signale")
+        if "ecrireMemoireSonde()" not in mem:
+            echecs.append("T541 : memoireSonde ne declenche jamais l'ecriture")
+    m_ecr = re.search(r"private static void ecrireMemoireSonde\(\)\s*\{(.*?)\n\t\}",
+                      mod, flags=re.S)
+    if not m_ecr:
+        echecs.append("T541 : ecrireMemoireSonde est appelee mais absente")
+    else:
+        ecr = m_ecr.group(1)
+        if "autoriserFichier()" not in ecr:
+            echecs.append(
+                "T541 : ecrireMemoireSonde n'ouvre pas le drapeau : ses ecritures "
+                "seraient refusees et le diagnostic resterait vide")
+        if "MEMOIRE_SONDE" not in ecr:
+            echecs.append(
+                "T541 : ecrireMemoireSonde n'ecrit pas la memoire : on perdrait tout ce "
+                "qui s'est passe avant le seuil, donc le debut de la fermeture")
+    # T541 : le seuil doit etre evalue AUSSI par le fil, sinon un blocage qui ne
+    # produit aucune ligne apres 10 s n'ecrirait jamais rien -- le pire cas.
+    m_fil = re.search(r"private static void auditerSortieProcessus\(\)\s*\{(.*?)\n\t\}",
+                      mod, flags=re.S)
+    if m_fil and "ecrireMemoireSonde()" not in m_fil.group(1):
+        echecs.append(
+            "T541 : le fil ne verifie jamais le seuil lui-meme : un jeu bloque des le "
+            "debut ne produit aucune ligne apres 10 s, donc rien ne serait ecrit")
+    if not re.search(r"SEUIL_ECRITURE_MS = 10_000L", mod):
+        echecs.append(
+            "T541 : le seuil d'ecriture n'est pas de 10 s : en dessous, une fermeture "
+            "normale (5 a 8 s mesurees) laisserait un fichier")
     # ---- T540 : LA PHOTO ENTIERE DOIT ALLER DANS LE FICHIER
     # Run 13 : les sept lignes de la photo n'ont ete ecrites que par
     # LOGGER_SONDE. dlb_arret.txt n'a recu que l'en-tete. Or c'est precisement
@@ -502,8 +567,10 @@ def main() -> int:
         echecs.append("T540 : signalSortie est appelee mais absente")
     else:
         sg = m_sig.group(1)
-        if "traceFichier(" not in sg:
-            echecs.append("T540 : signalSortie n'ecrit pas dans le fichier")
+        if "memoireSonde(" not in sg:
+            echecs.append(
+                "T540 : signalSortie ne passe pas par la sonde : la photo ne survivrait "
+                "pas a la fermeture du journal")
         if "LOGGER_SONDE" not in sg:
             echecs.append(
                 "T540 : signalSortie n'ecrit plus dans le journal -- on perdrait le "

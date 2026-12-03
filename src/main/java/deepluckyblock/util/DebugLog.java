@@ -33,6 +33,20 @@ public final class DebugLog {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     /**
+     * T541 : DRAPEAU QUI N'EST LEVE QUE POUR UNE MESURE DEJA EN COURS.
+     *
+     * <p>A faux au demarrage, et il le reste pendant toute la vie normale du
+     * jeu : aucun fichier n'est ecrit. {@code ClosureProbe} ne le leve que
+     * lorsqu'une fermeture depasse deja le seuil anormal, c'est-a-dire quand le
+     * diagnostic devient necessaire -- et pas avant.
+     *
+     * <p>Consequence pour le joueur : quitter le jeu normalement ne laisse
+     * STRICTEMENT RIEN sur le disque. Consequence pour le diagnostic : dès que
+     * la fermeture est suspecte, la mesure complete s'ecrit.
+     */
+    private static volatile boolean ARROSAGE_AUTORISE;
+
+    /**
      * T221 : relais unique des logs d'INFORMATION du mod.
      *
      * Toutes les classes qui ecrivaient directement LOGGER.info(...) passent
@@ -74,23 +88,33 @@ public final class DebugLog {
     }
 
     /**
-     * T535 : ECRIT TOUJOURS, QUE {@link #ENABLED} SOIT VRAI OU FAUX.
+     * T541 : N'ECRIRE AUCUN FICHIER QUAND LA FERMETURE EST NORMALE.
+     *
+     * <p>Historique, et c'est une faute que le developpeur a dû signaler :
+     * depuis T535 ce fichier etait ecrit a CHAQUE fermeture, y compris quand
+     * tout se passait bien. Un joueur se retrouvait donc avec dlb_arret.txt
+     * dans son dossier de jeu apres avoir simplement quitte le jeu.
+     *
+     * <p>Ce qui est corrige : les mesures vivent en memoire, et le fichier
+     * n'est ecrit QUE si la fermeture depasse un seuil anormal. Une fermeture
+     * normale ne laisse donc AUCUNE trace sur le disque ; une fermeture
+     * anormale laisse exactement le dossier qui permet de la diagnostiquer.
      *
      * <p>Nommee traceFichier et non trace : une trace d'exception existe deja
      * sous ce nom (trace(Throwable)), et cette surcharge aurait ete choisie par
      * megarde a chaque appel.
      *
-     * <p>Reserve a ce qui doit survivre a la fermeture du jeu. Une sonde d'arret
-     * ne peut pas dependre d'un mode de debogage : j'ai livre deux fois une
-     * mesure que personne ne pouvait lire, et le journal du run du 2/12 s'est
-     * arrete juste avant la ligne decisive.
-     *
-     * <p>Pourquoi pas un LOGGER : le journal du jeu est ferme, ou en train de
-     * l'etre, quand la fermeture bloque -- c'est meme l'hypothese la plus
-     * probable. Un fichier ouvert par nous, ecrit et referme a chaque ligne,
-     * ne depend ni du logger de Minecraft ni de son cycle de vie.
+     * <p>Pourquoi pas un LOGGER : quand la fermeture bloque, le journal du jeu
+     * est ferme ou en train de l'etre. Un fichier ouvert par nous, ecrit et
+     * referme, ne depend ni du logger de Minecraft ni de son cycle de vie.
+     * C'est pour cela qu'il reste le seul moyen de publier ce cas-la.
      */
     public static void traceFichier(Object msg) {
+        // T541 : rien sur le disque tant que la fermeture n'est pas jugee
+        // anormale. Voir DeepLuckyBlockMod.memoireSonde() / ecrireMemoireSonde().
+        if (!ARROSAGE_AUTORISE) {
+            return;
+        }
         try {
             java.nio.file.Path p = java.nio.file.Paths.get("dlb_arret.txt");
             String ligne = "[" + java.time.LocalDateTime.now()
@@ -100,6 +124,16 @@ public final class DebugLog {
                     java.nio.file.StandardOpenOption.CREATE,
                     java.nio.file.StandardOpenOption.APPEND);
         } catch (Throwable ignored) { }
+    }
+
+    /** T541 : lever le drapeau -- appele UNIQUEMENT sur fermeture anormale. */
+    public static void autoriserFichier() {
+        ARROSAGE_AUTORISE = true;
+    }
+
+    /** T541 : vrai si le diagnostic est deja en cours d'ecriture. */
+    public static boolean fichierAutorise() {
+        return ARROSAGE_AUTORISE;
     }
 
     public static void err(Object msg) {
