@@ -334,7 +334,10 @@ public class DeepLuckyBlockMod {
 				long debut = System.nanoTime();
 				memoireSonde("=== audit de sortie : debut"
 						+ " (photos a 3 s et 20 s, depuis un fil nomme borne a 20 s) ===");
-				for (int s = 1; s <= 60; s++) {
+				// T542 : 25 s, et pas 60. Le fil est daemon : il n'entrave plus la
+				// sortie, mais rien ne justifie de le faire durer. Il doit couvrir
+				// la photo de 20 s, c'est tout.
+				for (int s = 1; s <= 25; s++) {
 					try {
 						Thread.sleep(1_000L);
 					} catch (InterruptedException ie) {
@@ -366,7 +369,20 @@ public class DeepLuckyBlockMod {
 				memoireSonde("veille : fin de sa fenetre de "
 						+ ((System.nanoTime() - debut) / 1_000_000L) + " ms");
 			}, "DLB-PHOTO-SORTIE");
-			t.setDaemon(false);
+			// T542 : DAEMON, ET C'EST UNE CORRECTION, PAS UN DETAIL.
+			//
+			// Le fil etait non-daemon pour avoir cinq secondes de vie garanties.
+			// Mesure du run 14 : la photo de 20 s a capturee un « Server thread
+			// [WAITING] » -- or il n'est pas bloque : il ATTEND l'ecriture des
+			// chunks (CompletableFuture.waitingGet). Une JVM dont un fil non-daemon
+			// attend 20 s puis continue de vivre retarde la sortie. Seize secondes
+			// de plus par mon propre fil, c'est exactement le defaut que je traque.
+			//
+			// Daemon, il ne peut plus retenir la JVM. Le prix : il peut etre coupe
+			// avec les autres. Ce prix est acceptable, et il est mesure : a 5 s les
+			// photos arrivent (runs 13 et 14), et en cas de fermeture normale il
+			// n'y a de toute facon rien a diagnostiquer.
+			t.setDaemon(true);
 			t.start();
 		} catch (Throwable e) {
 			memoireSonde(
@@ -394,6 +410,18 @@ public class DeepLuckyBlockMod {
 					String comparaison = comparerFils(premierePhoto, photo);
 					memoireSonde(
 							"comparaison depuis 3 s : " + comparaison);
+				} catch (Throwable t) {
+					memoireSonde("comparaison impossible : " + t);
+				}
+			}
+			// T542 : LES DEUX PHOTOS SE COMPARENT. C'est la comparaison qui designe
+			// le coupable, pas une photo isolee : au run 14, le Server thread etait
+			// innocente a 5 s (« aucun fil BLOQUE ») et RETENANT a 20 s. Sans la
+			// comparaison, on ne saurait pas qu'il a change d'etat.
+			if (prochainePhoto == 2 && premierePhoto != null) {
+				try {
+					memoireSonde("comparaison 5 s -> 20 s : "
+							+ comparerFils(premierePhoto, photo));
 				} catch (Throwable t) {
 					memoireSonde("comparaison impossible : " + t);
 				}

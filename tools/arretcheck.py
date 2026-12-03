@@ -210,6 +210,10 @@ def main() -> int:
                 "tourner en rond ; sans seconde photo, on ne peut pas le dire")
         if "comparerFils(" not in a:
             echecs.append("T530 : les deux photos ne sont jamais comparees")
+        elif "comparaison 5 s -> 20 s" not in a:
+            echecs.append(
+                "T542 : la comparaison n'est pas publiee -- sans elle, on ne peut pas "
+                "dire qu'un fil a CHANGE d'etat entre les deux photos (cas du run 14)")
         # La CONDITION, pas seulement l'appel : un mutant qui remplace
         # « premierePhoto != null » par « false » laisse comparerFils( en place
         # dans une branche morte. Constat : M51 survivait avec la version faible.
@@ -441,13 +445,21 @@ def main() -> int:
             echecs.append(
                 "T539 : le fil de l'audit n'est pas nomme : dans une photo de piles, un "
                 "fil anonyme ne se reconnait pas")
-        if not re.search(r"t\.setDaemon\(false\)", a4):
+        # T542 : DAEMON, ET C'EST LA MESURE QUI L'A IMPOSE.
+        # Le run 14 a montre que ce fil, non-daemon, survivait 20 s en retardant
+        # la sortie de la JVM -- et qu'il capturait au passage un « Server thread
+        # [WAITING] » qui n'etait pas bloque mais en attente d'ecriture. Un fil
+        # ajoute pour mesurer ne doit jamais retenir la JVM qu'il mesure.
+        if re.search(r"t\.setDaemon\(false\)", a4):
             echecs.append(
-                "T539 : le fil de l'audit est daemon, il peut etre coupe a tout instant")
-        if not re.search(r"s <= 60", a4):
+                "T542 : le fil de l'audit est non-daemon : il retient lui-meme la JVM "
+                "qu'il est cense mesurer (mesure du run 14)")
+        if not re.search(r"t\.setDaemon\(true\)", a4):
+            echecs.append("T542 : le fil de l'audit n'est pas declare daemon")
+        if not re.search(r"s <= 25", a4):
             echecs.append(
-                "T539 : le fil de l'audit n'est pas borne a 60 s -- il doit vivre assez "
-                "pour franchir le seuil de 10 s, sans pour autant retenir la JVM")
+                "T542 : le fil de l'audit n'est pas borne a 25 s -- il doit couvrir la "
+                "photo de 20 s sans durer plus que necessaire")
         if "Thread.sleep(1_000L)" not in a4:
             echecs.append("T539 : le fil de l'audit ne compte pas les secondes")
         if "s == 3" not in a4 or "s == 20" not in a4:
@@ -465,6 +477,10 @@ def main() -> int:
             echecs.append("T530 : la photo ne prend pas les fils")
         if "comparerFils(" not in a:
             echecs.append("T530 : les deux photos ne sont jamais comparees")
+        elif "comparaison 5 s -> 20 s" not in a:
+            echecs.append(
+                "T542 : la comparaison n'est pas publiee -- sans elle, on ne peut pas "
+                "dire qu'un fil a CHANGE d'etat entre les deux photos (cas du run 14)")
         elif not re.search(r"\} else if \(premierePhoto != null\) \{", a):
             echecs.append(
                 "T530 : la comparaison n'est pas branchee sur la premiere photo -- si "
@@ -534,6 +550,33 @@ def main() -> int:
         echecs.append(
             "T541 : le seuil d'ecriture n'est pas de 10 s : en dessous, une fermeture "
             "normale (5 a 8 s mesurees) laisserait un fichier")
+    # T541 : l'echeance du cas fige doit rester courte. Un blocage ne produit
+    # aucune ligne, donc seul ce delai peut decider d'ecrire ; s'il est enorme,
+    # le cas du run 10 resterait sans temoin.
+    # T541 : c'est la VEILLE DE SAUVEGARDE qui tranche le cas fige, parce qu'un
+    # blocage ne produit aucune ligne. Si elle n'evalue pas l'echeance, le run 10
+    # n'ecrirait jamais rien.
+    m_veille2 = re.search(r"private static void demarrerVeilleSauvegarde\(\)\s*\{(.*?)\n\t\}",
+                          mod, flags=re.S)
+    if m_veille2:
+        v2 = m_veille2.group(1)
+        if "echeanceBlocageNs" not in v2:
+            echecs.append(
+                "T541 : la veille de sauvegarde n'evalue pas l'echeance du cas fige -- un "
+                "jeu bloque des la croix ne produirait aucune ligne apres 10 s, donc "
+                "aucun diagnostic")
+        elif not re.search(r"System\.nanoTime\(\) > echeanceBlocageNs", v2):
+            echecs.append(
+                "T541 : la veille cite l'echeance sans la comparer a l'horloge -- elle "
+                "ne deciderait donc jamais d'ecrire")
+    m_ech = re.search(r"ECHEANCE_BLOCAGE_MS = ([\d_]+)L", mod)
+    if not m_ech:
+        echecs.append("T541 : ECHEANCE_BLOCAGE_MS n'est pas declaree")
+    elif int(m_ech.group(1).replace("_", "")) > 60_000:
+        echecs.append(
+            "T541 : l'echeance du cas fige vaut %s ms -- au-dela d'une minute, un jeu "
+            "bloque n'aurait pas le temps d'ecrire son diagnostic"
+            % m_ech.group(1))
     # ---- T540 : LA PHOTO ENTIERE DOIT ALLER DANS LE FICHIER
     # Run 13 : les sept lignes de la photo n'ont ete ecrites que par
     # LOGGER_SONDE. dlb_arret.txt n'a recu que l'en-tete. Or c'est precisement
