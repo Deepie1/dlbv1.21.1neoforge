@@ -251,24 +251,49 @@ def controler(racine='.'):
             # les octets, ce message ne permettait pas de distinguer une copie
             # ratee d'une copie d'un instant different. On rend les deux
             # empreintes, les deux tailles, et la premiere ligne qui differe.
+            # T547 : COMPARER LE CONTENU, PAS LES OCTETS.
+            #
+            # Le 3/12, ce controle a rendu un faux positif parfaitement
+            # trompeur : « installe 21054 o sha 6b39 / attendu 21390 o sha ea6d »,
+            # alors que le colis etait bon et que synczipcheck le verrouille
+            # octet pour octet. La difference de taille, 336 octets, est
+            # exactement le nombre de lignes du fichier : c'est une conversion
+            # de fin de ligne (LF -> CRLF) faite en passant la frontiere
+            # Linux/Windows. Le contenu, lui, est identique.
+            #
+            # Deux lecons, toutes deux deja connues ailleurs dans ce depot :
+            #   - l'egalite d'OCTETS est le bon contrat DANS un systeme, pas
+            #     ENTRE deux systemes (c'est la meme lecon que ps1asciicheck et
+            #     les 336 lignes de ce fichier) ;
+            #   - un controle qui crie au loup sur une difference de forme
+            #     accoutume a le voir rouge. Ici il compare donc le TEXTE,
+            #     fins de ligne neutralisees, et ne signale que ce qui change
+            #     vraiment : une instruction, une valeur, une ligne.
             import hashlib
             ha = hashlib.sha256(a).hexdigest()[:16]
             hb = hashlib.sha256(b).hexdigest()[:16]
-            detail = ''
-            la, lb = a.split(b'\n'), b.split(b'\n')
-            for i in range(min(len(la), len(lb))):
-                if la[i] != lb[i]:
-                    detail = ' -- 1re ligne differente : %d' % (i + 1)
-                    break
+            ta = a.replace(b'\r\n', b'\n').replace(b'\r', b'\n')
+            tb = b.replace(b'\r\n', b'\n').replace(b'\r', b'\n')
+            if ta == tb:
+                print('E4 : fins de ligne differentes (%d o contre %d o), contenu '
+                      'identique -- accepte' % (len(a), len(b)))
             else:
-                if len(la) != len(lb):
-                    detail = ' -- %d lignes installees, %d attendues' % (len(la), len(lb))
-            echecs.append('E4 : le script installe differe de celui du depot '
-                          '(installe %d o sha %s / attendu %d o sha %s)%s'
-                          % (len(a), ha, len(b), hb, detail))
-            echecs.append('E4 : installe  = %s' % init_dst)
-            echecs.append('E4 : attendu   = %s'
-                          % os.path.join(racine, INIT))
+                detail = ''
+                la, lb = ta.split(b'\n'), tb.split(b'\n')
+                for i in range(min(len(la), len(lb))):
+                    if la[i] != lb[i]:
+                        detail = ' -- 1re ligne differente : %d' % (i + 1)
+                        break
+                else:
+                    if len(la) != len(lb):
+                        detail = ' -- %d lignes installees, %d attendues' % (
+                            len(la), len(lb))
+                echecs.append('E4 : le script installe differe de celui du depot '
+                              '(installe %d o sha %s / attendu %d o sha %s)%s'
+                              % (len(a), ha, len(b), hb, detail))
+                echecs.append('E4 : installe  = %s' % init_dst)
+                echecs.append('E4 : attendu   = %s'
+                              % os.path.join(racine, INIT))
         if b'226' in a and '224' not in sortie:
             echecs.append('E4 : le script installe parle encore de 226 sources')
 
