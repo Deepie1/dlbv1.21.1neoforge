@@ -298,16 +298,16 @@ def controler(racine='.'):
             echecs.append('E4 : le script installe parle encore de 226 sources')
 
     if echecs:
-        # T548 : LA FIN D'ABORD.
+        # T548 : LA FIN D'ABORD, ET COURTE.
         #
-        # GitHub ne conserve qu'une dizaine d'annotations par job, et ce sont
-        # les PREMIERES qui passent. Tout ce qui est imprime en fin de
-        # diagnostic -- donc la fin de la sortie du script, exactement la ou se
-        # trouve la cause -- n'arrive jamais. On la met donc en tete.
+        # GitHub ne conserve que DIX annotations par job, et ce sont les
+        # PREMIERES qui passent. Le 3/12, le trap du script -- la seule ligne
+        # qui dit ou il est mort -- tombait a la 11e et n'arrivait jamais. On
+        # n'emet donc que huit lignes de queue, AVANT tout le reste : le trap
+        # est la derniere de ces huit, il passe.
         if proc.returncode != 0:
-            queue = [l for l in sortie.split('\n') if l.strip()][-12:]
-            print('--- FIN de la sortie du script (code %d), %d derniere(s) ligne(s) ---'
-                  % (proc.returncode, len(queue)))
+            queue = [l for l in sortie.split('\n') if l.strip()][-8:]
+            print('--- FIN de la sortie du script (code %d) ---' % proc.returncode)
             for l in queue:
                 print('  > %s' % l.strip())
             print('--- debut du diagnostic ---')
