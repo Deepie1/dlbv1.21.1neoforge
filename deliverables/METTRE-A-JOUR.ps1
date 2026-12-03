@@ -125,13 +125,14 @@ try { Start-Transcript -Path $rapport -Force | Out-Null; $transcription = $true 
 # echappe. Et il fonctionne pour la CI comme pour le joueur, ce qui est le but :
 # un diagnostic qu'on ne peut pas lire n'a pas de valeur.
 trap {
+    # T549 : UNE SEULE LIGNE. GitHub ne conserve qu'une dizaine d'annotations
+    # par job et garde les PREMIERES : un message en cinq lignes voit sa fin
+    # coupee, et c'est justement le detail qui manque. Le banc, lui, remonte
+    # deja la fin de la sortie ; ce trap n'a qu'a tenir sur une ligne avec le
+    # numero de ligne ET le message.
     $ou = $_.InvocationInfo
-    Write-Host ""
-    Write-Host "  [ECHEC] erreur non prevue, le script s'arrete." -ForegroundColor Red
-    Write-Host ("  ligne " + $ou.ScriptLineNumber + " : " + $_.Exception.Message) -ForegroundColor Yellow
-    if ($ou.Line) { Write-Host ("  code  : " + $ou.Line.Trim()) -ForegroundColor DarkGray }
-    Write-Host "  Le workspace peut etre dans un etat intermediaire." -ForegroundColor White
-    Write-Host "  Envoyez les lignes ci-dessus : elles suffisent au diagnostic." -ForegroundColor White
+    Write-Host ("  [ECHEC] ligne " + $ou.ScriptLineNumber + " : " + $_.Exception.Message)
+    Write-Host "  Le workspace peut etre dans un etat intermediaire : relancez ce script."
     exit 1
 }
 
