@@ -63,7 +63,7 @@ param(
     # lit. La ligne ci-dessous a ete relevee par git rev-parse, et le banc
     # tools/revcheck.py refuse desormais toute livraison dont la revision
     # n'existe pas dans ce depot.
-    [string] $Revision  = "89e0f148971f5531cb144029d8f8c06e48048e9d",
+    [string] $Revision  = "5c77a5c2f5cb418ca1c6eaacd0c18f03a822b0b2",
     [switch] $PasDeSauvegarde,
     # Pour un appel automatise, ou la fenetre ne doit pas attendre.
     [switch] $SansPause,
@@ -483,6 +483,39 @@ try {
             Alerte "Ces fichiers du kit restent perimes : le script Gradle pourrait"
             Alerte "recopier une ancienne version par-dessus la bonne. Relancez."
         }
+
+        # T545 : LES DEUX RESSOURCES AUSSI.
+        #
+        # Le script Gradle ne restaure pas que des .java. Il recopie aussi
+        #     kit\src\main\resources\META-INF\neoforge.mods.toml
+        #     kit\src\main\resources\deepluckyblock.mixins.json
+        # par-dessus les fichiers vivants, a chaque build. Si le kit en garde une
+        # vieille copie, il la REINSTALLE -- c'est la mecanique exacte du T502,
+        # appliquee aux ressources au lieu des sources. Or l'etape ci-dessus
+        # n'alignait que les *.java : ces deux fichiers n'etaient jamais
+        # resynchronises, et le kit du depot ne les contenait meme pas, si bien
+        # que le script Gradle les sautait en silence.
+        #
+        # Les autres ressources du kit ne sont lues par personne : elles ne sont
+        # pas recopiees ici, et le script Gradle les retire du kit au build.
+        $kitRes = Join-Path $Workspace "src\main\resources\deepluckyblock_patch\FIXES_MCREATOR\src\main\resources"
+        $resMi  = 0
+        foreach ($r in @("META-INF\neoforge.mods.toml", "deepluckyblock.mixins.json")) {
+            $srcR = Join-Path (Join-Path $Workspace "src\main\resources") $r
+            if (-not (Test-Path -LiteralPath $srcR)) { continue }
+            $dstR = Join-Path $kitRes $r
+            try {
+                $p = Split-Path $dstR -Parent
+                if (-not (Test-Path -LiteralPath $p)) {
+                    New-Item -ItemType Directory -Path $p -Force | Out-Null
+                }
+                Copy-Item -LiteralPath $srcR -Destination $dstR -Force
+                $resMi++
+            } catch {
+                Alerte ("ressource du kit NON alignee : " + $r)
+            }
+        }
+        if ($resMi -gt 0) { Ok "$resMi ressource(s) du kit alignee(s) sur les fichiers vivants" }
 
         # Les .java du kit qui n'existent plus dans le code : resurrection garantie.
         # On epargne les .java.disabled, qui n'ont pas de contrepartie par nature.

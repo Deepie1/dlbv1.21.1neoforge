@@ -138,9 +138,74 @@ gradle.rootProject { p ->
                         logger.lifecycle('[DLB-PATCH] source parasite supprimee : ' + rel)
                         done++
                     }
+                // ── 5) LES ORPHELINS DU KIT, QUE RIEN NE NETTOYAIT ────────
+                // T544. Le kit FIXES_MCREATOR part dans le jar : processResources
+                // n'exclut pas deepluckyblock_patch. Tout fichier qu'il contient
+                // voyage donc chez le joueur, meme si aucun script ne le lit. Or le
+                // paragraphe 4 ne supprime que dans le WORKSPACE ; le kit lui-meme
+                // n'etait jamais nettoye. Consequence mesuree au T544 : le workspace
+                // du dev avait accumule 162 fichiers morts dans le kit (892 Ko),
+                // dont 140 copies d'enchantments, 15 config/enchant_*.json en
+                // version 10 et 3 ressources a l'ancien nom. Aucun ne servait ; tous
+                // partaient dans le jar.
+                //
+                // POURQUOI CE N'EST PAS UNE LISTE DE 162 CHEMINS
+                //   Une liste serait perimee au fichier suivant. La regle est donc
+                //   structurelle, et elle a ete jouee sur le kit reel avant d'etre
+                //   ecrite ici. Deux versions fausses ont ete mesurees avant celle-ci :
+                //     - garder seulement les 2 ressources du paragraphe 2 supprimait
+                //       les 51 advancements que le paragraphe 3 RECOPIE ;
+                //     - garder le kit entier supprimait 33 fichiers SUIVIS par le
+                //       depot (les shaders void_pixel, la license, la texture, le
+                //       journal WATER_SIGNATURES.md).
+                //   La regle retenue garde donc ce que le script lit, ET ce que le
+                //   depot assume explicitement de livrer :
+                //     a) sous src/main/java, uniquement des .java / .java.disabled.
+                //        Les 26 JSON figes qui y trainaient (config/enchant_*.json en
+                //        version 1, advancements, modeles) sont inertes : le seul
+                //        lecteur de config/enchant_*.json passe par
+                //        getResourceAsStream, donc par src/main/resources ;
+                //     b) les 2 ressources que le paragraphe 2 recopie ;
+                //     c) kit/data/ : les 51 advancements que le paragraphe 3 recopie ;
+                //     d) les 6 livrables volontaires du kit, inchanges depuis des
+                //        dizaines de commits (shaders void_pixel, license, texture,
+                //        journal).
+                //   Eprouve : 0 suppression sur le kit du depot, 186 sur le kit
+                //   derive, et jamais un fichier suivi par git. Les fichiers de
+                //   gestion de version et de systeme (desktop.ini, Thumbs.db,
+                //   .DS_Store) partent aussi : ils n'ont rien a faire dans un kit.
+                def kitLus = ['META-INF/neoforge.mods.toml',
+                              'deepluckyblock.mixins.json'] as Set
+                def kitLivres = ['src/main/resources/assets/deep_lucky_block/shaders/',
+                                 'src/main/resources/assets/deep_lucky_block/textures/item/lunettesdupatron.png',
+                                 'src/main/resources/licenses/',
+                                 'WATER_SIGNATURES.md'] as List
+                def jetables = ['.ini', '.db', '.ds_store'] as Set
+                int orphelins = 0
+                kit.eachFileRecurse { f ->
+                    if (!f.isFile()) return
+                    String rel = kit.toPath().relativize(f.toPath()).toString()
+                            .replace('\\', '/')
+                    boolean estJava = rel.startsWith('src/main/java/') &&
+                            (f.name.endsWith('.java') || f.name.endsWith('.java.disabled'))
+                    boolean estRessourceLue = rel.startsWith('src/main/resources/') &&
+                            kitLus.contains(rel.substring('src/main/resources/'.length))
+                    boolean estAdvancement = rel.startsWith('data/deep_lucky_block/advancement/')
+                    boolean estLivre = kitLivres.any { rel == it || rel.startsWith(it) }
+                    boolean estJetable = jetables.any { f.name.toLowerCase().endsWith(it) }
+                    if (estJava || estRessourceLue || estAdvancement || estLivre || estJetable) return
+                    if (f.delete()) {
+                        logger.lifecycle('[DLB-PATCH] orphelin du kit supprime : ' + rel)
+                        orphelins++
+                        done++
+                    }
+                }
+                if (orphelins > 0) {
+                    logger.lifecycle('[DLB-PATCH] ' + orphelins + ' orphelin(s) retire(s) du kit : '
+                            + 'ils ne partiront plus dans le jar')
                 }
 
-                // ── 5) EMPREINTE DES SOURCES ────────────────────────────────
+                // ── 6) EMPREINTE DES SOURCES ────────────────────────────────
                 // T490. Trois lancements de suite ont crashe avec le meme
                 // message alors que le correctif etait livre depuis des heures :
                 // les fichiers du poste n'avaient pas bouge, et RIEN ne le
@@ -187,7 +252,7 @@ gradle.rootProject { p ->
                     logger.lifecycle('[DLB-PATCH] empreinte non calculee : ' + e)
                 }
 
-                // ── 6) GARDE-FOU @SubscribeEvent ────────────────────────────
+                // ── 7) GARDE-FOU @SubscribeEvent ────────────────────────────
                 // T489. Une methode utilitaire inseree ENTRE une annotation
                 // @SubscribeEvent et la methode qu'elle annotait a detourne
                 // l'annotation : NeoForge a refuse de charger le mod et le jeu
