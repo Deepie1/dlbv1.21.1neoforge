@@ -246,7 +246,29 @@ def controler(racine='.'):
         a = io.open(init_dst, 'rb').read()
         b = io.open(os.path.join(racine, INIT), 'rb').read()
         if a != b:
-            echecs.append('E4 : le script installe differe de celui du depot')
+            # T546 : dire POURQUOI, pas seulement QUE. Le 3/12 la CI a rendu
+            # « le script installe differe » alors que le colis etait bon ; sans
+            # les octets, ce message ne permettait pas de distinguer une copie
+            # ratee d'une copie d'un instant different. On rend les deux
+            # empreintes, les deux tailles, et la premiere ligne qui differe.
+            import hashlib
+            ha = hashlib.sha256(a).hexdigest()[:16]
+            hb = hashlib.sha256(b).hexdigest()[:16]
+            detail = ''
+            la, lb = a.split(b'\n'), b.split(b'\n')
+            for i in range(min(len(la), len(lb))):
+                if la[i] != lb[i]:
+                    detail = ' -- 1re ligne differente : %d' % (i + 1)
+                    break
+            else:
+                if len(la) != len(lb):
+                    detail = ' -- %d lignes installees, %d attendues' % (len(la), len(lb))
+            echecs.append('E4 : le script installe differe de celui du depot '
+                          '(installe %d o sha %s / attendu %d o sha %s)%s'
+                          % (len(a), ha, len(b), hb, detail))
+            echecs.append('E4 : installe  = %s' % init_dst)
+            echecs.append('E4 : attendu   = %s'
+                          % os.path.join(racine, INIT))
         if b'226' in a and '224' not in sortie:
             echecs.append('E4 : le script installe parle encore de 226 sources')
 

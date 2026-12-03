@@ -595,6 +595,42 @@ if (-not (Test-Path $initSrc)) {
     }
 }
 
+# T546 : LE FICHIER QUE GRADLE LIRA EST VERIFIE, PAS SEULEMENT COPIE.
+#
+# Le 3/12, la CI a rendu "E4 : le script installe differe de celui du depot"
+# alors que le colis etait bon, relu, verifie octet pour octet par synczipcheck.
+# Autrement dit : au moment du controle, le fichier present dans init.d n'etait
+# pas celui que le colis venait d'y poser. La copie avait lieu (la ligne
+# "installe : ..." l'affirme) et le contenu, un instant plus tard, ne
+# correspondait plus.
+#
+# Troisieme panne consecutive sur ce meme script, et trois fois la meme cause de
+# fond : une ecriture dont on n'a pas verifie le RESULTAT. On ne se contente donc
+# plus de copier : on compare, on REEPOUSE si besoin, on recompare, et on dit les
+# deux empreintes pour que l'echec soit lisible sans les journaux d'Actions.
+$initFinal = Join-Path $initDir "deep-lucky-block-patch.gradle"
+if (Test-Path -LiteralPath $initFinal) {
+    $hAttendu = (Get-FileHash -LiteralPath $initSrc   -Algorithm SHA256).Hash
+    $hObtenu  = (Get-FileHash -LiteralPath $initFinal -Algorithm SHA256).Hash
+    if ($hObtenu -ne $hAttendu) {
+        Alerte "le script d'init neuf ne correspond pas au colis : on le repose"
+        Copy-Item -LiteralPath $initSrc -Destination $initFinal -Force
+        Start-Sleep -Milliseconds 250
+        $hObtenu = (Get-FileHash -LiteralPath $initFinal -Algorithm SHA256).Hash
+    }
+    if ($hObtenu -eq $hAttendu) {
+        Ok ("script d'init verifie : SHA256 " + $hAttendu.Substring(0, 16) +
+            " (" + (Get-Item -LiteralPath $initFinal).Length + " octets)")
+    } else {
+        Erreur ("le script d'init reste different du colis : " +
+                $hAttendu.Substring(0, 16) + " attendu, " +
+                $hObtenu.Substring(0, 16) + " obtenu")
+        Alerte "Gradle lirait une autre version que celle livree. Ne lancez pas"
+        Alerte "le build : supprimez a la main le fichier ci-dessous, puis relancez."
+        Alerte ("   " + $initFinal)
+    }
+}
+
 # ---------------------------------------------------------------------
 #  6) Casser l'"UP-TO-DATE"
 #     Gradle compare des horodatages. Une copie peut lui sembler plus
