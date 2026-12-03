@@ -181,12 +181,16 @@ def main() -> int:
             "on ne distingue pas un fil qui retient la JVM d'un fil qui tourne encore")
     if not re.search(r"auRepos\.add\(\s*t\.getName\(\)\s*\)", corps):
         echecs.append("l'audit ne NOMME pas les fils innocents (au repos)")
-    # Il doit etre DECLENCHE dans onServerStopped (apres l'arret), pas ailleurs.
-    m3 = re.search(r"onServerStopped\s*\([^)]*\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
+    # T540 : CE VERROU DISAIT L'INVERSE, ET LA MESURE L'A REFUTE.
+    # Il exigeait l'armement dans onServerStopped, « apres l'arret ». Le run 13
+    # a montre le prix : onServerStopped n'arrive qu'apres l'ecriture des
+    # chunks, donc la premiere photo est tombee 31 s apres la croix au lieu de
+    # 3 s, et les 28,4 s de sauvegarde sont restees non mesurees.
+    m3 = re.search(r"onServerStopping\s*\([^)]*\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
     if not m3 or "auditerSortieProcessus()" not in m3.group(1):
         echecs.append(
-            "l'audit de sortie n'est pas lance depuis onServerStopped : il doit "
-            "photographier l'etat APRES l'arret, pas avant")
+            "l'audit de sortie n'est pas arme des le debut de la fermeture : sa "
+            "premiere photo tomberait apres la sauvegarde (mesure : 31 s au run 13)")
 
     # ---- T530 : UNE PHOTO NE TRANCHE PAS ENTRE « IL TRAVAILLE » ET « IL TOURNE A VIDE »
     # Run du 1er/12 : le Render thread est RUNNABLE et absent des attentes, 13 s
@@ -465,6 +469,55 @@ def main() -> int:
                 "la reference manque, le code doit le dire, pas sauter en silence")
     if not re.search(r"auditesRestants = 2\s*;", a4):
         echecs.append("T539 : le nombre de photos n'est pas fixe au demarrage de l'audit")
+    # ---- T540 : LA PHOTO ENTIERE DOIT ALLER DANS LE FICHIER
+    # Run 13 : les sept lignes de la photo n'ont ete ecrites que par
+    # LOGGER_SONDE. dlb_arret.txt n'a recu que l'en-tete. Or c'est precisement
+    # le logger dont on soupconne qu'il ne repond plus quand le jeu ne se
+    # ferme pas : dans le seul cas qui nous interesse, les lignes qui nomment
+    # les fils figes auraient ete perdues. Troisieme fois que je corrige ce
+    # defaut ; cette fois le banc l'empeche de revenir.
+    m_phot = re.search(r"private static java\.util\.Map<String, String> photographierFils"
+                       r"\(int tour\)\s*\{(.*?)\n\t\}", mod, flags=re.S)
+    if not m_phot:
+        echecs.append("T540 : photographierFils introuvable")
+    else:
+        ph = m_phot.group(1)
+        if "signalSortie(" not in ph:
+            echecs.append(
+                "T540 : la photo des fils ne passe pas par signalSortie : ses lignes "
+                "n'iront que dans le journal du jeu, celui qui se tait quand le jeu ne "
+                "se ferme pas")
+        if re.search(r"LOGGER_SONDE\s*\.\s*(info|warn)\s*\(\s*\"\[DLB-SORTIE\]", ph):
+            echecs.append(
+                "T540 : une ligne de photo est encore ecrite au logger seul : elle serait "
+                "perdue exactement dans le scenario mesure")
+        if ph.count("signalSortie(") < 4:
+            echecs.append(
+                "T540 : seules %d ligne(s) de photo passent par le fichier -- l'en-tete, "
+                "le tri, les fils au travail et les fils au repos doivent tous y aller"
+                % ph.count("signalSortie("))
+    m_sig = re.search(r"private static void signalSortie\(String modele, Object\.\.\. args\)"
+                      r"\s*\{(.*?)\n\t\}", mod, flags=re.S)
+    if not m_sig:
+        echecs.append("T540 : signalSortie est appelee mais absente")
+    else:
+        sg = m_sig.group(1)
+        if "traceFichier(" not in sg:
+            echecs.append("T540 : signalSortie n'ecrit pas dans le fichier")
+        if "LOGGER_SONDE" not in sg:
+            echecs.append(
+                "T540 : signalSortie n'ecrit plus dans le journal -- on perdrait le "
+                "confort de lecture dans latest.log sans rien gagner")
+        if sg.count("catch (Throwable") < 2:
+            echecs.append(
+                "T540 : signalSortie peut lever : une ecriture ratee tuerait la photo")
+    if "auditerSortieProcessus();" in mod:
+        m_stopped3 = re.search(r"public void onServerStopped\([^)]*\)\s*\{(.*?)\n\t\}",
+                               mod, flags=re.S)
+        if m_stopped3 and "auditerSortieProcessus()" in m_stopped3.group(1):
+            echecs.append(
+                "T540 : l'audit est encore arme dans onServerStopped -- c'est cet "
+                "evenement tardif qui rendait la premiere photo inutile")
     # ---- T538b : UN SYMBOLE EMPLOYE MAIS JAMAIS DECLARE
     # Ma reecriture de l'audit a avale la declaration de FRAMES_PUBLIEES en
     # remplacant un bloc de code. Le fichier restait EQUILIBRE : ni

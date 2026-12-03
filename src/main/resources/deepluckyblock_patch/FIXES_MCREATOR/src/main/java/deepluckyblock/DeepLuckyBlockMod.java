@@ -316,6 +316,39 @@ public class DeepLuckyBlockMod {
 	}
 
 	/**
+	 * T540 : TOUTE la photo part dans le fichier, pas seulement son en-tete.
+	 *
+	 * <p>Run 13 : les sept lignes de la photo n'ont ete ecrites que par le
+	 * LOGGER du jeu. Or c'est exactement le logger dont on soupconne qu'il ne
+	 * repond plus quand le jeu ne se ferme pas -- et dlb_arret.txt, lui, n'a
+	 * jamais recu que l'en-tete. Autrement dit, dans le seul cas qui nous
+	 * interesse, les trois lignes qui nomment les fils figes auraient ete
+	 * perdues. Une mesure qui ne survit pas au scenario qu'elle mesure ne vaut
+	 * rien : c'est le defaut corrige ici, pour la troisieme fois.
+	 *
+	 * <p>Les placeholders {} sont ceux de SLF4J : on les remplit ici nous-memes
+	 * pour que la MEME chaine aille aux deux destinations.
+	 */
+	private static void signalSortie(String modele, Object... args) {
+		String texte = modele;
+		try {
+			if (args != null) {
+				for (Object a : args) {
+					int i = texte.indexOf("{}");
+					if (i < 0) {
+						break;
+					}
+					texte = texte.substring(0, i) + String.valueOf(a) + texte.substring(i + 2);
+				}
+			}
+		} catch (Throwable ignored) { }
+		try {
+			LOGGER_SONDE.info(texte);
+		} catch (Throwable ignored) { }
+		deepluckyblock.util.DebugLog.traceFichier(texte);
+	}
+
+	/**
 	 * Une photo des fils non-daemon vivants : etat, tri par ce qui peut retenir la
 	 * sortie, et pour ceux qui tournent, le sommet de leur pile.
 	 *
@@ -357,27 +390,27 @@ public class DeepLuckyBlockMod {
 		}
 		String ou = tour == 0 ? "5 s" : "20 s";
 		if (vivants.isEmpty()) {
-			LOGGER_SONDE.info("[DLB-SORTIE] a {} apres l'arret : aucun fil non-daemon vivant",
+			signalSortie("[DLB-SORTIE] a {} apres l'arret : aucun fil non-daemon vivant",
 					ou);
 		} else {
-			LOGGER_SONDE.warn("[DLB-SORTIE] a {} apres l'arret : {} fil(s) non-daemon vivant(s) : {}",
+			signalSortie("[DLB-SORTIE] a {} apres l'arret : {} fil(s) non-daemon vivant(s) : {}",
 					ou, vivants.size(), vivants);
 		}
 		if (bloques.isEmpty()) {
-			LOGGER_SONDE.info("[DLB-SORTIE]   aucun fil BLOQUE ni en attente NON BORNEE :"
+			signalSortie("[DLB-SORTIE]   aucun fil BLOQUE ni en attente NON BORNEE :"
 					+ " rien ne retient la sortie du cote des fils");
 		} else {
-			LOGGER_SONDE.warn("[DLB-SORTIE]   RETIENNENT LA SORTIE (verrou tenu, attente sans"
+			signalSortie("[DLB-SORTIE]   RETIENNENT LA SORTIE (verrou tenu, attente sans"
 					+ " limite, ou fil jamais demarre) : {}", bloques);
 		}
 		if (!actifs.isEmpty()) {
-			LOGGER_SONDE.warn("[DLB-SORTIE]   AU TRAVAIL, six frames de leur pile : {}", actifs);
+			signalSortie("[DLB-SORTIE]   AU TRAVAIL, six frames de leur pile : {}", actifs);
 		}
 		if (!auRepos.isEmpty()) {
-			LOGGER_SONDE.info("[DLB-SORTIE]   {} au repos (attente bornee, innocents) : {}",
+			signalSortie("[DLB-SORTIE]   {} au repos (attente bornee, innocents) : {}",
 					auRepos.size(), auRepos);
 		}
-		LOGGER_SONDE.info("[DLB-SORTIE]   parallelisme du chargeur : {}",
+		signalSortie("[DLB-SORTIE]   parallelisme du chargeur : {}",
 				deepluckyblock.util.ChunkKeeper.parallelismeActuel());
 		return photo;
 	}
@@ -476,6 +509,12 @@ public class DeepLuckyBlockMod {
 		}
 		long ms = (System.nanoTime() - t0) / 1_000_000L;
 		LOGGER_SONDE.info("[DLB-ARRET] sonde terminee en {} ms", ms);
+		// T540 : ARMER L'AUDIT ICI, AU PREMIER EVENEMENT DE LA FERMETURE.
+		// Le run 13 a montre le prix de l'armement tardif : la premiere photo est
+		// tombee 31 s apres la croix au lieu de 3 s, et les 28,4 s de sauvegarde
+		// sont restees non mesurees -- precisement la fenetre ou le run 10 ne
+		// s'est jamais reveille.
+		auditerSortieProcessus();
 		// T536 : LA SONDE S'ARRETAIT JUSTE AVANT LE SEUL MOMENT INTERESSANT.
 		// Run du 2/12 15:36 : derniere ligne du journal « Saving worlds », puis
 		// plus rien, ecran noir infini. Or vanilla n'imprime STRICTEMENT RIEN
@@ -650,8 +689,10 @@ public class DeepLuckyBlockMod {
 						ms);
 			}
 		} catch (Throwable ignored) { }
-		// T526 : le serveur est arrete ; on regarde maintenant ce qui retient la JVM.
-		auditerSortieProcessus();
+		// T540 : l'audit est deja arme a ServerStoppingEvent (le premier evenement
+		// de la fermeture). Le rappeler ici creerait un second fil et un second
+		// jeu de photos, dont la premiere tomberait apres la sauvegarde.
+
 		deepluckyblock.util.DeepEnchant.clearServerAccess();
 		serverThread = null;
 	}
