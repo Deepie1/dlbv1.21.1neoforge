@@ -34,7 +34,17 @@ CE QUE CE BANC VERIFIE
        livre sous ce nom est une erreur de packaging ;
     5. les 51 advancements et les 8 fichiers cadre sont toujours la, aux
        emplacements que le script lit -- une regle de nettoyage trop large
-       emporterait ce qu'elle doit proteger, c'est le piege du T502.
+       emporterait ce qu'elle doit proteger, c'est le piege du T502 ;
+    6. le script Gradle lui-meme est equilibre : autant d'accolades ouvrantes
+       que fermantes, profondeur finale nulle, jamais negative, et les sept
+       sections numerotees presentes dans l'ordre. C'est ce controle qui
+       manquait quand le paragraphe 5 a ete ecrit : l'insertion avait laisse
+       la fermeture de la section 4 APRES le nouveau bloc, et le fichier
+       partait avec une accolade en trop. Aucun banc ne le voyait, les 18
+       etaient verts, et la CI est tombee sur
+           MultipleCompilationErrorsException: startup failed
+       sans que je puisse lire les journaux d'Actions. Un Groovy relu n'est
+       pas un Groovy eprouve : celui-ci se compte.
 
     Le point 5 est la raison d'etre de ce banc autant que le point 1 : les deux
     premieres versions de la regle de nettoyage, jouees sur le kit reel,
@@ -58,6 +68,8 @@ PREFIXES_LIVRES = ('assets/deep_lucky_block/shaders/',
                    'assets/deep_lucky_block/textures/item/lunettesdupatron.png',
                    'licenses/')
 FICHIERS_LIVRES = ('WATER_SIGNATURES.md',)
+SCRIPT_GRADLE = os.path.join('src', 'main', 'resources', 'deepluckyblock_patch',
+                             'tools', 'deep-lucky-block-patch.gradle')
 JETABLES = ('.ini', '.db', '.ds_store')
 
 # Les 8 fichiers cadre que le paragraphe 1 restaure.
@@ -148,12 +160,37 @@ def main():
         if open(source, 'rb').read() != open(copie, 'rb').read():
             problemes.append('copie du kit perimee (T502) : %s' % rel)
 
+    # 7 : le script Gradle est equilibre et ses sections sont dans l'ordre.
+    chemin_script = os.path.join(RACINE, SCRIPT_GRADLE)
+    if not os.path.isfile(chemin_script):
+        problemes.append('script Gradle introuvable : %s' % SCRIPT_GRADLE)
+    else:
+        import re
+        texte = open(chemin_script, encoding='utf-8').read()
+        prof = 0
+        mini = 0
+        for ligne in texte.split('\n'):
+            code = re.sub(r"'(\\.|[^'\\])*'", "''", ligne)
+            code = code.split('//')[0]
+            prof += code.count('{') - code.count('}')
+            mini = min(mini, prof)
+        if prof != 0:
+            problemes.append('script Gradle desequilibre : %+d accolade(s)' % prof)
+        if mini < 0:
+            problemes.append('script Gradle : profondeur negative (%d)' % mini)
+        sections = [int(m.group(1)) for m in re.finditer(r'// \u2500\u2500 (\d)\)', texte)]
+        attendu = list(range(1, 8))
+        if sections != attendu:
+            problemes.append('script Gradle : sections %s au lieu de %s'
+                             % (sections, attendu))
+
     java = [f for f in fichiers if f.startswith('src/main/java/')]
     print('kitproprecheck')
     print('  fichiers du kit        : %d' % len(fichiers))
     print('  .java sous src/main    : %d' % len(java))
     print('  advancements           : %d' % len(adv))
     print('  ressources lues        : %d' % len(RESSOURCES_LUES))
+    print('  script Gradle          : %s' % ('equilibre' if os.path.isfile(chemin_script) else 'ABSENT'))
 
     if problemes:
         print('  problemes              : %d' % len(problemes))

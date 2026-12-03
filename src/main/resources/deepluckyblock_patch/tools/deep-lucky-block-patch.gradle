@@ -138,6 +138,8 @@ gradle.rootProject { p ->
                         logger.lifecycle('[DLB-PATCH] source parasite supprimee : ' + rel)
                         done++
                     }
+                }
+
                 // ── 5) LES ORPHELINS DU KIT, QUE RIEN NE NETTOYAIT ────────
                 // T544. Le kit FIXES_MCREATOR part dans le jar : processResources
                 // n'exclut pas deepluckyblock_patch. Tout fichier qu'il contient
