@@ -204,12 +204,13 @@ jobs:
               echecs=$((echecs+1)); echo "::warning::banc $b en echec"; tail -20 "/tmp/$b.out"
             fi
           done
-          for b in scanviewcheck mirrorcheck synczipcheck reliefcoutcheck; do
+          for b in scanviewcheck mirrorcheck synczipcheck reliefcoutcheck \
+                   kitproprecheck; do
             if ! python3 "tools/$b.py" > "/tmp/$b.out" 2>&1; then
               echecs=$((echecs+1)); echo "::warning::banc $b en echec"; tail -20 "/tmp/$b.out"
             fi
           done
-          echo "bancs en echec : $echecs / 18"
+          echo "bancs en echec : $echecs / 19"
 
       - name: Garde bloquante du profil neige, de la carte et des sabotages
         # Ces verrous font echouer le job avant compilation si le champ continu,
