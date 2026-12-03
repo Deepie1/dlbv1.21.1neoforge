@@ -176,6 +176,15 @@ gradle.rootProject { p ->
                 //   derive, et jamais un fichier suivi par git. Les fichiers de
                 //   gestion de version et de systeme (desktop.ini, Thumbs.db,
                 //   .DS_Store) partent aussi : ils n'ont rien a faire dans un kit.
+                // T545. length() avec des PARENTHESES : en Groovy, .length sur une
+                // chaine est une methode, pas une propriete. Sans les parentheses,
+                // Groovy cherche une propriete nommee length, ne la trouve pas, et
+                // le script entier tombe a la compilation :
+                //     MissingPropertyException: No such property: length
+                //     for class: java.lang.String
+                // C'est la 2e panne Groovy en deux runs, toutes deux invisibles aux
+                // 18 bancs. Elles sont desormais comptees par kitproprecheck.
+                String PREFIXE_RESSOURCES = 'src/main/resources/'
                 def kitLus = ['META-INF/neoforge.mods.toml',
                               'deepluckyblock.mixins.json'] as Set
                 def kitLivres = ['src/main/resources/assets/deep_lucky_block/shaders/',
@@ -191,7 +200,7 @@ gradle.rootProject { p ->
                     boolean estJava = rel.startsWith('src/main/java/') &&
                             (f.name.endsWith('.java') || f.name.endsWith('.java.disabled'))
                     boolean estRessourceLue = rel.startsWith('src/main/resources/') &&
-                            kitLus.contains(rel.substring('src/main/resources/'.length))
+                            kitLus.contains(rel.substring(PREFIXE_RESSOURCES.length()))
                     boolean estAdvancement = rel.startsWith('data/deep_lucky_block/advancement/')
                     boolean estLivre = kitLivres.any { rel == it || rel.startsWith(it) }
                     boolean estJetable = jetables.any { f.name.toLowerCase().endsWith(it) }

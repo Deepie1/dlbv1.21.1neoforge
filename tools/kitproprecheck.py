@@ -44,7 +44,14 @@ CE QUE CE BANC VERIFIE
        etaient verts, et la CI est tombee sur
            MultipleCompilationErrorsException: startup failed
        sans que je puisse lire les journaux d'Actions. Un Groovy relu n'est
-       pas un Groovy eprouve : celui-ci se compte.
+       pas un Groovy eprouve : celui-ci se compte ;
+    7. aucun .length sans parentheses sur une CHAINE litterale. En Groovy,
+       'abc'.length est une methode : sans les parentheses, Groovy cherche une
+       propriete qui n'existe pas et le script entier tombe a la compilation
+       (MissingPropertyException: No such property: length for class:
+       java.lang.String). Deuxieme panne Groovy en deux runs. Les .length sur
+       un tableau (byte[]) restent une propriete legitime et ne sont pas
+       signales.
 
     Le point 5 est la raison d'etre de ce banc autant que le point 1 : les deux
     premieres versions de la regle de nettoyage, jouees sur le kit reel,
@@ -178,6 +185,27 @@ def main():
             problemes.append('script Gradle desequilibre : %+d accolade(s)' % prof)
         if mini < 0:
             problemes.append('script Gradle : profondeur negative (%d)' % mini)
+        # 8 : pas de .length sans parentheses, sauf sur un TABLEAU.
+        # En Groovy, 'abc'.length leve MissingPropertyException ; seule la forme
+        # tableau (byte[] x -> x.length) est une propriete. On collecte donc les
+        # tableaux declares dans le script, et tout le reste est une faute.
+        tableaux = set(re.findall(r'\b(?:byte|int|char|long|short|float|double|boolean|'
+                                  r'String|Object)\s*\[\s*\]\s+(\w+)', texte))
+        # a) chaine litterale suivie de .length
+        for m in re.finditer(r"'([^'\\]|\\.)*'\s*\.length\b(?!\s*\()", texte):
+            ligne = texte[:m.start()].count('\n') + 1
+            problemes.append('script Gradle : .length sans parentheses sur une chaine '
+                             '(ligne %d) -- en Groovy c\'est une methode' % ligne)
+        # b) identifiant suivi de .length, qui n'est pas un tableau declare
+        for m in re.finditer(r'\b(\w+)\s*\.\s*length\b(?!\s*\()', texte):
+            if m.group(1) in tableaux:
+                continue
+            if m.group(1) == 'length':
+                continue
+            ligne = texte[:m.start()].count('\n') + 1
+            problemes.append('script Gradle : %s.length sans parentheses (ligne %d) '
+                             'et %s n\'est pas un tableau declare'
+                             % (m.group(1), ligne, m.group(1)))
         sections = [int(m.group(1)) for m in re.finditer(r'// \u2500\u2500 (\d)\)', texte)]
         attendu = list(range(1, 8))
         if sections != attendu:
