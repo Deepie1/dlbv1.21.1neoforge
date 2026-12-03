@@ -113,8 +113,29 @@ $rapport = Join-Path $dossierRapport "DLB_mise_a_jour.txt"
 $transcription = $false
 try { Start-Transcript -Path $rapport -Force | Out-Null; $transcription = $true } catch { }
 
-function Fin([int] $code) {
+# T548 : UNE ERREUR NON PREVUE DOIT DIRE OU ELLE A EU LIEU.
+#
+# Le script tourne en ErrorActionPreference = "Stop" : la moindre erreur arrete
+# tout. Le 3/12, le banc PowerShell de la CI a rendu "code de sortie 1" avec
+# neuf lignes de sortie et AUCUNE explication -- le script etait mort entre le
+# titre de l'etape 2 et le premier message de cette etape. C'est exactement le
+# defaut reproche a la version du 26/11 : un echec muet.
+#
+# Ce trap ne remplace pas les try/catch deja presents : il attrape ce qui leur
+# echappe. Et il fonctionne pour la CI comme pour le joueur, ce qui est le but :
+# un diagnostic qu'on ne peut pas lire n'a pas de valeur.
+trap {
+    $ou = $_.InvocationInfo
     Write-Host ""
+    Write-Host "  [ECHEC] erreur non prevue, le script s'arrete." -ForegroundColor Red
+    Write-Host ("  ligne " + $ou.ScriptLineNumber + " : " + $_.Exception.Message) -ForegroundColor Yellow
+    if ($ou.Line) { Write-Host ("  code  : " + $ou.Line.Trim()) -ForegroundColor DarkGray }
+    Write-Host "  Le workspace peut etre dans un etat intermediaire." -ForegroundColor White
+    Write-Host "  Envoyez les lignes ci-dessus : elles suffisent au diagnostic." -ForegroundColor White
+    exit 1
+}
+
+function Fin([int] $code) {    Write-Host ""
     if ($transcription) {
         try { Stop-Transcript | Out-Null } catch { }
         Write-Host "  Compte rendu complet enregistre dans :" -ForegroundColor Gray
