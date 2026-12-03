@@ -629,12 +629,40 @@ if (-not (Test-Path $initSrc)) {
 # ce qu'elle verifie est un defaut, pas une garantie.
 $initFinal = $initDst
 if (Test-Path -LiteralPath $initFinal) {
-    $hColis = (Get-FileHash -LiteralPath $initSrc -Algorithm SHA256).Hash
-    $hDisque = (Get-FileHash -LiteralPath $initFinal -Algorithm SHA256).Hash
-    if ($hColis -eq $hDisque) {
-        Ok "script d'init verifie : identique au colis"
-    } else {
-        Alerte "script d'init different du colis -- relancez ce script"
+    # T551 : PAS Get-FileHash.
+    #
+    # Le trap du T548 a fini par nommer la panne, apres quatre runs :
+    #     [ECHEC] ligne 632 : The term 'Get-FileHash' is not recognized as the
+    #     name of a cmdlet, function, script file, or operable program.
+    # Get-FileHash n'existe pas avant PowerShell 4.0. Le script est cense
+    # tourner en 5.1 chez le joueur, mais rien ne le garantit, et une commande
+    # absente ne previent pas : avec ErrorActionPreference = "Stop" elle tue le
+    # script en plein milieu d'une etape qui, elle, avait reussi.
+    #
+    # On prend donc le calcul par .NET, present depuis PowerShell 2.0. Meme
+    # lecon que pour Expand-Archive au T504 : quand une cmdlet peut manquer,
+    # on appelle la classe, pas la cmdlet.
+    function EmpreinteFichier([string] $chemin) {
+        $flux = [System.IO.File]::OpenRead($chemin)
+        try {
+            $sha = [System.Security.Cryptography.SHA256]::Create()
+            try {
+                $octets = $sha.ComputeHash($flux)
+            } finally { $sha.Dispose() }
+        } finally { $flux.Dispose() }
+        return (($octets | ForEach-Object { $_.ToString("x2") }) -join "")
+    }
+    try {
+        $hColis = EmpreinteFichier $initSrc
+        $hDisque = EmpreinteFichier $initFinal
+        if ($hColis -eq $hDisque) {
+            Ok "script d'init verifie : identique au colis"
+        } else {
+            Alerte "script d'init different du colis -- relancez ce script"
+        }
+    } catch {
+        Alerte ("verification du script d'init impossible : " + $_.Exception.Message)
+        Alerte "la copie a eu lieu ; seul le controle final n'a pas pu se faire."
     }
 }
 
