@@ -111,8 +111,20 @@ def v6_contrat_intact(nom, octets, texte):
     # neuf d'entre elles. On exige donc un APPEL reel, borne par des limites de
     # mot, pour chaque element du contrat.
     exigences = [
-        (r'\b1/7\b.*\b2/7\b.*\b3/7\b.*\b4/7\b.*\b5/7\b.*\b6/7\b.*\b7/7\b',
-         "les 7 etapes annoncees"),
+        # T553 : le script compte huit etapes depuis que la reparation des
+        # ressources existe. On exige la chaine COMPLETE, pas seulement le
+        # dernier jeton : une etape sautee au milieu doit se voir.
+        (r'\b1/8\b.*\b2/8\b.*\b3/8\b.*\b4/8\b.*\b5/8\b.*\b6/8\b.*\b7/8\b.*\b8/8\b',
+         "les 8 etapes annoncees"),
+        # ... et l'etape de reparation elle-meme, celle qui EFFACE et REPOSE.
+        # Sans cette ligne, on pourrait revenir a un script qui ne fait que
+        # copier en renommant les etapes : la chaine ci-dessus passerait.
+        (r'\$listeMenage\s*=\s*Join-Path\s+\$extrait\s+"A_SUPPRIMER\.txt"',
+         "la liste de menage lue DANS le colis"),
+        (r'Remove-Item\s+-LiteralPath\s+\$cible\s+-Recurse\s+-Force',
+         "la suppression reelle des fichiers perimes"),
+        (r'\$racineRessources\s*=\s*Join-Path\s+\$extrait\s+"src\\main\\resources"',
+         "la repose des corrections de ressources"),
         (r'function\s+Get-Empreinte\b',            "la fonction Get-Empreinte"),
         (r'Get-Empreinte\s+\$dstJava\b',           "le calcul de l'empreinte APRES installation"),
         (r'Get-Content\s*\(Join-Path\s+\$extrait\s+"EMPREINTE\.txt"\)',

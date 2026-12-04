@@ -210,7 +210,7 @@ Titre "Deep Lucky Block - mise a jour du workspace MCreator"
 # ---------------------------------------------------------------------
 #  1) Trouver le workspace
 # ---------------------------------------------------------------------
-Titre "1/7  Localisation du workspace"
+Titre "1/8  Localisation du workspace"
 
 if ($Workspace -eq "") {
     $racine = Join-Path $env:USERPROFILE "MCreatorWorkspaces"
@@ -254,7 +254,7 @@ Info "scripts d'init Gradle : $initDir"
 # ---------------------------------------------------------------------
 #  2) Telecharger le colis de synchronisation (environ 2 Mo)
 # ---------------------------------------------------------------------
-Titre "2/7  Telechargement"
+Titre "2/8  Telechargement"
 
 $travail = Join-Path $env:TEMP ("dlb_maj_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
 New-Item -ItemType Directory -Path $travail -Force | Out-Null
@@ -348,7 +348,7 @@ if ($attendu -eq $avant.hash) {
 # ---------------------------------------------------------------------
 #  3) Sauvegarde
 # ---------------------------------------------------------------------
-Titre "3/7  Sauvegarde de l'existant"
+Titre "3/8  Sauvegarde de l'existant"
 
 # T503 : LA SAUVEGARDE NE DOIT JAMAIS ARRETER LA MISE A JOUR.
 # Elle est la pour proteger, pas pour bloquer : un disque plein, un antivirus
@@ -376,7 +376,7 @@ if ($PasDeSauvegarde) {
 #     workspace ou CrimsonLakeStructureSpawnProcedure appelle un
 #     StructureTerrainPrep qui n'existe pas encore.
 # ---------------------------------------------------------------------
-Titre "4/7  Installation des sources Java"
+Titre "4/8  Installation des sources Java"
 
 $dstJava = Join-Path $Workspace "src\main\java"
 
@@ -584,7 +584,7 @@ try {
 #  Rien n'est supprime a l'aveugle : la liste vient du colis, chaque element
 #  supprime est nomme, et la sauvegarde de src\main\java a deja eu lieu.
 # ---------------------------------------------------------------------
-Titre "4b/7  Corrections et menage"
+Titre "5/8  Corrections et menage"
 
 # -- a) Les fichiers de correction du colis, reposes puis verifies -------
 $corriges = 0
@@ -686,7 +686,7 @@ if (Test-Path $dossierDev) {
 #     Ce script est aussi ce qui supprime les fichiers retires du depot a
 #     chaque build : sans lui, une source oubliee revient.
 # ---------------------------------------------------------------------
-Titre "5/7  Installation du script de reparation Gradle"
+Titre "6/8  Installation du script de reparation Gradle"
 
 $initSrc = Join-Path $extrait "src\main\resources\deepluckyblock_patch\tools\deep-lucky-block-patch.gradle"
 if (-not (Test-Path $initSrc)) {
@@ -768,7 +768,7 @@ if (Test-Path -LiteralPath $initFinal) {
 #     plus jamais recompiles, donc jamais nettoyes, et resteraient dans le
 #     jar du mod.
 # ---------------------------------------------------------------------
-Titre "6/7  Invalidation des classes compilees"
+Titre "7/8  Invalidation des classes compilees"
 
 $cibles = @(
     (Join-Path $Workspace "build\classes\java\main\deepluckyblock"),
@@ -798,7 +798,7 @@ Ok "horodatage des .java rafraichi"
 # ---------------------------------------------------------------------
 #  7) Preuve
 # ---------------------------------------------------------------------
-Titre "7/7  Verification"
+Titre "8/8  Verification"
 
 $apres = Get-Empreinte $dstJava
 Write-Host ""

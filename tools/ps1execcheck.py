@@ -20,7 +20,7 @@ l'EXECUTE pas. Un script peut etre parfaitement ASCII, equilibre, dote de toutes
 ses etapes, et echouer a la 334e ligne.
 
 Ce banc execute donc le script pour de vrai, contre un FAUX workspace construit
-ici (sources + kit perime + .class + pieges), et exige six choses :
+ici (sources + kit perime + .class + pieges), et exige neuf choses :
 
   E1 -- les 224 sources sont installees et l'empreinte affichee correspond ;
   E2 -- le fichier retire (SlbDiagnostics.java) a bien disparu des sources ;
@@ -34,6 +34,12 @@ ici (sources + kit perime + .class + pieges), et exige six choses :
         formes Windows d'un meme dossier (nom court 8.3 et nom long). C'est ce
         que ce banc a revele : sous %TEMP%, le chemin long et le chemin court
         ne se correspondent plus, et tous les chemins derives deviennent faux.
+  E8 -- chaque parasite declare par A_SUPPRIMER.txt a REELLEMENT disparu du
+        workspace. Le colis fait foi : la liste est lue dedans, pas recopiee
+        ici. Un banc qui verifie une copie de la verite ne verifie rien.
+  E9 -- chaque correction de ressources livree par le colis a ete posee, a
+        l'octet pres. Le faux workspace les porte PERIMEES au depart : si elles
+        le sont encore a l'arrivee, la reparation n'a pas eu lieu.
 
 Si PowerShell n'est pas disponible sur la machine, le banc le DIT et sort en
 code 0 (banc sans objet) -- il ne fait jamais semblant d'avoir verifie.
@@ -54,9 +60,38 @@ SCRIPT = 'deliverables/METTRE-A-JOUR.ps1'
 COLIS = 'deliverables/DLB_sync.zip'
 INIT = 'src/main/resources/deepluckyblock_patch/tools/deep-lucky-block-patch.gradle'
 
-# Fichiers du depot que le script doit retirer du workspace.
-RETIRES = ['src/main/java/deepluckyblock/SlbDiagnostics.java',
-           'src/main/java/deepluckyblock/dev/DevTerrainScan.java']
+# Fichiers que le script doit retirer du workspace.
+#
+# T553 : cette liste etait ecrite ici aussi, en dur, alors que le script la
+# recoit du colis. Un banc qui verifie une COPIE de la verite ne verifie rien :
+# le colis pouvait changer, le script suivre, et le banc continuer de valider
+# l'ancienne liste. On lit donc A_SUPPRIMER.txt DANS LE COLIS, exactement comme
+# le script. Si le colis n'en a pas, le banc le dit et echoue.
+RETIRES_DEFAUT = ['src/main/java/deepluckyblock/SlbDiagnostics.java',
+                  'src/main/java/deepluckyblock/dev/DevTerrainScan.java']
+
+# Corrections que le script doit reposer : elles viennent aussi du colis.
+CORRECTIONS_DEFAUT = ['src/main/resources/pack.mcmeta']
+
+# Remplies depuis le colis au moment du controle.
+RETIRES = list(RETIRES_DEFAUT)
+PARASITES = []
+CORRECTIONS = list(CORRECTIONS_DEFAUT)
+
+
+def lire_liste_colis(colis_extrait, nom):
+    """Lit une liste livree dans le colis, une entree par ligne."""
+    chemin = os.path.join(colis_extrait, nom)
+    if not os.path.isfile(chemin):
+        return None
+    entrees = []
+    with io.open(chemin, encoding='utf-8') as f:
+        for ligne in f:
+            ligne = ligne.strip()
+            if not ligne or ligne.startswith('#'):
+                continue
+            entrees.append(ligne)
+    return entrees
 
 # Signatures d'echec PowerShell : chemins introuvables, items absents.
 SIGNATURES_ECHEC = ('ItemNotFoundException', 'PathNotFound',
@@ -136,6 +171,26 @@ def construire_faux_workspace(racine, colis_extrait):
     # Dossier dev/ vide : cas reel, Windows ne deplie pas les dossiers vides.
     os.makedirs(os.path.join(dst, 'deepluckyblock', 'truc_vide'), exist_ok=True)
 
+    # T553 : les corrections du colis doivent arriver PERIMEES, sinon l'etape
+    # 4b n'a rien a reparer et le banc ne prouverait pas qu'elle repare. On les
+    # pose donc avec un contenu faux et reconnaissable.
+    for rel in CORRECTIONS:
+        chemin = os.path.join(ws, rel)
+        parent = os.path.dirname(chemin)
+        if not os.path.isdir(parent):
+            os.makedirs(parent)
+        with io.open(chemin, 'w', encoding='utf-8', newline='') as f:
+            f.write('PERIME : ce contenu ne doit pas survivre a la mise a jour\n')
+
+    # Et les parasites declares : presents au depart, a supprimer par le script.
+    for rel in PARASITES:
+        chemin = os.path.join(ws, rel)
+        parent = os.path.dirname(chemin)
+        if not os.path.isdir(parent):
+            os.makedirs(parent)
+        with io.open(chemin, 'w', encoding='utf-8', newline='') as f:
+            f.write('parasite\n')
+
     return ws, kit
 
 
@@ -157,6 +212,38 @@ def controler(racine='.'):
     foyer = os.path.join(travail, 'home')
     os.makedirs(os.path.join(foyer, '.mcreator', 'gradle'), exist_ok=True)
     colis_extrait = extraire_colis(racine, os.path.join(travail, 'colis'))
+
+    # T553 : la verite vient du colis, pas de ce fichier. Une liste recopiee ici
+    # validerait une copie au lieu du contrat reellement livre.
+    liste = lire_liste_colis(colis_extrait, 'A_SUPPRIMER.txt')
+    if liste is None:
+        print('ECHEC  E8 : le colis ne contient pas A_SUPPRIMER.txt')
+        print('               le menage du poste ne serait pilote par rien')
+        return 1
+    global RETIRES, PARASITES, CORRECTIONS
+    PARASITES = [r.replace(os.sep, '/') for r in liste]
+    # Les fichiers retires du depot restent eprouves, mais on ne les prend plus
+    # dans une constante : ils doivent figurer dans la liste livree.
+    RETIRES = ['src/main/java/deepluckyblock/SlbDiagnostics.java',
+               'src/main/java/deepluckyblock/dev/DevTerrainScan.java']
+    absents = [r for r in RETIRES if r not in PARASITES]
+    if absents:
+        print('ECHEC  E8 : %d fichier(s) retire(s) du depot manquent dans la liste '
+              'du colis : %s' % (len(absents), ', '.join(absents[:3])))
+        return 1
+
+    # Corrections : celles que le colis livre sous src/main/resources.
+    CORRECTIONS = []
+    racine_res = os.path.join(colis_extrait, 'src', 'main', 'resources')
+    for d, _, fs in os.walk(racine_res):
+        for f in fs:
+            plein = os.path.join(d, f)
+            rel = os.path.relpath(plein, colis_extrait).replace(os.sep, '/')
+            CORRECTIONS.append(rel)
+    if not CORRECTIONS:
+        print('ECHEC  E9 : le colis ne livre aucune correction de ressources')
+        return 1
+
     ws, kit = construire_faux_workspace(racine, colis_extrait)
     attendu = io.open(os.path.join(colis_extrait, 'EMPREINTE.txt'),
                       encoding='utf-8').read().strip().split(' ')[0]
@@ -204,6 +291,31 @@ def controler(racine='.'):
     for rel in RETIRES:
         if os.path.exists(os.path.join(ws, rel)):
             echecs.append('E2 : %s est encore la (un colis n\'efface jamais tout seul)'
+                          % rel)
+
+    # E8 (T553) : tout ce que le colis declare perime a REELLEMENT disparu.
+    # C'est le controle qui manquait : le script nommait les fichiers dans un
+    # LISEZ-MOI au lieu de les supprimer, et aucun banc ne s'en apercevait.
+    restants = [r for r in PARASITES if os.path.exists(os.path.join(ws, r))]
+    if restants:
+        echecs.append('E8 : %d parasite(s) declare(s) par le colis survivent : %s'
+                      % (len(restants), ', '.join(restants[:3])))
+
+    # E9 (T553) : chaque correction du colis a ete posee, a l'octet pres.
+    # Le faux workspace les portait perimees : si elles sont encore perimees,
+    # l'etape de reparation n'a rien fait.
+    for rel in CORRECTIONS:
+        src = os.path.join(colis_extrait, rel)
+        dstf = os.path.join(ws, rel)
+        if not os.path.isfile(dstf):
+            echecs.append('E9 : correction absente apres mise a jour : %s' % rel)
+            continue
+        with io.open(src, 'rb') as f:
+            a = f.read()
+        with io.open(dstf, 'rb') as f:
+            b = f.read()
+        if a != b:
+            echecs.append('E9 : correction NON appliquee (contenu different) : %s'
                           % rel)
 
     # E3 : le kit a ete resynchronise, et la classe morte en a ete retiree.
