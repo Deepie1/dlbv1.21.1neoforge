@@ -438,11 +438,13 @@ def controler(racine='.'):
         print('ps1execcheck : %d engagement(s) rompu(s)' % len(echecs))
         return 1
 
-    print('ps1execcheck : 6 engagements tenus -- le script a ete EXECUTE contre un '
+    print('ps1execcheck : 9 engagements tenus -- le script a ete EXECUTE contre un '
           'faux workspace (sources et kit perimes, .class, dossier vide)')
     print('               %d fichiers installes, empreinte %s prouvee, fichiers '
           'retires absents,' % (installees, attendu))
-    print('               kit resynchronise, script Gradle installe, aucune erreur de chemin')
+    print('               kit resynchronise, script Gradle installe, aucune erreur de chemin,')
+    print('               %d parasite(s) du colis efface(s), %d correction(s) reposee(s) '
+          'a l octet pres' % (len(PARASITES), len(CORRECTIONS)))
     return 0
 
 
