@@ -26,7 +26,7 @@
 #     a celle attendue. Plus de supposition.
 #
 #  IL INSTALLE TROIS CHOSES, ET LA TROISIEME EST CELLE QU'ON OUBLIE :
-#     1. les 224 fichiers .java du mod, dans le workspace ;
+#     1. les fichiers .java du mod, dans le workspace ;
 #     2. le script de reparation Gradle, dans
 #        %USERPROFILE%\.mcreator\gradle\init.d\
 #     3. la SUPPRESSION des fichiers retires du depot. Un colis de sources
@@ -36,6 +36,16 @@
 #        CONTINUERAIENT DE COMPILER. Le mod fonctionne sans elles depuis le
 #        28/11 : le scan etait un outil de diagnostic, il n'a plus sa place.
 #
+#  DEPUIS T553 IL INSTALLE AUSSI LES RESSOURCES, et c'est devenu le plus
+#  important. pack.mcmeta, le descripteur NeoForge, les deux mixins.json et les
+#  traductions lues en jeu ne sont pas de la decoration : perimes, ils font un
+#  mod qui ne se charge pas ou qui affiche des noms bruts, SANS AUCUNE ERREUR.
+#  Le script les repose et les verifie a l'octet pres.
+#
+#  La liste des fichiers a effacer n'est PLUS ecrite dans ce script : elle est
+#  livree dans le colis (A_SUPPRIMER.txt), pour qu'une seule mise a jour du
+#  depot suffise et que rien ne puisse deriver entre les deux.
+#
 #  UTILISATION -- clic droit sur le fichier > "Executer avec PowerShell".
 #  Ou, dans une fenetre PowerShell :
 #     powershell -ExecutionPolicy Bypass -File METTRE-A-JOUR.ps1
@@ -44,8 +54,10 @@
 #     powershell -ExecutionPolicy Bypass -File METTRE-A-JOUR.ps1 -Workspace "D:\chemin\du\workspace"
 #
 #  CE QUE LE SCRIPT NE FAIT PAS : il ne touche ni a vos mondes, ni a vos
-#  reglages MCreator, ni a vos ressources, ni a quoi que ce soit hors de
-#  src\main\java. Et il sauvegarde ce qu'il remplace.
+#  reglages MCreator, ni a vos textures, ni a rien d'autre que
+#  src\main\java, les cinq fichiers de ressources livres dans le colis, et
+#  les chemins explicitement listes dans A_SUPPRIMER.txt. Il sauvegarde
+#  src\main\java avant de le remplacer.
 
 param(
     [string] $Workspace = "",
@@ -212,6 +224,39 @@ Titre "Deep Lucky Block - mise a jour du workspace MCreator"
 # ---------------------------------------------------------------------
 Titre "1/8  Localisation du workspace"
 
+# ---------------------------------------------------------------------
+#  T554 -- GARDE SUR LES PARAMETRES : LE MODE D'ECHEC DU 5/12.
+#
+#  Ce script a ete colle dans une fenetre PowerShell au lieu d'etre execute
+#  comme fichier. Chaque ligne est alors une COMMANDE : "param(" s'ouvre, le
+#  bloc ne se referme jamais, et PowerShell abandonne en signalant une erreur
+#  de syntaxe a la ligne 2. Tout ce qui suit s'execute quand meme, avec des
+#  variables VIDES. Resultat observe chez le dev :
+#
+#      source : https://raw.githubusercontent.com/.../neoforge//deliverables/DLB_sync.zip
+#      [ECHEC] telechargement impossible : 404: Not Found
+#
+#  Deux defauts distincts, tous deux corriges ici :
+#
+#   a) L'ADRESSE AVAIT UN DOUBLE SLASH. Une variable vide au milieu d'une URL
+#      ne fait pas d'erreur : elle fabrique une adresse plausible et fausse.
+#      Le script ne doit pas partir sur une revision vide, un point c'est tout.
+#
+#   b) LE MESSAGE ACCUSAIT LE RESEAU. "Verifiez la connexion" alors que la
+#      connexion etait bonne et que c'est le script qui etait incomplet. Un
+#      diagnostic faux coute plus cher qu'aucun diagnostic : il envoie
+#      chercher au mauvais endroit, et il fait perdre confiance dans les
+#      vrais. Un 404 sur une revision vide n'est pas un probleme de reseau.
+# ---------------------------------------------------------------------
+if (-not $Revision -or $Revision.Trim().Length -ne 40) {
+    Erreur "ce script est incomplet : la revision du colis est vide ou invalide."
+    Info   ("revision lue : '" + $Revision + "'  (40 caracteres attendus)")
+    Info   "Cause la plus probable : le CONTENU du script a ete COLLE dans la console"
+    Info   "au lieu d'etre execute comme un fichier. Un param() colle ne tient pas."
+    Info   "Telechargez le fichier, puis clic droit > Executer avec PowerShell."
+    Fin 1
+}
+
 if ($Workspace -eq "") {
     $racine = Join-Path $env:USERPROFILE "MCreatorWorkspaces"
     $prefere = Join-Path $racine "deep_lucky_block-neoforge-1.21.1"
@@ -273,9 +318,21 @@ if ($Colis -ne "") {
         $ProgressPreference = 'SilentlyContinue'
         Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing
     } catch {
-        Erreur "telechargement impossible : $_"
-        Info "Verifiez la connexion, ou telechargez le fichier a la main depuis l'adresse"
-        Info "ci-dessus, placez-le a cote de ce script et relancez."
+        # T554 : ne pas accuser le reseau sans preuve. Un 404 dit que l'ADRESSE
+        # est fausse ; une erreur DNS ou un delai disent que le RESEAU l'est.
+        $msg = "$_"
+        Erreur "telechargement impossible : $msg"
+        if ($msg -match "404") {
+            Alerte "404 = l'adresse demandee n'existe pas. Ce n'est PAS un probleme"
+            Alerte "de connexion : le fichier nomme n'est pas a cette revision."
+            Info   "adresse essayee : $url"
+            Info   "Si l'adresse contient deux slashs qui se suivent (//), la"
+            Info   "revision est vide : le script a ete mal lance, pas mal livre."
+        } else {
+            Info "Verifiez la connexion, ou telechargez le fichier a la main depuis"
+            Info "l'adresse ci-dessus, placez-le a cote de ce script et relancez."
+        }
+        Info "Une copie locale se passe du reseau : -Colis `"C:\chemin\DLB_sync.zip`""
         Fin 1
     }
     Ok ("colis recu (" + [math]::Round((Get-Item $zip).Length / 1MB, 1) + " Mo)")
