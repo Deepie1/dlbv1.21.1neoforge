@@ -394,29 +394,16 @@ try {
     Ok ("" + (Get-ChildItem -Path $dstJava -Filter *.java -Recurse -File).Count + " fichiers .java installes")
 
     # T501 -- LES FICHIERS RETIRES DU DEPOT DOIVENT PARTIR AUSSI D'ICI.
-    # Un colis de sources ajoute et ecrase ; il n'efface jamais. Deux fichiers
-    # ont quitte le mod le 28/11 :
-    #   - dev/DevTerrainScan.java, le scan de terrain (2964 lignes, ~40 Mo de
-    #     fichiers ecrits dans <monde>/dlb_scan/, commande /dlbscan) : c'etait un
-    #     outil de diagnostic, "cette fonction ne devait servir qu'a toi" ;
-    #   - SlbDiagnostics.java, dont la banniere etait son dernier appelant.
-    # S'ils restaient, ils compileraient encore et le mod garderait un outil que
-    # personne n'utilise -- et qui divergera en silence au prochain correctif.
-    $retires = @(
-        (Join-Path $dstJava "deepluckyblock\dev\DevTerrainScan.java"),
-        (Join-Path $dstJava "deepluckyblock\SlbDiagnostics.java")
-    )
-    $partis = 0
-    foreach ($r in $retires) {
-        if (Test-Path -LiteralPath $r) {
-            Remove-Item -LiteralPath $r -Force
-            $partis++
-            $i = $r.IndexOf($MarqueurPaquet)
-            $vu = if ($i -ge 0) { $r.Substring($i) } else { (Split-Path $r -Leaf) }
-            Ok ("retire : " + $vu)
-        }
-    }
-    if ($partis -eq 0) { Info "aucun fichier retire du depot n'etait encore present (workspace deja propre)" }
+    # Un colis de sources ajoute et ecrase ; il n'efface jamais. Le 28/11, deux
+    # fichiers ont quitte le mod (dev/DevTerrainScan.java, le scan de terrain, et
+    # SlbDiagnostics.java) et ils seraient restes sur le poste a compiler encore.
+    #
+    # T553 -- CETTE LISTE N'EST PLUS ECRITE ICI. Elle etait codee en dur dans le
+    # script, ce qui voulait dire que chaque fichier retire du depot demandait
+    # une modification du script, ET une nouvelle livraison, ET un joueur qui
+    # pense a relancer. Autrement dit : la liste derivaient des le lendemain.
+    # Elle vient maintenant du colis lui-meme (A_SUPPRIMER.txt), donc mettre a
+    # jour le colis suffit a mettre a jour le menage. Voir l'etape 4c.
 
     # ---------------------------------------------------------------------
     #  4b) RE-MIROIR DU KIT  --  L'ETAPE QUI MANQUAIT, ET QUI A COUTE
@@ -573,6 +560,112 @@ try {
     Alerte "Ligne fautive : $($_.InvocationInfo.ScriptLineNumber)"
     Alerte "Le workspace peut etre dans un etat intermediaire : fermez MCreator,"
     Alerte "puis relancez ce script. La sauvegarde de l'etape 3 reste valable."
+}
+
+# ---------------------------------------------------------------------
+#  4c) REPARER CE QUI NE SE REPARE PAS TOUT SEUL  --  T553
+#
+#  Jusqu'ici le script copiait src\main\java et s'arretait la. Deux trous :
+#
+#   1. Les ressources du mod n'etaient JAMAIS touchees. pack.mcmeta, les
+#      fichiers de mixins, le descripteur NeoForge pouvaient rester faux chez
+#      le developpeur indefiniment -- et le script annoncait quand meme
+#      "mise a jour terminee". Un mixins.json perime ne fait pas une erreur de
+#      compilation, il fait un mod qui ne se charge pas, sans rien dire.
+#      Le script ne pouvait donc pas reparer ce qu'il constatait.
+#
+#   2. Un fichier retire du depot SURVIVAIT sur le poste. Un colis ajoute et
+#      ecrase ; il n'efface jamais. Le script se contentait de NOMMER ces
+#      fichiers dans un LISEZ-MOI en esperant que quelqu'un les supprime a la
+#      main. Un outil de mise a jour qui laisse le travail au joueur n'est pas
+#      un outil de mise a jour.
+#
+#  Cette etape fait les deux, et elle dit exactement ce qu'elle fait.
+#  Rien n'est supprime a l'aveugle : la liste vient du colis, chaque element
+#  supprime est nomme, et la sauvegarde de src\main\java a deja eu lieu.
+# ---------------------------------------------------------------------
+Titre "4b/7  Corrections et menage"
+
+# -- a) Les fichiers de correction du colis, reposes puis verifies -------
+$corriges = 0
+$rates = @()
+$racineRessources = Join-Path $extrait "src\main\resources"
+if (Test-Path -LiteralPath $racineRessources) {
+    $aPoser = Get-ChildItem -Path $racineRessources -File -Recurse -ErrorAction SilentlyContinue
+    foreach ($f in $aPoser) {
+        $i = $f.FullName.IndexOf("src\main\resources")
+        if ($i -lt 0) { continue }
+        $rel = $f.FullName.Substring($i)
+        $cible = Join-Path $Workspace $rel
+        try {
+            $parent = Split-Path $cible -Parent
+            if (-not (Test-Path -LiteralPath $parent)) {
+                New-Item -ItemType Directory -Path $parent -Force | Out-Null
+            }
+            Copy-Item -LiteralPath $f.FullName -Destination $cible -Force
+            # Verification reelle : meme taille ET meme empreinte que le colis.
+            # Une copie qui n'aboutit pas a l'octet pres n'est pas une copie.
+            $a = (Get-Item -LiteralPath $cible).Length
+            $hColis = [System.BitConverter]::ToString(
+                [System.Security.Cryptography.SHA256]::Create().ComputeHash(
+                    [System.IO.File]::ReadAllBytes($f.FullName))).Replace("-", "")
+            $hCible = [System.BitConverter]::ToString(
+                [System.Security.Cryptography.SHA256]::Create().ComputeHash(
+                    [System.IO.File]::ReadAllBytes($cible))).Replace("-", "")
+            if ($a -eq $f.Length -and $hColis -eq $hCible) {
+                $corriges++
+            } else {
+                $rates += $rel
+            }
+        } catch {
+            $rates += $rel
+        }
+    }
+}
+if ($corriges -gt 0) { Ok "$corriges fichier(s) de correction repose(s) et verifie(s) a l'octet pres" }
+if ($rates.Count -gt 0) {
+    Alerte "$($rates.Count) correction(s) NON appliquee(s) :"
+    foreach ($r in $rates) { Alerte ("   " + $r) }
+    Alerte "Fermez MCreator (un fichier ouvert est verrouille), puis relancez."
+}
+
+# -- b) Le menage : ce que le colis declare perime ----------------------
+# La liste est livree DANS le colis, pas ecrite ici : retirer un fichier du
+# depot devient une operation sur le colis, sans toucher au script.
+$listeMenage = Join-Path $extrait "A_SUPPRIMER.txt"
+$effaces = 0
+$bloques = @()
+if (-not (Test-Path -LiteralPath $listeMenage)) {
+    Info "aucune liste de menage dans le colis -- etape ignoree"
+} else {
+    foreach ($ligne in (Get-Content -LiteralPath $listeMenage -Encoding UTF8)) {
+        $rel = $ligne.Trim()
+        # Le caractere diese s'ecrit [char]35 : une chaine contenant un diese
+        # coupe la ligne en deux pour les outils qui lisent le script ligne a
+        # ligne, et fait croire a une chaine non fermee. Cout nul, ambiguite
+        # nulle.
+        if ($rel -eq "" -or $rel.StartsWith([string][char]35)) { continue }
+        $cible = Join-Path $Workspace $rel
+        if (-not (Test-Path -LiteralPath $cible)) { continue }
+        try {
+            Remove-Item -LiteralPath $cible -Recurse -Force -ErrorAction Stop
+            $effaces++
+            $vu = $rel
+            $k = $vu.IndexOf("src\")
+            if ($k -ge 0) { $vu = $vu.Substring($k) }
+            Ok ("supprime, n'a plus sa place : " + $vu)
+        } catch {
+            $bloques += $rel
+        }
+    }
+}
+if ($effaces -eq 0 -and $bloques.Count -eq 0) {
+    Info "rien a supprimer : le workspace ne contenait aucun fichier perime"
+}
+if ($bloques.Count -gt 0) {
+    Alerte "$($bloques.Count) element(s) impossible(s) a supprimer :"
+    foreach ($b in $bloques) { Alerte ("   " + $b) }
+    Alerte "Fermez MCreator (un fichier ouvert est verrouille), puis relancez."
 }
 
 # Le dossier dev/ peut rester vide : Windows ne deplie pas les dossiers vides

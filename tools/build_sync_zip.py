@@ -42,6 +42,53 @@ from empreinte_sources import empreinte  # noqa: E402
 CIBLE = os.path.join(RAC, "deliverables", "DLB_sync.zip")
 INIT = "src/main/resources/deepluckyblock_patch/tools/deep-lucky-block-patch.gradle"
 
+# T553 : LE COLIS TRANSPORTAIT src/main/java ET RIEN D'AUTRE.
+#
+# Consequence : pack.mcmeta pouvait rester faux chez le dev pendant des mois
+# sans que rien ne le corrige -- le script affirmait avoir « mis a jour » alors
+# qu'il ne touchait ni les ressources, ni les fichiers perimes. Un outil de mise
+# a jour qui ne peut pas reparer ce qu'il constate n'est pas un outil de mise a
+# jour, c'est un copieur.
+#
+# On ajoute donc deux choses :
+#   CORRECTIONS : les fichiers de src/main/resources qui portent un correctif et
+#                 que le script doit REPOSER. Volontairement peu nombreux : ce
+#                 sont ceux dont une derive est invisible ou fatale.
+#   A_SUPPRIMER : ce qui ne doit pas rester dans le workspace. Le script les
+#                 efface pour de vrai, au lieu de les nommer dans un LISEZ-MOI.
+CORRECTIONS = [
+    "src/main/resources/pack.mcmeta",
+    "src/main/resources/META-INF/neoforge.mods.toml",
+    "src/main/resources/deepluckyblock.mixins.json",
+    "src/main/resources/deep_lucky_block.mixins.json",
+    # Les traductions sont LUES A L'EXECUTION par trois classes du mod
+    # (ClientTranslationInjector, EnchantmentTooltipFixProcedure,
+    # TranslationFallback) ; elles ne sont pas de la decoration. Une version
+    # perimee ne fait aucune erreur : elle affiche des noms bruts a la place des
+    # textes, et personne ne relie ca au colis. 2673 cles par langue, un fichier
+    # de 300 Ko : c'est le plus gros des correctifs et le moins cher a poser.
+    "src/main/resources/deepluckyblock_patch/lang/en_us.json",
+    "src/main/resources/deepluckyblock_patch/lang/fr_fr.json",
+]
+
+# Fichiers qui n'ont plus aucune raison d'etre dans un workspace MCreator.
+# Un colis ajoute et ecrase ; il n'efface jamais. Ces chemins-la doivent
+# disparaitre, et seul le script peut le faire.
+A_SUPPRIMER = [
+    # T501 : l'outil de scan de terrain et sa banniere de diagnostic.
+    "src/main/java/deepluckyblock/dev/DevTerrainScan.java",
+    "src/main/java/deepluckyblock/SlbDiagnostics.java",
+    # T462 : une licence .txt dans un dossier d'assets fait imprimer
+    # « Invalid path in pack ... ignoring » a chaque lancement.
+    "src/main/resources/assets/deep_lucky_block/font/PIXEL_MUSKETEER_LICENSE.txt",
+    # T544 : les orphelins du kit, qui partaient dans le jar.
+    # Le fichier de nettoyage de MCreator : le build du mod le supprime lui-meme
+    # (tools/deep-lucky-block-patch.gradle), mais il n'a aucune raison d'attendre
+    # le build pour exister. Sur un poste Windows il revient a chaque
+    # exploration du dossier ; autant le retirer maintenant.
+    "src/main/resources/deepluckyblock_patch/desktop.ini",
+]
+
 LISEZMOI = """COLIS DE SYNCHRONISATION - Deep Lucky Block
 ===========================================
 
@@ -104,14 +151,22 @@ def construire():
     with zipfile.ZipFile(CIBLE, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for rel, absolu in fichiers:
             z.write(absolu, rel)
+        for rel in CORRECTIONS:
+            absolu = os.path.join(RAC, rel.replace('/', os.sep))
+            if os.path.isfile(absolu):
+                z.write(absolu, rel)
+            else:
+                print("  ! correction introuvable, NON livree : %s" % rel)
+        z.writestr("A_SUPPRIMER.txt", "\n".join(A_SUPPRIMER) + "\n")
         z.write(init_abs, INIT)
         z.writestr("EMPREINTE.txt", "%s %d\n" % (emp, nb))
         z.writestr("LISEZ-MOI.txt",
                    (LISEZMOI % {"emp": emp, "nb": nb}).replace("\n", "\r\n"))
 
     taille = os.path.getsize(CIBLE)
-    print("DLB_sync.zip : %d .java + script d'init, empreinte %s, %.1f Mo"
-          % (len(fichiers), emp, taille / 1e6))
+    print("DLB_sync.zip : %d .java + %d correction(s) + %d a supprimer, "
+          "empreinte %s, %.1f Mo"
+          % (len(fichiers), len(CORRECTIONS), len(A_SUPPRIMER), emp, taille / 1e6))
     return 0
 
 
