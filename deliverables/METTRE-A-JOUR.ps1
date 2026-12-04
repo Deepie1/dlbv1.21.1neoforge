@@ -401,9 +401,9 @@ try {
     # T553 -- CETTE LISTE N'EST PLUS ECRITE ICI. Elle etait codee en dur dans le
     # script, ce qui voulait dire que chaque fichier retire du depot demandait
     # une modification du script, ET une nouvelle livraison, ET un joueur qui
-    # pense a relancer. Autrement dit : la liste derivaient des le lendemain.
+    # pense a relancer. Autrement dit : la liste derivait des le lendemain.
     # Elle vient maintenant du colis lui-meme (A_SUPPRIMER.txt), donc mettre a
-    # jour le colis suffit a mettre a jour le menage. Voir l'etape 4c.
+    # jour le colis suffit a mettre a jour le menage. Voir l'etape 5/8.
 
     # ---------------------------------------------------------------------
     #  4b) RE-MIROIR DU KIT  --  L'ETAPE QUI MANQUAIT, ET QUI A COUTE

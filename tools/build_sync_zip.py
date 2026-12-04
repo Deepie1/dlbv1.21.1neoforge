@@ -101,6 +101,15 @@ INSTALLATION AUTOMATIQUE (recommande)
     puis affiche l'empreinte avant / apres pour prouver que la copie a eu lieu.
 
 INSTALLATION A LA MAIN
+    0. Copier TOUT le contenu de ce colis a la racine du workspace MCreator,
+       pas seulement src\\main\\java : le colis porte aussi
+         src\\main\\resources\\pack.mcmeta
+         src\\main\\resources\\META-INF\\neoforge.mods.toml
+         src\\main\\resources\\deepluckyblock.mixins.json
+         src\\main\\resources\\deep_lucky_block.mixins.json
+         src\\main\\resources\\deepluckyblock_patch\\lang\\
+       qui sont lus au demarrage du jeu. Les ignorer, c'est garder une version
+       perimee des textes et du manifeste sans qu'aucune erreur n'apparaisse.
     1. Copier src\\main\\java\\  par-dessus celui du workspace MCreator,
        en ecrasant.
     2. Copier
@@ -109,7 +118,11 @@ INSTALLATION A LA MAIN
          %%USERPROFILE%%\\.mcreator\\gradle\\init.d\\deep-lucky-block-patch.gradle
        (CETTE ETAPE EST SOUVENT OUBLIEE : c'est ce fichier qui imprime
         l'empreinte et qui arrete le build avant un crash.)
-    3. Supprimer
+    3. Supprimer les fichiers listes dans A_SUPPRIMER.txt (un chemin par
+       ligne, relatif au workspace). Ce sont des fichiers retires du depot qui
+       survivraient sinon et continueraient d'etre compiles. Le script les
+       efface tout seul ; a la main, c'est a vous.
+    4. Supprimer
          <workspace>\\build\\classes\\java\\main\\deepluckyblock\\
        sans quoi Gradle affichera « compileJava UP-TO-DATE » et relancera
        l'ancien binaire. C'est exactement ce qui s'est produit les 25 et 26
