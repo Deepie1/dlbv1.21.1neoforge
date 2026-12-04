@@ -319,6 +319,44 @@ gradle.rootProject { p ->
             }
         }
 
+        // ── 8) LE JAR NE DOIT PORTER QUE CE QUE LE MOD LIT ────────────
+        // T552. Le paragraphe 5 nettoie le KIT ; il ne dit rien de ce que
+        // processResources ramasse. Or src/main/resources porte aussi :
+        //     deepluckyblock_patch/FIXES_MCREATOR/   8,3 Mo, 285 fichiers
+        //     deepluckyblock_patch/tools/            1,0 Mo,  40 fichiers
+        //     deepluckyblock_patch/*.md, REPARER.bat
+        // Aucun n'est lu a l'execution. Une recherche dans les 225 sources ne
+        // trouve qu'UN chemin de ce dossier : /deepluckyblock_patch/lang/, que
+        // trois classes chargent pour le repli de traduction. Tout le reste
+        // partait donc dans le jar du joueur -- dix fois le poids du lang, et
+        // des scripts de build au milieu des ressources du mod.
+        //
+        // Ce n'est PAS verifie par la CI. La compilation deplace bien ces
+        // fichiers, mais aucun banc ne regarde le jar, et je n'ai pas de JDK
+        // ici pour le faire moi-meme. Autrement dit : ce bloc est du Groovy
+        // non eprouve, exactement ce qui a casse la compilation trois fois au
+        // T545. Deux precautions, donc :
+        //   - le motif deja prouve dans ce fichier (tasks.named), pas un
+        //     withType(...) dont je ne peux pas essayer l'API ;
+        //   - tout est sous try/catch : si l'appel echoue, le build CONTINUE
+        //     avec un jar trop gros. Un jar trop gros n'empeche pas de jouer ;
+        //     un build casse, si.
+        //
+        // Et si un jour les traductions disparaissent en jeu, c'est ici qu'il
+        // faudra regarder : lang/ ne doit JAMAIS entrer dans cette liste.
+        ['deepluckyblock_patch/FIXES_MCREATOR/**',
+         'deepluckyblock_patch/tools/**',
+         'deepluckyblock_patch/*.md',
+         'deepluckyblock_patch/*.bat'].each { motifJar ->
+            try {
+                p.tasks.named('processResources') { t -> t.exclude(motifJar) }
+            } catch (Exception ignored) {
+                p.logger.lifecycle('[DLB-PATCH] exclusion impossible : ' + motifJar)
+            }
+        }
+        p.logger.lifecycle('[DLB-PATCH] jar : le kit, les outils et les notices ' +
+                'du dossier deepluckyblock_patch sont exclus (lang/ conserve)')
+
         // ⚠️ tasks.named et NON tasks.matching{}.configureEach{} : le branchement
         //    paresseux peut ne jamais se declencher quand Gradle recalcule son
         //    graphe, et le mauvais graphe part ensuite en cache de configuration.

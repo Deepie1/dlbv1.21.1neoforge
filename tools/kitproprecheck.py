@@ -206,8 +206,19 @@ def main():
             problemes.append('script Gradle : %s.length sans parentheses (ligne %d) '
                              'et %s n\'est pas un tableau declare'
                              % (m.group(1), ligne, m.group(1)))
+        # 9 : le kit et les outils ne doivent pas partir dans le jar, et lang/
+        # doit y rester. Un jar trop gros n'empeche pas de jouer ; des
+        # traductions disparues, si. On verifie les deux sens.
+        for motif in ('deepluckyblock_patch/FIXES_MCREATOR/**',
+                      'deepluckyblock_patch/tools/**'):
+            if motif not in texte:
+                problemes.append('exclusion du jar absente : %s' % motif)
+        if "'deepluckyblock_patch/lang" in texte or '"deepluckyblock_patch/lang' in texte:
+            problemes.append('lang/ est exclu du jar : les traductions de repli '
+                             'disparaitraient en jeu')
         sections = [int(m.group(1)) for m in re.finditer(r'// \u2500\u2500 (\d)\)', texte)]
-        attendu = list(range(1, 8))
+        # 8 sections depuis le T552 (la 8e exclut le kit du jar).
+        attendu = list(range(1, 9))
         if sections != attendu:
             problemes.append('script Gradle : sections %s au lieu de %s'
                              % (sections, attendu))
