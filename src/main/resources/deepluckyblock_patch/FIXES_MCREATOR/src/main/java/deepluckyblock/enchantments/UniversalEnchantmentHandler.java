@@ -1579,8 +1579,11 @@ public class UniversalEnchantmentHandler {
         // ignorait les entrees du joueur. Il est remplace par la regle unique
         // LateralMotion, celle-la meme que lit la lueur d'armure cote client.
         int strafeLvl = getArmorEnchantLvl(player, "deep_lucky_block:strafe");
+        // handlePlayerTick recoit un LivingEntity : la regle d'entree n'a de sens
+        // que pour un joueur (les mobs n'ont pas de touches).
         setStackingMovementBonus(player, STRAFE_SPEED_ID,
-                strafeLvl > 0 && LateralMotion.isStrafing(player) ? 0.08 * strafeLvl : 0.0);
+                strafeLvl > 0 && player instanceof Player strafePlayer && LateralMotion.isStrafing(strafePlayer)
+                        ? 0.08 * strafeLvl : 0.0);
 
         // DASH (Ruée, jambières) : impulsion avant vive au départ de sprint ou saut sprinté + fenêtre d'esquive projectiles
         int dashLvl = getArmorEnchantLvl(player, "deep_lucky_block:dash");
@@ -2001,7 +2004,8 @@ public class UniversalEnchantmentHandler {
         // Le seuil maison (dot < 0.55) etait encore plus permissif que celui de
         // strafe et laissait passer la marche arriere.
         int evasive = getArmorEnchantLvl(player, "deep_lucky_block:evasive_footwork");
-        boolean lateralMove = evasive > 0 && !player.isSprinting() && LateralMotion.isStrafing(player);
+        boolean lateralMove = evasive > 0 && !player.isSprinting()
+                && player instanceof Player evasivePlayer && LateralMotion.isStrafing(evasivePlayer);
         setStackingMovementBonus(player, EVASIVE_SPEED_ID, lateralMove ? 0.05 * evasive : 0);
 
         // T307-WALL-RUNNER : Physique HoneyBlock (glisse murale -0.05 + course latérale) synchronisée Client+Serveur
