@@ -180,6 +180,31 @@ fichiers Java      : %(nb)d
 """
 
 
+# T556-COLIS-REPRODUCTIBLE : le colis doit etre OCTET POUR OCTET reproductible.
+# Un zip stocke l'heure de chaque entree. Les .java venaient du disque (heure de
+# la derniere modification) tandis que EMPREINTE.txt et LISEZ-MOI.txt
+# portaient l'heure de fabrication : deux constructions du MEME arbre donnaient
+# donc deux fichiers differents. Consequence constatee en CI : le banc de
+# revision comparait le colis epingle a celui de l'arbre, les jugeait differents,
+# et exigeait une reprise -- le seul conseil qu'il puisse donner, alors qu'il n'y
+# avait rien a reprendre. Horodatage fixe (1980-01-01, le minimum du format zip,
+# donc identique quel que soit le fuseau) : meme arbre, meme colis, meme
+# empreinte.
+HORODATAGE_FIXE = (1980, 1, 1, 0, 0, 0)
+
+
+def ajouter(z, source, arcname):
+    """Ecrit une entree a horodatage fixe, depuis un fichier ou depuis des octets."""
+    info = zipfile.ZipInfo(arcname, date_time=HORODATAGE_FIXE)
+    info.compress_type = zipfile.ZIP_DEFLATED
+    info.external_attr = 0o644 << 16
+    if isinstance(source, bytes):
+        z.writestr(info, source)
+    else:
+        with open(source, "rb") as f:
+            z.writestr(info, f.read())
+
+
 def construire():
     emp, nb = empreinte(RAC)
     if emp is None:
@@ -204,11 +229,11 @@ def construire():
     os.makedirs(os.path.dirname(CIBLE), exist_ok=True)
     with zipfile.ZipFile(CIBLE, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for rel, absolu in fichiers:
-            z.write(absolu, rel)
+            ajouter(z, absolu, rel)
         for rel in CORRECTIONS:
             absolu = os.path.join(RAC, rel.replace('/', os.sep))
             if os.path.isfile(absolu):
-                z.write(absolu, rel)
+                ajouter(z, absolu, rel)
             else:
                 print("  ! correction introuvable, NON livree : %s" % rel)
         # T555 : les bancs oublies. Meme discipline : si l'un manque, on le dit,
@@ -216,14 +241,14 @@ def construire():
         for rel in MANQUANTS:
             absolu = os.path.join(RAC, rel.replace('/', os.sep))
             if os.path.isfile(absolu):
-                z.write(absolu, rel)
+                ajouter(z, absolu, rel)
             else:
                 print("  ! banc introuvable, NON livre : %s" % rel)
-        z.writestr("A_SUPPRIMER.txt", "\n".join(A_SUPPRIMER) + "\n")
-        z.write(init_abs, INIT)
-        z.writestr("EMPREINTE.txt", "%s %d\n" % (emp, nb))
-        z.writestr("LISEZ-MOI.txt",
-                   (LISEZMOI % {"emp": emp, "nb": nb}).replace("\n", "\r\n"))
+        ajouter(z, ("\n".join(A_SUPPRIMER) + "\n").encode("utf-8"), "A_SUPPRIMER.txt")
+        ajouter(z, init_abs, INIT)
+        ajouter(z, ("%s %d\n" % (emp, nb)).encode("utf-8"), "EMPREINTE.txt")
+        ajouter(z, (LISEZMOI % {"emp": emp, "nb": nb}).replace("\n", "\r\n").encode("utf-8"),
+                "LISEZ-MOI.txt")
 
     taille = os.path.getsize(CIBLE)
     print("DLB_sync.zip : %d .java + %d correction(s) + %d banc(s) + %d a supprimer, "

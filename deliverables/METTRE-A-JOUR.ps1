@@ -869,9 +869,13 @@ foreach ($k in $classesMortes) {
     if (Test-Path $k) { Remove-Item -Path $k -Force -ErrorAction SilentlyContinue; Ok ("classe morte retiree : " + (Split-Path $k -Leaf)) }
 }
 
+# T556 : heure UTC, pas heure locale. Le colis porte un horodatage fixe
+# (1980-01-01) ; en ecrivant l'heure locale, un poste a l'ouest de Greenwich
+# produisait une date decalee d'un jour et le contenu livre ne correspondait
+# plus a celui qu'on a eprouve. UtcNow rend la copie identique partout.
 Get-ChildItem -Path $dstJava -Filter *.java -Recurse -File |
-    ForEach-Object { $_.LastWriteTime = Get-Date }
-Ok "horodatage des .java rafraichi"
+    ForEach-Object { $_.LastWriteTimeUtc = [DateTime]::UtcNow }
+Ok "horodatage des .java rafraichi (UTC)"
 
 # ---------------------------------------------------------------------
 #  7) Preuve
