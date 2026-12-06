@@ -183,11 +183,32 @@ def construire_faux_workspace(racine, colis_extrait):
             f.write('PERIME : ce contenu ne doit pas survivre a la mise a jour\n')
 
     # Et les parasites declares : presents au depart, a supprimer par le script.
+    #
+    # T555 -- UN MOTIF N'EST PAS UN CHEMIN, ET WINDOWS A RAISON DE LE DIRE.
+    #
+    # A_SUPPRIMER.txt contient maintenant des MOTIFS ("**/desktop.ini"), parce
+    # qu'un desktop.ini apparait dans n'importe quel dossier ouvert dans
+    # l'explorateur. Ce banc prenait chaque entree pour un chemin et faisait
+    # os.makedirs(<ws>/**) : Linux cree un dossier nomme "**" sans broncher,
+    # Windows refuse tout nom contenant une etoile. Le banc est donc tombe en
+    # CI sur un depot vert, en accusant le script d'un defaut qui n'existait
+    # que dans sa propre mise en scene.
+    #
+    # Un motif se materialise a un endroit PLAUSIBLE, pas a un chemin litteral.
     for rel in PARASITES:
-        chemin = os.path.join(ws, rel)
-        parent = os.path.dirname(chemin)
+        if rel.startswith('**/'):
+            nom = rel[3:]
+            parent = os.path.join(ws, 'src', 'main', 'resources',
+                                  'deepluckyblock_patch', 'FIXES_MCREATOR',
+                                  'src', 'main', 'java', 'deepluckyblock', 'block')
+        else:
+            nom = None
+            chemin = os.path.join(ws, rel)
+            parent = os.path.dirname(chemin)
         if not os.path.isdir(parent):
             os.makedirs(parent)
+        if nom is not None:
+            chemin = os.path.join(parent, nom)
         with io.open(chemin, 'w', encoding='utf-8', newline='') as f:
             f.write('parasite\n')
 
@@ -296,7 +317,16 @@ def controler(racine='.'):
     # E8 (T553) : tout ce que le colis declare perime a REELLEMENT disparu.
     # C'est le controle qui manquait : le script nommait les fichiers dans un
     # LISEZ-MOI au lieu de les supprimer, et aucun banc ne s'en apercevait.
-    restants = [r for r in PARASITES if os.path.exists(os.path.join(ws, r))]
+    restants = []
+    for r in PARASITES:
+        if r.startswith('**/'):
+            nom = r[3:]
+            for d, _, fs in os.walk(ws):
+                if nom in fs:
+                    restants.append(r)
+                    break
+        elif os.path.exists(os.path.join(ws, r)):
+            restants.append(r)
     if restants:
         echecs.append('E8 : %d parasite(s) declare(s) par le colis survivent : %s'
                       % (len(restants), ', '.join(restants[:3])))
@@ -304,7 +334,15 @@ def controler(racine='.'):
     # E9 (T553) : chaque correction du colis a ete posee, a l'octet pres.
     # Le faux workspace les portait perimees : si elles sont encore perimees,
     # l'etape de reparation n'a rien fait.
-    for rel in CORRECTIONS:
+    # T555 : seules les RESSOURCES sont reposees par le script. Le colis livre
+    # aussi des bancs (tools/*.py) : un fichier de diagnostic n'a pas a etre
+    # identique a l'octet dans le workspace, il n'est pas installe la-bas. On
+    # restreint donc E9 aux ressources, sinon le banc reclamerait du script
+    # quelque chose qu'il ne doit pas faire.
+    corrections_ressources = [r for r in CORRECTIONS
+                              if r.startswith('src/main/resources/')
+                              and not r.startswith('src/main/resources/deepluckyblock_patch/tools/')]
+    for rel in corrections_ressources:
         src = os.path.join(colis_extrait, rel)
         dstf = os.path.join(ws, rel)
         if not os.path.isfile(dstf):
