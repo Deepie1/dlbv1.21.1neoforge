@@ -19,23 +19,35 @@ import net.minecraft.world.phys.Vec3;
  *     sans qu'un deplacement reel ait lieu. C'est la lueur sans effet constatee
  *     en jeu : le client s'allumait, le serveur n'appliquait rien.
  *
- * La regle ci-dessous utilise les ENTREES du joueur (xxa : droites/gauches,
- * zza : avant/arriere, disponibles des deux cotes), exige un deplacement
- * effectif, et refuse la marche arriere :
+ * La regle ci-dessous ne lit QUE des grandeurs presentes des deux cotes :
+ * la vitesse reelle et l'orientation du regard. Pas de touche clavier, donc
+ * aucun risque de valoir zero sur un serveur dedie.
  *
- *   - |entree laterale| strictement superieure a |entree avant/arriere| ;
- *   - deploiement horizontal reel de la vitesse ;
- *   - pas de recul pur (zza < 0 et xxa quasi nulle).
+ * On decompose la vitesse horizontale selon le regard :
  *
- * Une seule source de verite, donc la lueur et l'effet ne peuvent plus se
- * contredire.
+ *   avant  = projection sur la direction du regard ;
+ *   lateral = projection perpendiculaire.
+ *
+ * Trois conditions, et elles suffisent :
+ *
+ *   1. une vitesse horizontale reelle ;
+ *   2. pas de recul : un avant nettement negatif est une marche arriere, quel
+ *      que soit le lateral -- c'est exactement ce que l'ancien test laissait
+ *      passer ;
+ *   3. le lateral domine l'avant : une diagonale avant-gauche reste de
+ *      l'avance, seul un deplacement franchement de cote compte.
+ *
+ * Client et serveur calculent la meme chose sur les memes donnees, donc la
+ * lueur ne peut plus briller pendant que le bonus vaut zero.
  */
 public final class LateralMotion {
 
-    /** En dessous, on considere qu'aucune touche de direction n'est tenue. */
-    private static final float INPUT_DEADZONE = 0.30f;
     /** Vitesse horizontale minimale pour parler de deplacement (blocs/tick). */
     private static final double MIN_HORIZONTAL_SPEED = 0.02;
+    /** En dessous, la composante avant est consideree comme un recul franc. */
+    private static final double MAX_BACKWARD_COMPONENT = -0.01;
+    /** Sous cette longueur, le regard horizontal n'est pas exploitable. */
+    private static final double MIN_LOOK_LENGTH = 1.0E-4;
 
     private LateralMotion() {
     }
@@ -47,16 +59,23 @@ public final class LateralMotion {
      */
     public static boolean isStrafing(Player player) {
         if (player == null) return false;
-        float strafe = Math.abs(player.xxa);
-        float forward = Math.abs(player.zza);
-        if (strafe <= INPUT_DEADZONE) return false;
-        // Le lateral doit dominer : une diagonale avant-gauche reste de
-        // l'avance, seule une diagonale tiree vers le cote compte.
-        if (strafe <= forward) return false;
-        // Recul pur : zza negatif et pas d'entree laterale notable.
-        if (player.zza < 0f && strafe <= forward) return false;
-        Vec3 mv = player.getDeltaMovement();
-        double horizontal = Math.sqrt(mv.x * mv.x + mv.z * mv.z);
-        return horizontal > MIN_HORIZONTAL_SPEED;
+
+        Vec3 movement = player.getDeltaMovement();
+        double speed = Math.sqrt(movement.x * movement.x + movement.z * movement.z);
+        if (speed <= MIN_HORIZONTAL_SPEED) return false;
+
+        Vec3 look = player.getLookAngle();
+        double lookLength = Math.sqrt(look.x * look.x + look.z * look.z);
+        if (lookLength < MIN_LOOK_LENGTH) return false;
+        double axisX = look.x / lookLength;
+        double axisZ = look.z / lookLength;
+
+        // Composante le long du regard (positive = avance, negative = recul).
+        double forward = movement.x * axisX + movement.z * axisZ;
+        // Composante perpendiculaire, en valeur absolue (le cote n'importe pas).
+        double lateral = Math.abs(-movement.x * axisZ + movement.z * axisX);
+
+        if (forward < MAX_BACKWARD_COMPONENT) return false;
+        return lateral > Math.abs(forward);
     }
 }
