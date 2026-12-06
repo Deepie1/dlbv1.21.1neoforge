@@ -294,6 +294,21 @@ public class UniversalEnchantmentHandler {
         if (!(event.getSource().getEntity() instanceof LivingEntity player)) return;
         ItemStack weapon = player.getMainHandItem();
 
+        // T556-SALAMANDER-OFFENSE : le volet offensif du Voeu de la Salamandre.
+        // La description du casque annonce << +20 % de degats >> tant qu'on est en
+        // feu ; seuls le soin et la reduction de degats de feu existaient. Le bonus
+        // se place ici et non dans le bloc defensif : a cet endroit on tient
+        // l'attaquant, plus haut on ne voyait que ce que le joueur encaissait.
+        int salamanderStrike = getArmorEnchantLvl(player, "deep_lucky_block:salamanders_vow");
+        if (salamanderStrike > 0 && player.isOnFire()) {
+            event.setAmount(event.getAmount() * (1f + 0.20f));
+            if (player.level() instanceof ServerLevel salamanderHit) {
+                PixelFx.send(salamanderHit, ParticleTypes.FLAME,
+                        event.getEntity().getX(), event.getEntity().getY() + event.getEntity().getBbHeight() * 0.5,
+                        event.getEntity().getZ(), 6, 0.25, 0.35, 0.25, 0.02);
+            }
+        }
+
         // LIGHT HEART (cahier des charges original, volet offensif :
         // degats punitifs contre les morts-vivants). Independant de
         // Seraph's Judgment (enchantement d'arme separe, plus haut).
@@ -1559,18 +1574,13 @@ public class UniversalEnchantmentHandler {
         }
 
         // STRAFE (Esquive Latérale, plastron) : vitesse latérale accrue (même en sprint/visée) + esquive projectiles
+        // T556-LATERAL-TRUTH : le test maison comparait le deplacement au regard
+        // (Math.abs(dot) < 0.72), ce qui comptait AUSSI la marche arriere et
+        // ignorait les entrees du joueur. Il est remplace par la regle unique
+        // LateralMotion, celle-la meme que lit la lueur d'armure cote client.
         int strafeLvl = getArmorEnchantLvl(player, "deep_lucky_block:strafe");
-        boolean isStrafing = false;
-        if (strafeLvl > 0) {
-            net.minecraft.world.phys.Vec3 mv = player.getDeltaMovement();
-            double hSpd = Math.sqrt(mv.x * mv.x + mv.z * mv.z);
-            if (hSpd > 0.02) {
-                net.minecraft.world.phys.Vec3 lk = player.getLookAngle();
-                double dot = (mv.x * lk.x + mv.z * lk.z) / Math.max(0.0001, hSpd * Math.sqrt(lk.x * lk.x + lk.z * lk.z));
-                isStrafing = Math.abs(dot) < 0.72;
-            }
-        }
-        setStackingMovementBonus(player, STRAFE_SPEED_ID, isStrafing ? 0.08 * strafeLvl : 0.0);
+        setStackingMovementBonus(player, STRAFE_SPEED_ID,
+                strafeLvl > 0 && LateralMotion.isStrafing(player) ? 0.08 * strafeLvl : 0.0);
 
         // DASH (Ruée, jambières) : impulsion avant vive au départ de sprint ou saut sprinté + fenêtre d'esquive projectiles
         int dashLvl = getArmorEnchantLvl(player, "deep_lucky_block:dash");
@@ -1987,17 +1997,11 @@ public class UniversalEnchantmentHandler {
         setStackingMovementBonus(player, TRAILBLAZER_SPEED_ID, onRoad ? 0.06 * trailblazer : 0);
 
         // EVASIVE FOOTWORK — lateral movement is faster than moving head-on.
+        // T556-LATERAL-TRUTH : meme regle que strafe, en version non-sprint.
+        // Le seuil maison (dot < 0.55) etait encore plus permissif que celui de
+        // strafe et laissait passer la marche arriere.
         int evasive = getArmorEnchantLvl(player, "deep_lucky_block:evasive_footwork");
-        net.minecraft.world.phys.Vec3 movement = player.getDeltaMovement();
-        double horizontalSpeed = Math.sqrt(movement.x * movement.x + movement.z * movement.z);
-        boolean lateralMove = false;
-        if (evasive > 0 && horizontalSpeed > 0.025 && !player.isSprinting()) {
-            net.minecraft.world.phys.Vec3 look = player.getLookAngle();
-            double dot = (movement.x * look.x + movement.z * look.z)
-                    / Math.max(0.0001, horizontalSpeed
-                    * Math.sqrt(look.x * look.x + look.z * look.z));
-            lateralMove = Math.abs(dot) < 0.55;
-        }
+        boolean lateralMove = evasive > 0 && !player.isSprinting() && LateralMotion.isStrafing(player);
         setStackingMovementBonus(player, EVASIVE_SPEED_ID, lateralMove ? 0.05 * evasive : 0);
 
         // T307-WALL-RUNNER : Physique HoneyBlock (glisse murale -0.05 + course latérale) synchronisée Client+Serveur
@@ -4347,23 +4351,52 @@ public class UniversalEnchantmentHandler {
         if (ironLung > 0 && event.getSource().getMsgId().equals("inWall")) event.setCanceled(true);
         int lastStand = getArmorEnchantLvl(player, "deep_lucky_block:last_stand_toughness");
         if (lastStand > 0 && player.getHealth() < (player.getMaxHealth() * 0.20f)) event.setAmount(event.getAmount() * (1f - 0.15f * lastStand));
-        int blazeSanc = getArmorEnchantLvl(player, "deep_lucky_block:blaze_sanctuary");
-        if (blazeSanc > 0 && (event.getSource().is(net.minecraft.world.damagesource.DamageTypes.IN_FIRE) || event.getSource().is(net.minecraft.world.damagesource.DamageTypes.ON_FIRE))) event.setAmount(event.getAmount() * 0.2f);
-        int fireProtEnh = getArmorEnchantLvl(player, "deep_lucky_block:fire_protection_enhancement");
-        if (fireProtEnh > 0 && event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FIRE)) event.setAmount(event.getAmount() * Math.max(0.10f, 1f - 0.12f * fireProtEnh));
+        // T556-ARMOR-FIRE-GATE : tout ce bloc ne s'appliquait qu'aux degats de feu,
+        // mais etait EVALUE a chaque coup. Ce n'etait pas qu'un detail de cout : le
+        // glint d'armure (DeepGlintColor) s'allume des qu'un enchantement voit la
+        // condition remplie. Sous la pluie, donc sans aucun feu, le casque
+        // s'allumait alors qu'aucun de ces enchantements ne faisait quoi que ce
+        // soit -- l'armure << clignote sans effet >> signalee en jeu. Une seule
+        // garde, en tete, rend la lueur et l'effet solidaires.
+        int salamandersVow = getArmorEnchantLvl(player, "deep_lucky_block:salamanders_vow");
+        if (event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FIRE)) {
+            int blazeSanc = getArmorEnchantLvl(player, "deep_lucky_block:blaze_sanctuary");
+            if (blazeSanc > 0 && (event.getSource().is(net.minecraft.world.damagesource.DamageTypes.IN_FIRE) || event.getSource().is(net.minecraft.world.damagesource.DamageTypes.ON_FIRE))) event.setAmount(event.getAmount() * 0.2f);
+            int fireProtEnh = getArmorEnchantLvl(player, "deep_lucky_block:fire_protection_enhancement");
+            if (fireProtEnh > 0 && event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FIRE)) event.setAmount(event.getAmount() * Math.max(0.10f, 1f - 0.12f * fireProtEnh));
+            int infernal = getArmorEnchantLvl(player, "deep_lucky_block:infernal_armor");
+            if (infernal > 0 && event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FIRE)) { event.setAmount(event.getAmount() * 0.1f); player.clearFire(); }
+
+            if (salamandersVow > 0 && event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FIRE) && !player.isInWater()) {
+                event.setAmount(0f);
+                player.heal(0.5f + 0.5f * salamandersVow);
+                if (player.level() instanceof ServerLevel salamanderLevel) {
+                    PixelFx.send(salamanderLevel, ParticleTypes.FLAME,
+                            player.getX(), player.getY() + player.getBbHeight() * 0.5, player.getZ(),
+                            8, 0.3, 0.4, 0.3, 0.01);
+                }
+            }
+        }
         int projProtEnh = getArmorEnchantLvl(player, "deep_lucky_block:projectile_protection_enhancement");
         if (projProtEnh > 0 && event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE)) event.setAmount(event.getAmount() * Math.max(0.10f, 1f - 0.12f * projProtEnh));
-        int infernal = getArmorEnchantLvl(player, "deep_lucky_block:infernal_armor");
-        if (infernal > 0 && event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FIRE)) { event.setAmount(event.getAmount() * 0.1f); player.clearFire(); }
 
-        int salamandersVow = getArmorEnchantLvl(player, "deep_lucky_block:salamanders_vow");
-        if (salamandersVow > 0 && event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FIRE) && !player.isInWater()) {
-            event.setAmount(0f);
-            player.heal(0.5f + 0.5f * salamandersVow);
-            if (player.level() instanceof ServerLevel salamanderLevel) {
-                PixelFx.send(salamanderLevel, ParticleTypes.FLAME,
+        // T556-SALAMANDER-WATER : la description du casque promet deux choses qui
+        // manquaient. (1) Le contact de l'eau blesse -- l'ancien bloc n'avait qu'un
+        // !isInWater() dans la condition du SOIN, donc l'eau rendait simplement
+        // l'enchantement neutre ; aucune branche ne faisait de degats. (2) Le
+        // +20 % de degats tant qu'on est en feu est applique dans
+        // handleOffensiveHurt, cote attaquant : c'est la que se trouve l'evenement
+        // de degat subi par la cible, alors qu'ici on ne voit que ce que le joueur
+        // encaisse. Les deux moities sont donc traitees a leur propre endroit.
+        if (salamandersVow > 0 && player.isInWaterOrRain() && player.tickCount % 20 == 0) {
+            // Touche par l'eau (source, pluie ou immersion) on brule. Source magique
+            // volontaire : le feu et la noyade sont deja couverts, et passer par une
+            // source de feu rendrait l'enchantement neutre (blaze_sanctuary l'annule).
+            hurtNoCascade(player, player.damageSources().magic(), 1f + 0.5f * salamandersVow);
+            if (player.level() instanceof ServerLevel salamanderSteam) {
+                PixelFx.send(salamanderSteam, ParticleTypes.CLOUD,
                         player.getX(), player.getY() + player.getBbHeight() * 0.5, player.getZ(),
-                        8, 0.3, 0.4, 0.3, 0.01);
+                        10, 0.35, 0.5, 0.35, 0.02);
             }
         }
 

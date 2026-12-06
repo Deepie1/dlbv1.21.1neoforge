@@ -536,7 +536,16 @@ public final class DeepGlintColor {
         int base = baseColor(s);
         if (base == AIR || base == WIND) return FLASH_AIR;
         if (base == FORCE) return rangedWeapon ? 0 : FLASH_FORCE;
-        if (base == SPEED) return FLASH_SPEED;
+        // T556-GLINT-ONE-SPEED : la branche vitesse renvoyait FLASH_SPEED, une
+        // teinte differente de SPEED, tout en restant << active >>. Les deux
+        // couleurs entraient alors dans la liste des teintes actives de la piece,
+        // que computeContextualFlash fait tourner d'une a l'autre toutes les 20
+        // ticks : ce sont les deux couleurs qui tournent signalees en jeu, sur un
+        // enchantement qui n'en promet aucune. On renvoie desormais exactement la
+        // teinte que produirait le chemin generique (meme couleur, donc
+        // dedupliquee) : une seule teinte, tenue, sans extinction des autres
+        // enchantements de vitesse qui partageaient cette branche.
+        if (base == SPEED) return 0xFF000000 | brightenForFlash(SPEED);
         if (!defensiveArmor && base == DAMAGE && (s.contains("crit") || s.contains("seismic")
                 || s.contains("brutal") || s.contains("titan") || s.contains("giant")
                 || s.contains("annihilat") || s.contains("supreme"))) {
@@ -1251,7 +1260,12 @@ public final class DeepGlintColor {
             return below.contains("path") || below.contains("brick") || below.contains("cobblestone");
         }
         if (path.equals("strafe") || path.equals("evasive_footwork")) {
-            return Math.abs(player.xxa) > 0.35f;
+            // T556-LATERAL-TRUTH : le test local (Math.abs(player.xxa) > 0.35f)
+            // s'allumait sur un simple appui lateral, meme colle a un mur, alors
+            // que le serveur n'accordait rien. Les deux cotes lisent desormais
+            // la MEME regle ; la lueur ne peut plus promettre un effet absent.
+            if (path.equals("evasive_footwork") && player.isSprinting()) return false;
+            return deepluckyblock.enchantments.LateralMotion.isStrafing(player);
         }
         if (path.equals("straight_punch_gauntlet") || path.equals("wing_chun_gauntlet")) {
             return player.getMainHandItem().isEmpty();
