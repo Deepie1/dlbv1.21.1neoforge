@@ -697,6 +697,27 @@ if (-not (Test-Path -LiteralPath $listeMenage)) {
 } else {
     foreach ($ligne in (Get-Content -LiteralPath $listeMenage -Encoding UTF8)) {
         $rel = $ligne.Trim()
+        # T555 : UN MOTIF, PAS SEULEMENT UN CHEMIN.
+        #
+        # desktop.ini reapparait dans n'importe quel dossier qu'on ouvre dans
+        # l'explorateur Windows : le lister a un chemin fixe en laisse toujours
+        # un autre. Une entree commencant par "**/" est donc traitee comme un
+        # MOTIF, cherche sous le workspace, et chaque trouve est efface.
+        if ($rel.StartsWith("**/")) {
+            $motif = $rel.Substring(3)
+            $trouves = @(Get-ChildItem -Path $Workspace -Filter $motif -File -Recurse -Force -ErrorAction SilentlyContinue)
+            foreach ($t in $trouves) {
+                $vu = $t.FullName.Substring($t.FullName.IndexOf("src\"))
+                try {
+                    Remove-Item -LiteralPath $t.FullName -Force -ErrorAction Stop
+                    $effaces++
+                    Ok ("supprime (n'a plus sa place) : " + $vu)
+                } catch {
+                    $bloques += $vu
+                }
+            }
+            continue
+        }
         # Le caractere diese s'ecrit [char]35 : une chaine contenant un diese
         # coupe la ligne en deux pour les outils qui lisent le script ligne a
         # ligne, et fait croire a une chaine non fermee. Cout nul, ambiguite

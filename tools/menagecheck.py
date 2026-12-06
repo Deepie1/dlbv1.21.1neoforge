@@ -101,6 +101,18 @@ def main():
     # ---- A. aucun chemin vivant -------------------------------------
     vivants = []
     for e in entrees:
+        # Un MOTIF "**/x" n'est pas un chemin : il ne peut pas "exister encore".
+        # On verifie a la place qu'aucun fichier du depot n'y repond, sinon le
+        # script effacerait du code vivant.
+        if e.startswith("**/"):
+            nom = e[3:]
+            trouves = []
+            for d, _, fs in os.walk(os.path.join(RACINE, "src")):
+                if nom in fs:
+                    trouves.append(os.path.join(d, nom))
+            if trouves:
+                vivants.append(e + " -> " + trouves[0])
+            continue
         p = os.path.join(RACINE, e.replace("/", os.sep))
         if os.path.exists(p):
             vivants.append(e)
@@ -145,6 +157,13 @@ def main():
     # ---- D. chemins relatifs et surs -------------------------------
     mauvais = []
     for e in entrees:
+        # Un motif "**/nom" est accepte : il est relatif, sans remontee, et le
+        # script le developpe sous $Workspace. Il ne peut donc pas sortir du
+        # workspace -- ce que ce controle protege.
+        if e.startswith("**/") and "/" not in e[3:] and e[3:] != "":
+            if ".." in e[3:]:
+                mauvais.append(e)
+            continue
         if e.startswith("/") or e.startswith("\\") or ".." in e.split("/") \
                 or re.match(r"^[A-Za-z]:", e):
             mauvais.append(e)

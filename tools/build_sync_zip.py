@@ -69,6 +69,17 @@ CORRECTIONS = [
     # de 300 Ko : c'est le plus gros des correctifs et le moins cher a poser.
     "src/main/resources/deepluckyblock_patch/lang/en_us.json",
     "src/main/resources/deepluckyblock_patch/lang/fr_fr.json",
+    # T555 : LES SHADERS. ModShaders les charge au demarrage via
+    # RegisterShadersEvent, et une exception la fait echouer -- ce n'est pas de
+    # la decoration de client, c'est le chemin de chargement du mod. Trois
+    # fichiers de 4 Ko : le rapport benefice/risque le plus favorable du colis.
+    "src/main/resources/assets/deep_lucky_block/shaders/core/void_pixel.fsh",
+    "src/main/resources/assets/deep_lucky_block/shaders/core/void_pixel.vsh",
+    "src/main/resources/assets/deep_lucky_block/shaders/core/void_pixel.json",
+    # T555 : l'outil de diagnostic du poste. Il ne repare rien, il DIT.
+    # C'est lui qui repond a « est-ce que les signatures d'eau sont la ? »
+    # sans deduire quoi que ce soit d'un diff.
+    "src/main/resources/deepluckyblock_patch/tools/verifier.py",
 ]
 
 # Fichiers qui n'ont plus aucune raison d'etre dans un workspace MCreator.
@@ -81,12 +92,42 @@ A_SUPPRIMER = [
     # T462 : une licence .txt dans un dossier d'assets fait imprimer
     # « Invalid path in pack ... ignoring » a chaque lancement.
     "src/main/resources/assets/deep_lucky_block/font/PIXEL_MUSKETEER_LICENSE.txt",
-    # T544 : les orphelins du kit, qui partaient dans le jar.
-    # Le fichier de nettoyage de MCreator : le build du mod le supprime lui-meme
-    # (tools/deep-lucky-block-patch.gradle), mais il n'a aucune raison d'attendre
-    # le build pour exister. Sur un poste Windows il revient a chaque
-    # exploration du dossier ; autant le retirer maintenant.
+    # T555 -- LE VRAI CHEMIN. La version precedente visait
+    # deepluckyblock_patch/desktop.ini, qui n'existe nulle part. Le fichier est
+    # dans le KIT, a cote des classes : Windows le recree des qu'on ouvre le
+    # dossier dans l'explorateur. Les deux chemins sont listes : celui du kit
+    # (le vrai) et l'ancien, au cas ou un workspace en porterait une copie.
+    "src/main/resources/deepluckyblock_patch/FIXES_MCREATOR/src/main/java/deepluckyblock/block/desktop.ini",
     "src/main/resources/deepluckyblock_patch/desktop.ini",
+    # Et le meme parasite, recherche partout : le script sait traiter un chemin
+    # exact, mais un desktop.ini peut apparaitre dans n'importe quel dossier
+    # qu'on ouvre. La ligne ci-dessous est un MOTIF, reconnu par le script.
+    "**/desktop.ini",
+]
+
+# T555 : LES BANCS OUBLIES.
+#
+# build_src_zip.py ne livre que les fichiers qui DIFFERENT de BASELINE.txt. Or
+# quatre bancs ont ete crees dans le commit b19996c et JAMAIS modifies depuis :
+# ils ne differaient donc de rien, et ne partaient dans aucun colis. Le poste du
+# developpeur en etait prive depuis leur ecriture, sans que rien ne le signale.
+#
+# On les declare ici pour qu'ils partent TOUJOURS, quel que soit l'historique git.
+# Ce sont des outils de diagnostic : ils ne changent rien au mod compile, mais
+# sans eux un banc en echec reste invisible.
+TOOLS_MOD = "src/main/resources/deepluckyblock_patch/tools/"
+MANQUANTS = [
+    TOOLS_MOD + "importcheck.py",
+    TOOLS_MOD + "rangedcheck.py",
+    TOOLS_MOD + "vfxbuffercheck.py",
+    TOOLS_MOD + "cosmeticslotcheck.py",
+    # T555 : devscancheck.py et laketaluscheck.py ont ete CORRIGES dans le depot
+    # (T501 : l'un cherchait DevTerrainScan qu'on venait de supprimer, l'autre
+    # exigeait un litteral la ou le code calcule une marge). Le zip du dev les
+    # portait dans leur version d'avant : ils criaient donc au loup sur du code
+    # sain. Ils partent ici, sinon le poste garde les vieux.
+    TOOLS_MOD + "devscancheck.py",
+    TOOLS_MOD + "laketaluscheck.py",
 ]
 
 LISEZMOI = """COLIS DE SYNCHRONISATION - Deep Lucky Block
@@ -170,6 +211,14 @@ def construire():
                 z.write(absolu, rel)
             else:
                 print("  ! correction introuvable, NON livree : %s" % rel)
+        # T555 : les bancs oublies. Meme discipline : si l'un manque, on le dit,
+        # on ne le saute pas en silence -- c'est ce silence qui les avait perdus.
+        for rel in MANQUANTS:
+            absolu = os.path.join(RAC, rel.replace('/', os.sep))
+            if os.path.isfile(absolu):
+                z.write(absolu, rel)
+            else:
+                print("  ! banc introuvable, NON livre : %s" % rel)
         z.writestr("A_SUPPRIMER.txt", "\n".join(A_SUPPRIMER) + "\n")
         z.write(init_abs, INIT)
         z.writestr("EMPREINTE.txt", "%s %d\n" % (emp, nb))
@@ -177,9 +226,10 @@ def construire():
                    (LISEZMOI % {"emp": emp, "nb": nb}).replace("\n", "\r\n"))
 
     taille = os.path.getsize(CIBLE)
-    print("DLB_sync.zip : %d .java + %d correction(s) + %d a supprimer, "
+    print("DLB_sync.zip : %d .java + %d correction(s) + %d banc(s) + %d a supprimer, "
           "empreinte %s, %.1f Mo"
-          % (len(fichiers), len(CORRECTIONS), len(A_SUPPRIMER), emp, taille / 1e6))
+          % (len(fichiers), len(CORRECTIONS), len(MANQUANTS), len(A_SUPPRIMER),
+             emp, taille / 1e6))
     return 0
 
 

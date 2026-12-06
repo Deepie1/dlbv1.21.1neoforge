@@ -29,7 +29,11 @@ RACINE = os.path.dirname(os.path.abspath(__file__))
 if os.path.basename(RACINE) == 'tools':
     RACINE = os.path.dirname(RACINE)
 
-CIBLES = [os.path.join(RACINE, 'deliverables/METTRE-A-JOUR.ps1')]
+CIBLES = [os.path.join(RACINE, 'deliverables/METTRE-A-JOUR.ps1'),
+          # T555 : un second script, dedie aux fichiers MANQUANTS. Il doit tenir
+          # les memes verrous -- c'est la lecture du .ps1 par PowerShell 5.1 qui
+          # casse, pas tel ou tel script en particulier.
+          os.path.join(RACINE, 'deliverables/COMPLETER-MANQUANTS.ps1')]
 echecs = []
 
 COURBES = {0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"', 0x201E: '"',
@@ -104,12 +108,51 @@ def v5_transliteration_propre(nom, octets, texte):
     return None
 
 
+# T555 : CHAQUE SCRIPT A SON CONTRAT.
+#
+# Le premier jet appliquait le contrat de METTRE-A-JOUR.ps1 (8 etapes, empreinte,
+# init.d) au nouveau script de completion, qui ne fait volontairement RIEN de
+# tout cela : il n'ecrase rien, donc il n'a ni empreinte a prouver ni init.d a
+# installer. Un verrou qui exige d'un outil le travail d'un autre ne protege
+# rien, il interdit.
+CONTRAT_MANQUANTS = [
+    (r'\b1/6\b.*\b2/6\b.*\b3/6\b.*\b4/6\b.*\b5/6\b.*\b6/6\b', "les 6 etapes annoncees"),
+    # La regle qui fait la difference avec METTRE-A-JOUR : ne JAMAIS ecraser.
+    (r'if\s*\(Test-Path\s+-LiteralPath\s+\$cible\)\s*\{\s*\$dejaLa\+\+',
+     "le refus d'ecraser un fichier existant"),
+    # ... et la preuve, apres ecriture, que ce qui manquait est la.
+    #
+    # T555 -- UN JETON PRESENT DIX FOIS SURVIT A LA PERTE DE NEUF D'ENTRE ELLES.
+    # La premiere version exigeait seulement '$encoreAbsents' quelque part :
+    # renommer l'INITIALISATION du verdict laissait les lignes += en place, le
+    # motif trouvait encore le nom, et le mutateur passait. On exige donc les
+    # TROIS temps de la reverification : la remise a zero, la seconde passe, et
+    # le verdict qui en sort. Retirer n'importe lequel casse le compte.
+    (r'\$encoreAbsents\s*=\s*@\(\)', "la reverification : remise a zero"),
+    (r'if\s*\(\s*\$encoreAbsents\.Count\s*-gt\s*0\s*\)',
+     "la reverification : verdict nomme"),
+    (r'\$critiques\s*=\s*@\(', "la liste des fichiers indispensables"),
+    (r'void_pixel\.fsh', "les shaders charges au demarrage"),
+    # Le BRANCHEMENT, pas le mot : 'DiagnosticSeul' figure aussi dans le bloc
+    # param(). Remplacer le test par une constante laissait le mot, donc le
+    # controle passait -- et le mode lecture seule disparaissait pour de bon.
+    (r'if\s*\(\s*\$DiagnosticSeul\s*\)\s*\{', "le mode lecture seule, branche"),
+    (r'Start-Transcript\s+-Path\b', "l'ouverture du transcript"),
+    (r'Read-Host\b', "la pause avant fermeture"),
+    (r'DLB_sync\.zip"', "le nom du colis"),
+]
+
+MOTIFS_MANQUANTS = [m for m, _ in CONTRAT_MANQUANTS]
+
+
 def v6_contrat_intact(nom, octets, texte):
-    """Les 7 etapes et la verification finale doivent toujours etre la."""
-    # Chercher une sous-chaine ne suffit pas : « Start-TranscriptX » contient
-    # « Start-Transcript », et un jeton present dix fois survit a la perte de
-    # neuf d'entre elles. On exige donc un APPEL reel, borne par des limites de
-    # mot, pour chaque element du contrat.
+    """Le contrat du script : ses etapes, et les gestes qui font son metier."""
+    if 'COMPLETER-MANQUANTS' in nom:
+        manquants = [libelle for motif, libelle in CONTRAT_MANQUANTS
+                     if not re.search(motif, texte, re.S | re.M)]
+        if manquants:
+            return "le script a perdu : " + " | ".join(manquants)
+        return None
     exigences = [
         # T553 : le script compte huit etapes depuis que la reparation des
         # ressources existe. On exige la chaine COMPLETE, pas seulement le
