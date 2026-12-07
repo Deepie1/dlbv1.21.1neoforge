@@ -52,6 +52,9 @@ public abstract class ItemRendererEnchantMixin {
         LocalPlayer heldOwner = dlbResolveHeldOwner(stack, displayContext);
         if (heldOwner != null) {
             // T333-UNIQUE-CONTEXTUAL-GLOW : Déclenchement selon les conditions uniques des enchantements de l'item tenu
+            // T556-GLINT-RAMP : la touche d'usage maintenue fait monter le palier 2 -> 18.
+            EnchantAura.setHeldRamp(stack, heldOwner.isUsingItem()
+                    && heldOwner.getUseItem() == stack);
             EnchantAura.captureContextual(heldOwner, stack, false);
         } else {
             EnchantAura.capture(stack);

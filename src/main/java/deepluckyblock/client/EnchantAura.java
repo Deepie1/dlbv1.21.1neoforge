@@ -146,6 +146,79 @@ public final class EnchantAura {
         return false;
     }
 
+    /**
+     * T556-GLINT-RAMP : le glint monte de 2 a 18 pendant que la touche est tenue.
+     *
+     * Demande exacte : << tu fais commencer a glint 2 et tu finis a glint 18 en
+     * maintenant appuye >>. Le palier existait deja (1..20, lu par le rendu :
+     * onde, noyau, echelle) mais rien ne le faisait varier -- il ne bougeait que
+     * par la commande /glint. Une commande ne decrit pas un enchantement qui
+     * s'active : le palier suit maintenant l'appui, comme la couleur.
+     *
+     * Le hasard ne porte PAS sur le palier (fixe : 2 -> 18) mais sur la teinte,
+     * tiree une seule fois par item (voir {@link #glintColor}).
+     */
+    public static final int GLINT_RAMP_START = 2;
+    public static final int GLINT_RAMP_PEAK = 18;
+
+    /** Cle NBT : teinte de glint tiree au hasard une seule fois, puis fixe. */
+    public static final String GLINT_COLOR_NBT_KEY = deepluckyblock.util.DeepNbt.GLINT_COLOR_NBT_KEY;
+
+    /** Item dont l'appui est en cours, et nombre de ticks deja tenus. */
+    private static ItemStack rampStack = null;
+    private static int rampTicks = 0;
+    /** Vrai tant que la touche d'usage est maintenue sur l'item en main. */
+    private static boolean rampHeld = false;
+    private static long rampLastNs = 0L;
+
+    /**
+     * Appele par le rendu de l'item en main : l'appui est-il maintenu ?
+     *
+     * Aucune touche n'est lue ici (pas de KeyMapping, pas de paquet) : le rendu
+     * sait deja si le joueur est en train d'utiliser l'item, ce qui est
+     * exactement << maintenir appuye >>.
+     */
+    public static void setHeldRamp(ItemStack stack, boolean held) {
+        if (!held || stack == null || stack.isEmpty()) {
+            rampHeld = false; rampStack = null; rampTicks = 0; rampLastNs = 0L; return;
+        }
+        long now = System.nanoTime();
+        if (!rampHeld || rampStack != stack) {
+            rampHeld = true; rampStack = stack; rampTicks = 0; rampLastNs = now;
+        }
+        // +1 palier par TICK, pas par frame : sinon la montee dependrait du FPS.
+        long deltaNs = now - rampLastNs;
+        if (deltaNs > 50_000_000L) {
+            int ticks = (int) (deltaNs / 50_000_000L);
+            rampTicks = Math.min(GLINT_RAMP_PEAK - GLINT_RAMP_START, rampTicks + ticks);
+            rampLastNs += (long) ticks * 50_000_000L;
+        }
+    }
+
+    /**
+     * Palier effectif pendant l'appui : 2 a l'instant ou la touche descend, puis
+     * +1 par tick jusqu'a 18, valeur a laquelle il reste tant que la touche est
+     * maintenue. Hors appui, le palier revient a 2.
+     */
+    public static int rampedTier(ItemStack stack) {
+        if (stack == null || stack.isEmpty() || !rampHeld || rampStack != stack) {
+            return GLINT_RAMP_START;
+        }
+        return Math.min(GLINT_RAMP_PEAK, GLINT_RAMP_START + rampTicks);
+    }
+
+    /** Teinte deja attachee a cet item, ou 0 s'il n'en a pas encore. */
+    public static int glintColor(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return 0;
+        try {
+            CompoundTag tag = deepluckyblock.util.DeepNbt.tag(stack);
+            if (tag != null && tag.contains(GLINT_COLOR_NBT_KEY, 99)) {
+                return tag.getInt(GLINT_COLOR_NBT_KEY);
+            }
+        } catch (Throwable ignored) {}
+        return 0;
+    }
+
     /** Renvoie le palier de visibilité du glint (1..20, défaut = 4) porté par l'item. */
     public static int glintTier(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return DEFAULT_GLINT_TIER;
@@ -201,6 +274,23 @@ public final class EnchantAura {
             // tag illisible -> on retombe sur le comportement normal
         }
 
+        // ── T556-GLINT-UNE-COULEUR : teinte tiree une fois, attachee a l'item ──
+        // C'est la seule couleur que cet item affichera jamais : elle est posee a
+        // sa creation par DeepNbt.markLuckyBlockOrigin et ne sera jamais retiree.
+        // Elle passe donc avant la couleur de rang / de theme, qui variaient d'un
+        // rendu a l'autre.
+        try {
+            CompoundTag ownTag = deepluckyblock.util.DeepNbt.tag(stack);
+            if (ownTag != null && ownTag.contains(GLINT_COLOR_NBT_KEY, 99)) {
+                int own = ownTag.getInt(GLINT_COLOR_NBT_KEY);
+                if ((own & 0xFFFFFF) != 0) {
+                    log("aura('teinte propre a l item') -> #" + Integer.toHexString(own));
+                    return own;
+                }
+            }
+        } catch (Throwable ignored) {
+            // tag illisible -> on retombe sur la couleur de rang
+        }
         // On lit getEnchantments() et non isEnchanted() : pour un LIVRE enchanté
         // les enchantements sont dans "StoredEnchantments" et isEnchanted() peut
         // renvoyer false. Un item non enchanté renvoie une map vide -> 0.
@@ -485,7 +575,10 @@ public final class EnchantAura {
                                          net.minecraft.world.entity.EquipmentSlot slot) {
         currentWornSlot = slot;
         int base = auraColor(stack);
-        int tier = glintTier(stack);
+        // T556-GLINT-RAMP : le palier affiche suit l'appui (2 -> 18) ; hors appui,
+        // il revient a 2. Le palier NBT de /glint reste une valeur de reference
+        // pour les commandes, mais l'enchantement ne depend plus d'elle.
+        int tier = rampedTier(stack);
         boolean wornBoost = defensiveArmor && isLuckyBlockArmor(stack);
         if (ACTIVE_SWING_FLASH && wearer != null && stack != null && !stack.isEmpty()) {
             Boolean override = stack.get(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE);

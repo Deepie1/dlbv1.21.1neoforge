@@ -112,6 +112,18 @@ public class UniversalEnchantmentHandler {
     private static final net.minecraft.resources.ResourceLocation STACKED_SPRINT_SPEED_ID = net.minecraft.resources.ResourceLocation.parse("deep_lucky_block:modifier_stacked_sprint_speed");
     private static final net.minecraft.resources.ResourceLocation RANGER_SPEED_ID = net.minecraft.resources.ResourceLocation.parse("deep_lucky_block:modifier_ranger_speed");
     private static final net.minecraft.resources.ResourceLocation LIGHT_WALKER_SPEED_ID = net.minecraft.resources.ResourceLocation.parse("deep_lucky_block:modifier_light_walker_speed");
+    /**
+     * T556-STRAFE-PUISSANCE : facteur du bonus lateral, par niveau.
+     *
+     * La demande est explicite : niveau 1 = deux fois la vitesse normale, puis
+     * +1x par niveau (niveau 2 = 3x, niveau 3 = 4x). Le +8 % d'origine etait
+     * fonctionnel mais inutilisable en jeu -- constate et signale.
+     * L'attribut MOVEMENT_SPEED vaut 0.1 par defaut, donc un multiplicateur de
+     * 1.0 ajoute exactement 0.1 : +100 %. C'est une vitesse add_multiplied_total,
+     * qui s'ajoute aux autres multiplicateurs sans les ecraser.
+     */
+    private static final double STRAFE_SPEED_PER_LEVEL = 1.0;
+
     private static final net.minecraft.resources.ResourceLocation STRAFE_SPEED_ID = net.minecraft.resources.ResourceLocation.parse("deep_lucky_block:modifier_strafe_speed");
     private static final net.minecraft.resources.ResourceLocation LONE_WOLF_SPEED_ID = net.minecraft.resources.ResourceLocation.parse("deep_lucky_block:modifier_lone_wolf_speed");
 
@@ -4946,7 +4958,8 @@ public class UniversalEnchantmentHandler {
         double factor = intent.factor();
 
         int strafeLvl = getArmorEnchantLvl(entity, "deep_lucky_block:strafe");
-        setStackingMovementBonus(entity, STRAFE_SPEED_ID, strafeLvl > 0 ? 0.08 * strafeLvl * factor : 0.0);
+        setStackingMovementBonus(entity, STRAFE_SPEED_ID,
+                strafeLvl > 0 ? STRAFE_SPEED_PER_LEVEL * strafeLvl * factor : 0.0);
 
         // evasive_footwork : meme geste, mais refuse au sprint (sa description).
         int evasive = getArmorEnchantLvl(entity, "deep_lucky_block:evasive_footwork");
