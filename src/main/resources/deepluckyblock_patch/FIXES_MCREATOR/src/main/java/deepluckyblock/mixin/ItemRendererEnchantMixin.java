@@ -52,9 +52,14 @@ public abstract class ItemRendererEnchantMixin {
         LocalPlayer heldOwner = dlbResolveHeldOwner(stack, displayContext);
         if (heldOwner != null) {
             // T333-UNIQUE-CONTEXTUAL-GLOW : Déclenchement selon les conditions uniques des enchantements de l'item tenu
-            // T556-GLINT-RAMP : la touche d'usage maintenue fait monter le palier 2 -> 18.
-            EnchantAura.setHeldRamp(stack, heldOwner.isUsingItem()
-                    && heldOwner.getUseItem() == stack);
+            // T556-GLINT-RAMP : la touche maintenue fait monter le palier 2 -> 18.
+            // isUsingItem() ne suffit pas : il ne vaut vrai que pour un objet
+            // "utilisable" (arc, bouclier, nourriture). Sur une epee, maintenir le
+            // clic ne declenche rien, donc le palier ne monterait jamais -- et ce
+            // sont justement les armes enchantees qui portent le glint. On lit donc
+            // aussi l'etat des touches, qui est le sens litteral de "maintenir appuye".
+            EnchantAura.setHeldRamp(stack, dlbIsUseKeyHeld(heldOwner)
+                    || (heldOwner.isUsingItem() && heldOwner.getUseItem() == stack));
             EnchantAura.captureContextual(heldOwner, stack, false);
         } else {
             EnchantAura.capture(stack);
@@ -65,6 +70,23 @@ public abstract class ItemRendererEnchantMixin {
                     + " hasFoil=" + (stack != null && stack.hasFoil())
                     + " intense=" + EnchantAura.isCurrentIntense()
                     + " captée=" + Integer.toHexString(EnchantAura.currentRgb()));
+        }
+    }
+
+    /**
+     * T556-GLINT-RAMP : la touche d'usage (clic droit) est-elle maintenue ?
+     *
+     * Lecture locale, sans paquet : le client sait deja quelles touches il tient.
+     * Aucune synchronisation n'est necessaire, le palier ne sert qu'au rendu.
+     */
+    @Unique
+    private static boolean dlbIsUseKeyHeld(LocalPlayer player) {
+        try {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc == null || mc.options == null || mc.screen != null) return false;
+            return mc.options.keyUse.isDown() || mc.options.keyAttack.isDown();
+        } catch (Throwable ignored) {
+            return false;
         }
     }
 
