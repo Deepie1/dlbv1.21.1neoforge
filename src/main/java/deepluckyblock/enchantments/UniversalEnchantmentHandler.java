@@ -117,28 +117,6 @@ public class UniversalEnchantmentHandler {
 
     private static final ThreadLocal<Boolean> HURT_GUARD = ThreadLocal.withInitial(() -> false);
 
-    /**
-     * T556-MOVEMENT-INPUT : dernieres touches annoncees par chaque joueur.
-     *
-     * Le serveur ne recoit pas xxa/zza et ne peut pas deduire le geste de la
-     * position : le deplacement est calcule par le client. On memorise donc ce
-     * que le client annonce, joueur par joueur. La cle est l'UUID du joueur.
-     */
-    private static final java.util.concurrent.ConcurrentHashMap<java.util.UUID, float[]> CLIENT_MOVE_INPUT =
-            new java.util.concurrent.ConcurrentHashMap<>();
-
-    /** Appele par le paquet C2S : memorise les touches du joueur. */
-    public static void acceptClientMoveInput(net.minecraft.server.level.ServerPlayer sp, float xxa, float zza) {
-        if (sp == null) return;
-        CLIENT_MOVE_INPUT.put(sp.getUUID(), new float[]{xxa, zza});
-    }
-
-    /** Touches du joueur vues par le serveur, ou null si le client n'a rien dit. */
-    private static float[] clientMoveInput(net.minecraft.world.entity.LivingEntity entity) {
-        if (!(entity instanceof net.minecraft.world.entity.player.Player p)) return null;
-        return CLIENT_MOVE_INPUT.get(p.getUUID());
-    }
-
     public static boolean ENABLE_PHOENIX_REVIVE = true;
 
     // Effets négatifs possibles pour l'enchantement CHAOS (un aléatoire par flèche).
@@ -4954,13 +4932,17 @@ public class UniversalEnchantmentHandler {
     private static void applyLateralSpeedBonuses(LivingEntity entity) {
         if (!(entity instanceof net.minecraft.world.entity.player.Player p)) return;
 
-        LateralMotion.Intent intent;
-        if (entity.level().isClientSide()) {
-            intent = LateralMotion.intent(p.xxa, p.zza);
-        } else {
-            float[] input = clientMoveInput(entity);
-            intent = input == null ? LateralMotion.Intent.NONE : LateralMotion.intent(input[0], input[1]);
-        }
+        // T556-CLIENT-AUTHORITATIVE : les touches sont lues sur le joueur lui-meme,
+        // des deux cotes, sans paquet intermediaire.
+        //
+        // Pourquoi pas un paquet client -> serveur ? Parce que ce bonus doit agir
+        // sur le client, qui calcule le mouvement et annonce sa position ; le
+        // serveur ne fait que suivre. Un paquet n'aurait rien ajoute a l'effet, et
+        // il imposait qu'un fichier NOUVEAU (le pont reseau) arrive en meme temps
+        // qu'une modification d'un fichier existant. C'est exactement ce qui a
+        // casse la compilation du poste : le fichier neuf etait la, la
+        // modification non.
+        LateralMotion.Intent intent = LateralMotion.intent(p.xxa, p.zza);
         double factor = intent.factor();
 
         int strafeLvl = getArmorEnchantLvl(entity, "deep_lucky_block:strafe");

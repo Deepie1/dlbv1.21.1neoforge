@@ -291,14 +291,44 @@ if ($bancsAbsents.Count -gt 0) {
 Titre "4/6  Diagnostic (lecture seule)"
 
 $outilVerif = Join-Path $extrait "src\main\resources\deepluckyblock_patch\tools\verifier.py"
+# T556 : UN NOM NE PROUVE RIEN. Sous Windows, "python" designe tres souvent le
+# raccourci vers le Microsoft Store, qui repond par un message d'erreur et un
+# code de sortie 9009 -- constate le 07/12 : le diagnostic 4/6 echouait avec
+#   "Python est introuvable ; executez sans arguments pour installer ..."
+# en caracteres casses (la console du systeme repond en page de code 437).
+# On exige donc une PREUVE : l'interpreteur doit savoir dire sa version.
+# Les incontournables sont essayes d'abord, puis le repertoire d'installation
+# de Python, puis le lanceur "py" (le seul correct sur beaucoup de postes).
 $python = $null
-foreach ($n in @("python", "python3", "py")) {
+$candidats = New-Object System.Collections.Generic.List[string]
+foreach ($n in @("python3.exe", "python.exe")) {
     $c = Get-Command $n -ErrorAction SilentlyContinue
-    if ($c) { $python = $c.Source; break }
+    foreach ($h in @($c | Where-Object { $_ })) { $candidats.Add($h.Source) }
+}
+foreach ($n in @("py.exe")) {
+    $c = Get-Command $n -ErrorAction SilentlyContinue
+    foreach ($h in @($c | Where-Object { $_ })) { $candidats.Add($h.Source) }
+}
+foreach ($racine in @($env:LOCALAPPDATA, $env:ProgramFiles, ${env:ProgramFiles(x86)})) {
+    if (-not $racine) { continue }
+    foreach ($v in @("Python313", "Python312", "Python311", "Python310", "Python39")) {
+        $p = Join-Path $racine ("Programs\" + $v + "\python.exe")
+        if (-not (Test-Path -LiteralPath $p)) { $p = Join-Path $racine ($v + "\python.exe") }
+        if (Test-Path -LiteralPath $p) { $candidats.Add($p) }
+    }
+}
+foreach ($c in $candidats) {
+    # Le raccourci du Store se trouve sous WindowsApps : il ne sert a rien.
+    if ($c -like "*\WindowsApps\*") { continue }
+    try {
+        $v = & $c -c "print(3)" 2>$null
+        if ($LASTEXITCODE -eq 0 -and ("$v".Trim() -eq "3")) { $python = $c; break }
+    } catch { }
 }
 
 if (-not $python) {
-    Info "python introuvable sur ce poste : diagnostic detaille non disponible."
+    Info "aucun Python utilisable sur ce poste : diagnostic detaille non disponible."
+    Info "(Le raccourci Microsoft Store porte le nom python mais n'est pas un interpreteur.)"
     Info "Ce n'est pas grave : la suite du script ne l'utilise pas."
 } elseif (-not (Test-Path -LiteralPath $outilVerif)) {
     Info "verifier.py absent du colis : diagnostic detaille non disponible."
@@ -311,7 +341,10 @@ if (-not $python) {
     try {
         & $python $copie $Workspace 2>&1 | ForEach-Object { Write-Host ("   " + $_) }
     } catch {
-        Alerte "le diagnostic n'a pas pu s'executer : $($_.Exception.Message)"
+        # Le message du systeme arrive en page de code 437 : mieux vaut le
+        # resumer que le recopier avec ses accents casses.
+        Alerte "le diagnostic n'a pas pu s'executer (reponse du systeme non traduisible)."
+        Info "La suite du script n'en depend pas : elle continue."
     }
 }
 

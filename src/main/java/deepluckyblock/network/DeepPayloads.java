@@ -32,19 +32,6 @@ public final class DeepPayloads {
     public static final ResourceLocation AIR_WALK_ANCHOR_C2S =
             ResourceLocation.fromNamespaceAndPath(DeepLuckyBlockMod.MODID, "air_walk_anchor_c2s");
 
-    /**
-     * T556-MOVEMENT-INPUT : les touches de deplacement du joueur, du client vers
-     * le serveur. Le serveur ne connait pas xxa/zza de facon fiable et ne peut
-     * pas deduire le geste du joueur de sa position : la vitesse laterale doit
-     * donc lui etre annoncee. Un seul octet suffit, toutes les 2 ticks, et
-     * seulement quand quelque chose change.
-     */
-    public static final ResourceLocation MOVE_INPUT_C2S =
-            ResourceLocation.fromNamespaceAndPath(DeepLuckyBlockMod.MODID, "move_input_c2s");
-
-    public static final ResourceLocation WEAPON_VFX_S2C =
-            ResourceLocation.fromNamespaceAndPath(DeepLuckyBlockMod.MODID, "weapon_vfx_s2c");
-
     /** T360-NO-VANILLA-PARTICLES : canal des salves de mini-cubes 3D (remplace les particules vanilla). */
     public static final ResourceLocation PIXEL_PUFF_S2C =
             ResourceLocation.fromNamespaceAndPath(DeepLuckyBlockMod.MODID, "pixel_puff_s2c");
@@ -73,10 +60,6 @@ public final class DeepPayloads {
                 AirWalkAnchorMessage.TYPE,
                 AirWalkAnchorMessage.STREAM_CODEC,
                 AirWalkAnchorMessage::handle);
-        registrar.playToServer(
-                MoveInputMessage.TYPE,
-                MoveInputMessage.STREAM_CODEC,
-                MoveInputMessage::handle);
     }
 
     /**
@@ -142,35 +125,6 @@ public final class DeepPayloads {
             context.enqueueWork(() -> {
                 if (context.player() instanceof ServerPlayer sp) {
                     UniversalEnchantmentHandler.handleClientAirWalkAnchor(sp, message.anchorFloorY());
-                }
-            });
-        }
-    }
-
-    /**
-     * T556-MOVEMENT-INPUT : touches brutes du joueur (xxa lateral, zza avant).
-     * Envoyees par le client qui les connait, pour que le serveur accorde le
-     * meme bonus que celui annonce par la lueur d'armure.
-     */
-    public record MoveInputMessage(float xxa, float zza) implements CustomPacketPayload {
-        public static final CustomPacketPayload.Type<MoveInputMessage> TYPE =
-                new CustomPacketPayload.Type<>(MOVE_INPUT_C2S);
-
-        public static final StreamCodec<RegistryFriendlyByteBuf, MoveInputMessage> STREAM_CODEC =
-                StreamCodec.composite(
-                        ByteBufCodecs.FLOAT, MoveInputMessage::xxa,
-                        ByteBufCodecs.FLOAT, MoveInputMessage::zza,
-                        MoveInputMessage::new);
-
-        @Override
-        public Type<? extends CustomPacketPayload> type() {
-            return TYPE;
-        }
-
-        public static void handle(MoveInputMessage message, IPayloadContext context) {
-            context.enqueueWork(() -> {
-                if (context.player() instanceof ServerPlayer sp) {
-                    UniversalEnchantmentHandler.acceptClientMoveInput(sp, message.xxa(), message.zza());
                 }
             });
         }
