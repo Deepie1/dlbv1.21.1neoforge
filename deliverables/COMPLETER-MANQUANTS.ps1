@@ -53,7 +53,7 @@ param(
     # Elle n'est PAS le commit qui porte ce fichier : un fichier ne peut pas
     # contenir son propre sha. C'est le dernier commit dont l'arbre contient
     # le colis annonce, et tools/revcheck.py refuse toute autre valeur.
-    [string] $Revision = "35326f80a782e683bc99eef868f322648e321c93",
+    [string] $Revision = "4894b3b13e871f0b6fdedf102693a212c8d8b36e",
     # Colis local au lieu du telechargement. Sert aux bancs automatises.
     [string] $Colis = "",
     # Ne rien ecrire : seulement constater et afficher.
