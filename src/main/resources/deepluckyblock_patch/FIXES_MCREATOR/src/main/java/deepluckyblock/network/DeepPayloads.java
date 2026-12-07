@@ -32,6 +32,9 @@ public final class DeepPayloads {
     public static final ResourceLocation AIR_WALK_ANCHOR_C2S =
             ResourceLocation.fromNamespaceAndPath(DeepLuckyBlockMod.MODID, "air_walk_anchor_c2s");
 
+    public static final ResourceLocation WEAPON_VFX_S2C =
+            ResourceLocation.fromNamespaceAndPath(DeepLuckyBlockMod.MODID, "weapon_vfx_s2c");
+
     /** T360-NO-VANILLA-PARTICLES : canal des salves de mini-cubes 3D (remplace les particules vanilla). */
     public static final ResourceLocation PIXEL_PUFF_S2C =
             ResourceLocation.fromNamespaceAndPath(DeepLuckyBlockMod.MODID, "pixel_puff_s2c");
