@@ -1,81 +1,80 @@
 package deepluckyblock.enchantments;
 
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.Vec3;
-
 /**
- * T556-LATERAL-TRUTH : une seule definition de << deplacement lateral >>.
+ * T556-MOVEMENT-INPUT : la regle de deplacement lateral, exprimee en TOUCHES.
  *
- * Avant cette classe, trois tests differents decidaient si un joueur se
- * deplacait lateralement, et deux d'entre eux etaient faux :
+ * Historique de trois echecs successifs, tous dus a la meme faute : deviner le
+ * geste du joueur au lieu de lire son entree.
  *
- *   - le serveur (Esquive Laterale, Jeu de Jambes Evasif) comparait le vecteur
- *     de DEPLACEMENT au regard : Math.abs(dot) < 0.72. Or marcher en arriere
- *     donne exactement le meme resultat qu'un pas de cote (dot = -1), donc le
- *     bonus se declenchait aussi en reculant, alors que la description promet
- *     du lateral ;
- *   - le client (lueur d'armure) testait Math.abs(player.xxa) > 0.35 : un
- *     simple appui lateral, meme en glissant contre un mur, allumait la piece
- *     sans qu'un deplacement reel ait lieu. C'est la lueur sans effet constatee
- *     en jeu : le client s'allumait, le serveur n'appliquait rien.
+ *   1er test (serveur) : comparer le vecteur de deplacement au regard. Marcher
+ *      en arriere donne le meme resultat qu'un pas de cote, donc le bonus se
+ *      declenchait en reculant.
+ *   2e test (client) : Math.abs(player.xxa) > 0.35. Correct en apparence, mais
+ *      le serveur, lui, ne recevait pas xxa : le bonus qu'il accordait ne
+ *      pouvait pas tenir compte de la touche.
+ *   3e test (serveur) : la cinematique, getDeltaMovement(). Cote serveur, ce
+ *      vecteur n'est PAS le deplacement du joueur : seule sa position arrive,
+ *      par paquets. Le test valait donc toujours faux, et la vitesse laterale
+ *      ne variait jamais -- constate en jeu jusqu'au niveau 200.
  *
- * La regle ci-dessous ne lit QUE des grandeurs presentes des deux cotes :
- * la vitesse reelle et l'orientation du regard. Pas de touche clavier, donc
- * aucun risque de valoir zero sur un serveur dedie.
+ * Regle retenue, dictee par le comportement attendu de l'enchantement :
  *
- * On decompose la vitesse horizontale selon le regard :
+ *   - touche laterale seule (ou avec l'avant, meme appui)   -> lateral franc ;
+ *   - touche laterale accompagnee d'une touche avant/arriere -> demi-bonus ;
+ *   - aucune touche laterale (avant, arriere, immobile)      -> aucun bonus.
  *
- *   avant  = projection sur la direction du regard ;
- *   lateral = projection perpendiculaire.
- *
- * Trois conditions, et elles suffisent :
- *
- *   1. une vitesse horizontale reelle ;
- *   2. pas de recul : un avant nettement negatif est une marche arriere, quel
- *      que soit le lateral -- c'est exactement ce que l'ancien test laissait
- *      passer ;
- *   3. le lateral domine l'avant : une diagonale avant-gauche reste de
- *      l'avance, seul un deplacement franchement de cote compte.
- *
- * Client et serveur calculent la meme chose sur les memes donnees, donc la
- * lueur ne peut plus briller pendant que le bonus vaut zero.
+ * xxa et zza sont les entrees brutes du joueur : droites/gauches et
+ * avant/arriere. Elles valent exactement la meme chose des deux cotes quand on
+ * les lit sur le corps concerne (joueuse locale cote client, joueur du serveur
+ * renseigne par ses paquets cote serveur).
  */
 public final class LateralMotion {
 
-    /** Vitesse horizontale minimale pour parler de deplacement (blocs/tick). */
-    private static final double MIN_HORIZONTAL_SPEED = 0.02;
-    /** En dessous, la composante avant est consideree comme un recul franc. */
-    private static final double MAX_BACKWARD_COMPONENT = -0.01;
-    /** Sous cette longueur, le regard horizontal n'est pas exploitable. */
-    private static final double MIN_LOOK_LENGTH = 1.0E-4;
+    /** En dessous, la touche n'est pas consideree comme tenue. */
+    private static final float PRESSED = 0.30f;
+
+    /** Force du bonus lateral : franc, diminue de moitie, ou nul. */
+    public enum Intent {
+        NONE(0.0),
+        /** Lateral + avant, ou lateral + arriere : la moitie du bonus. */
+        HALF(0.5),
+        /** Lateral seul, ou lateral dominant : le bonus entier. */
+        FULL(1.0);
+
+        private final double factor;
+
+        Intent(double factor) {
+            this.factor = factor;
+        }
+
+        /** Multiplicateur a appliquer au bonus nominal de l'enchantement. */
+        public double factor() {
+            return factor;
+        }
+    }
 
     private LateralMotion() {
     }
 
     /**
-     * Vrai si le joueur se deplace lateralement par rapport a son regard :
-     * pas de cote franc, pas de diagonale dominee par l'avant, jamais en
-     * marche arriere.
+     * Intentions de deplacement deduites des seules touches du joueur.
+     *
+     * @param xxa entree laterale (droites/gauches), signee
+     * @param zza entree avant/arriere, signee
      */
-    public static boolean isStrafing(Player player) {
-        if (player == null) return false;
+    public static Intent intent(float xxa, float zza) {
+        float lateral = Math.abs(xxa);
+        float forward = Math.abs(zza);
+        // Aucune touche laterale : avancer, reculer ou rester immobile ne doit
+        // rien declencher. C'est la demande explicite de l'enchantement.
+        if (lateral < PRESSED) return Intent.NONE;
+        // Lateral accompagne d'un avant ou d'un arriere : demi-bonus.
+        if (forward >= PRESSED) return Intent.HALF;
+        return Intent.FULL;
+    }
 
-        Vec3 movement = player.getDeltaMovement();
-        double speed = Math.sqrt(movement.x * movement.x + movement.z * movement.z);
-        if (speed <= MIN_HORIZONTAL_SPEED) return false;
-
-        Vec3 look = player.getLookAngle();
-        double lookLength = Math.sqrt(look.x * look.x + look.z * look.z);
-        if (lookLength < MIN_LOOK_LENGTH) return false;
-        double axisX = look.x / lookLength;
-        double axisZ = look.z / lookLength;
-
-        // Composante le long du regard (positive = avance, negative = recul).
-        double forward = movement.x * axisX + movement.z * axisZ;
-        // Composante perpendiculaire, en valeur absolue (le cote n'importe pas).
-        double lateral = Math.abs(-movement.x * axisZ + movement.z * axisX);
-
-        if (forward < MAX_BACKWARD_COMPONENT) return false;
-        return lateral > Math.abs(forward);
+    /** Raccourci : vrai des qu'une touche laterale est tenue avec un bonus > 0. */
+    public static boolean isLateral(Intent intent) {
+        return intent != Intent.NONE;
     }
 }

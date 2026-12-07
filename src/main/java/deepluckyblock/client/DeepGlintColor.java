@@ -1260,12 +1260,12 @@ public final class DeepGlintColor {
             return below.contains("path") || below.contains("brick") || below.contains("cobblestone");
         }
         if (path.equals("strafe") || path.equals("evasive_footwork")) {
-            // T556-LATERAL-TRUTH : le test local (Math.abs(player.xxa) > 0.35f)
-            // s'allumait sur un simple appui lateral, meme colle a un mur, alors
-            // que le serveur n'accordait rien. Les deux cotes lisent desormais
-            // la MEME regle ; la lueur ne peut plus promettre un effet absent.
+            // T556-MOVEMENT-INPUT : la lueur se lit sur les TOUCHES, comme le
+            // serveur qui accorde le bonus. Il n'y a plus de desaccord possible
+            // entre ce que la piece annonce et ce qu'elle donne.
             if (path.equals("evasive_footwork") && player.isSprinting()) return false;
-            return deepluckyblock.enchantments.LateralMotion.isStrafing(player);
+            return deepluckyblock.enchantments.LateralMotion
+                    .isLateral(deepluckyblock.enchantments.LateralMotion.intent(player.xxa, player.zza));
         }
         if (path.equals("straight_punch_gauntlet") || path.equals("wing_chun_gauntlet")) {
             return player.getMainHandItem().isEmpty();

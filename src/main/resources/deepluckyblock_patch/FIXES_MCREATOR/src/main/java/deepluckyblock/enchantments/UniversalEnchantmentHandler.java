@@ -117,6 +117,28 @@ public class UniversalEnchantmentHandler {
 
     private static final ThreadLocal<Boolean> HURT_GUARD = ThreadLocal.withInitial(() -> false);
 
+    /**
+     * T556-MOVEMENT-INPUT : dernieres touches annoncees par chaque joueur.
+     *
+     * Le serveur ne recoit pas xxa/zza et ne peut pas deduire le geste de la
+     * position : le deplacement est calcule par le client. On memorise donc ce
+     * que le client annonce, joueur par joueur. La cle est l'UUID du joueur.
+     */
+    private static final java.util.concurrent.ConcurrentHashMap<java.util.UUID, float[]> CLIENT_MOVE_INPUT =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Appele par le paquet C2S : memorise les touches du joueur. */
+    public static void acceptClientMoveInput(net.minecraft.server.level.ServerPlayer sp, float xxa, float zza) {
+        if (sp == null) return;
+        CLIENT_MOVE_INPUT.put(sp.getUUID(), new float[]{xxa, zza});
+    }
+
+    /** Touches du joueur vues par le serveur, ou null si le client n'a rien dit. */
+    private static float[] clientMoveInput(net.minecraft.world.entity.LivingEntity entity) {
+        if (!(entity instanceof net.minecraft.world.entity.player.Player p)) return null;
+        return CLIENT_MOVE_INPUT.get(p.getUUID());
+    }
+
     public static boolean ENABLE_PHOENIX_REVIVE = true;
 
     // Effets négatifs possibles pour l'enchantement CHAOS (un aléatoire par flèche).
@@ -1574,16 +1596,18 @@ public class UniversalEnchantmentHandler {
         }
 
         // STRAFE (Esquive Latérale, plastron) : vitesse latérale accrue (même en sprint/visée) + esquive projectiles
-        // T556-LATERAL-TRUTH : le test maison comparait le deplacement au regard
-        // (Math.abs(dot) < 0.72), ce qui comptait AUSSI la marche arriere et
-        // ignorait les entrees du joueur. Il est remplace par la regle unique
-        // LateralMotion, celle-la meme que lit la lueur d'armure cote client.
-        int strafeLvl = getArmorEnchantLvl(player, "deep_lucky_block:strafe");
-        // handlePlayerTick recoit un LivingEntity : la regle d'entree n'a de sens
-        // que pour un joueur (les mobs n'ont pas de touches).
-        setStackingMovementBonus(player, STRAFE_SPEED_ID,
-                strafeLvl > 0 && player instanceof Player strafePlayer && LateralMotion.isStrafing(strafePlayer)
-                        ? 0.08 * strafeLvl : 0.0);
+        // T556-MOVEMENT-INPUT : la vitesse laterale se lit dans les TOUCHES du
+        // joueur, pas dans son deplacement. Cote serveur, getDeltaMovement() ne
+        // reflete pas le geste -- la position arrive par paquets -- donc l'ancien
+        // test valait toujours faux : aucune variation en jeu, meme au niveau 200.
+        // Les touches sont desormais annoncees par le client.
+        //   lateral seul            -> bonus entier (+8 % par niveau) ;
+        //   lateral + avant/arriere -> moitie du bonus ;
+        //   avant ou arriere seuls  -> aucun bonus.
+        // T556-TWO-SIDES : plus rien ici. strafe et evasive_footwork sont
+        // appliques dans handleSharedClientServerMovement, qui tourne des DEUX
+        // cotes. Un bonus accorde au seul serveur ne deplace pas le joueur :
+        // c'est le client qui calcule et envoie sa position.
 
         // DASH (Ruée, jambières) : impulsion avant vive au départ de sprint ou saut sprinté + fenêtre d'esquive projectiles
         int dashLvl = getArmorEnchantLvl(player, "deep_lucky_block:dash");
@@ -2003,10 +2027,7 @@ public class UniversalEnchantmentHandler {
         // T556-LATERAL-TRUTH : meme regle que strafe, en version non-sprint.
         // Le seuil maison (dot < 0.55) etait encore plus permissif que celui de
         // strafe et laissait passer la marche arriere.
-        int evasive = getArmorEnchantLvl(player, "deep_lucky_block:evasive_footwork");
-        boolean lateralMove = evasive > 0 && !player.isSprinting()
-                && player instanceof Player evasivePlayer && LateralMotion.isStrafing(evasivePlayer);
-        setStackingMovementBonus(player, EVASIVE_SPEED_ID, lateralMove ? 0.05 * evasive : 0);
+        // T556-TWO-SIDES : applique dans handleSharedClientServerMovement (voir strafe).
 
         // T307-WALL-RUNNER : Physique HoneyBlock (glisse murale -0.05 + course latérale) synchronisée Client+Serveur
         // dans handleSharedClientServerMovement ; ici effets sonores de bloc de miel & gouttelettes ambrées côté serveur !
@@ -4911,6 +4932,44 @@ public class UniversalEnchantmentHandler {
         state.prevY = entity.getY();
         state.wasOnGround = entity.onGround();
         state.wasSneak = sneaking;
+
+        applyLateralSpeedBonuses(entity);
+    }
+
+    /**
+     * T556-TWO-SIDES : vitesse laterale accordee des DEUX cotes.
+     *
+     * Un attribut de vitesse modifie sur le seul serveur ne deplace pas le
+     * joueur : le client calcule son mouvement et annonce sa position. C'est
+     * exactement ce qui faisait qu'Esquive Laterale ne changeait rien, meme au
+     * niveau 200. Ces deux bonus vivent donc ici, dans le module qui tourne des
+     * deux cotes, et lisent les TOUCHES :
+     *
+     *   - cote client, les touches de la joueuse locale ;
+     *   - cote serveur, celles que le client vient d'annoncer (MoveInputMessage).
+     *
+     * Meme regle des deux cotes : lateral seul -> bonus entier ; lateral avec
+     * avant ou arriere -> moitie ; avant ou arriere seuls -> aucun bonus.
+     */
+    private static void applyLateralSpeedBonuses(LivingEntity entity) {
+        if (!(entity instanceof net.minecraft.world.entity.player.Player p)) return;
+
+        LateralMotion.Intent intent;
+        if (entity.level().isClientSide()) {
+            intent = LateralMotion.intent(p.xxa, p.zza);
+        } else {
+            float[] input = clientMoveInput(entity);
+            intent = input == null ? LateralMotion.Intent.NONE : LateralMotion.intent(input[0], input[1]);
+        }
+        double factor = intent.factor();
+
+        int strafeLvl = getArmorEnchantLvl(entity, "deep_lucky_block:strafe");
+        setStackingMovementBonus(entity, STRAFE_SPEED_ID, strafeLvl > 0 ? 0.08 * strafeLvl * factor : 0.0);
+
+        // evasive_footwork : meme geste, mais refuse au sprint (sa description).
+        int evasive = getArmorEnchantLvl(entity, "deep_lucky_block:evasive_footwork");
+        double evasiveFactor = evasive > 0 && p.isSprinting() ? 0.0 : factor;
+        setStackingMovementBonus(entity, EVASIVE_SPEED_ID, 0.05 * evasive * evasiveFactor);
     }
 
     /**
