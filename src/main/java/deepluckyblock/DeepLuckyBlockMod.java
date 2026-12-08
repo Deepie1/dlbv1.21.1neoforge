@@ -237,8 +237,7 @@ public class DeepLuckyBlockMod {
 		try {
 			deepluckyblock.util.ChunkKeeper.rendreTout("fermeture demandee");
 		} catch (Throwable t) {
-			LOGGER_SONDE.warn("[DLB] impossible de rendre les chunks a la fermeture : {}",
-					t.toString());
+			LOGGER.debug("impossible de rendre les chunks a la fermeture : {}", t.toString());
 		}
 	}
 
