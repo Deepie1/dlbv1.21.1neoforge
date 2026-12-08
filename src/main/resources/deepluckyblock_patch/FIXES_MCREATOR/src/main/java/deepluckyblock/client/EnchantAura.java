@@ -129,6 +129,23 @@ public final class EnchantAura {
                 || item instanceof net.minecraft.world.item.ElytraItem;
     }
 
+    /** T339-WORN-ARMOR-GLINT : Vrai si la piece d'armure provient du Deep Lucky Block (ou commande /glint). */
+    public static boolean isLuckyBlockArmor(ItemStack stack) {
+        if (!isArmorPiece(stack)) return false;
+        if (deepluckyblock.util.DeepNbt.isLuckyBlockOrigin(stack)) {
+            return true;
+        }
+        try {
+            CompoundTag tag = deepluckyblock.util.DeepNbt.tag(stack);
+            if (tag != null && (tag.getBoolean(deepluckyblock.util.DeepNbt.LUCKY_ITEM_NBT_KEY)
+                    || tag.contains(GLINT_NBT_KEY, 99)
+                    || tag.contains(GLINT_FORCE_NBT_KEY, 99))) {
+                return true;
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
     /**
      * T558-GLINT-SKILL : la montee de glint ne concerne QUE les armes dont une
      * competence est chargee -- c'est le seul cas ou un enchantement du mod
