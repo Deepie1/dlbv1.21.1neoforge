@@ -811,7 +811,10 @@ public class UniversalEnchantmentHandler {
         int endCurse = getArmorEnchantLvl(player, "deep_lucky_block:curse_of_the_end");
         if (endCurse > 0) {
             boolean inEnd = player.level().dimension() == Level.END;
-            event.setAmount(event.getAmount() * (inEnd ? 0.5f : 1.25f));
+            // T559-END-CURSE : la description dit -60 % dans l'End et +30 %
+            // ailleurs ; le code appliquait x0.5 (-50 %) et x1.25 (+25 %).
+            // Ecart mesure : 10 points dans l'End, 5 points hors de l'End.
+            event.setAmount(event.getAmount() * (inEnd ? 0.4f : 1.3f));
             if (inEnd) EnchantmentParticleFX.burstOnEntity(player, ParticleTypes.PORTAL, 5, 0.25, 0.1);
         }
         int exhaust = getEnchantLvl(weapon, "deep_lucky_block:exhaustion");
