@@ -158,8 +158,24 @@ public final class EnchantAura {
      * Le hasard ne porte PAS sur le palier (fixe : 2 -> 18) mais sur la teinte,
      * tiree une seule fois par item (voir {@link #glintColor}).
      */
-    public static final int GLINT_RAMP_START = 2;
+    /**
+     * T558 : le glint part de la lueur NORMALE des items du mod (palier 4, celui
+     * de tout objet donne par le DLB), pas d'un palier 2 qui n'existait pour rien.
+     *
+     * « on commence a glint force normale (lueur pareille que sur les items de
+     * base de mon mod), et peu a peu, la puissance du glint augmente avec les
+     * secondes ». Le plafond 18 vient du dev ; l'echelle du rendu va de 1 a 20.
+     */
+    public static final int GLINT_RAMP_START = DEFAULT_GLINT_TIER;
     public static final int GLINT_RAMP_PEAK = 18;
+
+    /**
+     * T558 : +1 palier toutes les 250 ms, donc environ 3,5 s pour aller du
+     * palier 4 a 18. « avec les secondes et la vitesse cumulable » : c'est une
+     * montee lente et lisible, pas un saut immediat -- l'ancienne version
+     * arrivait au maximum en 16 ticks (0,8 s) et paraissait deja a 18.
+     */
+    private static final long RAMP_NANOS_PAR_PALIER = 250_000_000L;
 
     /** Cle NBT : teinte de glint tiree au hasard une seule fois, puis fixe. */
     public static final String GLINT_COLOR_NBT_KEY = deepluckyblock.util.DeepNbt.GLINT_COLOR_NBT_KEY;
@@ -188,10 +204,10 @@ public final class EnchantAura {
         }
         // +1 palier par TICK, pas par frame : sinon la montee dependrait du FPS.
         long deltaNs = now - rampLastNs;
-        if (deltaNs > 50_000_000L) {
-            int ticks = (int) (deltaNs / 50_000_000L);
-            rampTicks = Math.min(GLINT_RAMP_PEAK - GLINT_RAMP_START, rampTicks + ticks);
-            rampLastNs += (long) ticks * 50_000_000L;
+        if (deltaNs >= RAMP_NANOS_PAR_PALIER) {
+            int pas = (int) (deltaNs / RAMP_NANOS_PAR_PALIER);
+            rampTicks = Math.min(GLINT_RAMP_PEAK - GLINT_RAMP_START, rampTicks + pas);
+            rampLastNs += (long) pas * RAMP_NANOS_PAR_PALIER;
         }
     }
 
@@ -490,33 +506,21 @@ public final class EnchantAura {
 
     private static void applySmoothGlint(ItemStack stack, int target, boolean armorSlot) {
         current = DeepGlintColor.smoothGlint(stack, target, armorSlot);
-        currentGradient = DeepGlintColor.smoothGlintAccent(stack);
-        // T386-GLINT : la respiration est posee APRES la transition, jamais avant. Faire
-        // varier la CIBLE de smoothGlint a chaque image relancerait son chronometre a
-        // chaque fois et figerait la couleur sur sa valeur de depart.
-        int breathed = DeepGlintColor.familyBreath(stack, current);
-        if (breathed != current) {
-            current = breathed;
-            currentGradient = DeepGlintColor.breatheAccent(stack, breathed);
-        }
-        currentGradientMode = DeepGlintColor.glintGradientMode(stack);
-        // T378-UMBRAL-GLINT : l'ombre ne degrade pas, elle melange (voir GRADIENT_MODE_UMBRAL).
-        if (DeepGlintColor.isShadowStack(stack)) {
-            currentGradientMode = DeepGlintColor.GRADIENT_MODE_UMBRAL;
-        }
-        // T396-VOID-GLINT : le Vide passe APRES l'ombre. Les deux familles partagent des
-        // violets, et une arme qui releverait des deux doit tomber du cote du Vide, dont le
-        // traitement est le plus specifique.
-        if (DeepGlintColor.isVoidStack(stack)) {
-            currentGradientMode = DeepGlintColor.GRADIENT_MODE_VOID;
-        }
-        // T426b-CHAOS-GLINT : le Chaos passe EN DERNIER, et c'est voulu. Sa couleur d'element
-        // est un violet tres sombre : il croise donc l'Ombre par la teinte et le Vide par la
-        // valeur, et une arme qui releverait de deux familles doit tomber du cote du Chaos,
-        // dont le halo gris est le plus reconnaissable des trois.
-        if (DeepGlintColor.isChaosStack(stack)) {
-            currentGradientMode = DeepGlintColor.GRADIENT_MODE_CHAOS;
-        }
+        // T558-GLINT-UNE-SEULE-TEINTE :
+        //   « je vois du violet, du bleu, du blanc, du noir en meme temps sur un
+        //   item » -- et c'etait exact. smoothGlintAccent() renvoyait une SECONDE
+        //   couleur, et la texture de glint etait peinte avec les deux ; les modes
+        //   de degrade (ombre, vide, chaos) en melangeaient jusqu'a quatre.
+        //   Le dev veut UNE teinte, qui s'intensifie. On ne teint donc plus qu'avec
+        //   la couleur choisie : l'accent prend la meme valeur, et le mode de
+        //   degrade n'interpole plus rien (voir plus bas).
+        currentGradient = current;
+        // T558-GLINT-UNE-SEULE-TEINTE (suite) : la « respiration » reintroduisait
+        // une SECONDE couleur par frame (breatheAccent) ; les modes Ombre, Vide et
+        // Chaos en melangeaient jusqu'a quatre d'un coup. Tout cela est retire :
+        // une teinte, tiree une fois, et rien d'autre. La variation de puissance
+        // vient du palier (4 -> 18), pas de la teinte.
+        currentGradientMode = 0;
     }
 
     /**

@@ -4958,13 +4958,52 @@ public class UniversalEnchantmentHandler {
         double factor = intent.factor();
 
         int strafeLvl = getArmorEnchantLvl(entity, "deep_lucky_block:strafe");
-        setStackingMovementBonus(entity, STRAFE_SPEED_ID,
-                strafeLvl > 0 ? STRAFE_SPEED_PER_LEVEL * strafeLvl * factor : 0.0);
+        double strafeBonus = strafeLvl > 0 ? STRAFE_SPEED_PER_LEVEL * strafeLvl * factor : 0.0;
+        setStackingMovementBonus(entity, STRAFE_SPEED_ID, strafeBonus);
 
         // evasive_footwork : meme geste, mais refuse au sprint (sa description).
         int evasive = getArmorEnchantLvl(entity, "deep_lucky_block:evasive_footwork");
         double evasiveFactor = evasive > 0 && p.isSprinting() ? 0.0 : factor;
-        setStackingMovementBonus(entity, EVASIVE_SPEED_ID, 0.05 * evasive * evasiveFactor);
+        double evasiveBonus = 0.05 * evasive * evasiveFactor;
+        setStackingMovementBonus(entity, EVASIVE_SPEED_ID, evasiveBonus);
+
+        // T558-FOV : LA VITESSE SANS LE ZOOM.
+        // Le client calcule la FOV ainsi (1.21.1, AbstractClientPlayer) :
+        //     f *= ((MOVEMENT_SPEED / getWalkingSpeed()) + 1) / 2
+        // puis la borne a 1.5. Avec l'ancien bareme (+8 %), le rapport valait
+        // 1.08 et personne ne voyait rien. Avec le nouveau (x2, x3, x4), le
+        // rapport vaut 2, 3 ou 4 et la FOV part a 1.5 : « un rendu ultra
+        // vulgaire ». La vitesse, elle, est REELLE et doit le rester.
+        // On garde donc l'attribut (c'est lui qui fait avancer) et on remonte
+        // getWalkingSpeed() d'autant, pour que le RAPPORT reste a 1 : la FOV
+        // ne bouge pas d'un pouce pendant que le deplacement double.
+        // C'est exactement le procede deja utilise par /speed, qui remet
+        // walkingSpeed a 0.10 pour ne pas zoomer en vol.
+        compenserFov(p, strafeBonus + evasiveBonus);
+    }
+
+    /**
+     * T558-FOV : maintient le rapport MOVEMENT_SPEED / walkingSpeed a 1.
+     *
+     * <p>Sans cela, tout bonus de vitesse passe par l'attribut et le client le
+     * traduit en zoom. La valeur de reference est celle du joueur non booste :
+     * l'attribut de base (0.1 chez un joueur) pour un rapport de 1.
+     */
+    private static void compenserFov(net.minecraft.world.entity.player.Player p, double bonus) {
+        try {
+            net.minecraft.world.entity.ai.attributes.AttributeInstance attr =
+                    p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+            if (attr == null) return;
+            // Vitesse reelle = base + bonus applique. Le rapport vaut 1 quand
+            // walkingSpeed egale cette valeur.
+            float vitesse = (float) attr.getValue();
+            if (Math.abs(p.getAbilities().getWalkingSpeed() - vitesse) > 0.0005f) {
+                p.getAbilities().setWalkingSpeed(vitesse);
+                p.onUpdateAbilities();
+            }
+        } catch (Throwable ignored) {
+            // Une FOV non compensee ne doit jamais empecher de se deplacer.
+        }
     }
 
     /**

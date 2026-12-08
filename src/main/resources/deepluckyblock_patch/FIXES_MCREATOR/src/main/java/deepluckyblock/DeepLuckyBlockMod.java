@@ -262,21 +262,6 @@ public class DeepLuckyBlockMod {
 	@SubscribeEvent
 	public void onServerStarted(net.neoforged.neoforge.event.server.ServerStartedEvent event) {
 		serverThread = Thread.currentThread();
-		// T509 : DANS QUEL MODE TOURNE-T-ON ? Dit UNE fois, au demarrage.
-		// En solo, le jeu se met en pause (menu, alt-tab) : les budgets du
-		// chantier se mesurent alors en temps de JEU, pas en temps reel, sinon
-		// ils brulent pendant que rien ne tourne. Sur serveur dedie, la pause
-		// n'existe pas et l'horloge reste le temps reel. Cette ligne permet au
-		// prochain journal de trancher sans supposition.
-		if (event.getServer().isDedicatedServer()) {
-			deepluckyblock.util.DebugLog.alerte(
-					"mode SERVEUR DEDIE : horloges du chantier en temps reel (pas de pause possible).");
-		} else {
-			deepluckyblock.util.DebugLog.alerte(
-					"mode SOLO (serveur integre) : horloges du chantier en temps de JEU -- "
-							+ "une pause du jeu (menu, alt-tab) ne consomme plus les budgets "
-							+ "du chantier. Rien n'est traite comme sur un serveur dedie.");
-		}
 		deepluckyblock.util.DeepEnchant.rememberServerAccess(event.getServer().registryAccess());
 		net.minecraft.server.level.ServerLevel overworld = event.getServer().overworld();
 		if (overworld != null) {
@@ -295,193 +280,18 @@ public class DeepLuckyBlockMod {
 
 	// ServerTickEvent.Post (Forge) -> ServerTickEvent.Post (NeoForge).
 	// L'ancien code verifiait phase == END ; .Post fait exactement ca.
-	// ==================================================================
-	// T517 : SONDE DE TICK PERMANENTE (hors chantier)
-	// ==================================================================
-	private static long sondeDernierMs;
-	private static long sondePireMs;
-	private static int sondeTicksLents;
-	private static int sondeTicksArretes;
-	private static int sondeTicks;
-	private static int sondeEntitesMax;
-	private static String sondePhasePire = "-";
-	private static long sondeProchainRapportMs;
-	// T520 : logger nomme "lag" et non "ticks", et surtout AUCUN libelle de la sonde
-	// ne contient le mot « serveur » : le dev lit ce journal pour savoir si le jeu se
-	// croit en serveur, et c'est nous qui lui en donnions l'impression.
-	private static final Logger LOGGER_SONDE = LogManager.getLogger("deepluckyblock/lag");
-
-	// ---- T522 : chronometre du tick ----
-	private static long tickPireNs;
-	private static long tickDerniereFinNs;
-	/** Pose a chaque tour de sonde en pause : le tick suivant repart de zero. */
-	private static boolean tickApresPause;
-
-	/**
-	 * Chronometre la fin d'un tick et retient le pire de la fenetre.
-	 *
-	 * <p>Ce que ca mesure : l'ecart entre deux fins de tick, c'est-a-dire le travail
-	 * du tick PLUS le temps ou le thread serveur a ete retenu par autre chose. Ce que
-	 * ca ne mesure pas separement : le detail interne d'un tick. C'est neanmoins la
-	 * seule mesure qui, dans ce jeu, additionne tout ce qui pese sur le fil du monde
-	 * -- et c'est exactement ce que `Can't keep up` reproche.
-	 */
-	private static void chronometrerTick(net.minecraft.server.MinecraftServer server) {
-		long fin = System.nanoTime();
-		// T524 : UNE PAUSE N'EST PAS UN TICK.
-		// Mesure du run du 1er/12 : la sonde a annonce « pire tick execute 370879 ms »
-		// a 05:05:48. Or le jeu etait en pause depuis 04:59:37 (Saving and pausing
-		// game...), et vanilla n'a signale AUCUN « Can't keep up » pendant ce temps :
-		// il n'y avait rien a rattraper. Les 370 s sont le temps passe menu ouvert,
-		// que mon propre chronometre a additionne faute d'avoir ete remis a zero.
-		// On l'oublie : le premier tick qui suit une pause ne compte pas.
-		if (tickDerniereFinNs == 0L || tickApresPause) {
-			tickDerniereFinNs = fin;
-			tickApresPause = false;
-			return;
-		}
-		long duree = fin - tickDerniereFinNs;
-		if (duree > tickPireNs) tickPireNs = duree;
-		tickDerniereFinNs = fin;
-	}
-
-	private static void surveillerTick(net.minecraft.server.MinecraftServer server) {
-		long maintenant = System.currentTimeMillis();
-		if (sondeDernierMs == 0L) {
-			sondeDernierMs = maintenant;
-			return;
-		}
-		// T520 : LE JEU EN PAUSE N'EST PAS UN LAG.
-		// Mesure du run du 29/11 : la sonde a annonce « pire 183749 ms » en pleine
-		// fenetre de pause (22:05:11 -> 22:08:15, menu ouvert). C'est une duree ou le
-		// jeu ne tournait pas, pas un ralentissement. On la jette et on repart : la
-		// sonde ne doit jamais accuser le mod d'un temps mort qui n'existe pas.
-		// T522 : PRENDRE LE POULS DU TICK LUI-MEME, ET LE DIRE.
-		// Le dev ne demande plus « est-ce un serveur » -- il a raison, le solo EST un
-		// serveur -- mais ce que ca lui coute. `Can't keep up` de vanilla ne dit qu'un
-		// total ; il ne dit jamais OU. Ici on chronometre chaque tick de l'interieur
-		// (fin a fin) et on retient le pire de la fenetre.
-		chronometrerTick(server);
-		boolean enPause = false;
-		try { enPause = server.getPlayerList().getPlayerCount() > 0 && server.isPaused(); }
-		catch (Throwable ignored) { }
-		if (enPause) {
-			// T524 : en pause il n'y a pas de tick a chronometrer. On oublie la
-			// mesure en cours, sinon la duree du menu atterrit dans « pire tick ».
-			tickApresPause = true;
-			tickDerniereFinNs = 0L;
-			sondeDernierMs = maintenant;
-			sondeTicks = 0; sondeTicksLents = 0; sondeTicksArretes = 0; sondePireMs = 0L;
-			tickPireNs = 0L;
-			sondePhasePire = "-";
-			sondeProchainRapportMs = maintenant;
-			return;
-		}
-		long periode = maintenant - sondeDernierMs;
-		sondeDernierMs = maintenant;
-		// T557 : LE MENU EST-IL OUVERT, MAIS LE SERVEUR N'EST PAS EN PAUSE ?
-		// `server.isPaused()` ne vaut vrai qu'en solo, quand la fenetre de jeu a
-		// encore le focus. Menu ouvert sans pause (F3+Echap, alt-tab, capture
-		// d'ecran d'un autre programme), le serveur integre continue de tourner au
-		// ralenti 20 t/s : `Can't keep up` l'a bien dit (« Running 18485ms or 369
-		// ticks behind ») et le journal ne montre pourtant que 3 fenetres lentes de
-		// plus de 1 s. Le temps passe menu ouvert n'est donc PAS du lag du mod, et
-		// il ne doit ni compter comme un tick, ni entrer dans « pire intervalle ».
-		boolean ecranOuvert = false;
-		if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
-			// La classe cliente est nommee SEULEMENT ici, apres le test : sur un
-			// serveur dedie le chemin n'est jamais pris. Le try protege du reste.
-			try { ecranOuvert = deepluckyblock.client.LagProbeClientState.screenOpen(); }
-			catch (Throwable ignored) { }
-		}
-		if (ecranOuvert) {
-			// Meme traitement qu'une pause : on jette la mesure en cours et on
-			// repart a zero, sans rien rapporter.
-			tickApresPause = true;
-			tickDerniereFinNs = 0L;
-			sondeTicks = 0; sondeTicksLents = 0; sondeTicksArretes = 0; sondePireMs = 0L;
-			tickPireNs = 0L;
-			sondePhasePire = "-";
-			sondeProchainRapportMs = maintenant;
-			return;
-		}
-		sondeTicks++;
-		if (periode >= 100L) {
-			sondeTicksLents++;
-			if (periode > sondePireMs) {
-				sondePireMs = periode;
-				// Qui etait en tete au moment du pic : nombre d'entites et de chunks
-				// charges. Ce sont les deux seules grandeurs que le mod peut lire sans
-				// deviner ; si le pic n'est pas la, la sonde le dira aussi.
-				net.minecraft.server.level.ServerLevel ow = server.overworld();
-				if (ow != null) {
-					// T517 : `ow.getEntityCount()` n'existe pas en 1.21 -- la compilation
-					// du run baf0805 a echoue sur "cannot find symbol". On compte avec
-					// l'API reellement utilisee ailleurs dans le mod : getEntities(...)
-					// sur une boite. Seuls les mobs et les objets comptent ici : les
-					// joueurs ne sont pas la cause des ralentissements d'un monde vide.
-					var tout = new net.minecraft.world.phys.AABB(
-							-3.0E7, ow.getMinBuildHeight(), -3.0E7, 3.0E7, ow.getMaxBuildHeight(), 3.0E7);
-					sondeEntitesMax = ow.getEntities((net.minecraft.world.entity.Entity) null, tout,
-							e -> !(e instanceof net.minecraft.world.entity.player.Player)).size();
-					// T517 : pas de compteur de chunks ici. Aucun accesseur fiable de
-					// ServerChunkCache n'est verifiable dans ce depot, et je ne veux pas
-					// ecrire une ligne qui ne compile pas pour la troisieme fois. Le
-					// nombre de chunks de la zone tenue est deja dit par [DLB-CHUNKS].
-				}
-				sondePhasePire = deepluckyblock.util.DebugLog.phaseNow();
-			}
-		}
-		if (periode >= 1000L) sondeTicksArretes++;
-		String phase = deepluckyblock.util.DebugLog.phaseNow();
-		boolean chantier = phase != null && !phase.startsWith("aucune");
-		int intervalle = chantier ? 60_000 : 15_000;
-		if (maintenant - sondeProchainRapportMs >= intervalle) {
-			sondeProchainRapportMs = maintenant;
-			// T520 : le SEUIL du WARN, c'est la vraie gene (tick > 1 s), pas 100 ms.
-			// « 6 > 100 ms » sur 3 500 ticks n'est pas un probleme : c'est un monde
-			// qui travaille. Ecrire ca en WARN toutes les 15 s noyait le journal du
-			// dev et lui faisait croire a une panne permanente.
-			boolean pb = sondeTicksArretes > 0 || sondePireMs >= 2000L;
-			if (pb) {
-				// T517 : ecriture DIRECTE sur le logger, pas via DebugLog : celui-ci
-				// est muet tant que DebugLog.ENABLED est faux, et c'est exactement
-				// comme ca qu'une alerte a deja ete invisible dans un log de run.
-				LOGGER_SONDE.warn(
-						"[DLB-TICKS] {} tick(s) mesure(s) : {} > 100 ms, {} > 1 s, pire intervalle {} ms, "
-								+ "pire tick execute {} ms (entites {}, phase \u00ab {} \u00bb) -- fenetre de {} s",
-						sondeTicks, sondeTicksLents, sondeTicksArretes, sondePireMs,
-						tickPireNs / 1_000_000L, sondeEntitesMax, sondePhasePire, intervalle / 1000);
-			} else if (sondeTicksLents > 0) {
-				LOGGER_SONDE.info(
-						"[DLB-TICKS] {} tick(s) mesure(s) : {} un peu lent(s) (>100 ms), "
-								+ "aucun au-dela de 1 s, pire {} ms -- fenetre de {} s",
-						sondeTicks, sondeTicksLents, sondePireMs, intervalle / 1000);
-			} else {
-				// Silence total au repos : un journal qui parle pour ne rien dire est
-				// un journal que le dev cesse de lire.
-				if (sondeTicks > 0 && deepluckyblock.util.DebugLog.ENABLED) {
-					LOGGER_SONDE.info("[DLB-TICKS] {} tick(s) mesure(s), tous sous 100 ms", sondeTicks);
-				}
-			}
-			sondeTicks = 0; sondeTicksLents = 0; sondeTicksArretes = 0; sondePireMs = 0L;
-			tickPireNs = 0L;
-			sondePhasePire = "-";
-		}
-	}
-
 	@SubscribeEvent
 	public void tick(ServerTickEvent.Post event) {
 		serverThread = Thread.currentThread();
 		deepluckyblock.util.DeepEnchant.rememberServerAccess(event.getServer().overworld().registryAccess());
 		int currentTick = event.getServer().getTickCount();
-		// T517 : MESURER LE TICK EN PERMANENCE, PAS SEULEMENT PENDANT LE CHANTIER.
-		// Le run du 29/11 montre 7 « Can't keep up ! » entre 21:31:19 et 21:35:23,
-		// tous APRES la fin du pipeline -- et pas une seule ligne du mod pour les
-		// expliquer. Ce n'est donc ni le chantier ni l'eau qui ralentissent ici :
-		// c'est autre chose, et personne ne le mesurait. Rapport borne : 1 ligne
-		// toutes les 15 s au pire, 1 toutes les 60 s au mieux, et rien au repos.
-		surveillerTick(event.getServer());
+		// T558 : LA SONDE DE TICK EST RETIREE.
+		// Ordre du dev : « retire ce qui ne sert pas au joueur, les infos, debugs
+		// etc inutiles ». Une sonde de performance ne sert qu'au developpement ; en
+		// jeu elle ecrivait des WARN « [DLB-TICKS] ... » que le joueur prenait pour
+		// des erreurs du mod, et le dernier run a montre qu'elle accusait le temps
+		// passe menu ouvert. Le diagnostic de lag se fait avec les outils de
+		// profilage, pas avec un compteur livre dans le mod.
 		IntObjectPair<Runnable> work;
 		while ((work = workToBeScheduled.poll()) != null) {
 			workQueue.add(new TickTask(currentTick + work.leftInt(), work.right()));

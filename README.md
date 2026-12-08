@@ -1,17 +1,29 @@
 # Deep Lucky Block — NeoForge 1.21.1
 
-## Aperçu voxel : vague déferlante
+## Telecharger le mod
 
-![Simulation voxel de la vague déferlante](docs/voxel-tsunami-preview.gif)
+Le fichier a installer est le **`.jar`**, a placer dans le dossier `mods` de
+Minecraft 1.21.1 avec NeoForge.
 
-- [Ouvrir l’animation HTML interactive sur GitHub](https://htmlpreview.github.io/?https://github.com/Deepie1/dlbv1.21.1neoforge/blob/arena/b36d3c28-dlbv1-21-1neoforge/docs/index.html)
-- [Consulter le fichier HTML dans le dépôt](https://github.com/Deepie1/dlbv1.21.1neoforge/blob/arena/b36d3c28-dlbv1-21-1neoforge/docs/index.html)
-- [Source Java autonome](https://github.com/Deepie1/dlbv1.21.1neoforge/blob/arena/b36d3c28-dlbv1-21-1neoforge/scratch/voxel-tsunami-preview/VoxelTsunamiPreview.java)
+- **Dernier build compile et verifie** : voir la page
+  [Releases](https://github.com/Deepie1/dlbv1.21.1neoforge/releases/latest).
+  Chaque build y depose le `.jar` du mod, et reste telechargeable.
+- **Sources a synchroniser sur un poste de developpement** :
+  [`deliverables/DLB_sync.zip`](https://github.com/Deepie1/dlbv1.21.1neoforge/raw/refs/heads/arena/19ce4d66-dlbv1-21-1neoforge/deliverables/DLB_sync.zip)
 
-## Dernière archive de modifications gameplay
+Le `.jar` et le colis de sources sont produits automatiquement par
+`.github/workflows/demarrage-serveur.yml` a chaque envoi : le workflow compile
+le mod, demarre un serveur dedie pour verifier qu'il se charge, puis publie les
+fichiers. Si la compilation ou le demarrage echoue, **rien n'est publie** — un
+`.jar` present sur la page Releases a donc ete compile et charge avec succes.
 
-[**Télécharger directement `src-modifies-t301-t374.zip`**](https://github.com/Deepie1/dlbv1.21.1neoforge/raw/refs/heads/arena/b36d3c28-dlbv1-21-1neoforge/src-modifies-t301-t374.zip)
+## Apercu voxel : vague deferlante
 
-Cette archive contient les modifications source incrémentales jusqu’à T374; elle comprend le PDF recalculé, accents harmonisés et verrouillage des couleurs d’animation sur les palettes de chaque famille. Ce n’est pas un fichier mod `.jar` compilé. Le PDF est également disponible seul sous `docs/Palette_couleurs_animations_elementaires.pdf`.
+![Simulation voxel de la vague deferlante](docs/voxel-tsunami-preview.gif)
 
-[Télécharger aussi le PDF séparément](https://github.com/Deepie1/dlbv1.21.1neoforge/raw/refs/heads/arena/b36d3c28-dlbv1-21-1neoforge/docs/Palette_couleurs_animations_elementaires.pdf).
+- [Ouvrir l'animation HTML interactive sur GitHub](https://htmlpreview.github.io/?https://github.com/Deepie1/dlbv1.21.1neoforge/blob/arena/19ce4d66-dlbv1-21-1neoforge/docs/index.html)
+- [Consulter le fichier HTML dans le depot](https://github.com/Deepie1/dlbv1.21.1neoforge/blob/arena/19ce4d66-dlbv1-21-1neoforge/docs/index.html)
+
+## Palette des couleurs d'animation
+
+[Telecharger le PDF](https://github.com/Deepie1/dlbv1.21.1neoforge/raw/refs/heads/arena/19ce4d66-dlbv1-21-1neoforge/docs/Palette_couleurs_animations_elementaires.pdf)
