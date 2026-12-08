@@ -75,7 +75,7 @@ param(
     # lit. La ligne ci-dessous a ete relevee par git rev-parse, et le banc
     # tools/revcheck.py refuse desormais toute livraison dont la revision
     # n'existe pas dans ce depot.
-    [string] $Revision  = "775acddcb3caf21f538d8ef60303e92109580388",
+    [string] $Revision  = "0376d9e4000e8db24d83c8db0d1a0226543d2a7d",
     [switch] $PasDeSauvegarde,
     # Pour un appel automatise, ou la fenetre ne doit pas attendre.
     [switch] $SansPause,
