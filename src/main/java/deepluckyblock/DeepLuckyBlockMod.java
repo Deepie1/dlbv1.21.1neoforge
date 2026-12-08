@@ -379,6 +379,32 @@ public class DeepLuckyBlockMod {
 		}
 		long periode = maintenant - sondeDernierMs;
 		sondeDernierMs = maintenant;
+		// T557 : LE MENU EST-IL OUVERT, MAIS LE SERVEUR N'EST PAS EN PAUSE ?
+		// `server.isPaused()` ne vaut vrai qu'en solo, quand la fenetre de jeu a
+		// encore le focus. Menu ouvert sans pause (F3+Echap, alt-tab, capture
+		// d'ecran d'un autre programme), le serveur integre continue de tourner au
+		// ralenti 20 t/s : `Can't keep up` l'a bien dit (« Running 18485ms or 369
+		// ticks behind ») et le journal ne montre pourtant que 3 fenetres lentes de
+		// plus de 1 s. Le temps passe menu ouvert n'est donc PAS du lag du mod, et
+		// il ne doit ni compter comme un tick, ni entrer dans « pire intervalle ».
+		boolean ecranOuvert = false;
+		if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
+			// La classe cliente est nommee SEULEMENT ici, apres le test : sur un
+			// serveur dedie le chemin n'est jamais pris. Le try protege du reste.
+			try { ecranOuvert = deepluckyblock.client.LagProbeClientState.screenOpen(); }
+			catch (Throwable ignored) { }
+		}
+		if (ecranOuvert) {
+			// Meme traitement qu'une pause : on jette la mesure en cours et on
+			// repart a zero, sans rien rapporter.
+			tickApresPause = true;
+			tickDerniereFinNs = 0L;
+			sondeTicks = 0; sondeTicksLents = 0; sondeTicksArretes = 0; sondePireMs = 0L;
+			tickPireNs = 0L;
+			sondePhasePire = "-";
+			sondeProchainRapportMs = maintenant;
+			return;
+		}
 		sondeTicks++;
 		if (periode >= 100L) {
 			sondeTicksLents++;
