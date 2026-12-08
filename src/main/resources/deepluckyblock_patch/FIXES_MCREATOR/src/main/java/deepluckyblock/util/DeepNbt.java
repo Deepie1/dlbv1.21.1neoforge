@@ -166,52 +166,20 @@ public final class DeepNbt {
      * lors d'un équipement, d'un tick ou d'une frame : la présence du booléen bloque tout reroll.
      */
     /**
-     * T556-GLINT-UNE-COULEUR : teinte de glint tiree UNE seule fois par item.
+     * T558 : la teinte n'est plus tiree a la creation de CHAQUE item du mod.
      *
-     * Demande exacte : << le tout en ciblant une seule couleur random par item
-     * (determinee random et assignee a l'item en question) >>. Le tirage a donc
-     * lieu ici, au meme moment que les autres tirages definitifs de l'item, et
-     * il est stocke dans le NBT : il ne sera jamais refait.
+     * <p>Elle ne servait qu'a l'enchantement qui modifie deja le glint (arme a
+     * competence chargee), et la poser partout revenait a changer la couleur de
+     * tous les items -- ce que le dev n'a jamais demande. La cle reste declaree
+     * pour le cas precis ; rien ne l'ecrit ici.
      */
     public static final String GLINT_COLOR_NBT_KEY = "dlbGlintColor";
-
-    public static void stampGlintColor(CompoundTag tag) {
-        if (tag.contains(GLINT_COLOR_NBT_KEY, Tag.TAG_INT)) return;
-        // Teinte libre, saturation et luminosite hautes pour rester lisible sur le
-        // glint. Conversion TSV -> RVB faite a la main : java.awt n'est pas garanti
-        // sur un serveur dedie, et une dependance inutile a deja casse un build.
-        float h = java.util.concurrent.ThreadLocalRandom.current().nextFloat();
-        float sat = 0.85f;
-        float val = 1.0f;
-        int i = (int) (h * 6.0f) % 6;
-        float f = h * 6.0f - (int) (h * 6.0f);
-        float pv = val * (1.0f - sat);
-        float qv = val * (1.0f - sat * f);
-        float tv = val * (1.0f - sat * (1.0f - f));
-        float r;
-        float g;
-        float b;
-        switch (i) {
-            case 0 -> { r = val; g = tv; b = pv; }
-            case 1 -> { r = qv; g = val; b = pv; }
-            case 2 -> { r = pv; g = val; b = tv; }
-            case 3 -> { r = pv; g = qv; b = val; }
-            case 4 -> { r = tv; g = pv; b = val; }
-            default -> { r = val; g = pv; b = qv; }
-        }
-        int rgb = ((int) (r * 255.0f) << 16) | ((int) (g * 255.0f) << 8) | (int) (b * 255.0f);
-        tag.putInt(GLINT_COLOR_NBT_KEY, 0xFF000000 | rgb);
-    }
 
     public static void markLuckyBlockOrigin(@Nullable ItemStack stack) {
         if (stack == null || stack.isEmpty()) return;
         try {
             CompoundTag tag = getOrCreateTag(stack);
             boolean changed = false;
-            if (!tag.contains(GLINT_COLOR_NBT_KEY, Tag.TAG_INT)) {
-                stampGlintColor(tag);
-                changed = true;
-            }
             if (!tag.getBoolean(LUCKY_ITEM_NBT_KEY)) {
                 tag.putBoolean(LUCKY_ITEM_NBT_KEY, true);
                 changed = true;

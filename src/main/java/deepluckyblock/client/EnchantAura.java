@@ -129,80 +129,59 @@ public final class EnchantAura {
                 || item instanceof net.minecraft.world.item.ElytraItem;
     }
 
-    /** T339-WORN-ARMOR-GLINT : Vrai si la pièce d'armure provient du Deep Lucky Block (ou commande /glint). */
-    public static boolean isLuckyBlockArmor(ItemStack stack) {
-        if (!isArmorPiece(stack)) return false;
-        if (deepluckyblock.util.DeepNbt.isLuckyBlockOrigin(stack)) {
-            return true;
-        }
-        try {
-            CompoundTag tag = deepluckyblock.util.DeepNbt.tag(stack);
-            if (tag != null && (tag.getBoolean(deepluckyblock.util.DeepNbt.LUCKY_ITEM_NBT_KEY)
-                    || tag.contains(GLINT_NBT_KEY, 99)
-                    || tag.contains(GLINT_FORCE_NBT_KEY, 99))) {
-                return true;
-            }
-        } catch (Throwable ignored) {}
-        return false;
-    }
-
     /**
-     * T556-GLINT-RAMP : le glint monte de 2 a 18 pendant que la touche est tenue.
+     * T558-GLINT-SKILL : la montee de glint ne concerne QUE les armes dont une
+     * competence est chargee -- c'est le seul cas ou un enchantement du mod
+     * modifie deja le glint existant (WeaponSkillHandler.applyGlintState pose
+     * le palier 13 quand la competence est prete).
      *
-     * Demande exacte : << tu fais commencer a glint 2 et tu finis a glint 18 en
-     * maintenant appuye >>. Le palier existait deja (1..20, lu par le rendu :
-     * onde, noyau, echelle) mais rien ne le faisait varier -- il ne bougeait que
-     * par la commande /glint. Une commande ne decrit pas un enchantement qui
-     * s'active : le palier suit maintenant l'appui, comme la couleur.
+     * <p>Une premiere version appliquait la montee a TOUS les items : c'etait
+     * faux. Les glints Ombre, Vide et Chaos, la respiration des familles et les
+     * eclats de frappe n'ont jamais rien demande et sont restes EXACTEMENT tels
+     * qu'ils etaient (voir applySmoothGlint, inchange).
      *
-     * Le hasard ne porte PAS sur le palier (fixe : 2 -> 18) mais sur la teinte,
-     * tiree une seule fois par item (voir {@link #glintColor}).
-     */
-    /**
-     * T558 : le glint part de la lueur NORMALE des items du mod (palier 4, celui
-     * de tout objet donne par le DLB), pas d'un palier 2 qui n'existait pour rien.
-     *
-     * « on commence a glint force normale (lueur pareille que sur les items de
-     * base de mon mod), et peu a peu, la puissance du glint augmente avec les
-     * secondes ». Le plafond 18 vient du dev ; l'echelle du rendu va de 1 a 20.
+     * <p>« tu devais faire une progression de boost de glint lente » : +1 palier
+     * par seconde, soit environ 14 s du palier 4 au palier 18.
      */
     public static final int GLINT_RAMP_START = DEFAULT_GLINT_TIER;
     public static final int GLINT_RAMP_PEAK = 18;
 
-    /**
-     * T558 : +1 palier toutes les 250 ms, donc environ 3,5 s pour aller du
-     * palier 4 a 18. « avec les secondes et la vitesse cumulable » : c'est une
-     * montee lente et lisible, pas un saut immediat -- l'ancienne version
-     * arrivait au maximum en 16 ticks (0,8 s) et paraissait deja a 18.
-     */
-    private static final long RAMP_NANOS_PAR_PALIER = 250_000_000L;
+    /** +1 palier par seconde -- lent et lisible, sur plusieurs secondes. */
+    private static final long RAMP_NANOS_PAR_PALIER = 1_000_000_000L;
 
     /** Cle NBT : teinte de glint tiree au hasard une seule fois, puis fixe. */
     public static final String GLINT_COLOR_NBT_KEY = deepluckyblock.util.DeepNbt.GLINT_COLOR_NBT_KEY;
 
-    /** Item dont l'appui est en cours, et nombre de ticks deja tenus. */
     private static ItemStack rampStack = null;
     private static int rampTicks = 0;
-    /** Vrai tant que la touche d'usage est maintenue sur l'item en main. */
     private static boolean rampHeld = false;
     private static long rampLastNs = 0L;
 
     /**
-     * Appele par le rendu de l'item en main : l'appui est-il maintenu ?
-     *
-     * Aucune touche n'est lue ici (pas de KeyMapping, pas de paquet) : le rendu
-     * sait deja si le joueur est en train d'utiliser l'item, ce qui est
-     * exactement << maintenir appuye >>.
+     * Vrai si cet item est une arme dont une competence est chargee : la seule
+     * condition qui autorise une montee de glint.
      */
+    public static boolean isSkillCharged(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return false;
+        try {
+            CompoundTag tag = deepluckyblock.util.DeepNbt.tag(stack);
+            return tag != null && tag.getBoolean(
+                    deepluckyblock.enchantments.WeaponSkill.GLINT_ON_KEY);
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /** Appele par le rendu de l'item en main : la touche est-elle maintenue ? */
     public static void setHeldRamp(ItemStack stack, boolean held) {
-        if (!held || stack == null || stack.isEmpty()) {
+        if (!held || !isSkillCharged(stack)) {
             rampHeld = false; rampStack = null; rampTicks = 0; rampLastNs = 0L; return;
         }
         long now = System.nanoTime();
         if (!rampHeld || rampStack != stack) {
             rampHeld = true; rampStack = stack; rampTicks = 0; rampLastNs = now;
         }
-        // +1 palier par TICK, pas par frame : sinon la montee dependrait du FPS.
+        // Pas de montee liee au FPS : le temps, pas l'image, fait le palier.
         long deltaNs = now - rampLastNs;
         if (deltaNs >= RAMP_NANOS_PAR_PALIER) {
             int pas = (int) (deltaNs / RAMP_NANOS_PAR_PALIER);
@@ -212,15 +191,22 @@ public final class EnchantAura {
     }
 
     /**
-     * Palier effectif pendant l'appui : 2 a l'instant ou la touche descend, puis
-     * +1 par tick jusqu'a 18, valeur a laquelle il reste tant que la touche est
-     * maintenue. Hors appui, le palier revient a 2.
+     * Palier de glint effectif.
+     *
+     * <p>Pour un item ordinaire : celui qu'il porte deja (palier 4 par defaut,
+     * ou celui que /glint lui a donne). RIEN d'autre ne bouge — c'est la regle
+     * que le dev a posee : ne toucher qu'au cas ou un enchantement modifie le
+     * glint existant.
+     *
+     * <p>Pour une arme a competence chargee : 4 au repos, puis la montee lente
+     * jusqu'a 18 tant que la touche est tenue.
      */
     public static int rampedTier(ItemStack stack) {
-        if (stack == null || stack.isEmpty() || !rampHeld || rampStack != stack) {
-            return GLINT_RAMP_START;
-        }
-        return Math.min(GLINT_RAMP_PEAK, GLINT_RAMP_START + rampTicks);
+        int base = glintTier(stack);
+        if (!isSkillCharged(stack) || !rampHeld || rampStack != stack) return base;
+        // On ne descend jamais sous le palier d'origine : une arme deja a 13 par
+        // la competence garde son halo, la montee l'emmene seulement plus haut.
+        return Math.min(GLINT_RAMP_PEAK, Math.max(base, GLINT_RAMP_START + rampTicks));
     }
 
     /** Teinte deja attachee a cet item, ou 0 s'il n'en a pas encore. */
@@ -290,22 +276,24 @@ public final class EnchantAura {
             // tag illisible -> on retombe sur le comportement normal
         }
 
-        // ── T556-GLINT-UNE-COULEUR : teinte tiree une fois, attachee a l'item ──
-        // C'est la seule couleur que cet item affichera jamais : elle est posee a
-        // sa creation par DeepNbt.markLuckyBlockOrigin et ne sera jamais retiree.
-        // Elle passe donc avant la couleur de rang / de theme, qui variaient d'un
-        // rendu a l'autre.
-        try {
-            CompoundTag ownTag = deepluckyblock.util.DeepNbt.tag(stack);
-            if (ownTag != null && ownTag.contains(GLINT_COLOR_NBT_KEY, 99)) {
-                int own = ownTag.getInt(GLINT_COLOR_NBT_KEY);
-                if ((own & 0xFFFFFF) != 0) {
-                    log("aura('teinte propre a l item') -> #" + Integer.toHexString(own));
-                    return own;
+        // ── T558-GLINT-SKILL : teinte propre, uniquement sur une arme a competence ──
+        // Ce lot ne devait toucher QUE le cas ou un enchantement modifie le glint
+        // existant. La teinte tiree une fois n'est donc lue que pour une arme dont
+        // la competence est chargee : partout ailleurs (rang, element, Ombre, Vide,
+        // Chaos), la couleur d'origine est celle qui s'applique, sans changement.
+        if (isSkillCharged(stack)) {
+            try {
+                CompoundTag ownTag = deepluckyblock.util.DeepNbt.tag(stack);
+                if (ownTag != null && ownTag.contains(GLINT_COLOR_NBT_KEY, 99)) {
+                    int own = ownTag.getInt(GLINT_COLOR_NBT_KEY);
+                    if ((own & 0xFFFFFF) != 0) {
+                        log("aura('teinte de competence') -> #" + Integer.toHexString(own));
+                        return own;
+                    }
                 }
+            } catch (Throwable ignored) {
+                // tag illisible -> on retombe sur la couleur d'origine
             }
-        } catch (Throwable ignored) {
-            // tag illisible -> on retombe sur la couleur de rang
         }
         // On lit getEnchantments() et non isEnchanted() : pour un LIVRE enchanté
         // les enchantements sont dans "StoredEnchantments" et isEnchanted() peut
@@ -506,21 +494,33 @@ public final class EnchantAura {
 
     private static void applySmoothGlint(ItemStack stack, int target, boolean armorSlot) {
         current = DeepGlintColor.smoothGlint(stack, target, armorSlot);
-        // T558-GLINT-UNE-SEULE-TEINTE :
-        //   « je vois du violet, du bleu, du blanc, du noir en meme temps sur un
-        //   item » -- et c'etait exact. smoothGlintAccent() renvoyait une SECONDE
-        //   couleur, et la texture de glint etait peinte avec les deux ; les modes
-        //   de degrade (ombre, vide, chaos) en melangeaient jusqu'a quatre.
-        //   Le dev veut UNE teinte, qui s'intensifie. On ne teint donc plus qu'avec
-        //   la couleur choisie : l'accent prend la meme valeur, et le mode de
-        //   degrade n'interpole plus rien (voir plus bas).
-        currentGradient = current;
-        // T558-GLINT-UNE-SEULE-TEINTE (suite) : la « respiration » reintroduisait
-        // une SECONDE couleur par frame (breatheAccent) ; les modes Ombre, Vide et
-        // Chaos en melangeaient jusqu'a quatre d'un coup. Tout cela est retire :
-        // une teinte, tiree une fois, et rien d'autre. La variation de puissance
-        // vient du palier (4 -> 18), pas de la teinte.
-        currentGradientMode = 0;
+        currentGradient = DeepGlintColor.smoothGlintAccent(stack);
+        // T386-GLINT : la respiration est posee APRES la transition, jamais avant. Faire
+        // varier la CIBLE de smoothGlint a chaque image relancerait son chronometre a
+        // chaque fois et figerait la couleur sur sa valeur de depart.
+        int breathed = DeepGlintColor.familyBreath(stack, current);
+        if (breathed != current) {
+            current = breathed;
+            currentGradient = DeepGlintColor.breatheAccent(stack, breathed);
+        }
+        currentGradientMode = DeepGlintColor.glintGradientMode(stack);
+        // T378-UMBRAL-GLINT : l'ombre ne degrade pas, elle melange (voir GRADIENT_MODE_UMBRAL).
+        if (DeepGlintColor.isShadowStack(stack)) {
+            currentGradientMode = DeepGlintColor.GRADIENT_MODE_UMBRAL;
+        }
+        // T396-VOID-GLINT : le Vide passe APRES l'ombre. Les deux familles partagent des
+        // violets, et une arme qui releverait des deux doit tomber du cote du Vide, dont le
+        // traitement est le plus specifique.
+        if (DeepGlintColor.isVoidStack(stack)) {
+            currentGradientMode = DeepGlintColor.GRADIENT_MODE_VOID;
+        }
+        // T426b-CHAOS-GLINT : le Chaos passe EN DERNIER, et c'est voulu. Sa couleur d'element
+        // est un violet tres sombre : il croise donc l'Ombre par la teinte et le Vide par la
+        // valeur, et une arme qui releverait de deux familles doit tomber du cote du Chaos,
+        // dont le halo gris est le plus reconnaissable des trois.
+        if (DeepGlintColor.isChaosStack(stack)) {
+            currentGradientMode = DeepGlintColor.GRADIENT_MODE_CHAOS;
+        }
     }
 
     /**
@@ -579,9 +579,9 @@ public final class EnchantAura {
                                          net.minecraft.world.entity.EquipmentSlot slot) {
         currentWornSlot = slot;
         int base = auraColor(stack);
-        // T556-GLINT-RAMP : le palier affiche suit l'appui (2 -> 18) ; hors appui,
-        // il revient a 2. Le palier NBT de /glint reste une valeur de reference
-        // pour les commandes, mais l'enchantement ne depend plus d'elle.
+        // T558-GLINT-SKILL : pour un item ordinaire, rampedTier rend exactement
+        // le palier qu'il portait deja -- aucun changement. Seule une arme dont la
+        // competence est chargee voit le palier monter, lentement, a l'appui.
         int tier = rampedTier(stack);
         boolean wornBoost = defensiveArmor && isLuckyBlockArmor(stack);
         if (ACTIVE_SWING_FLASH && wearer != null && stack != null && !stack.isEmpty()) {
