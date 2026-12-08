@@ -4979,7 +4979,7 @@ public class UniversalEnchantmentHandler {
         // ne bouge pas d'un pouce pendant que le deplacement double.
         // C'est exactement le procede deja utilise par /speed, qui remet
         // walkingSpeed a 0.10 pour ne pas zoomer en vol.
-        compenserFov(p, strafeBonus + evasiveBonus);
+        compenserFov(p);
     }
 
     /**
@@ -4989,7 +4989,7 @@ public class UniversalEnchantmentHandler {
      * traduit en zoom. La valeur de reference est celle du joueur non booste :
      * l'attribut de base (0.1 chez un joueur) pour un rapport de 1.
      */
-    private static void compenserFov(net.minecraft.world.entity.player.Player p, double bonus) {
+    private static void compenserFov(net.minecraft.world.entity.player.Player p) {
         try {
             net.minecraft.world.entity.ai.attributes.AttributeInstance attr =
                     p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
