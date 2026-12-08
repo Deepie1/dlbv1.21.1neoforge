@@ -63,7 +63,7 @@ on:
         options: [demarre, casse]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: demarrage-serveur-${{ github.ref }}-${{ inputs.ref || 'head' }}-${{ inputs.attendu || 'demarre' }}
@@ -216,63 +216,6 @@ jobs:
             exit 1
           fi
           echo "::notice::compilation reussie — $S fichiers source, $N classes produites"
-
-      - name: CONSTRUIRE LE MOD TELECHARGEABLE (le .jar du joueur)
-        # T558 -- « ou sont les liens de telechargements obligatoires ?! »
-        # Constat : le projet compilait depuis des semaines et ne livrait AUCUN
-        # fichier installable. Le README ne pointait que vers une archive de
-        # sources incrementales d'une autre branche, et les seules sorties de ce
-        # workflow etaient des journaux. Un joueur ne peut rien faire d'un
-        # journal. On produit donc ici le vrai livrable : le .jar a mettre dans
-        # le dossier mods, plus une archive de source synchronisable.
-        run: |
-          set -uo pipefail
-          set +e
-          ./gradlew --no-daemon build -x test > build/ci/paquet.log 2>&1
-          code=$?
-          if [ "$code" -ne 0 ]; then
-            tail -n 40 build/ci/paquet.log
-            echo "::error::construction du .jar ECHOUEE (code $code)"
-            exit 1
-          fi
-          mkdir -p build/livraison
-          JAR=$(find build/libs -maxdepth 1 -name '*.jar' ! -name '*sources*' ! -name '*javadoc*' | head -n 1)
-          if [ -z "$JAR" ]; then
-            echo "::error::aucun .jar produit dans build/libs"
-            ls -la build/libs
-            exit 1
-          fi
-          cp "$JAR" build/livraison/
-          cp deliverables/DLB_sync.zip build/livraison/
-          TAILLE=$(du -h "$JAR" | cut -f1)
-          echo "::notice::livrable pret — $(basename "$JAR") ($TAILLE)"
-          ls -la build/livraison/
-
-      - name: PUBLIER les liens de telechargement
-        # Le .jar part dans une release GitHub : c'est le seul endroit ou un
-        # joueur peut cliquer et obtenir un fichier, sans compte ni jeton.
-        # L'artefact de workflow est joint aussi, pour garder chaque revision.
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -uo pipefail
-          ETIQUETTE="dlb-${GITHUB_RUN_NUMBER}"
-          TITRE="Deep Lucky Block — build $(date -u +%Y-%m-%d) (${GITHUB_SHA:0:7})"
-          if ! gh release view "$ETIQUETTE" >/dev/null 2>&1; then
-            gh release create "$ETIQUETTE" \
-              --title "$TITRE" \
-              --notes "Paquet compile automatiquement depuis la revision ${GITHUB_SHA:0:7}. Le .jar se place dans le dossier mods de Minecraft 1.21.1 NeoForge ; DLB_sync.zip sert a synchroniser les sources du poste de developpement." \
-              --target "$GITHUB_SHA" || true
-          fi
-          gh release upload "$ETIQUETTE" build/livraison/* --clobber
-          echo "::notice::telechargement — https://github.com/${GITHUB_REPOSITORY}/releases/tag/${ETIQUETTE}"
-
-      - name: Joindre les fichiers a ce build
-        uses: actions/upload-artifact@v5
-        with:
-          name: dlb-build-${{ github.run_number }}
-          path: build/livraison/*
-          if-no-files-found: error
 
       - name: Le KIT restaure par Gradle est bien le code corrige
         # T502 -- BLOQUANT, et ne apres un echec reel chez le developpeur.
