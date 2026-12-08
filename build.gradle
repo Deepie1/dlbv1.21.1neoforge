@@ -4,7 +4,11 @@ plugins {
 }
 
 version = '1.0'
-base.archivesName = "modid"
+// T558 : le .jar s'appelait "modid-1.0.jar" -- l'identifiant generique du
+// gabarit MCreator n'a jamais ete remplace. Sur une page de telechargement, un
+// fichier nomme "modid" ne dit rien au joueur et se confond avec n'importe quel
+// autre mod. Le nom du fichier porte maintenant le vrai nom et la version du mod.
+base.archivesName = "deeps-lucky-block-1.21.1"
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
