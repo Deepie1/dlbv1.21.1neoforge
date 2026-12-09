@@ -110,11 +110,9 @@ public final class EquipmentExpansionHandler {
         // par la vision X-Ray locale hybride 100 % client (MinersEyeClientXray).
         int clarity=armor(p,"mental_clarity"); if(clarity>0&&p.tickCount%20==0){ shorten(p,MobEffects.CONFUSION,clarity);shorten(p,MobEffects.BLINDNESS,clarity);shorten(p,MobEffects.DARKNESS,clarity); }
         int echo=armor(p,"echolocation"); if(echo>0&&p.tickCount%40==0&&p.level().getMaxLocalRawBrightness(p.blockPosition())<8){double er=deepluckyblock.procedures.EnchantmentLevelAuditProcedure.Scaling.radius(10,6,echo);if(p.level() instanceof ServerLevel sl)EnchantmentParticleFX.shockwaveRing(sl,p.getX(),p.getY()+.2,p.getZ(),ParticleTypes.SCULK_CHARGE_POP,1.4,12,.03);for(Mob m:p.level().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(er)))m.addEffect(new MobEffectInstance(MobEffects.GLOWING,35,0,false,false));}
-        // T559-CONCENTRATION : le niveau fait monter le focus plus vite (1/2/3
-        // points par tick immobile), donc 60 % atteint en 5 s au niveau 3 contre
-        // 1,7 s... non : 100 points a +1/tick = 5 s, a +3/tick = 1,7 s. Le
-        // plafond, lui, est le meme pour tous : 60 %, comme la description.
-        int conc=armor(p,"concentration"); double hs=p.getDeltaMovement().horizontalDistance(); int focus=p.getPersistentData().getInt("slb_focus"); focus=conc>0&&hs<.01?Math.min(100,focus+Math.max(1,conc)):Math.max(0,focus-4);p.getPersistentData().putInt("slb_focus",focus);
+        // T559-CONCENTRATION (2e passe) : retour au focus d'origine, +1 par tick
+        // immobile et plafond a 100. Le gain, lui, depend du niveau (10/20/30 %).
+        int conc=armor(p,"concentration"); double hs=p.getDeltaMovement().horizontalDistance(); int focus=p.getPersistentData().getInt("slb_focus"); focus=conc>0&&hs<.01?Math.min(100,focus+1):Math.max(0,focus-4);p.getPersistentData().putInt("slb_focus",focus);
         int whispers=armor(p,"curse_of_whispers"); if(whispers>0){long next=p.getPersistentData().getLong("slb_whisper_next");// T559-WHISPERS : la description annonce un faux bruit toutes les 10 a 150
         // secondes. Le code tirait 200 + rand(2801) millisecondes, soit 0,2 a 3 s :
         // cinquante fois trop court, et donc un bruit CONTINU au lieu d'un
@@ -204,11 +202,12 @@ public final class EquipmentExpansionHandler {
             // vivante en melee proche, chance d'enflammer l'agresseur --
             // "noyau ardent" d'auto-defense, positif/agressif sans malus.
             int emberCore = lvl(p.getItemBySlot(EquipmentSlot.HEAD), "ember_core");
-            // T559-EMBER-CORE : la description annonce 40 % de chance ; le code
-            // donnait 15 + 10 x niveau, soit 25 / 35 / 45 %. On applique les 40 %
-            // annonces, identiques a tous les niveaux comme la description le dit.
+            // T559-EMBER-CORE (2e passe) : les paliers restent par niveau -- un
+            // niveau 2 doit valoir mieux qu'un niveau 1. On garde donc
+            // 15 + 10 x niveau (25 / 35 / 45 %) et c'est la DESCRIPTION qui est
+            // mise a jour pour annoncer exactement ces trois valeurs.
             if (emberCore > 0 && e.getSource().getEntity() instanceof LivingEntity attackerEntity
-                    && p.getRandom().nextInt(100) < 40) {
+                    && p.getRandom().nextInt(100) < (15 + 10 * emberCore)) {
                 attackerEntity.setRemainingFireTicks(Math.max(attackerEntity.getRemainingFireTicks(), 40 + 20 * emberCore));
                 if (p.level() instanceof ServerLevel emberLevel) {
                     PixelFx.send(emberLevel, ParticleTypes.FLAME,
@@ -281,7 +280,11 @@ public final class EquipmentExpansionHandler {
         // Le plafond est desormais 60 % A TOUS LES NIVEAUX, ce qui est ce que dit
         // la description ; le niveau agit sur la VITESSE de montee du focus
         // (voir plus bas), pas sur le plafond.
-        if(concentration>0&&focus>0){a.setBaseDamage(a.getBaseDamage()*(1+Math.min(.6,focus/100.0*0.6)));double speed=a.getDeltaMovement().length();if(speed>.01)a.setDeltaMovement(p.getLookAngle().scale(speed));}
+        // T559-CONCENTRATION (2e passe) : les plafonds AUGMENTENT avec le niveau.
+        // Un niveau 2 doit toujours valoir mieux qu'un niveau 1. On revient donc
+        // au calcul d'origine -- focus max 100, facteur focus*niveau/1000 -- qui
+        // donne 10 / 20 / 30 %. C'est la DESCRIPTION qui est mise a jour.
+        if(concentration>0&&focus>0){a.setBaseDamage(a.getBaseDamage()*(1+Math.min(.6,focus*concentration/1000.0)));double speed=a.getDeltaMovement().length();if(speed>.01)a.setDeltaMovement(p.getLookAngle().scale(speed));}
         ItemStack weapon=(a instanceof ThrownTrident)?ItemStack.EMPTY:UniversalEnchantmentHandler.resolveArrowWeapon(a,p);
         if(weapon.isEmpty()||!(weapon.getItem() instanceof BowItem||weapon.getItem() instanceof CrossbowItem||weapon.getItem() instanceof TridentItem)){weapon=p.getMainHandItem();if(weapon.isEmpty()||!(weapon.getItem() instanceof BowItem||weapon.getItem() instanceof CrossbowItem||weapon.getItem() instanceof TridentItem))weapon=p.getOffhandItem();}
         String[] ids={"tracer_shot","briar_arrow","suppression_shot","elemental_chain","ocean_current"};for(String id:ids){int level=lvl(weapon,id);if(level>0)a.getPersistentData().putInt("slb_"+id,level);}

@@ -4429,7 +4429,10 @@ public class UniversalEnchantmentHandler {
 
         int radiantWard = getArmorEnchantLvl(player, "deep_lucky_block:radiant_ward");
         if (radiantWard > 0) {
-            if (player.level().random.nextInt(100) < (5 + 5 * radiantWard)) {
+            // T559-RADIANT-WARD : la description annonce 15 % ; le code donnait
+            // 5 + 5 x niveau, soit 10 / 15 / 20 %. Le niveau 1 doit valoir 15 %.
+            // Paliers : 15 / 25 / 35 %.
+            if (player.level().random.nextInt(100) < (5 + 10 * radiantWard)) {
                 event.setCanceled(true);
                 if (player.level() instanceof ServerLevel radiantLevel) {
                     PixelFx.send(radiantLevel, ParticleTypes.END_ROD,
