@@ -306,3 +306,4 @@ public class DeepLuckyBlockMod {
 		} catch (Throwable ignored) { }
 	}
 }
+
