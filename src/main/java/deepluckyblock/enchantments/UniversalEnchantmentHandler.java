@@ -306,6 +306,17 @@ public class UniversalEnchantmentHandler {
         if (!(event.getSource().getEntity() instanceof LivingEntity player)) return;
         ItemStack weapon = player.getMainHandItem();
 
+        // T560-GLASS-CHAMPION : la malédiction du Champion aux Os de Verre annonce
+        // DEUX effets : +25 %/niv de degats infliges ET +25 %/niv de degats subis.
+        // Seul le second existait (EquipmentExpansionHandler, ligne du setAmount sur
+        // les degats recus). Le premier etait absent : la malédiction ne coutait que
+        // du malus, sans jamais le compenser. Il se place ici, ou l'on tient
+        // l'attaquant -- en defensif on ne voit que ce que le joueur encaisse.
+        int glassChampion = getArmorEnchantLvl(player, "deep_lucky_block:curse_of_the_glass_boned_champion");
+        if (glassChampion > 0) {
+            event.setAmount(event.getAmount() * (1f + 0.25f * glassChampion));
+        }
+
         // T556-SALAMANDER-OFFENSE : le volet offensif du Voeu de la Salamandre.
         // La description du casque annonce << +20 % de degats >> tant qu'on est en
         // feu ; seuls le soin et la reduction de degats de feu existaient. Le bonus
@@ -4208,6 +4219,14 @@ public class UniversalEnchantmentHandler {
         }
         int blzRep = getArmorEnchantLvl(player, "deep_lucky_block:blaze_repulsion_heart");
         int burnHeart = getArmorEnchantLvl(player, "deep_lucky_block:burning_heart");
+        // T560-GLUTTONY : la description annonce DEUX effets. Le premier (manger
+        // donne Regeneration + Absorption) existe ; le second -- << l'estomac plein
+        // (>= 16), vous subissez 12 % de degats en moins >> -- n'etait code NULLE
+        // PART. On l'ajoute ici, dans le bloc defensif.
+        int glutDef = getArmorEnchantLvl(player, "deep_lucky_block:gluttony");
+        if (glutDef > 0 && player.getFoodData().getFoodLevel() >= 16) {
+            event.setAmount(event.getAmount() * 0.88f);
+        }
         int fireShell = getArmorEnchantLvl(player, "deep_lucky_block:fire_shell");
         if (blzRep > 0 && event.getAmount() > player.getMaxHealth() * 0.05f && event.getSource().getEntity() instanceof LivingEntity attacker) {
             hurtNoCascade(attacker, player.damageSources().thorns(player), event.getAmount());
