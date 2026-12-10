@@ -1500,9 +1500,14 @@ public class UniversalEnchantmentHandler {
         int superStinky = getArmorEnchantLvl(player, "deep_lucky_block:super_stinky_feet");
         int stinky = getArmorEnchantLvl(player, "deep_lucky_block:stinky_feet");
         if ((superStinky > 0 || stinky > 0) && player.tickCount % 20 == 0) {
+            // T560-STINKY-RADIUS : les descriptions annoncent 3 blocs (Pieds Malodorants)
+            // et 5 blocs (Pieds Super Malodorants). Les bases du code (2,2 et 3,5 avec
+            // +0,6 et +1,0 par niveau) donnaient 2,8 / 4,5 au niveau I : le chiffre annonce
+            // n'etait atteint a aucun niveau. Les bases sont decalees pour que le niveau I
+            // vaille EXACTEMENT le chiffre ecrit, la progression par niveau restant entiere.
             double radius = superStinky > 0
-                    ? deepluckyblock.procedures.EnchantmentLevelAuditProcedure.Scaling.radius(3.5, 1.0, superStinky)
-                    : deepluckyblock.procedures.EnchantmentLevelAuditProcedure.Scaling.radius(2.2, 0.6, stinky);
+                    ? deepluckyblock.procedures.EnchantmentLevelAuditProcedure.Scaling.radius(4.4, 0.6, superStinky)
+                    : deepluckyblock.procedures.EnchantmentLevelAuditProcedure.Scaling.radius(2.4, 0.6, stinky);
             int amp = superStinky > 0 ? 1 : 0;
             EnchantmentParticleFX.ankleTrail(player, EnchantmentParticleFX.TOXIC_GREEN, superStinky > 0 ? 4 : 2, 0.01);
             for (Mob mob : player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(radius))) {
@@ -2059,8 +2064,15 @@ public class UniversalEnchantmentHandler {
 
         // T310-UNIQUE : high_step (Marche-Pente : immunité au gel de neige poudreuse et ralentissement de broussailles)
         if (getArmorEnchantLvl(player, "deep_lucky_block:slope_strider") > 0) {
+            // T560-SLOPE-FROST : la description promet l'immunite a la neige poudreuse.
+            // Le code testait la case OU SONT LES PIEDS ; or on ne se tient jamais DANS
+            // la poudreuse, on se tient SUR elle : la case des pieds est de l'air, et la
+            // poudreuse est celle du dessous. Le test ne pouvait donc quasiment jamais
+            // etre vrai et le froid continuait. On regarde les deux, par securite.
             BlockState atFeet = player.level().getBlockState(player.blockPosition());
-            if (atFeet.is(Blocks.POWDER_SNOW) || atFeet.is(Blocks.SWEET_BERRY_BUSH)) {
+            BlockState underFeet = player.level().getBlockState(player.blockPosition().below());
+            if (atFeet.is(Blocks.POWDER_SNOW) || underFeet.is(Blocks.POWDER_SNOW)
+                    || atFeet.is(Blocks.SWEET_BERRY_BUSH) || underFeet.is(Blocks.SWEET_BERRY_BUSH)) {
                 player.setTicksFrozen(0);
             }
         }
@@ -2412,6 +2424,12 @@ public class UniversalEnchantmentHandler {
         if (!(faller.level() instanceof ServerLevel sl)) return;
         if (event.getDistance() < METEOR_STOMP_MIN_FALL) return;
         if (getArmorEnchantLvl(faller, "deep_lucky_block:meteor_stomp") <= 0) return;
+        // T560-METEOR-CUSHION : la description promet deux volets -- une onde
+        // sismique ET un impact AMORTI. Le code ne posait que l'explosion, sans
+        // jamais toucher `event.setAmount` : on se brisait les jambes au nom de
+        // l'Ecrasement Meteore. On amortit donc la chute elle-meme, en gardant une
+        // part qui depend de la hauteur pour que l'enchantement reste un pari.
+        event.setAmount(event.getAmount() * Math.max(0.35f, 1.0f - event.getDistance() * 0.03f));
         sl.explode(faller, faller.getX(), faller.getY(), faller.getZ(), 3.0f, Level.ExplosionInteraction.NONE);
         EnchantmentParticleFX.shockwaveRing(sl, faller.getX(), faller.getY() + 0.1, faller.getZ(),
                 ParticleTypes.LAVA, 2.2, 16, 0.06);
@@ -4104,6 +4122,15 @@ public class UniversalEnchantmentHandler {
         // T310-UNIQUE : burst_step (Contre-Impulsion en encaissant un coup : Vitesse II + dégagement)
         int burstDef = getArmorEnchantLvl(player, "deep_lucky_block:combat_lunge");
         if (burstDef > 0 && event.getSource().getEntity() != null && nowTick >= player.getPersistentData().getLong("slb_burst_ready")) {
+            // T560-COMBAT-LUNGE : la description couvre les DEUX sens -- << Porter ou
+            // subir un coup vous propulse vers l'avant et confere Vitesse II >>. Le volet
+            // offensif poussait bien le joueur ; le volet defensif ne donnait que l'effet,
+            // donc << subir >> ne propulsait rien. On ajoute le degagement, dans le sens
+            // du regard (comme en attaque), avec la meme ampleur.
+            net.minecraft.world.phys.Vec3 lkLunge = player.getLookAngle();
+            double fl = 0.36 + 0.13 * burstDef;
+            player.setDeltaMovement(player.getDeltaMovement().add(lkLunge.x * fl, 0.08, lkLunge.z * fl));
+            player.hurtMarked = true;
             player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 50, 1, true, false));
             player.getPersistentData().putLong("slb_burst_ready", nowTick + Math.max(35L, 70L - 10L * burstDef));
             EnchantmentParticleFX.ankleTrail(player, ParticleTypes.ELECTRIC_SPARK, 6, 0.06);

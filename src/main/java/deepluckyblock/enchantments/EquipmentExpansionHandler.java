@@ -405,7 +405,29 @@ public final class EquipmentExpansionHandler {
     // "instanceof LivingEntity" -- un mob bloquant avec un bouclier
     // enchante (Perfect Parry, Resonance Curse) beneficie desormais lui
     // aussi de ces effets defensifs.
-    @SubscribeEvent public static void shieldAttack(LivingIncomingDamageEvent e){try{shieldAttackImpl(e);}catch(Throwable t__){guard("shieldAttack",t__);}} private static void shieldAttackImpl(LivingIncomingDamageEvent e){if(!(e.getEntity() instanceof LivingEntity p)||!p.isBlocking())return;ItemStack s=p.getUseItem();int parry=lvl(s,"perfect_parry");if(parry>0&&p.getTicksUsingItem()<=4+parry&&e.getSource().getEntity() instanceof LivingEntity a){a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,20+10*parry,2));a.setDeltaMovement(a.position().subtract(p.position()).normalize().scale(.5+.25*parry));a.hurtMarked=true;}int resonance=lvl(s,"curse_of_resonance");if(resonance>0){p.level().playSound(null,p.blockPosition(),SoundEvents.WARDEN_HEARTBEAT,SoundSource.PLAYERS,1,1);p.getPersistentData().putInt("slb_resonance_vulnerable",resonance);for(Mob m:p.level().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(deepluckyblock.procedures.EnchantmentLevelAuditProcedure.Scaling.radius(8,3,resonance))))m.setTarget(p);}}
+    /**
+     * T560-PERFECT-PARRY : la fenetre de la Parade Parfaite etait FIXE (4 + niveau
+     * ticks, soit 0,20 a 0,35 s). Or la description dit << lever le bouclier JUSTE
+     * AVANT l'impact >> : une fenetre fixe ignore la vitesse du coup. Contre une
+     * arme lente la fenetre couvrait une grande partie du geste (parade presque
+     * automatique) ; contre une arme rapide elle etait hors d'atteinte. On la
+     * calcule desormais depuis la cadence REELLE de l'arme qui frappe : environ un
+     * tiers de son temps de recharge. Le niveau I reste la reference, les suivants
+     * elargissent.
+     */
+    private static int perfectParryWindow(LivingEntity attacker, int parryLevel) {
+        int base = 4 + parryLevel;
+        if (attacker == null) return base;
+        try {
+            float recharge = attacker.getCurrentItemAttackStrengthDelay();
+            if (recharge <= 0f) recharge = 10f;
+            return Math.max(base, (int) (recharge / 3.0f) + parryLevel);
+        } catch (Throwable ignored) {
+            return base;
+        }
+    }
+
+    @SubscribeEvent public static void shieldAttack(LivingIncomingDamageEvent e){try{shieldAttackImpl(e);}catch(Throwable t__){guard("shieldAttack",t__);}} private static void shieldAttackImpl(LivingIncomingDamageEvent e){if(!(e.getEntity() instanceof LivingEntity p)||!p.isBlocking())return;ItemStack s=p.getUseItem();int parry=lvl(s,"perfect_parry");if(parry>0&&e.getSource().getEntity() instanceof LivingEntity a&&p.getTicksUsingItem()<=perfectParryWindow(a,parry)){a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,20+10*parry,2));a.setDeltaMovement(a.position().subtract(p.position()).normalize().scale(.5+.25*parry));a.hurtMarked=true;}int resonance=lvl(s,"curse_of_resonance");if(resonance>0){p.level().playSound(null,p.blockPosition(),SoundEvents.WARDEN_HEARTBEAT,SoundSource.PLAYERS,1,1);p.getPersistentData().putInt("slb_resonance_vulnerable",resonance);for(Mob m:p.level().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(deepluckyblock.procedures.EnchantmentLevelAuditProcedure.Scaling.radius(8,3,resonance))))m.setTarget(p);}}
 
     private static void playFakePack(LivingEntity p){SoundEvent[] sounds={SoundEvents.ZOMBIE_AMBIENT,SoundEvents.SKELETON_AMBIENT,SoundEvents.SPIDER_AMBIENT,SoundEvents.CREEPER_PRIMED,SoundEvents.ENDERMAN_STARE,SoundEvents.WARDEN_NEARBY_CLOSE};int n=1+p.getRandom().nextInt(3);for(int i=0;i<n;i++){double ang=p.getRandom().nextDouble()*Math.PI*2,dist=2+p.getRandom().nextDouble()*8;p.level().playSound(null,p.getX()+Math.cos(ang)*dist,p.getY(),p.getZ()+Math.sin(ang)*dist,sounds[p.getRandom().nextInt(sounds.length)],SoundSource.HOSTILE,.9f,.8f+p.getRandom().nextFloat()*.4f);}}
 
