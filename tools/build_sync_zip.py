@@ -128,6 +128,11 @@ MANQUANTS = [
     # sain. Ils partent ici, sinon le poste garde les vieux.
     TOOLS_MOD + "devscancheck.py",
     TOOLS_MOD + "laketaluscheck.py",
+    # T560 : langcheck.py compare les QUATRE fichiers de langue (colis et assets,
+    # fr et en) sur les descriptions d'enchantement. Il est ne d'une derive
+    # reelle : cinq descriptions corrigees dans le colis etaient restees perimes
+    # cote assets, donc le jeu affichait les anciennes, sans aucune erreur.
+    TOOLS_MOD + "langcheck.py",
 ]
 
 LISEZMOI = """COLIS DE SYNCHRONISATION - Deep Lucky Block

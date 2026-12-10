@@ -4760,8 +4760,13 @@ public class UniversalEnchantmentHandler {
                 && getArmorEnchantLvl(entity, "deep_lucky_block:air_hover") == 0) {
             state.updraftUsed = true;
             Vec3 lkGale = entity.getLookAngle();
-            double updraftVy = Math.max(dm.y, 0.0) + 0.44 + 0.13 * Math.min(4, galeBoots);
-            double updraftFwd = 0.22 * Math.min(4, galeBoots);
+            // T560-GALE-SCALE : la description de la Bourrasque Ascendante ne chiffre
+            // rien, mais l'enchantement monte au niveau 10 et le code plafonnait a
+            // min(4, niveau) : des niveaux 5 a 10 strictement IDENTIQUES au niveau 4.
+            // Un niveau de plus doit toujours valoir mieux. On laisse le niveau agir
+            // jusqu'a 10, en gardant les memes bornes de puissance (1,35 de montee).
+            double updraftVy = Math.max(dm.y, 0.0) + 0.44 + 0.115 * Math.min(10, galeBoots);
+            double updraftFwd = Math.min(1.10, 0.22 * Math.min(10, galeBoots));
             dm = new Vec3(dm.x + lkGale.x * updraftFwd, Math.min(1.35, updraftVy), dm.z + lkGale.z * updraftFwd);
             entity.setDeltaMovement(dm);
             entity.fallDistance = 0.0F;
@@ -4839,7 +4844,13 @@ public class UniversalEnchantmentHandler {
                 entity.fallDistance = 0.0F;
                 dm = entity.getDeltaMovement();
             } else if (basicLightLvl > 0 && dm.y < 0.0) {
-                double dampedY = Math.max(dm.y * 0.72, -0.175);
+                // T560-LIGHTNESS-SCALE : max 5, mais la descente etait amortie
+                // exactement pareil aux niveaux 1 et 5 (seuls les degats de chute
+                // progressaient). Un niveau de plus doit toujours valoir mieux :
+                // la vitesse de descente plancher et le facteur d'amortissement
+                // evoluent maintenant avec le niveau.
+                int blN = Math.min(5, basicLightLvl);
+                double dampedY = Math.max(dm.y * (0.72 - 0.04 * (blN - 1)), -(0.175 - 0.025 * (blN - 1)));
                 entity.setDeltaMovement(dm.x, dampedY, dm.z);
                 entity.fallDistance *= 0.55F;
                 dm = entity.getDeltaMovement();
@@ -4907,6 +4918,27 @@ public class UniversalEnchantmentHandler {
                     dm = entity.getDeltaMovement();
                     entity.setDeltaMovement(state.slideDirX * state.slideSpeed, dm.y, state.slideDirZ * state.slideSpeed);
                     state.slideSpeed *= 0.90;
+                    // T560-SLIDE-FAUCHE : la description promet que la glissade
+                    // << fauche et ralentit les ennemis >>. Le code ne faisait que
+                    // projeter le joueur : aucun mob n'etait touche (le seul volet
+                    // de balayage du depot etait enferme dans le COMBO #041
+                    // Patineur d'Azote). On fauche donc ici, pour l'enchantement
+                    // SEUL, une fois par tick de glissade.
+                    if (!entity.level().isClientSide() && entity.level() instanceof ServerLevel slSlide) {
+                        float slideDmg = 1.0f + 0.8f * slideLvl;
+                        net.minecraft.world.damagesource.DamageSource slideSrc = entity instanceof Player slidePlayer
+                                ? slidePlayer.damageSources().playerAttack(slidePlayer)
+                                : entity.damageSources().mobAttack(entity);
+                        for (Mob slideMob : slSlide.getEntitiesOfClass(Mob.class,
+                                entity.getBoundingBox().inflate(1.5, 0.8, 1.5))) {
+                            if (!slideMob.isAlive()) continue;
+                            if (slideMob.getPersistentData().hasUUID("slb_summon_owner")
+                                    && slideMob.getPersistentData().getUUID("slb_summon_owner").equals(entity.getUUID())) continue;
+                            hurtNoCascade(slideMob, slideSrc, slideDmg);
+                            slideMob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, Math.min(2, slideLvl - 1)));
+                            EnchantmentParticleFX.burstOnEntity(slideMob, ParticleTypes.SWEEP_ATTACK, 3, 0.25, 0.03);
+                        }
+                    }
                 } else {
                     state.slideTicksLeft = 0;
                 }

@@ -137,7 +137,7 @@ public final class EquipmentExpansionHandler {
         // PORT 1.21.1 : LivingJumpEvent supprimé -> polling onGround() (brittle_knees)
         boolean wasG=p.getPersistentData().getBoolean("slb_was_on_ground");
         p.getPersistentData().putBoolean("slb_was_on_ground",p.onGround());
-        if(!p.onGround()&&wasG&&p.getDeltaMovement().y>0){int bk=armor(p,"curse_of_brittle_knees");if(bk>0){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40+20*bk-1));ItemStack bkLegs=p.getItemBySlot(EquipmentSlot.LEGS);bkLegs.hurtAndBreak(bk,p,EquipmentSlot.LEGS);}
+        if(!p.onGround()&&wasG&&p.getDeltaMovement().y>0){int bk=armor(p,"curse_of_brittle_knees");if(bk>0){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40+20*bk-1, Math.min(2, bk-1)));ItemStack bkLegs=p.getItemBySlot(EquipmentSlot.LEGS);bkLegs.hurtAndBreak(bk,p,EquipmentSlot.LEGS);}
             // CHIMERA'S WHIM (multi-element, bottes, FUN) : a chaque saut,
             // effet elementaire aleatoire parmi les themes des autres cœurs --
             // imprevisible, capstone "farceur" (reutilise le meme polling
