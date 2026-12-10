@@ -1029,7 +1029,7 @@
   "enchantment.deep_lucky_block.eternal": "Eternal",
   "enchantment.deep_lucky_block.eternal.desc": "§7• §eEternal: §fPrevents breaking at 0 durability, slowly self-repairs, and stays with you on death.",
   "enchantment.deep_lucky_block.evasive_footwork": "Evasive Footwork",
-  "enchantment.deep_lucky_block.evasive_footwork.desc": "§7• §eEvasive Footwork: §fWhile not sprinting, lateral movement relative to your view direction grants Speed based on enchantment level.",
+  "enchantment.deep_lucky_block.evasive_footwork.desc": "§7• §eEvasive Footwork: §fWhile not sprinting, moving sideways relative to your view grants §b+5 %§f speed per level (half bonus when also moving forward or back).",
   "enchantment.deep_lucky_block.exercise": "Exercise",
   "enchantment.deep_lucky_block.exercise.desc": "§7• §eExercise: §fSustained sprinting restores saturation, grants §bSpeed§f, and maintains a protective §6Absorption§f heart.",
   "enchantment.deep_lucky_block.exhaustion": "Exhaustion",

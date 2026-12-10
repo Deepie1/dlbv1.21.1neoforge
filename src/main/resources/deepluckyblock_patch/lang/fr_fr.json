@@ -1029,7 +1029,7 @@
   "enchantment.deep_lucky_block.eternal": "Éternel",
   "enchantment.deep_lucky_block.eternal.desc": "§7• §eÉternel : §fEmpêche la casse à 0 durabilité, répare lentement l'objet et le conserve à la mort.",
   "enchantment.deep_lucky_block.evasive_footwork": "Jeu de Jambes Évasif",
-  "enchantment.deep_lucky_block.evasive_footwork.desc": "§7• §eJeu de Jambes Évasif : §fSans sprinter, appuyer sur le côté confère de la vitesse selon le niveau (moitié du bonus si l'avant ou l'arrière est aussi tenu).",
+  "enchantment.deep_lucky_block.evasive_footwork.desc": "§7• §eJeu de Jambes Évasif : §fSans sprinter, un déplacement latéral par rapport à votre regard confère §b+5 %§f de vitesse par niveau (moitié du bonus si vous avancez ou reculez aussi).",
   "enchantment.deep_lucky_block.exercise": "Entraînement",
   "enchantment.deep_lucky_block.exercise.desc": "§7• §eEntraînement : §fSprinter régulièrement restaure votre saturation, octroie §bVitesse§f et maintient un cœur d'§6Absorption§f.",
   "enchantment.deep_lucky_block.exhaustion": "Épuisement",

@@ -817,8 +817,12 @@ public class UniversalEnchantmentHandler {
                 }
             }
         }
+        // T560-STURDY-BRUTE : meme faute que steel_body -- la description promet des
+        // degats proportionnels aux PV MAXIMAUX au-dessus de 10 coeurs ; le code lisait
+        // la vie courante, donc une brute blessee frappait moins fort (l'inverse de son
+        // archetype). On lit getMaxHealth().
         int sturdy = getArmorEnchantLvl(player, "deep_lucky_block:sturdy_brute");
-        if (sturdy > 0 && player.getHealth() > 20f) event.setAmount(event.getAmount() + (player.getHealth() - 20f) * 0.1f);
+        if (sturdy > 0 && player.getMaxHealth() > 20f) event.setAmount(event.getAmount() + (player.getMaxHealth() - 20f) * 0.1f);
         int endCurse = getArmorEnchantLvl(player, "deep_lucky_block:curse_of_the_end");
         if (endCurse > 0) {
             boolean inEnd = player.level().dimension() == Level.END;
@@ -4184,8 +4188,24 @@ public class UniversalEnchantmentHandler {
                 event.setAmount(event.getAmount() * 0.25f);
             }
         }
+        // T560-SUSTAINED-RESISTANCE : la description promet que les effets de
+        // Resistance DURENT PLUS LONGTEMPS. Le code faisait autre chose : il
+        // reinitialisait l'effet a 60 ticks en remplacant son amplificateur par le
+        // niveau. Consequence mesuree : une Resistance de potion (3 min, ampli 0)
+        // etait RACCOURCIE a 3 s et transformee en Resistance I/II/III. On prolonge
+        // donc la duree, on ne touche NI a l'amplificateur NI a la duree existante
+        // quand elle est deja plus longue : 30 / 40 / 50 s de plancher.
         int resSustain = getArmorEnchantLvl(player, "deep_lucky_block:sustained_resistance");
-        if (resSustain > 0 && player.hasEffect(MobEffects.DAMAGE_RESISTANCE)) player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, resSustain, true, false));
+        if (resSustain > 0) {
+            MobEffectInstance resNow = player.getEffect(MobEffects.DAMAGE_RESISTANCE);
+            if (resNow != null) {
+                int floorTicks = 20 * (30 + 10 * resSustain);
+                if (resNow.getDuration() < floorTicks) {
+                    player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,
+                            floorTicks, resNow.getAmplifier(), resNow.isAmbient(), resNow.isVisible()));
+                }
+            }
+        }
         int oceanBless = getArmorEnchantLvl(player, "deep_lucky_block:oceans_blessing");
         if (oceanBless > 0 && player.isInWater()) event.setAmount(event.getAmount() * 0.60f);
 
@@ -4226,8 +4246,13 @@ public class UniversalEnchantmentHandler {
         }
         if (burnHeart > 0) player.setRemainingFireTicks((5 * burnHeart) * 20);
         if (fireShell > 0 && player.isOnFire()) event.setAmount(event.getAmount() * (1f - 0.25f * fireShell));
+        // T560-STEEL-BODY : la description dit << 1 % par point de vie MAXIMAL au-dessus
+        // de 10 coeurs >>. Le code lisait player.getHealth(), donc la protection
+        // s'effondrait a mesure qu'on encaissait (a 22 PV : 2 % au lieu de 10 % pour
+        // une barre a 30) : un enchantement defensif qui s'annule quand on en a besoin.
+        // On lit desormais getMaxHealth(), la valeur stable promise par la description.
         int steelBody = getArmorEnchantLvl(player, "deep_lucky_block:steel_body");
-        if (steelBody > 0 && player.getHealth() > 20f) event.setAmount(event.getAmount() * (1f - Math.min(0.80f, (player.getHealth() - 20f) * 0.01f)));
+        if (steelBody > 0 && player.getMaxHealth() > 20f) event.setAmount(event.getAmount() * (1f - Math.min(0.80f, (player.getMaxHealth() - 20f) * 0.01f)));
 
         // T306-OVERHAUL : Défense des Enchantements Corporels uniques (tempered_body, hundred_battles_veteran, gluttony, corpulent, wing_toughness_armor)
         int tempBody = getArmorEnchantLvl(player, "deep_lucky_block:tempered_body");
