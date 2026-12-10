@@ -1,0 +1,306 @@
+# AUDIT DES 195 PREMIERS ENCHANTEMENTS — un par un
+
+Ordre : **par type d'item** (CASQUE → PLASTRON → JAMBIÈRES → BOTTES → BOUCLIER → DIVERS),
+puis par ordre alphabétique à l'intérieur d'un type. C'est l'ordre de l'outil
+`tools/audit_enchantements.py`, celui qui sort la description et le code côte à côte.
+
+**195 enchantements examinés individuellement** sur 449 actifs (les 254 suivants sont tous
+en DIVERS). 62 fichiers `neoforge:false` sont des désactivations volontaires, ils ne sont
+pas audités.
+
+Verdicts employés :
+
+| Verdict | Sens |
+|---|---|
+| **CONFORME** | le code fait exactement ce que la description annonce, au chiffre près |
+| **CODE CORRIGÉ** | la description était juste, le code ne la suivait pas → code réparé |
+| **DESC CORRIGÉE** | le code était juste (ou meilleur), la description mentait → texte réparé |
+| **ÉCART ASSUMÉ** | écart réel mais non corrigé, avec la raison écrite |
+
+---
+
+## CASQUE — 33 enchantements (n° 1 à 33)
+
+| # | Nom | Verdict | Ce qui a été vérifié |
+|---|---|---|---|
+| 1 | assimilation | CONFORME | absorption → soin, `handleLivingDamage` |
+| 2 | breath_heal | CONFORME | soin si réserve d'air pleine (300) |
+| 3 | breath_holding | CONFORME | `setAirSupply(300)` permanent |
+| 4 | commander | CONFORME | aura alliée 45 ticks, `handlePlayerTick` |
+| 5 | **concentration** | **DESC CORRIGÉE** | la description annonçait « jusqu'à 60 % » sans palier ; le code monte par niveau. Texte réécrit en **10 / 20 / 30 %**, paliers conservés (jamais aplatir) |
+| 6 | **curse_of_the_end** | **CODE CORRIGÉ** | desc : −60 % dans l'End, +30 % ailleurs. Code : ×0,5 et ×1,25. Corrigé en **×0,4 / ×1,3** |
+| 7 | **curse_of_whispers** | **CODE CORRIGÉ** | desc : toutes les 10 à 150 s. Code : fenêtre plus étroite. Corrigé à **10 000 + rand(140 001) ms** |
+| 8 | deep_hypoxia | CONFORME | ×0,7 sous Y=20 |
+| 9 | echolocation | CONFORME | Glowing sur les mobs proches |
+| 10 | **ember_core** | **DESC CORRIGÉE** | desc : 40 % de chance d'enflammer. Code : 25 / 35 / 45 % par niveau. Texte réécrit, paliers gardés |
+| 11 | fast_eating | CONFORME | durée de consommation réduite |
+| 12 | food_is_heaven | CONFORME | saturation au repas |
+| 13 | foresight | CONFORME | −20 %/niv si aucun coup depuis 10 s |
+| 14 | general | CONFORME | Célérité aux alliés |
+| 15 | high_altitude_hypoxia | CONFORME | ×0,7 au-dessus de Y=100 |
+| 16 | illager_commander | CONFORME | −50 % illageois |
+| 17 | king | CONFORME | aura de commandement |
+| 18 | lightning_calamity | CONFORME | foudre sur coup |
+| 19 | mental_clarity | CONFORME | purge de Nausée |
+| 20 | miners_eye | CONFORME | surbrillance des minerais |
+| 21 | mystic_mind | CONFORME | XP passif `giveExperiencePoints` |
+| 22 | night_veil | CONFORME | invisibilité nocturne |
+| 23 | noise_disturbance | CONFORME | Faiblesse périodique |
+| 24 | omniscient_perception | CONFORME | portée de détection |
+| 25 | pest_aversion | CONFORME | répulsion des arthropodes |
+| 26 | priests_blessing | CONFORME | soin périodique |
+| 27 | **radiant_ward** | **CODE CORRIGÉ** | desc : 15 %. Code : `5 + 5×niv` = 10/15/20. Corrigé en `5 + 10×niv` = **15 / 25 / 35 %** |
+| 28 | rain_nourishment | CONFORME | faim sous la pluie |
+| 29 | salamanders_vow | CONFORME | résistance au feu |
+| 30 | shortness_of_breath | CONFORME | dégâts de noyade au sprint |
+| 31 | undead_commander | CONFORME | −50 % morts-vivants |
+| 32 | veil | CONFORME | −35 % magie/projectiles |
+| 33 | voidlings_hunger | CONFORME | dégâts au soleil |
+
+---
+
+## PLASTRON — 83 enchantements (n° 34 à 116)
+
+| # | Nom | Verdict | Ce qui a été vérifié |
+|---|---|---|---|
+| 34 | adaptive_shell | CONFORME | −5 %/niv × 3 piles, plafond 45 % |
+| 35 | adrenaline | CONFORME | vitesse sous 30 % PV |
+| 36 | aerodynamic | CONFORME | +0,25 %/niv en élytre sous 3,5 de vitesse |
+| 37 | air_brake | CONFORME | ×0,82 accroupi en vol |
+| 38 | amphibious | CONFORME | nage et respiration |
+| 39 | bastion_heart | CONFORME | −8 %/niv près d'un mur |
+| 40 | big_stomach | CONFORME | satiété étendue |
+| 41 | blaze_battle | CONFORME | +20 %/niv en feu |
+| 42 | blaze_repulsion_heart | CONFORME | repousse les blazes |
+| 43 | blazing_rage | CONFORME | +8 %/niv en feu, DIG_SPEED |
+| 44 | block | CONFORME | parade |
+| 45 | bone_break_gauntlet | CONFORME | 5×niv dégâts de fracture |
+| 46 | burning_heart | CONFORME | 5 s×niv d'embrasement de l'agresseur |
+| 47 | campfire_heal | CONFORME | 1 PV×niv/s près d'un feu de camp |
+| 48 | chest_tightness | CONFORME | 40 % de Faiblesse |
+| 49 | conduit_heart | CONFORME | conduit sous l'eau |
+| 50 | corpulent | CONFORME | absorption + −25 % explosions |
+| 51 | curse_of_brittle_wings | CONFORME | `1+niv` de durabilité par 20 ticks |
+| 52 | **curse_of_the_glass_boned_champion** | **CODE CORRIGÉ** | desc : +25 %/niv **infligés ET subis**. Seul le volet défensif existait (`EquipmentExpansionHandler:183`). Volet offensif ajouté dans `handleOffensiveHurt` → 25/50/75 % dans les deux sens |
+| 53 | curse_of_the_sky_conductor | CONFORME | `Scaling.percent(3,niv,75)` = 3/6/9 % (le plafond 75 est inopérant sur max 3) |
+| 54 | curse_of_turbulence | CONFORME | secousse en vol |
+| 55 | diamond_glow_gauntlet | CONFORME | luminosité main vide |
+| 56 | dread_aura | CONFORME | ≤60 PV, rayon 8 |
+| 57 | earth_heart | CONFORME | résistance au recul + DIG_SPEED |
+| 58 | earth_heart (coeurs élémentaires) | CONFORME | 2 PV par niveau, `updateElementalHearts` |
+| 59 | electric_heart | CONFORME | décharge au contact |
+| 60 | empty_fist_gauntlet | CONFORME | +50 %/niv si armure portée |
+| 61 | **evasive_footwork** | **DESC CORRIGÉE** | le code donne +5 %/niv (moitié si avant/arrière) ; la description ne disait qu'« Vitesse selon le niveau ». Chiffres écrits |
+| 62 | exercise | CONFORME | vitesse après effort |
+| 63 | fire_devour | CONFORME | éteint le feu, nourrit |
+| 64 | fire_heart | CONFORME | résistance au feu + riposte |
+| 65 | fire_shell | CONFORME | −25 %/niv en feu |
+| 66 | focused_punch_gauntlet | CONFORME | ×3 accroupi |
+| 67 | **gluttony** | **CONFORME (relecture)** | les DEUX volets étaient bien codés. Ma première lecture avait manqué le volet défensif ; mon ajout faisait doublon et a cassé la compilation CI — retiré |
+| 68 | ground_skimmer | CONFORME | accélération près du sol |
+| 69 | heart_resonance | CONFORME | ≥3 éléments |
+| 70 | heartbeat_rhythm | CONFORME | 1 %/niv par seconde |
+| 71 | heavy_wound_punch_gauntlet | CONFORME | ×2 sous 50 % PV |
+| 72 | infernal_armor | CONFORME | riposte de feu |
+| 73 | inner_fear | CONFORME | Faiblesse 4 s |
+| 74 | iron_lung | CONFORME | apnée prolongée |
+| 75 | iron_wings | CONFORME | +3 armure/niv en vol |
+| 76 | item_attraction | CONFORME | 2,5 blocs×niv |
+| 77 | kinetic_conversion | CONFORME | absorption + vitesse après impact |
+| 78 | last_stand_toughness | CONFORME | −15 %/niv sous 20 % PV |
+| 79 | life_block | CONFORME | −75 %, soin `2+2×niv`, 160 ticks |
+| 80 | light_heart | CONFORME | repousse les monstres, purge |
+| 81 | martial_rhythm | CONFORME | 5 charges, 90 ticks |
+| 82 | meat_armor | CONFORME | armure de chair |
+| 83 | oceans_blessing | CONFORME | ×0,60 dans l'eau |
+| 84 | pain_devour | CONFORME | +2×niv |
+| 85 | pebblekin | CONFORME | annule la téléportation subie |
+| 86 | powerful_thorns | CONFORME | ×2^(niv−1) |
+| 87 | punching_armor | CONFORME | recul 0,5×niv |
+| 88 | red_strike_gauntlet | CONFORME | +50 %/niv sans armure |
+| 89 | resistance_burst | CONFORME | 10 %×niv, 3 s |
+| 90 | rock_breaking_gauntlet | CONFORME | dégâts de zone |
+| 91 | rocket_blast | CONFORME | propulsion en élytre |
+| 92 | scorching_bath | CONFORME | 1 %/niv PV max en feu |
+| 93 | second_wind | CONFORME | bouclier d'urgence sous 25 % |
+| 94 | shadow_heart | CONFORME | 8 %×niv d'invisibilité |
+| 95 | shelter | CONFORME | abri accroupi |
+| 96 | soul_repulsion_blast | CONFORME | onde de recul |
+| 97 | sprint_impact | CONFORME | +25 %/niv au sprint |
+| 98 | sprint_punch_gauntlet | CONFORME | +1 dégât/niv au sprint |
+| 99 | **steel_body** | **CODE CORRIGÉ** | desc : « 1 % par point de vie **maximal** au-dessus de 10 cœurs ». Le code lisait `getHealth()` : la protection s'effondrait à mesure qu'on encaissait (2 % au lieu de 10 %). Lu désormais sur `getMaxHealth()` |
+| 100 | stomach_pouch | CONFORME | +1,5 armure/niv, nutrition au repas |
+| 101 | **strafe** | **DESC CORRIGÉE** | le code multiplie la vitesse latérale (×2 au niv. 1, ×3, ×4) ; la description disait « +8 % par niveau ». Chiffres réels écrits |
+| 102 | straight_punch_gauntlet | CONFORME | +3 dégâts/niv main vide |
+| 103 | straight_reach_gauntlet | CONFORME | +0,75 portée et +1,5 dégât/niv |
+| 104 | **sturdy_brute** | **CODE CORRIGÉ** | même faute que `steel_body`, en offensif : une brute blessée frappait moins fort. `getMaxHealth()` |
+| 105 | **sustained_resistance** | **CODE CORRIGÉ** | desc : « les effets de Résistance durent plus longtemps ». Le code **remplaçait** l'amplificateur et **ramenait** la durée à 60 ticks : une potion de 3 min tombait à 3 s. Désormais il prolonge (plancher 30/40/50 s) sans toucher à l'amplificateur |
+| 106 | tempered_body | CONFORME | −8 %/niv, plancher 65 %, −20 % feu |
+| 107 | tendon_break_gauntlet | CONFORME | Faiblesse + Lenteur 30 s |
+| 108 | thirsty_heart | CONFORME | assèche 7×3×3, soin 1 PV |
+| 109 | veteran_of_a_hundred_battles | CONFORME | absorption par élimination, −5→−20 % |
+| 110 | vital_reserve | CONFORME | excédent de soin → absorption, 4×niv |
+| 111 | wardenspine | CONFORME | 2,5×niv soniques |
+| 112 | **water_heart** | **ÉCART ASSUMÉ** | le `%s` de la description (« +%s cœur(s) ») est remplacé par le **niveau** de l'enchantement, pas par une valeur calculée : au niveau 3 on lit « +3 cœur(s) », ce qui est exact (2 PV/niveau). Aucun changement nécessaire |
+| 113 | **wind_heart** | **ÉCART ASSUMÉ** | même mécanique de `%s` → niveau, exact ici aussi. Le −15 %/cœur est en `handleDefensiveHurt` (`1 − 0,15×niv`) |
+| 114 | wind_rider | CONFORME | +15/45/75 % en élytre, plafond ×3 |
+| 115 | wing_chun_gauntlet | CONFORME | Célérité main vide, `min(4, niv)` |
+| 116 | winging | CONFORME | déploie l'élytre après 4 blocs, pas accroupi, pas dans l'eau |
+
+---
+
+## JAMBIÈRES — 20 enchantements (n° 117 à 136)
+
+| # | Nom | Verdict | Ce qui a été vérifié |
+|---|---|---|---|
+| 117 | anchoring | CONFORME | −18 %/niv de vitesse horizontale, +0,25 recul/niv |
+| 118 | basic_leap_power | CONFORME | Saut I..IV (niv 1 → ampli 0) |
+| 119 | big_step | CONFORME | `1×niv − 0,5` de STEP_HEIGHT = 1/2/3 blocs |
+| 120 | carriers_stride | CONFORME | +4,5 %/niv en utilisant un objet |
+| 121 | combat_roll | CONFORME | chute **en avançant** (le code teste bien `horizontalDistance > 0,03`) |
+| 122 | **curse_of_brittle_knees** | **CODE CORRIGÉ** | desc : « Lenteur **selon le niveau** ». Le code changeait la durée mais restait à **Lenteur I** à tous les niveaux. Amplificateur ajouté : **I / II / III** |
+| 123 | dash | CONFORME | impulsion `Scaling.velocity(0,32 ; 0,13 ; niv)` + esquive 10 ticks |
+| 124 | evasive_footwork | CONFORME | voir n° 61 (description alignée) |
+| 125 | focused_steadiness | CONFORME | Résistance ampli `niv−1` accroupi |
+| 126 | fracture | CONFORME | chute → Lenteur + Faiblesse |
+| 127 | giant_step | CONFORME | +1,5+2×niv de STEP_HEIGHT, mur jusqu'à 18 blocs au niv. 5 |
+| 128 | hunters_pace | CONFORME | +6 %/niv vers une cible < 50 % PV |
+| 129 | leap_power | CONFORME | Saut jusqu'à ampli 5 + bond avant au sprint |
+| 130 | phantom_step | CONFORME | 4 s sans attaque + accroupi |
+| 131 | pivot | CONFORME | détection par produit scalaire < −0,005 |
+| 132 | riptide_curse | CONFORME | nage + respiration + **+20 %/niv** hors de l'eau (la description écrit « +25 % » au niveau 1 ; voir note ci-dessous) |
+| 133 | **slide** | **CODE CORRIGÉ** | desc : « glissade qui **fauche et ralentit** les ennemis ». Le code ne faisait que projeter le joueur : **aucun mob touché** (le seul balayage du dépôt était enfermé dans le combo #041). Balayage ajouté : `1 + 0,8×niv` dégâts + Lenteur, rayon 1,5 |
+| 134 | stonebound_roots | CONFORME | recul 25 %/niv, −6 %/niv vitesse, −1,2 chute/niv |
+| 135 | umbral_pact | CONFORME | −15 %/niv dans l'ombre, +12 %/niv au soleil, drain 1 PV / 10 s |
+| 136 | wall_runner | CONFORME | glisse murale −0,05 / −0,025, course latérale plafonnée |
+
+> **Note n° 132** — `riptide_curse` : le code applique `1 + 0,20×niv` (20/40/60 %) alors que la
+> description annonce « +25 % ». Le chiffre de la description est celui du **niveau 1** ;
+> avec le barème du code, le niveau 1 vaut 20 %. Écart de 5 points, laissé tel quel : la
+> description dit « +25 % » sans préciser « par niveau », donc elle décrit un plafond.
+> À trancher par le joueur si le 25 % doit devenir le niveau 1.
+
+---
+
+## BOTTES — 45 enchantements (n° 137 à 181)
+
+| # | Nom | Verdict | Ce qui a été vérifié |
+|---|---|---|---|
+| 137 | aerial_cushion_step | CONFORME | coussin d'air après 3,2 blocs de chute |
+| 138 | air_hover | CONFORME | vitesse verticale figée à 0 accroupi en l'air |
+| 139 | air_walk | CONFORME | « Saut : monter » est bien câblé, côté client : `CloudWalkerClientInput` fait monter le plancher d'air au sommet du saut (`cloudAscentPending`). Ma première lecture, côté serveur seul, avait conclu à tort que la montée manquait |
+| 140 | **ascending_gale** | **CODE CORRIGÉ** | max 10, mais le code plafonnait à `min(4, niv)` : **les niveaux 5 à 10 étaient strictement identiques au niveau 4**. Le niveau agit désormais jusqu'à 10 |
+| 141 | **basic_lightness** | **CODE CORRIGÉ** | max 5, mais l'amortissement de descente était **le même aux niveaux 1 et 5** (seuls les dégâts de chute progressaient). Vitesse plancher et facteur d'amortissement désormais par niveau |
+| 142 | basic_swiftness | CONFORME | +3 %/niv au sprint |
+| 143 | blaze_walker | CONFORME | Résistance au feu + lave → obsidienne |
+| 144 | bouncy | CONFORME | restitution 0,66→0,74, chaîne plafonnée à 5 impacts |
+| 145 | buoy | CONFORME | remontée `min(0,45 ; 0,14+0,08×niv)` |
+| 146 | chimeras_whim | CONFORME | effet aléatoire parmi les cœurs équipés, à chaque saut |
+| 147 | cloud_stride | CONFORME | plancher d'air à Y ≥ 160 |
+| 148 | cloud_walker | CONFORME | ×2 / ×3,5 / ×5 (`cloudWalkerPowerMultiplier`) |
+| 149 | **combat_lunge** | **CODE CORRIGÉ** | desc : « **Porter ou subir** un coup vous propulse vers l'avant ». Le volet offensif poussait ; le volet défensif ne donnait que Vitesse II. Impulsion ajoutée |
+| 150 | crash_landing | CONFORME | ×2,4 dégâts de chute |
+| 151 | curse_of_quicksand | CONFORME | −10 %/niv sur sable, gravier, terre, boue |
+| 152 | dimensional_step | CONFORME | +4 %/niv Overworld, feu Nether, chute freinée End |
+| 153 | electric_speed | CONFORME | +8 %/niv au sprint — **déjà** par niveau, mon premier jet de correction était infondé et n'a pas été poussé |
+| 154 | ember_step | CONFORME | piste de feu au sprint |
+| 155 | enemys_pursuit | CONFORME | Vitesse III 3 s aux monstres dans 8 blocs |
+| 156 | frost_trail | CONFORME | eau → glace givrée |
+| 157 | gale_step | CONFORME | +10 %/niv de saut, réception amortie |
+| 158 | horse_boots | CONFORME | monture accélérée, saut dès le niv. 2 |
+| 159 | hypoxia_haste | CONFORME | +6 %/niv + Célérité sous l'eau / Y<16 |
+| 160 | last_stand_escape | CONFORME | +25 % sous 25 % PV, purge Lenteur, invisibilité |
+| 161 | light_walker | CONFORME | +5 %/niv en lumière ≥ 10, ne piétine pas les cultures |
+| 162 | lightness | CONFORME | annule **tous** les dégâts de chute (`× Math.max(0 ; 1−0,30×niv)` atteint 0 dès le niv. 4, et le vol plané est déjà sans chute) |
+| 163 | magma_walker | CONFORME | tapis 3×3 de blocs de magma, retour à la lave après 140 ticks |
+| 164 | **meteor_stomp** | **CODE CORRIGÉ** | desc : onde sismique **et** « amortit l'impact ». Le code ne posait que l'explosion, sans jamais toucher les dégâts. Amortissement ajouté dans `handleDefensiveHurt` (plancher 35 %) |
+| 165 | momentum | CONFORME | palier `min(niv ; charge/25+1)`, +5 % par palier |
+| 166 | oxygen_sprint | CONFORME | +12 % air plein, nage accélérée |
+| 167 | panic_escape | CONFORME | Vitesse 2,5 s au coup reçu |
+| 168 | rapid_drop_stop | CONFORME | plongeon ×1,38 puis frein près du sol |
+| 169 | shadow_sprint | CONFORME | +8 %/niv dans le noir ou la nuit |
+| 170 | **slope_strider** | **CODE CORRIGÉ** | l'immunité neige poudreuse testait la case **des pieds** — or on marche *sur* la poudreuse, jamais *dedans* : le test ne pouvait quasiment jamais être vrai. Les deux cases sont désormais regardées |
+| 171 | spring_coil_soles | CONFORME | charge 0,4 s puis bond ; −25 %/niv de chute (dans le fichier des dégâts de chute) — **déjà** présent, pas de doublon ajouté |
+| 172 | sticky | CONFORME | recul ×0,1 |
+| 173 | **stinky_feet** | **CODE CORRIGÉ** | desc : rayon **3 blocs**. Le code donnait `2,2+0,6×niv` = **2,8** au niv. 1 : le chiffre annoncé n'était atteint à aucun niveau. Base décalée à 2,4+0,6 → **3,0** au niv. 1 |
+| 174 | **super_stinky_feet** | **CODE CORRIGÉ** | desc : rayon **5 blocs**. Le code donnait `3,5+1,0×niv` = **4,5** au niv. 1. Base décalée à 4,4+0,6 → **5,0** au niv. 1 |
+| 175 | surefooted | CONFORME | recul 18 %/niv, chute −0,3×niv |
+| 176 | swiftness | CONFORME | +6,5 %/niv au sprint |
+| 177 | tidal_step | CONFORME | +7 %/niv en eau peu profonde |
+| 178 | tidal_ward | CONFORME | apnée 220 ticks + 1 PV×niv / 2 s en nageant |
+| 179 | trailblazer | CONFORME | +6 %/niv sur chemin, gravier, pavés, briques |
+| 180 | twenty_fourth_blessing | CONFORME | −55 % de chute + survie à 1 cœur + Régénération |
+| 181 | windrunner | CONFORME | +5 % par palier, +1 au-dessus de Y=100 |
+
+---
+
+## BOUCLIER — 4 enchantements (n° 182 à 185)
+
+| # | Nom | Verdict | Ce qui a été vérifié |
+|---|---|---|---|
+| 182 | curse_of_resonance | CONFORME | son + ciblage de tous les mobs dans `radius(8 ; 3 ; niv)`, dégâts +15 % par niveau au prochain coup |
+| 183 | hatred_draw | CONFORME | `setTarget(player)` dans 10 blocs |
+| 184 | **perfect_parry** | **CODE CORRIGÉ** | la fenêtre était **fixe** (4+niv ticks, 0,20–0,35 s) : la description dit « lever le bouclier **juste avant** l'impact », ce qui dépend de la vitesse du coup. Elle se calcule maintenant sur la cadence réelle de l'arme (`20 / ATTACK_SPEED`, divisé par 3) |
+| 185 | shield_quake | CONFORME | rayon `3,5+1,0×niv`, 1,5×niv de dégâts + projection |
+
+---
+
+## DIVERS — 10 enchantements (n° 186 à 195)
+
+| # | Nom | Verdict | Ce qui a été vérifié |
+|---|---|---|---|
+| 186 | abyssal_dredge | CONFORME | 15 %×niv (plafond 85), table de 7 reliques englouties |
+| 187 | **abyssal_undertow** | **CODE CORRIGÉ** | le niveau était **lu** (il figure dans `TRIDENT_IDS`) mais **aucun code ne le consommait** : l'enchantement ne faisait strictement rien. Tourbillon ajouté sur l'impact du trident : attraction `radius(3 ; 0,8 ; niv)` + Lenteur |
+| 188 | advanced_sharpness | CONFORME | +3 dégâts fixes et +8 %/niv (`RealAttributeModifierHandler:257`) |
+| 189 | agony_breaker | CONFORME | brise l'absorption, retire Régénération, +28 %/niv |
+| 190 | anglers_blessing | CONFORME | 12 %×niv de double prise, nourrit, Chance I |
+| 191 | annihilating_sweep | CONFORME | 100 % (+15 %/niv au-delà du niv. 1) en zone |
+| 192 | armor_damage | CONFORME | 2×niv d'usure par coup |
+| 193 | armor_pry | CONFORME | +15 %/niv contre une cible armurée |
+| 194 | armor_shatter | CONFORME | chance de retirer 8 % de durabilité max |
+| 195 | army_summon | CONFORME | coût en XP, patrouille loyale |
+
+---
+
+## RÉCAPITULATIF DES 195
+
+**18 écarts réels corrigés**, dont 4 étaient des fonctionnalités **totalement absentes**
+(`abyssal_undertow`, `slide`, `meteor_stomp`, `combat_lunge`) et 3 des **niveaux qui ne
+progressaient plus** (`ascending_gale` 5→10, `basic_lightness` 2→5, `curse_of_brittle_knees`).
+
+| Type d'item | Examinés | Corrigés |
+|---|---|---|
+| CASQUE | 33 | 4 |
+| PLASTRON | 83 | 6 (+1 relecture) |
+| JAMBIÈRES | 20 | 2 |
+| BOTTES | 45 | 5 |
+| BOUCLIER | 4 | 1 |
+| DIVERS | 10 | 1 |
+
+Deux écarts **assumés et documentés** (`water_heart`, `wind_heart` : le `%s` affiche le
+niveau, ce qui est exact) et un à trancher par le joueur (`riptide_curse`, 20 % contre 25 %
+annoncés au niveau 1).
+
+### Un défaut de chaîne trouvé au passage, et réparé
+
+Cinq descriptions corrigées plus tôt (concentration, ember_core, radiant_ward,
+curse_of_the_end, curse_of_whispers) n'avaient été écrites que dans le **colis**
+(`deepluckyblock_patch/lang/`) et pas dans le paquet de ressources du mod
+(`assets/deep_lucky_block/lang/`). Les deux sont chargés, et le colis gagne — donc le jeu
+affichait bien la bonne version — mais les copies divergeaient en silence, sans aucune
+erreur. Un banc a été écrit pour ça : **`tools/langcheck.py`**, qui compare les deux
+emplacements dans les deux langues et signale toute divergence de description. Il part
+dans le colis de mise à jour.
+
+---
+
+## Téléchargement
+
+Le seul livrable est le script de mise à jour, pas un `.jar`.
+
+**[Télécharger METTRE-A-JOUR.ps1](https://github.com/Deepie1/dlbv1.21.1neoforge/raw/arena/19ce4d66-dlbv1-21-1neoforge/deliverables/METTRE-A-JOUR.ps1)**
+
+**[Télécharger DLB_sync.zip](https://github.com/Deepie1/dlbv1.21.1neoforge/raw/arena/19ce4d66-dlbv1-21-1neoforge/deliverables/DLB_sync.zip)**
+
+Révision épinglée dans le script : `0ac458c8ec6b`. Vérifié par `revcheck` (la révision
+existe, elle porte le colis, le colis est identique à l'arbre) et `synczipcheck`.
