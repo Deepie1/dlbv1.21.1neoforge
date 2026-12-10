@@ -2424,12 +2424,9 @@ public class UniversalEnchantmentHandler {
         if (!(faller.level() instanceof ServerLevel sl)) return;
         if (event.getDistance() < METEOR_STOMP_MIN_FALL) return;
         if (getArmorEnchantLvl(faller, "deep_lucky_block:meteor_stomp") <= 0) return;
-        // T560-METEOR-CUSHION : la description promet deux volets -- une onde
-        // sismique ET un impact AMORTI. Le code ne posait que l'explosion, sans
-        // jamais toucher `event.setAmount` : on se brisait les jambes au nom de
-        // l'Ecrasement Meteore. On amortit donc la chute elle-meme, en gardant une
-        // part qui depend de la hauteur pour que l'enchantement reste un pari.
-        event.setAmount(event.getAmount() * Math.max(0.35f, 1.0f - event.getDistance() * 0.03f));
+        // T560-METEOR-CUSHION : le volet << amortit l'impact >> est applique dans
+        // handleDefensiveHurt, la ou les degats de chute se modifient vraiment --
+        // LivingFallEvent ne porte pas de montant de degats, seulement une distance.
         sl.explode(faller, faller.getX(), faller.getY(), faller.getZ(), 3.0f, Level.ExplosionInteraction.NONE);
         EnchantmentParticleFX.shockwaveRing(sl, faller.getX(), faller.getY() + 0.1, faller.getZ(),
                 ParticleTypes.LAVA, 2.2, 16, 0.06);
@@ -4344,6 +4341,14 @@ public class UniversalEnchantmentHandler {
             int basicLightFall = getArmorEnchantLvl(player, "deep_lucky_block:basic_lightness");
             if (lightFall > 0) event.setAmount(event.getAmount() * Math.max(0.0f, 1f - 0.30f * lightFall));
             else if (basicLightFall > 0) event.setAmount(event.getAmount() * Math.max(0.1f, 1f - 0.15f * basicLightFall));
+            // T560-METEOR-CUSHION : la description de l'Ecrasement Meteore promet
+            // d'AMORTIR l'impact. Le code ne posait qu'une explosion, sans jamais
+            // toucher les degats : on se brisait les jambes au nom du meteore.
+            // L'amortissement est ici, la ou la chute se paie, et il depend de la
+            // hauteur pour que l'enchantement reste un pari (jamais moins de 35 %).
+            if (getArmorEnchantLvl(player, "deep_lucky_block:meteor_stomp") > 0) {
+                event.setAmount(event.getAmount() * Math.max(0.35f, 1f - player.fallDistance * 0.03f));
+            }
         }
 
         // Malédictions défensives différenciées : chest_tightness, fracture, crippled (lenteur quand blessé !), armor_damage vs armor_shatter

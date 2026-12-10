@@ -419,9 +419,13 @@ public final class EquipmentExpansionHandler {
         int base = 4 + parryLevel;
         if (attacker == null) return base;
         try {
-            float recharge = attacker.getCurrentItemAttackStrengthDelay();
-            if (recharge <= 0f) recharge = 10f;
-            return Math.max(base, (int) (recharge / 3.0f) + parryLevel);
+            // Temps de recharge = 20 ticks / vitesse d'attaque. On lit l'ATTRIBUT :
+            // getCurrentItemAttackStrengthDelay n'existe pas sur LivingEntity dans
+            // cette version de NeoForge, la compilation CI l'a refuse.
+            double attackSpeed = attacker.getAttributeValue(
+                    net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED);
+            double recharge = attackSpeed > 0.01 ? 20.0 / attackSpeed : 20.0;
+            return Math.max(base, (int) (recharge / 3.0) + parryLevel);
         } catch (Throwable ignored) {
             return base;
         }
