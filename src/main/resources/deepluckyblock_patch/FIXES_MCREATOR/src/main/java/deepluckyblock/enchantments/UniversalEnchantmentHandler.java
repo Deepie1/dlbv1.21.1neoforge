@@ -4219,14 +4219,6 @@ public class UniversalEnchantmentHandler {
         }
         int blzRep = getArmorEnchantLvl(player, "deep_lucky_block:blaze_repulsion_heart");
         int burnHeart = getArmorEnchantLvl(player, "deep_lucky_block:burning_heart");
-        // T560-GLUTTONY : la description annonce DEUX effets. Le premier (manger
-        // donne Regeneration + Absorption) existe ; le second -- << l'estomac plein
-        // (>= 16), vous subissez 12 % de degats en moins >> -- n'etait code NULLE
-        // PART. On l'ajoute ici, dans le bloc defensif.
-        int glutDef = getArmorEnchantLvl(player, "deep_lucky_block:gluttony");
-        if (glutDef > 0 && player.getFoodData().getFoodLevel() >= 16) {
-            event.setAmount(event.getAmount() * 0.88f);
-        }
         int fireShell = getArmorEnchantLvl(player, "deep_lucky_block:fire_shell");
         if (blzRep > 0 && event.getAmount() > player.getMaxHealth() * 0.05f && event.getSource().getEntity() instanceof LivingEntity attacker) {
             hurtNoCascade(attacker, player.damageSources().thorns(player), event.getAmount());
@@ -4249,6 +4241,10 @@ public class UniversalEnchantmentHandler {
             float vetRed = Math.min(0.20f, 0.05f + kills * 0.0015f);
             event.setAmount(event.getAmount() * (1.0f - vetRed));
         }
+        // T560-GLUTTONY : le volet defensif de la description (-12 % quand
+        // l'estomac est plein, >= 16) etait DEJA code ici : ma premiere lecture
+        // l'avait manque, et mon ajout plus haut faisait doublon (la compilation
+        // a refuse : << glutDef is already defined >>). Rien a corriger.
         int glutDef = getArmorEnchantLvl(player, "deep_lucky_block:gluttony");
         if (glutDef > 0 && player instanceof Player gp && gp.getFoodData().getFoodLevel() >= 16) {
             event.setAmount(event.getAmount() * 0.88f);
