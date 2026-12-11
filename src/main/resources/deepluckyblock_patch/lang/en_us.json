@@ -863,7 +863,7 @@
   "enchantment.deep_lucky_block.brimstone": "Brimstone",
   "enchantment.deep_lucky_block.brimstone.desc": "\u00a77\u2022 \u00a7eBrimstone: \u00a7fTriggers a sulfurous blast on impact that ignites nearby enemies and inflicts \u00a78Wither\u00a7f.",
   "enchantment.deep_lucky_block.brutal": "Brutal",
-  "enchantment.deep_lucky_block.brutal.desc": "\u00a77\u2022 \u00a7eBrutal: \u00a7fAdds \u00a7c+2.2\u00a7f damage per level (at \u00a77-5%\u00a7f attack speed) and forcefully knocks targets back on charged swings.",
+  "enchantment.deep_lucky_block.brutal.desc": "\u00a77\u2022 \u00a7eBrutal: \u00a7fAdds \u00a7b+2.5\u00a7f damage per level (with \u00a7c-8 %\u00a7f attack speed) and violently knocks the target back on a charged hit.",
   "enchantment.deep_lucky_block.buoy": "Buoy",
   "enchantment.deep_lucky_block.buoy.desc": "\u00a77\u2022 \u00a7eBuoy: \u00a7fPropels you swiftly toward the water surface by level (hold Sneak to dive).",
   "enchantment.deep_lucky_block.burning_heart": "Burning Heart",

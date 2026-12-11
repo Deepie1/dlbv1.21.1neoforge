@@ -604,7 +604,13 @@ public class UniversalEnchantmentHandler {
             long now = System.currentTimeMillis();
             long last = LAST_ATTACK_TIME.getOrDefault(player.getUUID(), 0L);
             int stacks = COMBO_STACKS.getOrDefault(player.getUUID(), 0);
-            stacks = (now - last <= 600L) ? Math.min(10 * comboLvl, stacks + 1) : 0;
+            // T560-COMBO-SLASH : la description annonce << jusqu'a +600 % >>. Le code
+            // plafonnait a 10 x niveau piles, donc +200 % au niv. I et +600 % seulement
+            // au niv. III : le plafond annonce n'existait qu'au niveau maximum. Il est
+            // desormais atteignable a tous les niveaux (30 piles), le niveau ne changeant
+            // que la VITESSE a y arriver.
+            int comboCap = Math.min(30, 10 * comboLvl);
+            stacks = (now - last <= 600L) ? Math.min(comboCap, stacks + 1) : 0;
             LAST_ATTACK_TIME.put(player.getUUID(), now);
             COMBO_STACKS.put(player.getUUID(), stacks);
             if (stacks > 0) event.setAmount(event.getAmount() * (1f + (0.2f * stacks)));

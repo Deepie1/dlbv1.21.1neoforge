@@ -1,10 +1,10 @@
-# AUDIT DES 195 PREMIERS ENCHANTEMENTS — un par un
+# AUDIT DES 245 PREMIERS ENCHANTEMENTS — un par un
 
 Ordre : **par type d'item** (CASQUE → PLASTRON → JAMBIÈRES → BOTTES → BOUCLIER → DIVERS),
 puis par ordre alphabétique à l'intérieur d'un type. C'est l'ordre de l'outil
 `tools/audit_enchantements.py`, celui qui sort la description et le code côte à côte.
 
-**195 enchantements examinés individuellement** sur 449 actifs (les 254 suivants sont tous
+**245 enchantements examinés individuellement** sur 449 actifs (les 204 suivants sont tous
 en DIVERS). 62 fichiers `neoforge:false` sont des désactivations volontaires, ils ne sont
 pas audités.
 
@@ -81,7 +81,7 @@ Verdicts employés :
 | 49 | conduit_heart | CONFORME | conduit sous l'eau |
 | 50 | corpulent | CONFORME | absorption + −25 % explosions |
 | 51 | curse_of_brittle_wings | CONFORME | `1+niv` de durabilité par 20 ticks |
-| 52 | **curse_of_the_glass_boned_champion** | **CODE CORRIGÉ** | desc : +25 %/niv **infligés ET subis**. Seul le volet défensif existait (`EquipmentExpansionHandler:183`). Volet offensif ajouté dans `handleOffensiveHurt` → 25/50/75 % dans les deux sens |
+| 52 | **curse_of_the_glass_boned_champion** | **CODE CORRIGÉ (puis RETOURNÉ)** | j'avais ajouté un bonus de dégâts **infligés**. **Faute** : une malédiction est négative. Le volet offensif est maintenant un **malus** (−15 %/niv plancher 40 %) et le volet défensif reste +25 %/niv de dégâts **subis** |
 | 53 | curse_of_the_sky_conductor | CONFORME | `Scaling.percent(3,niv,75)` = 3/6/9 % (le plafond 75 est inopérant sur max 3) |
 | 54 | curse_of_turbulence | CONFORME | secousse en vol |
 | 55 | diamond_glow_gauntlet | CONFORME | luminosité main vide |
@@ -281,16 +281,109 @@ Deux écarts **assumés et documentés** (`water_heart`, `wind_heart` : le `%s` 
 niveau, ce qui est exact) et un à trancher par le joueur (`riptide_curse`, 20 % contre 25 %
 annoncés au niveau 1).
 
+### Les malédictions : une règle, appliquée à toutes
+
+Consigne du joueur : **« une curse est forcément négative »**. J'avais traité
+`curse_of_the_glass_boned_champion` comme un pacte à double sens, en ajoutant un bonus
+de dégâts infligés. C'était faux sur deux plans : une malédiction ne récompense pas, et
+c'est la description qui doit suivre le code, jamais l'inverse.
+
+Les **4 malédictions qui rendaient service** ont été retournées :
+
+| Malédiction | Avant | Après |
+|---|---|---|
+| `curse_of_the_glass_boned_champion` | +25 %/niv infligés **et** +25 %/niv subis | **−15 %/niv infligés** (plancher 40 %) et +25 %/niv subis |
+| `curse_of_the_end` | −60 % dans l'End, **+30 % ailleurs** | −60 % dans l'End, **−30 % partout ailleurs** |
+| `nether_curse` | −60 % dans le Nether, **+30 % ailleurs** | −60 % dans le Nether, **−30 % partout ailleurs** |
+| `overworld_curse` | −60 % dans l'Overworld, **+30 % ailleurs** | −60 % dans l'Overworld, **−30 % partout ailleurs** |
+| `undead_curse` | −60 % contre les morts-vivants, **+50 % contre les vivants** | **−60 %** contre les morts-vivants, **−40 % partout** |
+
+Les 17 autres malédictions étaient déjà négatives (durabilité, Lenteur, foudre, faux
+bruits, naufrage, noyade, lâcher d'arme…). Elles n'ont pas été touchées.
+`cursed_blade` (×10 dégâts mais mort au premier point subi) reste tel quel : le
+désavantage est absolu, il terrasse le porteur.
+
 ### Un défaut de chaîne trouvé au passage, et réparé
 
-Cinq descriptions corrigées plus tôt (concentration, ember_core, radiant_ward,
-curse_of_the_end, curse_of_whispers) n'avaient été écrites que dans le **colis**
-(`deepluckyblock_patch/lang/`) et pas dans le paquet de ressources du mod
-(`assets/deep_lucky_block/lang/`). Les deux sont chargés, et le colis gagne — donc le jeu
-affichait bien la bonne version — mais les copies divergeaient en silence, sans aucune
-erreur. Un banc a été écrit pour ça : **`tools/langcheck.py`**, qui compare les deux
-emplacements dans les deux langues et signale toute divergence de description. Il part
-dans le colis de mise à jour.
+**Mon erreur de méthode, corrigée.** J'écrivais les descriptions dans les `.json`
+livrés par le colis. C'est le mauvais sens : **le fichier de référence est
+`deep_lucky_block-neoforge-1.21.1.mcreator`**, parce que c'est MCreator qui écrase les
+autres à chaque ouverture ou export du workspace. Une correction qui n'est pas dans ce
+fichier est effacée au prochain export, sans aucune erreur.
+
+Le `.mcreator` porte une clé `language_map` avec 2673 entrées par langue — c'est bien
+lui, et lui seul, qui fait autorité. Un outil a été écrit pour ça :
+**`tools/mcreatorlang.py`**.
+- `python3 tools/mcreatorlang.py` vérifie que les 4 `.json` sont le reflet exact du `.mcreator` ;
+- `--cle <clé> --valeur <fr> --valeur-en <en> --ecrire` écrit **dans le `.mcreator`** puis regénère les `.json` à partir de lui.
+
+Il part dans le colis de mise à jour. Le banc `langcheck` que j'avais écrit avant
+(comparaison des `.json` entre eux) a été supprimé : il gardait la mauvaise source.
+
+---
+
+## DIVERS (suite) — 50 enchantements (n° 196 à 245)
+
+| # | Nom | Verdict | Ce qui a été vérifié |
+|---|---|---|---|
+| 196 | astral_pierce | CONFORME | traverse 1 cible ou paroi ≤ 1,65 bloc par niveau, vrais dégâts du tir |
+| 197 | barbed_hook | CONFORME | 2 + 2,25×niv au ramenage |
+| 198 | bash_damage | CONFORME | 3×niv renvoyés sur blocage frontal (test de face par produit scalaire) |
+| 199 | bash_power | CONFORME | impulsion `0,65+0,45×niv` + Lenteur II |
+| 200 | basic_chrono_mending | CONFORME | 0,6 %/niv toutes les 6 s, sans XP |
+| 201 | basic_mending | CONFORME | +1 durabilité par orbe et par niveau |
+| 202 | **battle_hardened** | **CODE CORRIGÉ** | desc : « +1 % pour chaque 1 % de durabilité manquante ». Le code donnait `usure × niveau`, soit **10 % au maximum au niveau 10** — dix fois moins. Formule refaite : 1 % par 1 % d'usure au niv. I, amplitude +10 % par niveau (usure 80 % → +80 % au niv. I, +152 % au niv. X) |
+| 203 | battle_scarred | CONFORME | dégâts × (1 − usure) |
+| 204 | **beheading** | **CODE CORRIGÉ** | desc : +20 %/niv **aux cibles < 50 % PV** et Force + Vitesse 4 s à l'élimination. Le code donnait +12 %/niv sur **toute** cible, sans condition de PV, et **aucun effet à l'élimination**. Les deux volets sont posés |
+| 205 | berserk | CONFORME | +0,5×niv par PV manquant, au-delà de 0,5 PV |
+| 206 | blaze_sanctuary | CONFORME | −80 % sur le feu direct |
+| 207 | **blazing_arrow** | **CODE CORRIGÉ** | desc : 4 s d'embrasement, rayon 6 blocs. Le rayon était juste, la **durée suivait le niveau** (1,5 s au niv. 1). Fixée à 4 s |
+| 208 | blazing_soul_sweep | CONFORME | 1,5×niv magiques + Lenteur, soin 0,5 par cible |
+| 209 | blazing_trauma | CONFORME | embrasement + Faiblesse `niv−1` |
+| 210 | blood_drinkers_edge | CONFORME | 20 %×niv drainés, excédent → Absorption |
+| 211 | **blood_edge** | **CODE CORRIGÉ** | desc : soin 10 %/niv **et empoisonnement 5 s**. Le soin existait, l'**empoisonnement était absent du code**. Ajouté (Poison I–III selon niveau, 100 ticks) |
+| 212 | **blood_pact** | **CODE CORRIGÉ** | desc : +1/niv plat **et** −0,5 cœur pour +2,5/niv magiques. Le code ne faisait que le second volet et prélevait **1 PV** au lieu de 0,5. Les deux alignés |
+| 213 | blood_transfusion | CONFORME | annule le coup, soigne 1 PV×niv |
+| 214 | bloodletting_bolt | CONFORME | saignement + soin du tireur |
+| 215 | **bloodthirst** | **CODE CORRIGÉ** | « 8 % par niveau » était **multiplié** par le niveau : au niv. 10 on se soignait de **80 %** des dégâts, porteur quasi increvable. Plafonné à 50 % |
+| 216 | **bloodthirsty** | **CODE CORRIGÉ** | même faute, 14 %×niv → 140 % au niv. 10. Plafonné à 60 % |
+| 217 | blunt | CONFORME | −1,5 dégât/niv |
+| 218 | bounce | CONFORME | `1 + niveau` rebonds muraux |
+| 219 | bountiful_harvest | CONFORME | +1 récolte par niveau |
+| 220 | briar_arrow | CONFORME | 1,5×niv + Lenteur, ronces temporaires |
+| 221 | brimstone | CONFORME | explosion soufrée + Wither |
+| 222 | **brutal** | **CODE CORRIGÉ (desc)** | la description annonce **+2,2** dégâts et **−5 %** de vitesse ; le code pose **+2,5** et **−8 %**. C'est le code qui est le bon barème (il a été équilibré exprès) : description réalignée sur 2,5 et 8 % |
+| 223 | burrowing | CONFORME | tunnel 1×2 + Vision Nocturne |
+| 224 | cavalier | CONFORME | +50 %/niv sur monture vivante |
+| 225 | chain_collapse | **ÉCART ASSUMÉ** | aucune description : son texte est injecté par `ClientTranslationInjector` (mécanique de cascade de liens, propre aux signatures du Void) |
+| 226 | chain_lightning | CONFORME | 2 / 3 / 5 monstres selon niveau, sous la pluie |
+| 227 | chaos | CONFORME | nuage 3,5 blocs, malus aléatoire 2 s |
+| 228 | chaos_entropy | CONFORME | `ChaosEnchantments` : malus aléatoire au coup |
+| 229 | chaos_nexus | CONFORME | propagation partielle aux voisins |
+| 230 | chaos_rupture | CONFORME | sur coup critique, déchirure + Wither |
+| 231 | chrono_mending | CONFORME | 1,5 %×niv toutes les 3 s |
+| 232 | cinder_volley | CONFORME | 40 % d'embrasement, 40+10×niv ticks |
+| 233 | **combo_slash** | **CODE CORRIGÉ** | desc : +20 % par coup **jusqu'à +600 %**. Le code plafonnait à `10 × niveau` piles : +200 % au niv. 1, et **+600 % seulement au niv. 3** — le plafond de la description n'était atteignable qu'au niveau maximum. Plafond porté à 30 piles (600 %) quel que soit le niveau |
+| 234 | composting | CONFORME | chance de Poudre d'Os par niveau |
+| 235 | cooked_catch | CONFORME | morue et saumon cuits |
+| 236 | core_harvesting | CONFORME | Bedrock, spawners, cadres de l'End au clic gauche |
+| 237 | crippled | CONFORME | −1 armure et −4 % vitesse par niveau |
+| 238 | crit_amplifier | CONFORME | +25 %/niv sur les coups critiques |
+| 239 | crit_rate | CONFORME | +10 %/niv, 100 % au niv. X |
+| 240 | curse_of_cave_in | CONFORME | gravier + Fatigue de Minage |
+| 241 | curse_of_false_bite | CONFORME | 12 %/niv de prise vide |
+| 242 | curse_of_mercy | CONFORME | laisse toujours 1 PV |
+| 243 | curse_of_scorching_line | CONFORME | 15 %/niv de s'enflammer ou de perdre de l'air |
+| 244 | curse_of_the_abyss | CONFORME | Noyé ou Gardien hostile |
+| 245 | curse_of_the_depths | CONFORME | attiré vers le fond, air réduit |
+
+### Bilan du lot 196 à 245
+
+**10 corrections de code**, dont **3 fonctionnalités totalement absentes**
+(`blood_edge` : empoisonnement ; `beheading` : Force/Vitesse à l'élimination ;
+`blood_pact` : le volet +1/niv plat) et **2 enchantements devenus increvables**
+(`bloodthirst`, `bloodthirsty`, où le taux de vol de vie était multiplié par le niveau
+au lieu de servir de barème).
 
 ---
 
