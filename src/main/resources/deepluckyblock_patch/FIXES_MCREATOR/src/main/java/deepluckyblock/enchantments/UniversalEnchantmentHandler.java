@@ -864,7 +864,13 @@ public class UniversalEnchantmentHandler {
             if (inEnd) EnchantmentParticleFX.burstOnEntity(player, ParticleTypes.PORTAL, 5, 0.25, 0.1);
         }
         int exhaust = getEnchantLvl(weapon, "deep_lucky_block:exhaustion");
-        if (exhaust > 0 && player.getAirSupply() < 300) event.setAmount(event.getAmount() * 0.5f);
+        // T560-EXHAUSTION : la description couvre DEUX cas -- << barre de faim OU
+        // souffle bas >>. Seul le souffle (air < 300) etait teste. Les deux le sont.
+        if (exhaust > 0) {
+            boolean lowBreath = player.getAirSupply() < 300;
+            boolean lowFood = player instanceof Player exPlayer && exPlayer.getFoodData().getFoodLevel() <= 6;
+            if (lowBreath || lowFood) event.setAmount(event.getAmount() * 0.5f);
+        }
         int unCurse = getEnchantLvl(weapon, "deep_lucky_block:undead_curse");
         if (unCurse > 0) {
             // T560-CURSE-NEGATIVE : le << +50 % sur les vivants >> etait le prix a payer
@@ -1100,10 +1106,11 @@ public class UniversalEnchantmentHandler {
         // tandis que decapitation (Décapitation : chasseur de crânes) tombe proprement à la mort !
         int beheadLvl = getEnchantLvl(weapon, "deep_lucky_block:beheading");
         if (beheadLvl > 0) {
-            // T560-BEHEADING : la description dit << +20 % aux cibles SOUS 50 % PV >>
-            // et << eliminer confere Force et Vitesse (4 s) >>. Le code donnait +12 %
-            // sur TOUTE cible au coup charge, sans condition de PV, et ne posait aucun
-            // effet a l'elimination. Les deux volets sont poses ici et a la mort.
+            // T560-BEHEADING : la description dit << +20 % aux cibles SOUS 50 % PV >>.
+            // Le code donnait +12 % sur TOUTE cible au coup charge, sans condition de PV.
+            // Le volet << Force + Vitesse 4 s a l'elimination >>, lui, EXISTAIT deja
+            // (handleLivingDeath) : je l'avais declare absent a tort -- verification
+            // refaite fichier par fichier, il n'y avait rien a ajouter.
             boolean fullSwing = !(player instanceof Player bp) || bp.getAttackStrengthScale(0.5f) >= 0.85f;
             boolean woundedTarget = event.getEntity().getHealth() < event.getEntity().getMaxHealth() * 0.5f;
             if (fullSwing && woundedTarget) {
@@ -2569,14 +2576,6 @@ public class UniversalEnchantmentHandler {
             }
 
             // T306-OVERHAUL : hundred_battles_veteran (Vétéran des Cent Batailles : gagne de l'endurance aguerrie à chaque victoire !)
-            // T560-BEHEADING-KILL : second volet de la description -- << eliminer
-            // confere Force et Vitesse (4 s) >>. Ce volet n'etait code nulle part.
-            int beheadKill = getEnchantLvl(player.getMainHandItem(), "deep_lucky_block:beheading");
-            if (beheadKill > 0) {
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 80, Math.min(2, beheadKill - 1), true, false));
-                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 0, true, false));
-                EnchantmentParticleFX.burstOnEntity(player, EnchantmentParticleFX.CRIMSON_BLOOD, 6, 0.28, 0.02);
-            }
             int hundVet = getArmorEnchantLvl(player, "deep_lucky_block:veteran_of_a_hundred_battles");
             if (hundVet > 0) {
                 int kills = Math.min(100, player.getPersistentData().getInt("slb_veteran_kills") + 1);
@@ -3469,7 +3468,10 @@ public class UniversalEnchantmentHandler {
         // brulait 1,5 s au niveau 1 puis suivait le niveau. Les 4 s sont posees ci-dessous.
         int blazingLvl = getEnchantLvl(bow, "deep_lucky_block:blazing_arrow");
         if (blazingLvl > 0 && (!isExtraProj || arrow.getId() % 2 == 0)) {
-            int fireTicks = (4 + 2 * Math.max(0, blazingLvl - 1)) * 20;
+            // T560-BLAZING-ARROW : 4 SECONDES fixes (la description ne prevoit aucun
+            // bareme par niveau ; cet enchantement est max 1). Le code brulait
+            // (4 + 2 x (niveau - 1)) s, donc 1,5 s au niveau 1 : faux des le premier niveau.
+            int fireTicks = 80;
             AABB fireBox = new AABB(hitLoc, hitLoc).inflate(6.0, 3.5, 6.0);
             for (LivingEntity le : player.level().getEntitiesOfClass(LivingEntity.class, fireBox)) {
                 if (isValidRangedEnemy(le, player)) {
@@ -4446,6 +4448,12 @@ public class UniversalEnchantmentHandler {
             bolt.moveTo(player.getX(), player.getY(), player.getZ());
             player.level().addFreshEntity(bolt);
         }
+        // T560-DIVINE-PROTECTION : la description promet << reduit TOUS les degats subis
+        // de 10 % par niveau, jusqu'a 90 % >>. Le code ne posait que +2,5 d'armure/niveau
+        // (RealAttributeModifierHandler:323) : aucune reduction globale n'existait, le
+        // volet principal etait absent. Les deux coherent desormais.
+        int divineProtLvl = getArmorEnchantLvl(player, "deep_lucky_block:divine_protection");
+        if (divineProtLvl > 0) event.setAmount(event.getAmount() * Math.max(0.10f, 1.0f - 0.10f * divineProtLvl));
         int expProt = getArmorEnchantLvl(player, "deep_lucky_block:explosion_guard");
         if (expProt > 0 && event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION)) event.setAmount(event.getAmount() * Math.max(0.0f, 1.0f - 0.20f * expProt));
         int foodHeaven = getArmorEnchantLvl(player, "deep_lucky_block:food_is_heaven");
