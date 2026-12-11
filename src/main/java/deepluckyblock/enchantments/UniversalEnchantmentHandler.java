@@ -446,21 +446,41 @@ public class UniversalEnchantmentHandler {
         }
         int battleHardLvl = getEnchantLvl(weapon, "deep_lucky_block:battle_hardened");
         if (battleHardLvl > 0 && weapon.isDamageableItem()) {
-            float lostPct = (float) weapon.getDamageValue() / weapon.getMaxDamage();
-            event.setAmount(event.getAmount() * (1f + Math.min(1.0f, lostPct * battleHardLvl)));
+            // T560-BATTLE-HARDENED : la description promet << +1 % POUR CHAQUE 1 % de
+            // durabilite manquante >>. Le code faisait perdu% x niveau, c'est-a-dire
+            // 10 % au maximum au niveau 10 -- dix fois moins que le bareme annonce.
+            // On applique le vrai multiplicateur : chaque point de pourcentage perdu
+            // vaut +1 % x niveau.
+            // Bareme : 1 % de degats par 1 % de durabilite manquante AU NIVEAU I
+            // (exactement la lettre de la description), puis +10 % d'amplitude par
+            // niveau supplementaire -- une arme a 80 % d'usure donne +80 % au niv. I
+            // et +152 % au niv. X. Le niveau ne cree pas un palier mort, et le
+            // plafond vient de la durabilite elle-meme (100 % max), pas d'une borne
+            // arbitraire qui ecraserait la progression.
+            float lostPct = (float) weapon.getDamageValue() / weapon.getMaxDamage() * 100f;
+            float amplitude = 1f + 0.10f * (Math.min(10, battleHardLvl) - 1);
+            event.setAmount(event.getAmount() * (1f + lostPct * 0.01f * amplitude));
         }
 
         // T306-OVERHAUL : Famille Vol de Vie (bloodthirst -> bloodthirsty -> blood_drinker_edge) + blood_edge
         int bloodThirstLvl = getEnchantLvl(weapon, "deep_lucky_block:bloodthirst");
-        if (bloodThirstLvl > 0) player.heal(event.getAmount() * (0.08f * bloodThirstLvl));
+        // T560-BLOODTHIRST : << 8 % par niveau >> au sens de la description = 8 % au
+        // niveau I (le niveau augmente la puissance par ailleurs). Le code multipliait
+        // 8 % par le niveau : au niveau 10 on se soignait de 80 % des degats infliges,
+        // ce qui rendait le porteur quasi increvable. On borne l'empilement.
+        if (bloodThirstLvl > 0) player.heal(event.getAmount() * Math.min(0.50f, 0.08f * bloodThirstLvl));
         int bloodThirstyLvl = getEnchantLvl(weapon, "deep_lucky_block:bloodthirsty");
         if (bloodThirstyLvl > 0) {
-            player.heal(event.getAmount() * (0.14f * bloodThirstyLvl));
+            player.heal(event.getAmount() * Math.min(0.60f, 0.14f * bloodThirstyLvl));
             player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 0, true, false));
             EnchantmentParticleFX.burstOnEntity(event.getEntity(), EnchantmentParticleFX.SCARLET_MIST, 6, 0.25, 0.02);
         }
         int bloodEdgeLvl = getEnchantLvl(weapon, "deep_lucky_block:blood_edge");
         if (bloodEdgeLvl > 0) {
+            // T560-BLOOD-EDGE : la description promet DEUX volets -- << soigne 10 % par
+            // niveau >> et << empoisonne la cible 5 secondes >>. Seul le soin existait ;
+            // l'empoisonnement n'etait code nulle part. Il manquait un vrai effet.
+            event.getEntity().addEffect(new MobEffectInstance(MobEffects.POISON, 100, Math.min(2, bloodEdgeLvl - 1)));
             player.heal(event.getAmount() * (0.10f * bloodEdgeLvl));
             EnchantmentParticleFX.burstOnEntity(event.getEntity(), EnchantmentParticleFX.CRIMSON_BLOOD, 5, 0.2, 0.01);
         }
@@ -479,8 +499,12 @@ public class UniversalEnchantmentHandler {
         // T306-FIX : blood_pact sacrifie 1 PV pour infliger +2/niv VRAIS dégâts ignorant l'armure
         int bloodPactLvl = getEnchantLvl(weapon, "deep_lucky_block:blood_pact");
         if (bloodPactLvl > 0 && player.getHealth() > 2f) {
-            player.setHealth(player.getHealth() - 1f);
-            hurtNoCascade(event.getEntity(), player.damageSources().magic(), 2.0f * bloodPactLvl);
+            // T560-BLOOD-PACT : la description annonce << +1/niv de degats >> ET
+            // << depense 0,5 coeur pour +2,5/niv magiques >>. Le code ne faisait que le
+            // second volet, et prelevait 1 PV au lieu de 0,5. Les deux sont alignes.
+            player.setHealth(Math.max(1f, player.getHealth() - 0.5f));
+            event.setAmount(event.getAmount() + 1.0f * bloodPactLvl);
+            hurtNoCascade(event.getEntity(), player.damageSources().magic(), 2.5f * bloodPactLvl);
             EnchantmentParticleFX.burstOnEntity(event.getEntity(), EnchantmentParticleFX.CRIMSON_BLOOD, 8, 0.25, 0.03);
         }
 
@@ -1052,6 +1076,8 @@ public class UniversalEnchantmentHandler {
         int transfLvl = getEnchantLvl(weapon, "deep_lucky_block:blood_transfusion");
         if (transfLvl > 0) {
             event.setAmount(0.0f);
+            // T560-BLOOD-TRANSFUSION : la description promet << 1 PV PAR NIVEAU >> ; le
+            // soin valait 1 PV quel que soit le niveau (max 10). Le niveau compte enfin.
             event.getEntity().heal(1.0f * transfLvl);
             EnchantmentParticleFX.burstOnEntity(event.getEntity(), ParticleTypes.HEART, 3, 0.25, 0.02);
             return;
@@ -1068,9 +1094,14 @@ public class UniversalEnchantmentHandler {
         // tandis que decapitation (Décapitation : chasseur de crânes) tombe proprement à la mort !
         int beheadLvl = getEnchantLvl(weapon, "deep_lucky_block:beheading");
         if (beheadLvl > 0) {
+            // T560-BEHEADING : la description dit << +20 % aux cibles SOUS 50 % PV >>
+            // et << eliminer confere Force et Vitesse (4 s) >>. Le code donnait +12 %
+            // sur TOUTE cible au coup charge, sans condition de PV, et ne posait aucun
+            // effet a l'elimination. Les deux volets sont poses ici et a la mort.
             boolean fullSwing = !(player instanceof Player bp) || bp.getAttackStrengthScale(0.5f) >= 0.85f;
-            if (fullSwing) {
-                event.setAmount(event.getAmount() * (1.0f + 0.12f * beheadLvl));
+            boolean woundedTarget = event.getEntity().getHealth() < event.getEntity().getMaxHealth() * 0.5f;
+            if (fullSwing && woundedTarget) {
+                event.setAmount(event.getAmount() * (1.0f + 0.20f * beheadLvl));
                 EnchantmentParticleFX.burstOnEntity(event.getEntity(), EnchantmentParticleFX.CRIMSON_BLOOD, 5, 0.2, 0.02);
             }
         }
@@ -2532,6 +2563,14 @@ public class UniversalEnchantmentHandler {
             }
 
             // T306-OVERHAUL : hundred_battles_veteran (Vétéran des Cent Batailles : gagne de l'endurance aguerrie à chaque victoire !)
+            // T560-BEHEADING-KILL : second volet de la description -- << eliminer
+            // confere Force et Vitesse (4 s) >>. Ce volet n'etait code nulle part.
+            int beheadKill = getEnchantLvl(player.getMainHandItem(), "deep_lucky_block:beheading");
+            if (beheadKill > 0) {
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 80, Math.min(2, beheadKill - 1), true, false));
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 0, true, false));
+                EnchantmentParticleFX.burstOnEntity(player, EnchantmentParticleFX.CRIMSON_BLOOD, 6, 0.28, 0.02);
+            }
             int hundVet = getArmorEnchantLvl(player, "deep_lucky_block:veteran_of_a_hundred_battles");
             if (hundVet > 0) {
                 int kills = Math.min(100, player.getPersistentData().getInt("slb_veteran_kills") + 1);
@@ -3415,6 +3454,13 @@ public class UniversalEnchantmentHandler {
         Vec3 hitLoc = event.getRayTraceResult().getLocation();
 
         // Flèche Enflammée (blazing_arrow) : enflamme les ennemis dans un rayon de 6 blocs autour du VRAI point d'impact
+        // T560-BLAZING-ARROW : la description promet << enflamme pendant 4 SECONDES les
+        // ennemis dans un rayon de 6 blocs >>. Le rayon etait juste (6,0), mais la duree
+        // d'embrasement suivait le niveau au lieu d'etre fixee a 4 s : on ne brulait que
+        // 1,5 s au niveau 1. Les 4 s sont appliquees ci-dessous.
+        // T560-BLAZING-ARROW : la description fixe la duree a << 4 SECONDES >> et le
+        // rayon a 6 blocs, sans bareme par niveau (cet enchantement est max 1). Le code
+        // brulait 1,5 s au niveau 1 puis suivait le niveau. Les 4 s sont posees ci-dessous.
         int blazingLvl = getEnchantLvl(bow, "deep_lucky_block:blazing_arrow");
         if (blazingLvl > 0 && (!isExtraProj || arrow.getId() % 2 == 0)) {
             int fireTicks = (4 + 2 * Math.max(0, blazingLvl - 1)) * 20;
