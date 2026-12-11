@@ -826,29 +826,36 @@ public class UniversalEnchantmentHandler {
         int endCurse = getArmorEnchantLvl(player, "deep_lucky_block:curse_of_the_end");
         if (endCurse > 0) {
             boolean inEnd = player.level().dimension() == Level.END;
-            // T559-END-CURSE : la description dit -60 % dans l'End et +30 %
-            // ailleurs ; le code appliquait x0.5 (-50 %) et x1.25 (+25 %).
-            // Ecart mesure : 10 points dans l'End, 5 points hors de l'End.
-            event.setAmount(event.getAmount() * (inEnd ? 0.4f : 1.3f));
+            // T560-CURSE-NEGATIVE : le joueur a tranche -- << une curse est forcement
+            // negative >>. Cette malediction rendait +30 % de degats HORS de l'End :
+            // une recompense deguisee en malus. Elle ne fait plus que du mal :
+            // -60 % dans l'End, -30 % partout ailleurs.
+            event.setAmount(event.getAmount() * (inEnd ? 0.4f : 0.7f));
             if (inEnd) EnchantmentParticleFX.burstOnEntity(player, ParticleTypes.PORTAL, 5, 0.25, 0.1);
         }
         int exhaust = getEnchantLvl(weapon, "deep_lucky_block:exhaustion");
         if (exhaust > 0 && player.getAirSupply() < 300) event.setAmount(event.getAmount() * 0.5f);
         int unCurse = getEnchantLvl(weapon, "deep_lucky_block:undead_curse");
         if (unCurse > 0) {
-            if (event.getEntity().getType().is(net.minecraft.tags.EntityTypeTags.SENSITIVE_TO_SMITE)) event.setAmount(event.getAmount() * 0.4f);
-            else if (event.getEntity() instanceof Player || event.getEntity() instanceof Villager || event.getEntity() instanceof Pillager) event.setAmount(event.getAmount() * 1.5f);
+            // T560-CURSE-NEGATIVE : le << +50 % sur les vivants >> etait le prix a payer
+            // pour le -60 %. Le joueur a tranche : une curse ne compense rien, elle
+            // frappe. On garde le malus partout, on retire la recompense.
+            event.setAmount(event.getAmount() * 0.4f);
         }
         int ovCurse = getEnchantLvl(weapon, "deep_lucky_block:overworld_curse");
         int neCurse = getEnchantLvl(weapon, "deep_lucky_block:nether_curse");
         if (ovCurse > 0) {
+            // T560-CURSE-NEGATIVE : -60 % dans l'Overworld MAIS +30 % ailleurs etait une
+            // recompense deguisee. Negatif partout desormais : -60 % puis -30 %.
             boolean inOw = player.level().dimension() == Level.OVERWORLD;
-            event.setAmount(event.getAmount() * (inOw ? 0.5f : 1.3f));
+            event.setAmount(event.getAmount() * (inOw ? 0.4f : 0.7f));
             if (inOw) EnchantmentParticleFX.burstOnEntity(event.getEntity(), ParticleTypes.ASH, 6, 0.25, 0.02);
         }
         if (neCurse > 0) {
+            // T560-CURSE-NEGATIVE : meme correction que nether_curse ci-dessus et que
+            // curse_of_the_end : la malediction ne rend plus de degats nulle part.
             boolean inNether = player.level().dimension() == Level.NETHER;
-            event.setAmount(event.getAmount() * (inNether ? 0.5f : 1.3f));
+            event.setAmount(event.getAmount() * (inNether ? 0.4f : 0.7f));
             if (inNether) {
                 EnchantmentParticleFX.burstOnEntity(event.getEntity(), ParticleTypes.ASH, 6, 0.25, 0.02);
                 EnchantmentParticleFX.burstOnEntity(event.getEntity(), ParticleTypes.SOUL_FIRE_FLAME, 3, 0.20, 0.01);

@@ -128,11 +128,13 @@ MANQUANTS = [
     # sain. Ils partent ici, sinon le poste garde les vieux.
     TOOLS_MOD + "devscancheck.py",
     TOOLS_MOD + "laketaluscheck.py",
-    # T560 : langcheck.py compare les QUATRE fichiers de langue (colis et assets,
-    # fr et en) sur les descriptions d'enchantement. Il est ne d'une derive
-    # reelle : cinq descriptions corrigees dans le colis etaient restees perimes
-    # cote assets, donc le jeu affichait les anciennes, sans aucune erreur.
-    TOOLS_MOD + "langcheck.py",
+    # T560 : mcreatorlang.py garde l'ALIGNEMENT DES LANGUES, dans le bon sens.
+    # Le joueur a tranche : le fichier de reference est
+    # deep_lucky_block-neoforge-1.21.1.mcreator, parce que MCreator ECRASE les
+    # .json a chaque export. Ce banc verifie que les quatre .json livres sont
+    # exactement le reflet du .mcreator -- s'ils divergent, le jeu affiche un
+    # texte que MCreator ne connait pas, et le prochain export l'efface.
+    TOOLS_MOD + "mcreatorlang.py",
 ]
 
 LISEZMOI = """COLIS DE SYNCHRONISATION - Deep Lucky Block
