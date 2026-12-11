@@ -1,10 +1,10 @@
-# AUDIT DES 295 PREMIERS ENCHANTEMENTS — un par un
+# AUDIT DES 345 PREMIERS ENCHANTEMENTS — un par un
 
 Ordre : **par type d'item** (CASQUE → PLASTRON → JAMBIÈRES → BOTTES → BOUCLIER → DIVERS),
 puis par ordre alphabétique à l'intérieur d'un type. C'est l'ordre de l'outil
 `tools/audit_enchantements.py`, celui qui sort la description et le code côte à côte.
 
-**295 enchantements examinés individuellement** sur 449 actifs (les 154 suivants sont tous
+**345 enchantements examinés individuellement** sur 449 actifs (les 104 suivants sont tous
 en DIVERS). 62 fichiers `neoforge:false` sont des désactivations volontaires, ils ne sont
 pas audités.
 
@@ -437,7 +437,7 @@ description réalignée (`brutal`).
 | 272 | experienced_fishing | CONFORME | +37,5 %/niv |
 | 273 | explosion_guard | CONFORME | −20 %/niv, jusqu'à zéro |
 | 274 | explosive_return | CONFORME | onde de recul au retour du trident |
-| 275 | **extension** | **CODE CORRIGÉ** | desc : **+1** dégât, **+0,35** portée de combat, **+0,5** portée de bloc. Le code posait **+1,2** / **+0,5** / +0,5 : aucun des trois chiffres n'était le bon. Aligné |
+| 275 | **extension** | **CODE CORRIGÉ (barème du joueur)** | barème imposé : **au niveau I**, +1 bloc de portée de bloc et **+0,7** de portée de combat, croissant avec le niveau → `+1,0 × niv` (bloc), `+0,7 × niv` (combat), `+1,0 × niv` (dégâts). Le code d'origine posait +1,2 / +0,5 / +0,5 |
 | 276 | extracting | CONFORME | minerai bonus + XP multipliée, sans casser les blocs voisins |
 | 277 | extreme_sharpness | CONFORME | +5 fixes et +12 % mult/niv |
 | 278 | fan_volley | CONFORME | 2 projectiles/niv |
@@ -468,6 +468,84 @@ incohérence de nom de clé : `slb_<nom>_curse` à l'écriture, `slb_<nom>` à l
 `extension` (les trois chiffres faux) et `exhaustion` (la faim n'était jamais lue).
 Plus **3 descriptions réalignées** (`guillotine` : plafond 90 %, `extension`, `brutal`
 au lot précédent).
+
+---
+
+## DIVERS (suite) — 50 enchantements (n° 296 à 345)
+
+| # | Nom | Verdict | Ce qui a été vérifié |
+|---|---|---|---|
+| 296 | haste_surge | CONFORME | 10 %/niv chaque seconde, Célérité I pendant 6 s |
+| 297 | **heavy_hit** | **CODE CORRIGÉ** | desc : « **+3/niv** dégâts, fort recul, **−10 % vitesse d'attaque** ». Le code ne posait que Lenteur et Faiblesse : **ni dégâts, ni recul**, et aucune perte de vitesse d'attaque. Les trois posés (vitesse d'attaque = modificateur d'attribut temporaire, pas Fatigue de Minage) |
+| 298 | heavy_impact | CONFORME | +4/niv et recul puissant |
+| 299 | heavy_range | CONFORME | +35 %/niv de vitesse de trait, +2/niv, bonus au-delà de 10 blocs |
+| 300 | **heavy_slow_hit** | **CODE CORRIGÉ** | desc : Lenteur **et** « coupe net l'élan vertical ». Le code multipliait la composante verticale par **1,0** — il ne la touchait pas. Ramenée à zéro |
+| 301 | homing | CONFORME | rayon `9+6×niv` |
+| 302 | horizon_gate | ÉCART ASSUMÉ | aucune description MCreator (texte via `ClientTranslationInjector`) |
+| 303 | hydro_shock | CONFORME | +3 % PV max/niv et chance d'éclair (déjà présente en `:137`) |
+| 304 | infernal_line | CONFORME | pêche en lave, butin du Nether |
+| 305 | instant_shot | CONFORME | tir à pleine puissance, armement accéléré |
+| 306 | interrupting_strike | CONFORME | interrompt l'objet utilisé par la cible |
+| 307 | inverted_arrows | CONFORME | salve vers l'arrière |
+| 308 | leader | CONFORME | Force + Résistance à soi et aux alliés proches |
+| 309 | **leech** | **CODE CORRIGÉ** | desc : 8 %/niv drainés, **ralentit la cible**, **réduit l'épuisement**. Le code ne faisait que des ponctions plates (1 PV/niv sur 3 s) : ni le %, ni le ralentissement, ni l'épuisement. Les trois posés |
+| 310 | lingering_skewer | CONFORME | 2 dégâts/seconde pendant `niv` secondes |
+| 311 | **lone_wolf** | **CODE CORRIGÉ** | desc : « **−12 %/niv** de dégâts subis ». Le code appliquait un −12 % **plat** : le niveau ne changeait rien en défense. Barème appliqué (plancher 40 %) |
+| 312 | loot_harvest | CONFORME | 1 émeraude/niv par élimination |
+| 313 | lumberjack | CONFORME | 128 bûches + feuillage |
+| 314 | magnetic | CONFORME | rayon 6 blocs, traction continue |
+| 315 | marked_prey | CONFORME | 5 marques de 5 s, +6 %/niv chacune |
+| 316 | **mass_slaughter** | **CODE CORRIGÉ** | « +10 % par monstre **et** par niveau » : le décompte incluait le porteur dans son propre rayon. Décompte corrigé |
+| 317 | meteor | CONFORME | météorite + traînée de flammes |
+| 318 | meteoric_slam | CONFORME | +35 %/niv pondéré par la hauteur, onde d'impact |
+| 319 | **miasma_arrow** | **CODE CORRIGÉ** | desc : « l'impact **libère un nuage** qui empoisonne ». Le code tirait **40 % de chance** et une durée fixe, contraire à « libère » et au barème. Empoisonnement systématique, `1 s × niv` |
+| 320 | miasma_shroud | ÉCART ASSUMÉ | aucune description MCreator |
+| 321 | mighty_strike | CONFORME | +1,5 et +0,35/niv |
+| 322 | military_shovel | CONFORME | creusement accéléré + étourdissement |
+| 323 | **mining_stability** | **CODE CORRIGÉ** | desc : « stabilise … **pendant** le minage ». Le code remplaçait sable/gravier par des blocs solides **définitivement** : la ressource était perdue. Stabilisation temporaire + restauration après 100 ticks |
+| 324 | **minor_crit_amplifier** | **CODE CORRIGÉ** | +12 %/niv annoncés : le coefficient **0,12 était absent** (multiplication nue par le niveau) |
+| 325 | minor_crit_rate | CONFORME | +5 %/niv |
+| 326 | minor_dive_strike | CONFORME | +12 %/niv + bonus de hauteur |
+| 327 | molten | CONFORME | fusion auto, compatible Fortune |
+| 328 | monster_fishing | CONFORME | créature aquatique vivante |
+| 329 | nether_corrosion | CONFORME | durabilité rongée dans le Nether |
+| 330 | nether_curse | CONFORME | −60 % Nether / −30 % ailleurs (retournée au lot « malédictions ») |
+| 331 | **new_edge** | **CODE CORRIGÉ** | desc : « +1 % de dégâts par 1 % de durabilité restante, **jusqu'à +100 % à neuf** ». Le code faisait `durabilité × 0,18 × niveau` : **+18 % au niv. I**, et ×10 au niv. X. Barème appliqué |
+| 332 | null_rift | ÉCART ASSUMÉ | aucune description MCreator |
+| 333 | **null_shot** | **CODE CORRIGÉ — était INERTE** | desc : « l'impact attire la cible vers le tireur ». L'id figurait **uniquement** dans `ElementalEnchantEffects` : **aucun consommateur**. Attraction posée |
+| 334 | ocean_current | CONFORME | +30 %/niv, +2,5/niv sur cible mouillée |
+| 335 | ore_detector | CONFORME | clic droit + Étoile du Nether, comptage |
+| 336 | overcharge | CONFORME | éclair en chaîne, amplifié sous l'orage |
+| 337 | overclocked_crit | CONFORME | +75 %/niv sur les critiques |
+| 338 | overworld_curse | CONFORME | −60 % Overworld / −30 % ailleurs |
+| 339 | peerless | CONFORME | +4 fixes et +50 % mult/niv |
+| 340 | peregrine | CONFORME | 0,5/bloc vertical et par niveau, plafond 20 blocs |
+| 341 | phasing_bolts | CONFORME | ignore la gravité, traverse murs et créatures |
+| 342 | phoenix | CONFORME | résurrection à 100 % PV, déflagration, enchantement consumé |
+| 343 | piercing_barb | CONFORME | ignore l'armure |
+| 344 | plague_nova | ÉCART ASSUMÉ | aucune description MCreator |
+| 345 | plunder_wealth | CONFORME | émeraudes sur Villageois/Pillards |
+
+### Bilan du lot 296 à 345
+
+**11 corrections de code** : `heavy_hit` (dégâts, recul et vitesse d'attaque absents),
+`heavy_slow_hit` (élan vertical non coupé), `leech` (2 volets sur 3 absents),
+`lone_wolf` (−12 % plat au lieu de /niv), `mass_slaughter` (porteur compté dans son
+rayon), `miasma_arrow` (40 % de chance au lieu d'un nuage systématique),
+`mining_stability` (blocs remplacés **définitivement**), `minor_crit_amplifier`
+(coefficient 0,12 absent), `new_edge` (barème ×10 faux), `null_shot` (**totalement
+inerte**), `extension` (barème imposé par le joueur : +1 bloc et +0,7 de combat au
+niveau I).
+
+### Ce que je n'ai pas fait, et pourquoi
+
+- **`phoenix`** : j'ai d'abord ajouté des « dégâts d'écran » à la résurrection. La
+  description n'en parle pas — je l'ai inventé. **Annulé**, l'enchantement est conforme.
+- **`hydro_shock`** : j'ai ajouté une chance d'éclair, en croyant le volet absent. Il
+  existait déjà 60 caractères plus loin sur la même ligne (`:137`). **Annulé**.
+- **`heavy_hit`** : ma première version appliquait `DIG_SLOWDOWN`, c'est-à-dire la
+  **Fatigue de Minage**, qui ralentit le minage et pas les coups. Remplacée par un
+  modificateur d'attribut `ATTACK_SPEED` temporaire, retiré par le serveur.
 
 ---
 
