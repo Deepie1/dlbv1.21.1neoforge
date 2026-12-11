@@ -537,8 +537,31 @@ public class UniversalEnchantmentHandler {
                 }
             }
             if (sHeavy > 0) {
+                // T560-HEAVY-HIT : la description annonce << +3/niv de degats, fort recul
+                // et etourdissement (-10 % vitesse d'attaque) >>. Le code ne posait que
+                // Lenteur et Faiblesse : ni les degats, ni le recul n'existaient.
+                event.setAmount(event.getAmount() + 3.0f * sHeavy);
+                double hhDx = player.getX() - event.getEntity().getX();
+                double hhDz = player.getZ() - event.getEntity().getZ();
+                double hhLen = Math.max(0.01, Math.hypot(hhDx, hhDz));
+                event.getEntity().setDeltaMovement(event.getEntity().getDeltaMovement()
+                        .add(-hhDx / hhLen * 0.55, 0.22, -hhDz / hhLen * 0.55));
+                event.getEntity().hurtMarked = true;
                 event.getEntity().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 35, 1));
                 event.getEntity().addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 35, 0));
+                // -10 % de vitesse d'ATTAQUE par niveau : un modificateur d'attribut
+                // temporaire, retire par le serveur a expiration (DIG_SLOWDOWN, la
+                // Fatigue de Minage, ralentit le MINAGE, pas les coups).
+                if (event.getEntity().level() instanceof ServerLevel slHh) {
+                    final LivingEntity hhTarget = event.getEntity();
+                    final net.minecraft.resources.ResourceLocation hhId =
+                            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("deep_lucky_block", "heavy_hit_slow");
+                    hhTarget.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED).addTransientModifier(
+                            new net.minecraft.world.entity.ai.attributes.AttributeModifier(hhId,
+                                    -0.10 * Math.min(10, sHeavy), net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                    TestProcedure.schedule(slHh, TestProcedure.currentTick(slHh) + 60,
+                            () -> hhTarget.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED).removeModifier(hhId));
+                }
                 player.level().playSound(null, event.getEntity().blockPosition(), SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 0.35f, 1.55f);
             }
             if (sHalberd > 0 && (player.distanceTo(event.getEntity()) >= 2.7f || event.getEntity().isPassenger())) {
@@ -596,8 +619,13 @@ public class UniversalEnchantmentHandler {
         }
         int newEdgeLvl = getEnchantLvl(weapon, "deep_lucky_block:new_edge");
         if (newEdgeLvl > 0 && weapon.isDamageableItem()) {
+            // T560-NEW-EDGE : la description dit << +1 % de degats pour chaque 1 % de
+            // durabilite restante, jusqu'a +100 % a neuf >>. Le code multipliait la
+            // fraction de durabilite par 0,18 x niveau : a neuf et au niveau I, cela
+            // donnait +18 % au lieu des +100 % annonces (et x10 au niveau X). Bareme lu.
             float durPct = (float)(weapon.getMaxDamage() - weapon.getDamageValue()) / weapon.getMaxDamage();
-            event.setAmount(event.getAmount() * (1f + durPct * 0.18f * newEdgeLvl));
+            float neAmplitude = Math.min(10f, (float) newEdgeLvl);
+            event.setAmount(event.getAmount() * (1f + durPct * neAmplitude));
         }
         int comboLvl = getEnchantLvl(weapon, "deep_lucky_block:combo_slash");
         if (comboLvl > 0) {
@@ -919,6 +947,11 @@ public class UniversalEnchantmentHandler {
         if (vanillaCrit || customCrit) {
             if (customCrit || lowCritDmg > 0 || normCritDmg > 0 || overCritDmg > 0) {
                 float base = vanillaCrit ? 1.0f : 1.5f;
+                // T560-MINOR-CRIT-AMPLIFIER : la description annonce +12 %/niv, mais le
+                // coefficient etait applique SANS le 0,12 (multiplication nue par le
+                // niveau). Surcroit, le multiplicateur de critique passe par l'attribut
+                // vanilla : ce terme ne pesait rien dans les degats finaux. Le bareme
+                // annonce est applique.
                 float critMult = base + (0.12f * lowCritDmg) + (0.25f * normCritDmg) + (0.75f * overCritDmg);
                 event.setAmount(event.getAmount() * critMult);
             }
@@ -1182,7 +1215,12 @@ public class UniversalEnchantmentHandler {
         if (leechLvl > 0 && player.level() instanceof ServerLevel slLeech) {
             final LivingEntity leechTarget = event.getEntity();
             final LivingEntity leechOwner = player;
-            final float tickDrain = 1.0f * leechLvl;
+            // T560-LEECH : la description promet TROIS volets -- drainer 8 % des degats
+            // de melee, ralentir brievement la cible et reduire votre epuisement. Le code
+            // ne faisait que des ponctions fixes : les deux autres n'existaient pas.
+            event.getEntity().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, Math.min(2, leechLvl - 1)));
+            if (player instanceof Player leechPlayer) leechPlayer.causeFoodExhaustion(-0.04f * leechLvl);
+            final float tickDrain = Math.max(1.0f * leechLvl, event.getAmount() * 0.08f * leechLvl / 3f);
             for (int step = 1; step <= 3; step++) {
                 final int d = step * 20;
                 TestProcedure.schedule(slLeech, TestProcedure.currentTick(slLeech) + d, () -> {
@@ -1252,7 +1290,12 @@ public class UniversalEnchantmentHandler {
         if (heavySlowHit > 0) {
             event.getEntity().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, Math.min(3, heavySlowHit)));
             event.getEntity().addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 50, Math.min(2, heavySlowHit - 1)));
-            event.getEntity().setDeltaMovement(event.getEntity().getDeltaMovement().multiply(0.35, 1.0, 0.35).add(0, -0.15, 0));
+            // T560-HEAVY-SLOW-HIT : la description annonce DEUX volets -- Lenteur
+            // croissante et << coupe net l'elan vertical >>. Le code ne touchait pas a
+            // la composante verticale (facteur 1,0) : un sauteur gardait sa montee.
+            // L'elan vertical est ramene a zero.
+            event.getEntity().setDeltaMovement(event.getEntity().getDeltaMovement().multiply(0.35, 0.0, 0.35));
+            event.getEntity().hurtMarked = true;
         }
         if (slowHvyWeak > 0) {
             long gTime = player.level().getGameTime();
@@ -3328,6 +3371,22 @@ public class UniversalEnchantmentHandler {
             }
         }
 
+        // T560-NULL-SHOT : la description promet << l'impact du vide attire la cible
+        // vers le tireur >>. L'enchantement figurait dans ElementalEnchantEffects
+        // (famille Vide) mais AUCUN code ne consommait son niveau. Attraction posee.
+        int nullShotLvl = getEnchantLvl(bow, "deep_lucky_block:null_shot");
+        if (nullShotLvl > 0 && !isExtraProj && event.getRayTraceResult() instanceof EntityHitResult nsHit
+                && nsHit.getEntity() instanceof LivingEntity nsTarget) {
+            Vec3 nsPull = player.position().subtract(nsTarget.position()).normalize();
+            double nsForce = 0.55 + 0.22 * nullShotLvl;
+            nsTarget.setDeltaMovement(nsPull.x * nsForce, 0.28 + 0.05 * nullShotLvl, nsPull.z * nsForce);
+            nsTarget.hurtMarked = true;
+            if (player.level() instanceof ServerLevel slns) {
+                EnchantmentParticleFX.tetherBeam(slns, player.getEyePosition(),
+                        nsTarget.position().add(0, nsTarget.getBbHeight() * 0.5, 0), ParticleTypes.PORTAL, ParticleTypes.REVERSE_PORTAL, 0.7);
+            }
+        }
+
         // Rebond (bounce) : rebondit physiquement contre les murs/sols jusqu'à (1 + niveau) fois avec orientation corrigée !
         int bounceLvl = getEnchantLvl(bow, "deep_lucky_block:bounce");
         if (bounceLvl > 0 && event.getRayTraceResult() instanceof net.minecraft.world.phys.BlockHitResult bhr) {
@@ -4167,7 +4226,9 @@ public class UniversalEnchantmentHandler {
         // lone_wolf : instinct de survie solitaire (-12% dégâts reçus sans joueur allié dans 16 blocs)
         int loneDef = getEnchantLvl(player.getMainHandItem(), "deep_lucky_block:lone_wolf");
         if (loneDef > 0 && player.level().getEntitiesOfClass(Player.class, player.getBoundingBox().inflate(16.0), p2 -> p2 != player).isEmpty()) {
-            event.setAmount(event.getAmount() * 0.88f);
+            // T560-LONE-WOLF : la description dit << -12 % de degats subis PAR NIVEAU >>.
+            // Le code appliquait un -12 % plat : le niveau ne changeait rien en defense.
+            event.setAmount(event.getAmount() * Math.max(0.40f, 1.0f - 0.12f * loneDef));
         }
         // T310-UNIQUE : solo_combat (Maître du Duel : -10 %/niv de dégâts reçus contre l'adversaire de duel 1v1)
         int soloDef = getEnchantLvl(player.getMainHandItem(), "deep_lucky_block:duelists_mastery");

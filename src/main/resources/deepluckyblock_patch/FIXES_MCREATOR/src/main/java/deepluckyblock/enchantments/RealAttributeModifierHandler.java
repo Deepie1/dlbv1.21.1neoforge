@@ -226,12 +226,13 @@ public final class RealAttributeModifierHandler {
         add(event, Attributes.ATTACK_SPEED, "swift_strike_spd", 0.25 * swiftStrike, ADD, mh);
 
         int ext = lvl(stack, "extension");
-        // T560-EXTENSION : la description annonce << +1 degat, +0,35 de portee de combat
-        // et +0,5 de portee de bloc par niveau >>. Le code posait +1,2 degat et +0,5 de
-        // portee de combat : aucun des trois chiffres n'etait le bon.
+        // T560-EXTENSION : bareme impose par le joueur -- AU NIVEAU I, au minimum
+        // +1 bloc de portee de bloc et +0,7 de portee de combat, puis croissance avec
+        // le niveau. Le code d'origine posait +1,2 degat et +0,5 de portee de combat
+        // (aucune portee de bloc suffisante).
         add(event, Attributes.ATTACK_DAMAGE, "extension", 1.0 * ext, ADD, mh);
-        add(event, Attributes.ENTITY_INTERACTION_RANGE, "extension_entity_reach", 0.35 * ext, ADD, mh);
-        add(event, Attributes.BLOCK_INTERACTION_RANGE, "extension_block_reach", 0.5 * ext, ADD, mh);
+        add(event, Attributes.ENTITY_INTERACTION_RANGE, "extension_entity_reach", 0.7 * ext, ADD, mh);
+        add(event, Attributes.BLOCK_INTERACTION_RANGE, "extension_block_reach", 1.0 * ext, ADD, mh);
 
         int shortReach = lvl(stack, "short_reach");
         add(event, Attributes.ATTACK_DAMAGE, "short_reach", -1.0 * shortReach, ADD, mh);

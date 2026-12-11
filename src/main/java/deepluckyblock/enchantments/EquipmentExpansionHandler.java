@@ -257,7 +257,30 @@ public final class EquipmentExpansionHandler {
 
     @SubscribeEvent public static void blockBreak(BlockEvent.BreakEvent e){try{blockBreakImpl(e);}catch(Throwable t__){guard("blockBreak",t__);}} private static void blockBreakImpl(BlockEvent.BreakEvent e){if(MINING_GUARD.get())return;Player p=e.getPlayer();ItemStack tool=p.getMainHandItem();Level level=(Level)e.getLevel();BlockPos pos=e.getPos();BlockState state=e.getState();
 
-        int stability=lvl(tool,"mining_stability");if(stability>0)for(BlockPos q:BlockPos.betweenClosed(pos.offset(-stability,-1,-stability),pos.offset(stability,stability,stability))){BlockState s=level.getBlockState(q);if(s.is(Blocks.SAND))level.setBlockAndUpdate(q,Blocks.SANDSTONE.defaultBlockState());else if(s.is(Blocks.RED_SAND))level.setBlockAndUpdate(q,Blocks.RED_SANDSTONE.defaultBlockState());else if(s.is(Blocks.GRAVEL)&&level.getBlockState(q.below()).isAir())level.setBlockAndUpdate(q,Blocks.COBBLESTONE.defaultBlockState());}
+        // T560-MINING-STABILITY : la description dit << STABILISE sable, sable rouge et
+        // gravier proches en blocs solides PENDANT le minage >>, donc un etat
+        // TEMPORAIRE. Le code remplacait ces blocs de facon DEFINITIVE (sable ->
+        // grès, gravier -> pierre) : la ressource etait perdue et rien ne se retirait.
+        // On memorise l'etat d'origine et on le restaure 100 ticks plus tard.
+        int stability=lvl(tool,"mining_stability");
+        if(stability>0&&level instanceof ServerLevel slStab){
+            java.util.List<BlockPos> refreshed=new java.util.ArrayList<>();
+            java.util.List<BlockState> originals=new java.util.ArrayList<>();
+            for(BlockPos q:BlockPos.betweenClosed(pos.offset(-stability,-1,-stability),pos.offset(stability,stability,stability))){
+                BlockState s=level.getBlockState(q);
+                if(s.is(Blocks.SAND)||s.is(Blocks.RED_SAND)||s.is(Blocks.GRAVEL)){
+                    refreshed.add(q.immutable());originals.add(s);
+                    if(s.is(Blocks.SAND))level.setBlockAndUpdate(q,Blocks.SANDSTONE.defaultBlockState());
+                    else if(s.is(Blocks.RED_SAND))level.setBlockAndUpdate(q,Blocks.RED_SANDSTONE.defaultBlockState());
+                    else level.setBlockAndUpdate(q,Blocks.COBBLESTONE.defaultBlockState());
+                }
+            }
+            if(!refreshed.isEmpty()){
+                TestProcedure.schedule(slStab,TestProcedure.currentTick(slStab)+100,()->{
+                    for(int i2=0;i2<refreshed.size();i2++)if(level.getBlockState(refreshed.get(i2)).is(Blocks.SANDSTONE)||level.getBlockState(refreshed.get(i2)).is(Blocks.RED_SANDSTONE)||level.getBlockState(refreshed.get(i2)).is(Blocks.COBBLESTONE))level.setBlockAndUpdate(refreshed.get(i2),originals.get(i2));
+                });
+            }
+        }
         int selective=lvl(tool,"selective_excavation");if(selective>0&&!p.isShiftKeyDown()){int cap=4+4*selective,b=0;try{MINING_GUARD.set(true);for(BlockPos q:BlockPos.betweenClosed(pos.offset(-selective,-selective,-selective),pos.offset(selective,selective,selective))){if(b>=cap)break;if(!q.equals(pos)&&level.getBlockState(q).is(state.getBlock())){level.destroyBlock(q,true,p);b++;}}}finally{MINING_GUARD.set(false);}}
         int delicate=lvl(tool,"delicate_extraction");if(delicate>0&&level.random.nextInt(100)<deepluckyblock.procedures.EnchantmentLevelAuditProcedure.Scaling.percent(15,delicate,90)&&state.getBlock().asItem()!=Items.AIR)Block.popResource(level,pos,new ItemStack(state.getBlock().asItem()));
         int prospect=lvl(tool,"prospecting");if(prospect>0){int c=p.getPersistentData().getInt("slb_prospect");if(state.is(Tags.Blocks.ORES)){if(c>=Math.max(8,24-4*prospect))Block.popResource(level,pos,new ItemStack(state.getBlock().asItem()));p.getPersistentData().putInt("slb_prospect",0);}else p.getPersistentData().putInt("slb_prospect",Math.min(100,c+1));}

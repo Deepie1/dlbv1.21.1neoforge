@@ -1043,7 +1043,7 @@
   "enchantment.deep_lucky_block.explosive_return": "Retour Explosif",
   "enchantment.deep_lucky_block.explosive_return.desc": "\u00a77\u2022 \u00a7eRetour Explosif : \u00a7fLorsque le trident revient pr\u00e8s de son propri\u00e9taire, il cr\u00e9e une onde de recul.",
   "enchantment.deep_lucky_block.extension": "Port\u00e9e Divinatoire",
-  "enchantment.deep_lucky_block.extension.desc": "\u00a77\u2022 \u00a7ePort\u00e9e Divinatoire : \u00a7fAjoute \u00a7b+1\u00a7f d\u00e9g\u00e2t, \u00a7b+0,35\u00a7f de port\u00e9e de combat et \u00a7b+0,5\u00a7f de port\u00e9e de bloc par niveau.",
+  "enchantment.deep_lucky_block.extension.desc": "\u00a77\u2022 \u00a7ePort\u00e9e Divinatoire : \u00a7fAjoute \u00a7b+1\u00a7f d\u00e9g\u00e2t, \u00a7b+0,7\u00a7f de port\u00e9e de combat et \u00a7b+1 bloc\u00a7f de port\u00e9e de bloc par niveau (d\u00e8s le niveau I).",
   "enchantment.deep_lucky_block.extracting": "Extraction de Minerais",
   "enchantment.deep_lucky_block.extracting.desc": "\u00a77\u2022 \u00a7eExtraction de Minerais : \u00a7fExtrait des minerais bruts ou gemmes bonus et multiplie l'XP du minerai sans briser les blocs voisins.",
   "enchantment.deep_lucky_block.extreme_sharpness": "Tranchant Extr\u00eame",
