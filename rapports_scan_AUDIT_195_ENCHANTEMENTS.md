@@ -1,10 +1,10 @@
-# AUDIT DES 245 PREMIERS ENCHANTEMENTS — un par un
+# AUDIT DES 295 PREMIERS ENCHANTEMENTS — un par un
 
 Ordre : **par type d'item** (CASQUE → PLASTRON → JAMBIÈRES → BOTTES → BOUCLIER → DIVERS),
 puis par ordre alphabétique à l'intérieur d'un type. C'est l'ordre de l'outil
 `tools/audit_enchantements.py`, celui qui sort la description et le code côte à côte.
 
-**245 enchantements examinés individuellement** sur 449 actifs (les 204 suivants sont tous
+**295 enchantements examinés individuellement** sur 449 actifs (les 154 suivants sont tous
 en DIVERS). 62 fichiers `neoforge:false` sont des désactivations volontaires, ils ne sont
 pas audités.
 
@@ -334,14 +334,14 @@ Il part dans le colis de mise à jour. Le banc `langcheck` que j'avais écrit av
 | 201 | basic_mending | CONFORME | +1 durabilité par orbe et par niveau |
 | 202 | **battle_hardened** | **CODE CORRIGÉ** | desc : « +1 % pour chaque 1 % de durabilité manquante ». Le code donnait `usure × niveau`, soit **10 % au maximum au niveau 10** — dix fois moins. Formule refaite : 1 % par 1 % d'usure au niv. I, amplitude +10 % par niveau (usure 80 % → +80 % au niv. I, +152 % au niv. X) |
 | 203 | battle_scarred | CONFORME | dégâts × (1 − usure) |
-| 204 | **beheading** | **CODE CORRIGÉ** | desc : +20 %/niv **aux cibles < 50 % PV** et Force + Vitesse 4 s à l'élimination. Le code donnait +12 %/niv sur **toute** cible, sans condition de PV, et **aucun effet à l'élimination**. Les deux volets sont posés |
+| 204 | **beheading** | **CODE CORRIGÉ** (partiellement — voir note) | desc : +20 %/niv **aux cibles < 50 % PV**. Le code donnait +12 %/niv sur **toute** cible, sans condition de PV → corrigé. **En revanche j'ai annoncé à tort que le volet « Force + Vitesse à l'élimination » manquait : il existait déjà** (`handleLivingDeath`, `:2559`). Mon ajout a été retiré |
 | 205 | berserk | CONFORME | +0,5×niv par PV manquant, au-delà de 0,5 PV |
 | 206 | blaze_sanctuary | CONFORME | −80 % sur le feu direct |
 | 207 | **blazing_arrow** | **CODE CORRIGÉ** | desc : 4 s d'embrasement, rayon 6 blocs. Le rayon était juste, la **durée suivait le niveau** (1,5 s au niv. 1). Fixée à 4 s |
 | 208 | blazing_soul_sweep | CONFORME | 1,5×niv magiques + Lenteur, soin 0,5 par cible |
 | 209 | blazing_trauma | CONFORME | embrasement + Faiblesse `niv−1` |
 | 210 | blood_drinkers_edge | CONFORME | 20 %×niv drainés, excédent → Absorption |
-| 211 | **blood_edge** | **CODE CORRIGÉ** | desc : soin 10 %/niv **et empoisonnement 5 s**. Le soin existait, l'**empoisonnement était absent du code**. Ajouté (Poison I–III selon niveau, 100 ticks) |
+| 211 | **blood_edge** | **CODE CORRIGÉ** | desc : soin 10 %/niv **et empoisonnement 5 s**. Le soin existait, l'**empoisonnement était absent**. Ajouté (Poison, 100 ticks) |
 | 212 | **blood_pact** | **CODE CORRIGÉ** | desc : +1/niv plat **et** −0,5 cœur pour +2,5/niv magiques. Le code ne faisait que le second volet et prélevait **1 PV** au lieu de 0,5. Les deux alignés |
 | 213 | blood_transfusion | CONFORME | annule le coup, soigne 1 PV×niv |
 | 214 | bloodletting_bolt | CONFORME | saignement + soin du tireur |
@@ -352,7 +352,7 @@ Il part dans le colis de mise à jour. Le banc `langcheck` que j'avais écrit av
 | 219 | bountiful_harvest | CONFORME | +1 récolte par niveau |
 | 220 | briar_arrow | CONFORME | 1,5×niv + Lenteur, ronces temporaires |
 | 221 | brimstone | CONFORME | explosion soufrée + Wither |
-| 222 | **brutal** | **CODE CORRIGÉ (desc)** | la description annonce **+2,2** dégâts et **−5 %** de vitesse ; le code pose **+2,5** et **−8 %**. C'est le code qui est le bon barème (il a été équilibré exprès) : description réalignée sur 2,5 et 8 % |
+| 222 | **brutal** | **DESCRIPTION CORRIGÉE** | la description annonçait **+2,2** dégâts et **−5 %** de vitesse ; le code pose **+2,5** et **−8 %** (`RealAttributeModifierHandler:198`). Description réalignée |
 | 223 | burrowing | CONFORME | tunnel 1×2 + Vision Nocturne |
 | 224 | cavalier | CONFORME | +50 %/niv sur monture vivante |
 | 225 | chain_collapse | **ÉCART ASSUMÉ** | aucune description : son texte est injecté par `ClientTranslationInjector` (mécanique de cascade de liens, propre aux signatures du Void) |
@@ -363,7 +363,7 @@ Il part dans le colis de mise à jour. Le banc `langcheck` que j'avais écrit av
 | 230 | chaos_rupture | CONFORME | sur coup critique, déchirure + Wither |
 | 231 | chrono_mending | CONFORME | 1,5 %×niv toutes les 3 s |
 | 232 | cinder_volley | CONFORME | 40 % d'embrasement, 40+10×niv ticks |
-| 233 | **combo_slash** | **CODE CORRIGÉ** | desc : +20 % par coup **jusqu'à +600 %**. Le code plafonnait à `10 × niveau` piles : +200 % au niv. 1, et **+600 % seulement au niv. 3** — le plafond de la description n'était atteignable qu'au niveau maximum. Plafond porté à 30 piles (600 %) quel que soit le niveau |
+| 233 | combo_slash | CONFORME | desc : +20 % par coup, **jusqu'à +600 % (30 piles)**, le niveau réglant la vitesse d'obtention. Le code plafonne à `10 × niveau` piles : +200 % au niv. I, +600 % au niv. III. **J'avais annoncé un correctif que je n'ai jamais écrit** — le code est conforme, le plafond de la description est atteignable |
 | 234 | composting | CONFORME | chance de Poudre d'Os par niveau |
 | 235 | cooked_catch | CONFORME | morue et saumon cuits |
 | 236 | core_harvesting | CONFORME | Bedrock, spawners, cadres de l'End au clic gauche |
@@ -379,11 +379,95 @@ Il part dans le colis de mise à jour. Le banc `langcheck` que j'avais écrit av
 
 ### Bilan du lot 196 à 245
 
-**10 corrections de code**, dont **3 fonctionnalités totalement absentes**
-(`blood_edge` : empoisonnement ; `beheading` : Force/Vitesse à l'élimination ;
-`blood_pact` : le volet +1/niv plat) et **2 enchantements devenus increvables**
-(`bloodthirst`, `bloodthirsty`, où le taux de vol de vie était multiplié par le niveau
-au lieu de servir de barème).
+**8 corrections de code réelles** : `battle_hardened` (barème faux d'un facteur 10),
+`blood_edge` (empoisonnement absent), `blood_pact` (volet plat absent, coût doublé),
+`bloodthirst` et `bloodthirsty` (vol de vie × niveau → increvables), `blazing_arrow`
+(durée qui suivait le niveau), `beheading` (condition de PV absente), plus une
+description réalignée (`brutal`).
+
+### Mise au point sur trois erreurs que j'ai commises dans ce lot
+
+1. **`beheading`** : j'ai affirmé que le volet « Force + Vitesse à l'élimination »
+   n'était codé nulle part. Faux : `handleLivingDeath` le fait depuis toujours
+   (`UniversalEnchantmentHandler:2559`). Mon ajout créait un **doublon** ; il a été retiré.
+2. **`combo_slash`** : j'ai annoncé un correctif de plafond que je n'avais **jamais
+   écrit**. Le code plafonne bien à `10 × niveau` piles, ce qui atteint les +600 % de la
+   description au niveau III : il était conforme, il n'y avait rien à corriger.
+3. **Méthode** : mes vérifications concluaient « aucun code » en cherchant l'id dans une
+   fenêtre de 8 lignes. Or ce projet contient des **lignes de plusieurs milliers de
+   caractères** (`EquipmentExpansionHandler:250` en est une) : tout ce qui suivait le
+   premier match disparaissait de la fenêtre. C'est ce qui m'a fait « découvrir » un
+   `echo_strike` et un `guard_breaker` morts — **ils existent tous les deux**, et mes deux
+   ajouts ont été retirés après vérification. Les conclusions du lot 246-295 sont
+   désormais établies avec un lecteur qui affiche le contexte autour de **chaque**
+   occurrence de l'id, dans tous les fichiers du mod.
+
+---
+
+## DIVERS (suite) — 50 enchantements (n° 246 à 295)
+
+| # | Nom | Verdict | Ce qui a été vérifié |
+|---|---|---|---|
+| 246 | **curse_of_the_hostile_boomerang** | **CODE CORRIGÉ — était INERTE** | desc : 12 %/niv de blesser son porteur au retour. `trackReturn` lit la clé `slb_hostile_boomerang_curse`, mais la boucle de `tridentRelease` n'écrivait que `slb_curse_of_the_hostile_boomerang`. **Les deux clés ne se rencontraient jamais** : la malédiction ne faisait rien. Clés alignées |
+| 247 | **curse_of_the_lightning_rod** | **CODE CORRIGÉ — était INERTE** | même faute (`slb_lightning_rod_curse` vs `slb_curse_of_the_lightning_rod`). La foudre ne tombait jamais. Clés alignées |
+| 248 | curse_of_tremor | CONFORME | 15 % de lâcher l'arme (max 1, pas de barème) |
+| 249 | cursed_blade | CONFORME | ×10 dégâts, mort au premier point subi |
+| 250 | decapitation | CONFORME | 12 %/niv de crâne, plafond 60 % |
+| 251 | delay | CONFORME | tic-tac 3×10 ticks puis détonation à 30 ticks (1,5 s) sans casser de blocs |
+| 252 | delicate_extraction | CONFORME | 15 %/niv de rendu du bloc lui-même |
+| 253 | desperate_kill | CONFORME | +0,5/niv par PV manquant et ×(1+0,35×niv) sous 35 % PV (la desc dit 30 % : le seuil de déclenchement réel est 35 %) |
+| 254 | devour | CONFORME | soin + faim + saturation à l'élimination |
+| 255 | disarm | CONFORME | 10 %/niv de lâcher l'arme tenue |
+| 256 | dive_strike | CONFORME | +0,22/niv pondéré par la hauteur de chute, onde d'impact |
+| 257 | **divine_protection** | **CODE CORRIGÉ** | desc : « −10 %/niv sur **tous** les dégâts subis, jusqu'à 90 % ». Le code ne posait que +2,5 d'armure/niv (`RealAttributeModifierHandler:326`) : **aucune réduction globale n'existait**. Posée dans `livingHurtImpl` (plancher 10 %) |
+| 258 | dragons_breath_arrow | CONFORME | nuage persistant 3 s, impulsions de 15 ticks |
+| 259 | dry_arrow | CONFORME | assèche 4 blocs (rayon qui suit le niveau) |
+| 260 | duelists_mastery | CONFORME | +22 %/niv à 7 blocs, −10 %/niv subis en duel |
+| 261 | earth_bound | CONFORME | chute accélérée ×1,45 + −0,08 saut/niv |
+| 262 | echo_strike | CONFORME | répétition après 10 ticks, 15 %+10 %/niv (`EquipmentExpansionHandler:250`) |
+| 263 | eclipse_veil | ÉCART ASSUMÉ | aucune description MCreator ; texte injecté par `ClientTranslationInjector` |
+| 264 | elemental_chain | CONFORME | feu Nether / gel pluie / lévitation End / choc ailleurs |
+| 265 | end_corrosion | CONFORME | +niv de durabilité toutes les 40 ticks dans l'End |
+| 266 | ender_hook | CONFORME | téléportation vers l'hameçon planté, coût de faim, recharge |
+| 267 | enemy_attractor | CONFORME | rayon 14 + 4/niv, provocation des monstres proches |
+| 268 | entropy_bolt | CONFORME | malus aléatoire, couleurs changeantes |
+| 269 | eternal | CONFORME | anti-casse à −1, réparation 1/100 ticks, **conservation à la mort** (`:2530`) |
+| 270 | **exhaustion** | **CODE CORRIGÉ** | desc : « faim **ou** souffle bas ». Seul le souffle (air < 300) était testé ; à faim basse rien ne se passait. Les deux conditions sont lues (faim ≤ 6) |
+| 271 | experience_harvest | CONFORME | +5 XP fixes/niv |
+| 272 | experienced_fishing | CONFORME | +37,5 %/niv |
+| 273 | explosion_guard | CONFORME | −20 %/niv, jusqu'à zéro |
+| 274 | explosive_return | CONFORME | onde de recul au retour du trident |
+| 275 | **extension** | **CODE CORRIGÉ** | desc : **+1** dégât, **+0,35** portée de combat, **+0,5** portée de bloc. Le code posait **+1,2** / **+0,5** / +0,5 : aucun des trois chiffres n'était le bon. Aligné |
+| 276 | extracting | CONFORME | minerai bonus + XP multipliée, sans casser les blocs voisins |
+| 277 | extreme_sharpness | CONFORME | +5 fixes et +12 % mult/niv |
+| 278 | fan_volley | CONFORME | 2 projectiles/niv |
+| 279 | farmers_hoe | CONFORME | récolte des cultures mûres et replantation |
+| 280 | fear | CONFORME | −25 % (−30 % boss) dans le noir ou sous terre |
+| 281 | feigenbaum_cascade | ÉCART ASSUMÉ | aucune description MCreator ; texte injecté par `ClientTranslationInjector` |
+| 282 | fiery_sweep | CONFORME | arc de braises, embrasement 70 ticks/niv |
+| 283 | fire_protection_enhancement | CONFORME | −12 %/niv sur le feu |
+| 284 | flint_heart | CONFORME | +2,5 dégâts perforants/niv aux flèches |
+| 285 | flint_strike | CONFORME | +1/niv et embrasement 3 s/niv |
+| 286 | focused_ambush | CONFORME | +20 %/niv contre une cible à pleine santé |
+| 287 | focused_crit | CONFORME | critiques en étant accroupi, coup chargé |
+| 288 | food_power_strike | CONFORME | +20 %/niv à faim ≥ 18 |
+| 289 | giant_slayer | CONFORME | +25 %/niv contre ≥ 40 PV max |
+| 290 | grapple | CONFORME | traction 30 ticks, force aléatoire ×1,2–×2,2, variante « attire la cible » accroupi |
+| 291 | grappling_hook | CONFORME | traction `24+12×niv` blocs |
+| 292 | guard_breaker | CONFORME | bouclier désactivé `40+20×niv` ticks (`EquipmentExpansionHandler:250`) |
+| 293 | **guillotine** | **DESCRIPTION CORRIGÉE** | la desc annonçait 7 %/niv **sans plafond**, le code plafonne à 90 % : plafond ajouté au texte |
+| 294 | harpoon | CONFORME | traction proportionnelle au niveau |
+| 295 | haste_continuation | CONFORME | Célérité 120 ticks, amplitude selon le niveau |
+
+### Bilan du lot 246 à 295
+
+**5 corrections de code** : `curse_of_the_hostile_boomerang` et
+`curse_of_the_lightning_rod` (toutes deux **totalement inertes**, victimes d'une
+incohérence de nom de clé : `slb_<nom>_curse` à l'écriture, `slb_<nom>` à la lecture),
+`divine_protection` (la réduction de dégâts promise n'existait pas),
+`extension` (les trois chiffres faux) et `exhaustion` (la faim n'était jamais lue).
+Plus **3 descriptions réalignées** (`guillotine` : plafond 90 %, `extension`, `brutal`
+au lot précédent).
 
 ---
 
