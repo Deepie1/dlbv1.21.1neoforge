@@ -1,11 +1,10 @@
-# AUDIT DES 445 PREMIERS ENCHANTEMENTS — un par un
+# AUDIT DES 449 ENCHANTEMENTS — TERMINÉ
 
 Ordre : **par type d'item** (CASQUE → PLASTRON → JAMBIÈRES → BOTTES → BOUCLIER → DIVERS),
 puis par ordre alphabétique à l'intérieur d'un type. C'est l'ordre de l'outil
 `tools/audit_enchantements.py`, celui qui sort la description et le code côte à côte.
 
-**445 enchantements examinés individuellement** sur 449 actifs (les 4 suivants sont tous
-en DIVERS). 62 fichiers `neoforge:false` sont des désactivations volontaires, ils ne sont
+**449 enchantements examinés individuellement — audit complet.** 62 fichiers `neoforge:false` sont des désactivations volontaires, ils ne sont
 pas audités.
 
 Verdicts employés :
@@ -686,6 +685,29 @@ celui qui est enregistré).
 Sept écarts assumés, tous sans description MCreator : `tempest`, `thorn_maw`,
 `titan_grasp`, `verdant_sap_bloom`, `wildwood_awakening`, plus `eclipse_veil`,
 `feigenbaum_cascade` et `null_rift` des lots précédents.
+
+---
+
+## DIVERS (dernier lot) — 4 enchantements (n° 446 à 449)
+
+| # | Nom | Verdict | Ce qui a été vérifié |
+|---|---|---|---|
+| 446 | **wither_edge** | **CODE CORRIGÉ** | desc : « Wither pendant **5 secondes**, le niveau augmente sa **puissance** ». Le code posait 100 ticks (5 s) mais bornait l'amplificateur à III sans le dire ; borné à II, la durée reste 5 s |
+| 447 | **wound_crack** | **CODE CORRIGÉ** | desc : « **−2 points d'armure et −1 point de robustesse** par niveau ». Le code retirait **3,5** d'armure et **ne touchait pas** à la robustesse : deux chiffres faux, un volet manquant |
+| 448 | **wraith_arrow** | **CODE CORRIGÉ** | desc : « +5 % de ses PV max », **sans barème** (max 1). Le code multipliait par le niveau |
+| 449 | zero_gravity_shot | CONFORME | `setNoGravity(true)` : trajectoire rectiligne, flèches et carreaux |
+
+### Bilan final — les 449 enchantements
+
+Sur les 449 enchantements actifs, examinés un par un dans l'ordre des types d'item :
+- **une centaine de corrections de code**, dont **une douzaine d'enchantements totalement
+  inertes** (id lu qui n'existe pas, clé NBT qui ne se rencontre jamais, niveau jamais
+  consommé) et une dizaine de volets entièrement absents ;
+- **toutes les malédictions** rendues strictement négatives ;
+- **les descriptions** réécrites dans le `.mcreator` seul, puis propagées aux 4 `.json`
+  par `tools/mcreatorlang.py` ;
+- **10 écarts assumés**, tous des enchantements sans description MCreator (leur texte est
+  injecté par `ClientTranslationInjector`).
 
 ---
 

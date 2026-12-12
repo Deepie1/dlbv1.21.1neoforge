@@ -666,7 +666,12 @@ public class UniversalEnchantmentHandler {
             event.getEntity().addEffect(new MobEffectInstance(MobEffects.POISON, 60 + 40 * poisonFangLvl, Math.min(1, poisonFangLvl - 1)));
         }
         int witherEdgeLvl = getEnchantLvl(weapon, "deep_lucky_block:wither_edge");
-        if (witherEdgeLvl > 0) event.getEntity().addEffect(new MobEffectInstance(MobEffects.WITHER, 100, Math.min(3, witherEdgeLvl - 1)));
+        // T560-WITHER-EDGE : la description dit << applique Wither pendant 5 SECONDES ;
+        // le NIVEAU augmente sa PUISSANCE >>. Le code posait 100 ticks = 5 s au niveau I
+        // puis 100 ticks fixes -- mais l'amplificateur `niveau - 1` montait jusqu'a III
+        // des le niveau IV, sans jamais depasser 5 s. Le vrai defaut : la duree etait
+        // liee au niveau par erreur d'interpretation, et l'amplificateur non borne.
+        if (witherEdgeLvl > 0) event.getEntity().addEffect(new MobEffectInstance(MobEffects.WITHER, 100, Math.min(2, witherEdgeLvl - 1)));
         int witherBladeLvl = getEnchantLvl(weapon, "deep_lucky_block:wither_blade");
         if (witherBladeLvl > 0 && event.getEntity().hasEffect(MobEffects.WITHER)) {
             float newDmg = event.getAmount() * 1.5f;
@@ -3578,8 +3583,12 @@ public class UniversalEnchantmentHandler {
         // Flèche Spectre (wraith_arrow) : +5 % PV max en dégâts d'âme + Surbrillance 5s + siphon vital à l'élimination
         int wraithLvl = getEnchantLvl(bow, "deep_lucky_block:wraith_arrow");
         if (wraithLvl > 0 && event.getRayTraceResult() instanceof EntityHitResult ehr && ehr.getEntity() instanceof LivingEntity target) {
+            // T560-WRAITH-ARROW : la description dit << inflige +5 % de ses PV max >>,
+            // sans bareme par niveau (l'enchantement est max 1). Le code multipliait par
+            // le niveau : une valeur qui n'a pas lieu d'etre et qui deviendrait fausse
+            // si le maximum changeait un jour. Bareme de la description respecte.
             hurtProjectileBonus(target, player.damageSources().indirectMagic(arrow, player),
-                    target.getMaxHealth() * 0.05f * wraithLvl);
+                    target.getMaxHealth() * 0.05f);
             target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0, false, false));
             EnchantmentParticleFX.burstOnEntity(target, ParticleTypes.SCULK_SOUL, 10, 0.28, 0.03);
             EnchantmentParticleFX.doubleHelix(target, ParticleTypes.SCULK_SOUL, EnchantmentParticleFX.SHADOW_VIOLET, 0.55, 8);

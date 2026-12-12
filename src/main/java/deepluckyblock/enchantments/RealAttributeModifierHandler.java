@@ -349,8 +349,12 @@ public final class RealAttributeModifierHandler {
         // Stomach Pouch (plastron) : rembourrage modéré (+1.5 armure/niv) + poche nutritive & anti-souffle
         addArmor(event, Attributes.ARMOR, "stomach_pouch", 1.5 * lvl(stack, "stomach_pouch"), ADD, group, slot);
 
-        // Wound Crack : brèche sévère d'armure (-3.5 armure/niv) + risque de saignement
-        addArmor(event, Attributes.ARMOR, "wound_crack", -3.5 * lvl(stack, "wound_crack"), ADD, group, slot);
+        // T560-WOUND-CRACK : la description annonce << -2 points d'ARMURE et -1 point de
+        // ROBUSTESSE par niveau >>. Le code retirait 3,5 d'armure et NE TOUCHAIT PAS a la
+        // robustesse : les deux chiffres etaient faux, un volet manquait.
+        int woundCrack = lvl(stack, "wound_crack");
+        addArmor(event, Attributes.ARMOR, "wound_crack", -2.0 * woundCrack, ADD, group, slot);
+        addArmor(event, Attributes.ARMOR_TOUGHNESS, "wound_crack_tough", -1.0 * woundCrack, ADD, group, slot);
         // Crippled : mobilité estropiée (-2.0 armure/niv et -8%/niv vitesse de déplacement)
         int crippled = lvl(stack, "crippled");
         addArmor(event, Attributes.ARMOR, "crippled", -2.0 * crippled, ADD, group, slot);
