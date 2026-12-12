@@ -231,8 +231,10 @@ public final class RealAttributeModifierHandler {
         // CombatStatsCalculator, même choix).
         add(event, Attributes.ATTACK_DAMAGE, "sharpened_sharpness", 1.0 * lvl(stack, "sharpened_sharpness"), ADD, mh);
         int swiftStrike = lvl(stack, "swift_strike");
-        add(event, Attributes.ATTACK_DAMAGE, "swift_strike", 1.0 * swiftStrike, ADD, mh);
-        add(event, Attributes.ATTACK_SPEED, "swift_strike_spd", 0.25 * swiftStrike, ADD, mh);
+        // T560-SWIFT-STRIKE : la description annonce << +0,8 degat et +12 % de vitesse
+        // d'attaque par niveau >> ; le code posait +1,0 et +0,25 (25 % !). Aligne.
+        add(event, Attributes.ATTACK_DAMAGE, "swift_strike", 0.8 * swiftStrike, ADD, mh);
+        add(event, Attributes.ATTACK_SPEED, "swift_strike_spd", 0.12 * swiftStrike, MULT, mh);
 
         int ext = lvl(stack, "extension");
         // T560-EXTENSION : bareme impose par le joueur -- AU NIVEAU I, au minimum
@@ -250,6 +252,8 @@ public final class RealAttributeModifierHandler {
         add(event, Attributes.ENTITY_INTERACTION_RANGE, "short_reach_entity", -0.45 * shortReach, ADD, mh);
         add(event, Attributes.BLOCK_INTERACTION_RANGE, "short_reach_block", -0.45 * shortReach, ADD, mh);
 
+        // T560-TITANS-GRASP : la vitesse d'attaque reduite accompagne le +35 % fixe ;
+        // la penalite suit le niveau sans depasser -45 %.
         add(event, Attributes.ATTACK_SPEED, "titans_grasp", -Math.min(0.45, 0.15 * lvl(stack, "titans_grasp")), MULT, mh);
         // T306-FIX : blood_pact inflige désormais +2/niv de VRAIS dégâts ignorant l'armure (contre 1 PV)
         // directement dans UniversalEnchantmentHandler (plus de simple bonus d'attaque bloqué par l'armure).
@@ -265,9 +269,13 @@ public final class RealAttributeModifierHandler {
         add(event, Attributes.ATTACK_DAMAGE, "extreme_sharpness_flat", 5.0 * extreme, ADD, mh);
         add(event, Attributes.ATTACK_DAMAGE, "extreme_sharpness_mult", 0.12 * extreme, MULT, mh);
 
-        int ultra = lvl(stack, "ultra_edge");
-        add(event, Attributes.ATTACK_DAMAGE, "ultra_edge_flat", 4.0 * ultra, ADD, mh);
-        add(event, Attributes.ATTACK_DAMAGE, "ultra_edge_mult", 0.10 * ultra, MULT, mh);
+        // T560-ULTRA-SHARPNESS : l'enchantement enregistre s'appelle "ultra_sharpness"
+        // (ModEnchantments:67) mais le code ne lisait que l'id "ultra_edge" : le niveau
+        // d'ultra_sharpness n'etait consomme NULLE PART, l'enchantement etait inerte.
+        // La description annonce +4 fixes et +10 %/niv.
+        int ultra = Math.max(lvl(stack, "ultra_sharpness"), lvl(stack, "ultra_edge"));
+        add(event, Attributes.ATTACK_DAMAGE, "ultra_sharpness_flat", 4.0 * ultra, ADD, mh);
+        add(event, Attributes.ATTACK_DAMAGE, "ultra_sharpness_mult", 0.10 * ultra, MULT, mh);
 
         int advSharp = lvl(stack, "advanced_sharpness");
         add(event, Attributes.ATTACK_DAMAGE, "advanced_sharpness_flat", 3.0 * advSharp, ADD, mh);

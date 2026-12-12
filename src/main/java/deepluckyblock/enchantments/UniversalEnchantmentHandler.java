@@ -749,7 +749,9 @@ public class UniversalEnchantmentHandler {
             EnchantmentParticleFX.slashArc(player, ParticleTypes.CLOUD, ParticleTypes.CRIT, 2.3, 10);
             for (Mob mob : player.level().getEntitiesOfClass(Mob.class, event.getEntity().getBoundingBox().inflate(3.0))) {
                 if (mob != event.getEntity() && mob.isAlive()) {
-                    hurtNoCascade(mob, attackerDamageSource(player), event.getAmount() * (0.30f + 0.10f * sweepStrike));
+                    // T560-SWEEPING-STRIKE : la description annonce 35 % + 10 %/niv ; le
+                    // code partait de 30 %.
+                    hurtNoCascade(mob, attackerDamageSource(player), event.getAmount() * (0.35f + 0.10f * sweepStrike));
                     mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 35, 1));
                 }
             }
@@ -757,9 +759,12 @@ public class UniversalEnchantmentHandler {
         if (sweepSlash > 0) {
             EnchantmentParticleFX.slashArc(player, EnchantmentParticleFX.CRIMSON_BLOOD, EnchantmentParticleFX.SCARLET_MIST, 2.2, 10);
             float bleed = 1.5f * sweepSlash;
-            for (Mob mob : player.level().getEntitiesOfClass(Mob.class, event.getEntity().getBoundingBox().inflate(2.8))) {
+            // T560-SWEEPING-SLASH : la description annonce << 25 % + 8 %/niv dans un rayon
+            // de 2,5 blocs >> ; le code appliquait 30 % PLAT dans un rayon de 2,8.
+            float slashRatio = 0.25f + 0.08f * sweepSlash;
+            for (Mob mob : player.level().getEntitiesOfClass(Mob.class, event.getEntity().getBoundingBox().inflate(2.5))) {
                 if (mob != event.getEntity() && mob.isAlive()) {
-                    hurtNoCascade(mob, attackerDamageSource(player), event.getAmount() * 0.30f);
+                    hurtNoCascade(mob, attackerDamageSource(player), event.getAmount() * slashRatio);
                     if (player.level() instanceof ServerLevel slb) {
                         final Mob bledMob = mob;
                         final LivingEntity atkRef = player;
@@ -785,6 +790,15 @@ public class UniversalEnchantmentHandler {
             }
         }
         if (burnSlash > 0) {
+            // T560-SWEEPING-BURN-SLASH : la description promet de << bruler ET RALENTIR
+            // tous les ennemis touches >>. Le code n'embrasait que la cible principale,
+            // sans jamais poser de Lenteur.
+            for (Mob burnMob : player.level().getEntitiesOfClass(Mob.class, event.getEntity().getBoundingBox().inflate(3.0))) {
+                if (burnMob.isAlive()) {
+                    burnMob.setRemainingFireTicks(Math.max(burnMob.getRemainingFireTicks(), 60));
+                    burnMob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, Math.min(2, burnSlash - 1)));
+                }
+            }
             if (event.getEntity().isOnFire()) {
                 event.setAmount(event.getAmount() * (1.0f + 0.22f * burnSlash));
                 EnchantmentParticleFX.burstOnEntity(event.getEntity(), ParticleTypes.LAVA, 8, 0.3, 0.04);
@@ -1027,7 +1041,11 @@ public class UniversalEnchantmentHandler {
         // -- le colosse lent et inarretable, trope manhwa classique.
         int titansGrasp = getEnchantLvl(weapon, "deep_lucky_block:titans_grasp");
         if (titansGrasp > 0) {
-            event.setAmount(event.getAmount() * (1f + 0.30f * titansGrasp));
+            // T560-TITANS-GRASP : la description annonce << +35 % >> de degats de melee
+            // (arme uniquement, contre une vitesse d'attaque reduite). Le code appliquait
+            // 30 % PAR NIVEAU : au niveau III cela faisait +90 %, sans rapport avec le
+            // bareme annonce. Le bonus est desormais le +35 % fixe de la description.
+            event.setAmount(event.getAmount() * 1.35f);
             EnchantmentParticleFX.burstOnEntity(event.getEntity(), EnchantmentParticleFX.EARTH_OCHRE, 6, 0.28, 0.02);
         }
 
@@ -1225,7 +1243,16 @@ public class UniversalEnchantmentHandler {
             event.getEntity().getPersistentData().putLong("slb_weak_wound_until", player.level().getGameTime() + 60L + 40L * weakWound);
         }
         if (weakTrauma > 0) {
-            event.getEntity().addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 55, Math.min(3, weakTrauma)));
+            // T560-WEAKNESS-TRAUMA : la description dit << les attaques CHARGEES
+            // infligent FAIBLESSE II et un BREF RALENTISSEMENT >>. Le code posait une
+            // Faiblesse d'amplitude `niveau` (jusqu'a IV) sans condition de charge et
+            // sans aucun ralentissement.
+            boolean traumaCharged = !(player instanceof Player traumaPlayer)
+                    || traumaPlayer.getAttackStrengthScale(0.5f) >= 0.85f;
+            if (traumaCharged) {
+                event.getEntity().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0));
+            }
+            event.getEntity().addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 55, Math.min(1, weakTrauma - 1)));
             EnchantmentParticleFX.burstOnEntity(event.getEntity(), ParticleTypes.CRIT, 6, 0.25, 0.08);
         }
         if (poisonScar > 0) {

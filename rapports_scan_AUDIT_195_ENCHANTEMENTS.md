@@ -1,10 +1,10 @@
-# AUDIT DES 395 PREMIERS ENCHANTEMENTS — un par un
+# AUDIT DES 445 PREMIERS ENCHANTEMENTS — un par un
 
 Ordre : **par type d'item** (CASQUE → PLASTRON → JAMBIÈRES → BOTTES → BOUCLIER → DIVERS),
 puis par ordre alphabétique à l'intérieur d'un type. C'est l'ordre de l'outil
 `tools/audit_enchantements.py`, celui qui sort la description et le code côte à côte.
 
-**395 enchantements examinés individuellement** sur 449 actifs (les 54 suivants sont tous
+**445 enchantements examinés individuellement** sur 449 actifs (les 4 suivants sont tous
 en DIVERS). 62 fichiers `neoforge:false` sont des désactivations volontaires, ils ne sont
 pas audités.
 
@@ -616,6 +616,76 @@ niveau I).
 
 Trois écarts assumés : `sandpile_critical`, `sandstorm_dune` (aucune description
 MCreator).
+
+---
+
+## DIVERS (fin) — 50 enchantements (n° 396 à 445)
+
+| # | Nom | Verdict | Ce qui a été vérifié |
+|---|---|---|---|
+| 396 | soul_sacrifice_slash | CONFORME | −40 % PV pour +10 % PV max de la cible |
+| 397 | stealth_ambush | CONFORME | +28 %/niv (dos, accroupi, invisible, surprise) |
+| 398 | stealth_hunter | CONFORME | +40 % invisible, +50 % sur cible en surbrillance |
+| 399 | storm_strike | CONFORME | éclair + onde ×1,5 sous la pluie |
+| 400 | string_snap | CONFORME | chance de casser la corde et d'abîmer l'arc |
+| 401 | summon_army | CONFORME | légion loyale au clic droit, coût en XP |
+| 402 | suppression_shot | CONFORME | Lenteur + Faiblesse selon le niveau |
+| 403 | supreme_sharpness | CONFORME | +8 fixes et +18 %/niv, anéantissement au niv. 100 |
+| 404 | swap_arrow | CONFORME | échange de position avec la cible |
+| 405 | **sweeping_burn_slash** | **CODE CORRIGÉ** | desc : « brûle **et ralentit** tous les ennemis **touchés** ». Le code n'embrasait que la cible principale, **sans jamais poser de Lenteur**. Zone + Lenteur posées |
+| 406 | sweeping_enhancement | CONFORME | +10 %/niv sur le balayage |
+| 407 | sweeping_fire | CONFORME | embrasement 3 s autour de la cible |
+| 408 | **sweeping_slash** | **CODE CORRIGÉ** | desc : **25 % + 8 %/niv** dans **2,5 blocs**. Le code appliquait **30 % plat** dans **2,8** |
+| 409 | **sweeping_strike** | **CODE CORRIGÉ** | desc : **35 % + 10 %/niv**. Le code partait de **30 %** |
+| 410 | **swift_strike** | **CODE CORRIGÉ** | desc : **+0,8 dégât** et **+12 % de vitesse d'attaque**/niv. Le code posait **+1,0** et **+0,25** (25 % !), en plus d'être additif au lieu de multiplicatif |
+| 411 | teleport_arrow | CONFORME | téléportation au point d'atterrissage |
+| 412 | tempest | ÉCART ASSUMÉ | aucune description MCreator |
+| 413 | thorn_maw | ÉCART ASSUMÉ | aucune description MCreator |
+| 414 | thunder_hook | CONFORME | 12 %/niv, doublé sous l'orage |
+| 415 | thundercall_pact | CONFORME | amplifie les éclairs sous la pluie |
+| 416 | thunderstruck | CONFORME | +3 magiques/niv et Lenteur III |
+| 417 | tidecaller | CONFORME | source d'eau temporaire dont la durée suit le niveau |
+| 418 | timber_arrow | CONFORME | racines qui ralentissent |
+| 419 | titan_grasp | ÉCART ASSUMÉ | aucune description MCreator (l'id enregistré est `titans_grasp`) |
+| 420 | titan_slayer | CONFORME | bonus selon les PV de la cible ≥ 50 |
+| 421 | **titans_grasp** | **CODE CORRIGÉ** | desc : « **+35 %** de dégâts de mêlée ». Le code appliquait **30 % par niveau** → **+90 % au niv. III**. Bonus porté au +35 % fixe annoncé |
+| 422 | torch | CONFORME | torche posée au sol, jamais flottante |
+| 423 | toy | CONFORME | rafale sans munitions, dégâts minimes |
+| 424 | tracer_shot | CONFORME | halo 30 à 70 s selon le niveau |
+| 425 | transfer | CONFORME | objet de main secondaire transféré |
+| 426 | transfer_misfortune | CONFORME | Poison, Wither et Faiblesse transférés |
+| 427 | tree_felling | CONFORME | 32 bûches |
+| 428 | **ultra_sharpness** | **CODE CORRIGÉ — était INERTE** | l'enchantement enregistré s'appelle `ultra_sharpness` (`ModEnchantments:67`) mais le code ne lisait que l'id **`ultra_edge`** : le niveau n'était consommé **nulle part**. Les deux ids sont désormais lus |
+| 429 | unbreakable | CONFORME | aucune durabilité perdue |
+| 430 | undead_curse | CONFORME | −60 % / −40 % (retournée au lot « malédictions ») |
+| 431 | universal_trench | CONFORME | `radY = 1` donne bien **3 de haut** (3×3×3) ; j'avais d'abord écrit l'inverse, vérification refaite |
+| 432 | utility_trench | CONFORME | 3×1×3 et vitesse de creusement |
+| 433 | vein_miner | CONFORME | `24 × niveau`, plafond 96 |
+| 434 | verdant_sap_bloom | ÉCART ASSUMÉ | aucune description MCreator |
+| 435 | voltaic_shot | CONFORME | 30 % de chance, disjonction sur un second ennemi |
+| 436 | warp | CONFORME | téléportation aléatoire de la cible |
+| 437 | water_arrow | CONFORME | eau + floraison 4 blocs, dégâts accrus aux sensibles |
+| 438 | weak_force | CONFORME | −25 %/niv, plancher 25 % |
+| 439 | **weakness_trauma** | **CODE CORRIGÉ** | desc : « les attaques **chargées** infligent **Faiblesse II** et un **bref ralentissement** ». Le code posait une Faiblesse d'amplitude `niveau` (jusqu'à **IV**), **sans condition de charge** ni ralentissement |
+| 440 | weakness_wound | CONFORME | Faiblesse + soins reçus ×0,65 pendant 4 s (`onLivingHeal`) |
+| 441 | weeding_hoe | CONFORME | herbes, fougères, buissons secs ; gazon intact |
+| 442 | whisper | CONFORME | dégâts perforants = 2 × armure |
+| 443 | wildwood_awakening | ÉCART ASSUMÉ | aucune description MCreator |
+| 444 | wind_lance | CONFORME | onde de recul sans casser de blocs |
+| 445 | wither_blade | CONFORME | ×1,5 puis ×1,5 supplémentaire si armure (soit ×2,25) |
+
+### Bilan du lot 396 à 445
+
+**7 corrections de code** : `sweeping_burn_slash` (zone et Lenteur absentes),
+`sweeping_slash` (30 % plat au lieu de 25 % + 8 %/niv), `sweeping_strike` (base 30 % au
+lieu de 35 %), `swift_strike` (0,8/12 % au lieu de 1,0/25 %), `titans_grasp` (+90 % au
+niv. III au lieu de +35 % fixe), `weakness_trauma` (Faiblesse IV sans condition de charge,
+sans ralentissement) et `ultra_sharpness` (**totalement inerte** : l'id lu n'était pas
+celui qui est enregistré).
+
+Sept écarts assumés, tous sans description MCreator : `tempest`, `thorn_maw`,
+`titan_grasp`, `verdant_sap_bloom`, `wildwood_awakening`, plus `eclipse_veil`,
+`feigenbaum_cascade` et `null_rift` des lots précédents.
 
 ---
 
