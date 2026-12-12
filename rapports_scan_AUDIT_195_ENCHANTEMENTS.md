@@ -1,10 +1,10 @@
-# AUDIT DES 345 PREMIERS ENCHANTEMENTS — un par un
+# AUDIT DES 395 PREMIERS ENCHANTEMENTS — un par un
 
 Ordre : **par type d'item** (CASQUE → PLASTRON → JAMBIÈRES → BOTTES → BOUCLIER → DIVERS),
 puis par ordre alphabétique à l'intérieur d'un type. C'est l'ordre de l'outil
 `tools/audit_enchantements.py`, celui qui sort la description et le code côte à côte.
 
-**345 enchantements examinés individuellement** sur 449 actifs (les 104 suivants sont tous
+**395 enchantements examinés individuellement** sur 449 actifs (les 54 suivants sont tous
 en DIVERS). 62 fichiers `neoforge:false` sont des désactivations volontaires, ils ne sont
 pas audités.
 
@@ -546,6 +546,76 @@ niveau I).
 - **`heavy_hit`** : ma première version appliquait `DIG_SLOWDOWN`, c'est-à-dire la
   **Fatigue de Minage**, qui ralentit le minage et pas les coups. Remplacée par un
   modificateur d'attribut `ATTACK_SPEED` temporaire, retiré par le serveur.
+
+---
+
+## DIVERS (suite) — 50 enchantements (n° 346 à 395)
+
+| # | Nom | Verdict | Ce qui a été vérifié |
+|---|---|---|---|
+| 346 | point_blank_shot | CONFORME | +30 %/niv sous 10 blocs, dispersion supprimée |
+| 347 | poison_arrow | CONFORME | nuage dont rayon, durée et poison suivent le niveau |
+| 348 | **poison_fang** | **CODE CORRIGÉ** | desc : « 3 s **+ 2 s/niv**, **jusqu'à Poison II** ». Le code posait `niveau − 1` sans borne : au niveau I c'était **Poison 0**, pas Poison II. Plafonné à II |
+| 349 | poison_scar | CONFORME | Poison + dégâts accrus sur cible déjà empoisonnée |
+| 350 | **predators_scent** | **CODE CORRIGÉ** | le volet **mêlée** (révélation 6 s, saignement, Vitesse II) **n'existait pas** : seule la version à l'arc était codée (`:2859`). Posé |
+| 351 | prismatic_brand | CONFORME | +6 %/niv pendant 4 s (80 ticks), empilement au niveau max |
+| 352 | projectile_protection_enhancement | CONFORME | −12 %/niv sur les projectiles |
+| 353 | promising_blade | CONFORME | +15 %/niv contre ≥ 20 PV max |
+| 354 | prospecting | CONFORME | compteur de blocs sans minerai → bloc bonus |
+| 355 | pulling_power | CONFORME | traction par la ligne de pêche |
+| 356 | radiant_bolt | CONFORME | soin du tireur à chaque touche |
+| 357 | ranger | CONFORME | Vitesse en visant, arc **ou** arbalète chargée |
+| 358 | **reapers_scythe** | **CODE CORRIGÉ** | desc : exécution sous **10 % + 5 %/niv**. Le code appliquait `min(45 %, 10 % + 5 %/niv)` : plafond inutile qui écrasait le barème au-delà du niveau VII. Barème lu tel quel |
+| 359 | recoil_launch | CONFORME | recul du tireur selon le niveau |
+| 360 | recycle | CONFORME | chance de Lingot de Fer |
+| 361 | reinforced_sharpness | CONFORME | +2 fixes/niv |
+| 362 | **reinforced_sweeping** | **CODE CORRIGÉ** | desc : « **48 % + 12 %/niv** ». Le code faisait 45 % + 15 %/niv : juste au niveau I (60 %), **faux ensuite** (120 % au lieu de 108 % au niv. V) |
+| 363 | reliability | CONFORME | durabilité minimale 60 %/90 % |
+| 364 | replanting | CONFORME | replante en consommant une graine |
+| 365 | retaliation | CONFORME | +20 %/niv dans les 5 s, contre l'agresseur |
+| 366 | retrieval | CONFORME | 10 %/niv de rendre une flèche |
+| 367 | ricochet | CONFORME | 1 rebond supplémentaire par niveau |
+| 368 | riptide_barb | CONFORME | 35 % de chance, ralentit et éteint le feu |
+| 369 | sandburst_shot | CONFORME | sable + ralentissement |
+| 370 | sandpile_critical | ÉCART ASSUMÉ | aucune description MCreator |
+| 371 | sandstorm_dune | ÉCART ASSUMÉ | aucune description MCreator |
+| 372 | scatter | CONFORME | cône dispersé |
+| 373 | scooping | CONFORME | nappe 3×1×3 + pépites |
+| 374 | scorching_prongs | CONFORME | embrasement 3 s/niv |
+| 375 | sea_pogo | CONFORME | propulsion et annulation de la chute |
+| 376 | seismic_strike | CONFORME | coup chargé au sol, dégâts de zone |
+| 377 | selective_excavation | CONFORME | blocs strictement identiques, limite par niveau |
+| 378 | **sense** | **CODE CORRIGÉ** | desc : « +1 dégât/niv **et révèlent la cible en Surbrillance** ». Seul le +1 dégât existait. Surbrillance posée |
+| 379 | **seraphs_judgment** | **CODE CORRIGÉ** | desc : **+45 %** morts-vivants, **−25 %** sur tout le reste. Le code donnait **+50 %** et **−15 %** |
+| 380 | **shadow_hunt** | **CODE CORRIGÉ** | desc : **15 %/niv** ; le code appliquait **18 %/niv** |
+| 381 | sharp_edge | CONFORME | +1 fixes/niv ; la description ne détaille pas la perforation d'armure |
+| 382 | **sharpened_sharpness** | **CODE CORRIGÉ** | desc : « +dégâts **par niveau** » avec bonus cible armurée. Le code posait **+1,5/niv** alors que le bonus armuré était déjà en `:646`. Ramené à +1/niv |
+| 383 | shield_efficiency | CONFORME | aucun dégât de durabilité au blocage |
+| 384 | **short_reach** | **CODE CORRIGÉ** | desc : **−0,45 bloc/niv** sur les deux portées ; le code retirait **0,35** |
+| 385 | **shovel_blade** | **CODE CORRIGÉ** | desc : **+2 dégâts** et **+8 % vitesse/niv**. Le code posait **1,5** dégât et **aucune vitesse** |
+| 386 | **shovel_halberd** | **CODE CORRIGÉ** | desc : **+2,2 dégâts** et **+0,45 portée/niv** ; le code posait **2,5** et **0,35** |
+| 387 | sickle_damage | CONFORME | +3/niv |
+| 388 | sickle_slash | CONFORME | +80 %/niv |
+| 389 | **sighing_strike** | **CODE CORRIGÉ** | desc : **+0,5 physique** et **+1,5 magique**/niv. Le code posait **1,25 plat** et **aucun volet magique**. Les deux posés |
+| 390 | sincere_loyalty | CONFORME | rappel du trident au clic droit main vide |
+| 391 | sluggish_weakness | CONFORME | 4 charges, écrasement au sol |
+| 392 | sniper | CONFORME | +4 %/bloc/niv au-delà de 8 blocs |
+| 393 | snow_remover | CONFORME | neige seule, structures intactes |
+| 394 | soul_bound | CONFORME | objet conservé à la mort |
+| 395 | **soul_reaping_sickle** | **CODE CORRIGÉ** | desc : **1 %/niv** et **éliminations à la houe**. Le code tirait **4 %/niv** (4× trop) et **ne vérifiait pas l'arme** |
+
+### Bilan du lot 346 à 395
+
+**13 corrections de code** : `poison_fang` (plafond d'amplificateur), `predators_scent`
+(volet mêlée totalement absent), `reapers_scythe` (barème écrasé), `reinforced_sweeping`
+(pente fausse), `sense` (Surbrillance absente), `seraphs_judgment` (+50/−15 au lieu de
++45/−25), `shadow_hunt` (18 % au lieu de 15 %), `sharpened_sharpness` (+1,5 au lieu de
++1), `short_reach` (0,35 au lieu de 0,45), `shovel_blade` (+1,5 et pas de vitesse),
+`shovel_halberd` (2,5/0,35 au lieu de 2,2/0,45), `sighing_strike` (volet magique absent),
+`soul_reaping_sickle` (4 %/niv sans contrôle de houe).
+
+Trois écarts assumés : `sandpile_critical`, `sandstorm_dune` (aucune description
+MCreator).
 
 ---
 

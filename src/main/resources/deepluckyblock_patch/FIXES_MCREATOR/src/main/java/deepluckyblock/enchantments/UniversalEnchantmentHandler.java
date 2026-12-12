@@ -511,6 +511,9 @@ public class UniversalEnchantmentHandler {
         // T306-OVERHAUL : sighing_strike (Frappe Soupirante) & brutal & Pelles de combat
         int sighLvl = getEnchantLvl(weapon, "deep_lucky_block:sighing_strike");
         if (sighLvl > 0) {
+            // T560-SIGHING-STRIKE : la description separe un volet PHYSIQUE (+0,5/niv,
+            // pose en attribut) et un volet MAGIQUE (+1,5/niv) qui n'existait pas.
+            hurtNoCascade(event.getEntity(), player.damageSources().magic(), 1.5f * sighLvl);
             boolean weakenedOrSlowed = event.getEntity().hasEffect(MobEffects.MOVEMENT_SLOWDOWN) || event.getEntity().hasEffect(MobEffects.WEAKNESS);
             if (weakenedOrSlowed) event.setAmount(event.getAmount() * (1.0f + 0.20f * sighLvl));
             event.getEntity().setAirSupply(Math.max(-20, event.getEntity().getAirSupply() - 40 * sighLvl));
@@ -655,7 +658,12 @@ public class UniversalEnchantmentHandler {
                 event.setAmount(event.getAmount() + 1.5f * poisonFangLvl);
                 EnchantmentParticleFX.burstOnEntity(event.getEntity(), EnchantmentParticleFX.TOXIC_GREEN, 8, 0.25, 0.02);
             }
-            event.getEntity().addEffect(new MobEffectInstance(MobEffects.POISON, 60 + 40 * poisonFangLvl, Math.min(2, poisonFangLvl - 1)));
+            // T560-POISON-FANG : la description dit << 3 SECONDES + 2 SECONDES PAR
+            // NIVEAU, jusqu'a Poison II >>, soit 5 s / 7 s / 9 s. Le code posait
+            // 60 + 40 x niveau ticks = 5 s / 7 s / 9 s -- mais l'amplificateur montait
+            // a `niveau - 1` sans borne basse : au niveau I c'etait Poison 0, donc
+            // Poison I et non Poison II comme annonce des le premier niveau.
+            event.getEntity().addEffect(new MobEffectInstance(MobEffects.POISON, 60 + 40 * poisonFangLvl, Math.min(1, poisonFangLvl - 1)));
         }
         int witherEdgeLvl = getEnchantLvl(weapon, "deep_lucky_block:wither_edge");
         if (witherEdgeLvl > 0) event.getEntity().addEffect(new MobEffectInstance(MobEffects.WITHER, 100, Math.min(3, witherEdgeLvl - 1)));
@@ -725,7 +733,10 @@ public class UniversalEnchantmentHandler {
             double rad = sweepReinf > 0
                     ? deepluckyblock.procedures.EnchantmentLevelAuditProcedure.Scaling.radius(2.8, 0.35, sweepReinf)
                     : 2.5;
-            float ratio = sweepReinf > 0 ? (0.45f + 0.15f * sweepReinf) : (0.25f + 0.10f * sweepEnh);
+            // T560-REINFORCED-SWEEPING : la description annonce << 48 % + 12 %/niv >>
+            // (60 % au niv. I, 108 % au niv. V). Le code faisait 45 % + 15 %/niv, soit
+            // 60 % au niv. I mais 120 % au niv. V : la pente etait fausse.
+            float ratio = sweepReinf > 0 ? (0.48f + 0.12f * sweepReinf) : (0.25f + 0.10f * sweepEnh);
             if (sweepReinf > 0) EnchantmentParticleFX.slashArc(player, EnchantmentParticleFX.STEEL_SILVER, ParticleTypes.SWEEP_ATTACK, 2.2, 9);
             for (Mob mob : player.level().getEntitiesOfClass(Mob.class, event.getEntity().getBoundingBox().inflate(rad))) {
                 if (mob != event.getEntity() && mob.isAlive()) {
@@ -1038,15 +1049,20 @@ public class UniversalEnchantmentHandler {
             // wither). On reutilise ce meme tag plutot que de deviner une
             // API -- garantie de coherence avec le comportement vanilla.
             boolean undead = event.getEntity().getType().is(net.minecraft.tags.EntityTypeTags.SENSITIVE_TO_SMITE);
+            // T560-SERAPHS-JUDGMENT : la description annonce +45 % sur les morts-vivants
+            // MAIS -25 % sur << toutes les autres creatures >>. Le code ne gerait que le
+            // bonus : l'arme sacree etait une arme a tout faire sans contrepartie.
             if (undead) {
-                event.setAmount(event.getAmount() * (1f + 0.50f * seraphsJudgment));
+                event.setAmount(event.getAmount() * (1f + 0.45f * seraphsJudgment));
                 if (event.getEntity().level() instanceof ServerLevel judgmentLevel) {
                     PixelFx.send(judgmentLevel, ParticleTypes.END_ROD,
                             event.getEntity().getX(), event.getEntity().getY() + event.getEntity().getBbHeight() * 0.5, event.getEntity().getZ(),
                             10, 0.3, 0.4, 0.3, 0.02);
                 }
             } else {
-                event.setAmount(event.getAmount() * Math.max(0.35f, 1f - 0.15f * seraphsJudgment));
+                // T560-SERAPHS-JUDGMENT (suite) : le malus hors morts-vivants valait
+                // -15 %/niv alors que la description annonce -25 %/niv. Corrige.
+                event.setAmount(event.getAmount() * Math.max(0.35f, 1f - 0.25f * seraphsJudgment));
             }
         }
 
@@ -1079,7 +1095,11 @@ public class UniversalEnchantmentHandler {
         }
         // T310-UNIQUE : execute_power (Faux de la Faucheuse : fauchage d'âme sur cibles affaiblies + soin + Célérité II)
         int execPwr = getEnchantLvl(weapon, "deep_lucky_block:reapers_scythe");
-        if (execPwr > 0 && event.getEntity().getHealth() < (event.getEntity().getMaxHealth() * Math.min(0.45f, 0.10f + 0.05f * execPwr))) {
+        // T560-REAPERS-SCYTHE : la description dit << execute sous 10 % + 5 %/niv >>
+        // (35 % au niveau V, l'enchantement est max 5). Le code plafonnait a 45 % tout
+        // en atteignant 25 % au niveau III : le plafond n'etait jamais en cause, mais
+        // le bareme etait etale par `Math.min`. Bareme lu tel quel.
+        if (execPwr > 0 && event.getEntity().getHealth() < (event.getEntity().getMaxHealth() * (0.10f + 0.05f * execPwr))) {
             if (event.getEntity().getMaxHealth() < 100f) {
                 event.setAmount(event.getEntity().getMaxHealth() * 10f);
             } else {
@@ -1157,7 +1177,9 @@ public class UniversalEnchantmentHandler {
         int killLvl = getEnchantLvl(weapon, "deep_lucky_block:predators_scent");
         int senseLvl = getEnchantLvl(weapon, "deep_lucky_block:sense");
         if (shadowLvl > 0 && player.level().getMaxLocalRawBrightness(player.blockPosition()) < 7) {
-            event.setAmount(event.getAmount() * (1f + 0.18f * shadowLvl));
+            // T560-SHADOW-HUNT : la description annonce << 15 % par niveau >> ; le code
+            // appliquait 18 %/niv. Aligne.
+            event.setAmount(event.getAmount() * (1f + 0.15f * shadowLvl));
             EnchantmentParticleFX.burstOnEntity(event.getEntity(), EnchantmentParticleFX.SHADOW_VIOLET, 7, 0.26, 0.02);
             EnchantmentParticleFX.burstOnEntity(event.getEntity(), ParticleTypes.SQUID_INK, 4, 0.22, 0.01);
         }
@@ -1168,8 +1190,28 @@ public class UniversalEnchantmentHandler {
             hurtNoCascade(event.getEntity(), player.damageSources().magic(), 1.5f * killLvl);
             EnchantmentParticleFX.burstOnEntity(event.getEntity(), EnchantmentParticleFX.CRIMSON_BLOOD, 6, 0.25, 0.02);
         }
+        // T560-PREDATORS-SCENT : la description promet, AU CORPS A CORPS, de reveler
+        // la proie blessee 6 s, la faire saigner et confier Vitesse II. Seule la
+        // version A L'ARC existait (handleArrowImpact) : en melee, rien.
+        if (killLvl > 0 && event.getEntity().getHealth() < (event.getEntity().getMaxHealth() * 0.40f)) {
+            event.getEntity().addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0, false, false));
+            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 1, true, false));
+            if (player.level() instanceof ServerLevel slScent) {
+                final LivingEntity scentTarget = event.getEntity();
+                final float scentBleed = 1.0f * killLvl;
+                for (int step = 1; step <= 2; step++) {
+                    final int scDelay = step * 20;
+                    TestProcedure.schedule(slScent, TestProcedure.currentTick(slScent) + scDelay, () -> {
+                        if (scentTarget.isAlive()) hurtNoCascade(scentTarget, player.damageSources().magic(), scentBleed);
+                    });
+                }
+            }
+        }
         if (senseLvl > 0) {
             event.setAmount(event.getAmount() + (1.0f * senseLvl));
+            // T560-SENSE : la description promet de << reveler la cible en Surbrillance >>.
+            // Seul le +1 degat par niveau etait code.
+            event.getEntity().addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0, false, false));
             event.getEntity().addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
         }
 
@@ -2575,8 +2617,12 @@ public class UniversalEnchantmentHandler {
             if (plunderLvl > 0 && (victim instanceof Villager || victim instanceof Pillager)) {
                 victim.spawnAtLocation(new ItemStack(Items.EMERALD, (2 + player.level().random.nextInt(3)) * plunderLvl));
             }
-            int soulReap = getEnchantLvl(weapon, "deep_lucky_block:soul_reaping_sickle");
-            if (soulReap > 0 && player.level().random.nextInt(100) < Math.min(35, 4 * soulReap)) {
+            // T560-SOUL-REAPING-SICKLE : la description dit << 1 % par niveau >> et
+            // << LES ELIMINATIONS A LA HOUE >>. Le code tirait 4 %/niv (4x trop) et ne
+            // verifiait pas du tout que l'arme etait une houe.
+            int soulReap = weapon.getItem() instanceof net.minecraft.world.item.HoeItem
+                    ? getEnchantLvl(weapon, "deep_lucky_block:soul_reaping_sickle") : 0;
+            if (soulReap > 0 && player.level().random.nextInt(100) < Math.min(10, soulReap)) {
                 EnchantmentParticleFX.burstOnEntity(victim, ParticleTypes.SCULK_SOUL, 10, 0.3, 0.04);
                 if (victim instanceof net.minecraft.world.entity.monster.Zombie) victim.spawnAtLocation(Items.ZOMBIE_SPAWN_EGG);
                 else if (victim instanceof net.minecraft.world.entity.monster.Skeleton) victim.spawnAtLocation(Items.SKELETON_SPAWN_EGG);

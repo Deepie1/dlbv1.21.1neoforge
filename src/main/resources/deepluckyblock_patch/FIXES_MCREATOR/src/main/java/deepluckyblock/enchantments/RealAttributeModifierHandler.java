@@ -202,17 +202,26 @@ public final class RealAttributeModifierHandler {
         add(event, Attributes.ATTACK_DAMAGE, "mighty_strike", 1.2 * mighty, ADD, mh);
         add(event, Attributes.ATTACK_KNOCKBACK, "mighty_strike_kb", 0.4 * mighty, ADD, mh);
 
-        add(event, Attributes.ATTACK_DAMAGE, "sighing_strike", 1.25 * lvl(stack, "sighing_strike"), ADD, mh);
+        // T560-SIGHING-STRIKE : la description separe << +0,5 degat PHYSIQUE >> et
+        // << +1,5 degat MAGIQUE >> par niveau ; le code posait 1,25 plat sans le volet
+        // magique. Le physique est ramene a 0,5, le magique est pose en magie dans
+        // handleOffensiveHurt.
+        add(event, Attributes.ATTACK_DAMAGE, "sighing_strike", 0.5 * lvl(stack, "sighing_strike"), ADD, mh);
 
         if (stack.getItem() instanceof ShovelItem) {
             int sBlade = lvl(stack, "shovel_blade");
             int sHeavy = lvl(stack, "shovel_heavy_hit");
             int sHalberd = lvl(stack, "shovel_halberd");
-            add(event, Attributes.ATTACK_DAMAGE, "shovel_blade", 1.5 * sBlade, ADD, mh);
+            // T560-SHOVEL-BLADE : la description annonce << +2 degats et +8 % de vitesse
+            // par niveau >> ; le code posait 1,5 degat et aucune vitesse.
+            add(event, Attributes.ATTACK_DAMAGE, "shovel_blade", 2.0 * sBlade, ADD, mh);
+            add(event, Attributes.ATTACK_SPEED, "shovel_blade_spd", 0.08 * sBlade, MULT, mh);
             add(event, Attributes.ATTACK_DAMAGE, "shovel_heavy_hit", 2.5 * sHeavy, ADD, mh);
             add(event, Attributes.ATTACK_KNOCKBACK, "shovel_heavy_kb", 0.35 * sHeavy, ADD, mh);
-            add(event, Attributes.ATTACK_DAMAGE, "shovel_halberd", 2.5 * sHalberd, ADD, mh);
-            add(event, Attributes.ENTITY_INTERACTION_RANGE, "shovel_halberd_reach", 0.35 * sHalberd, ADD, mh);
+            // T560-SHOVEL-HALBERD : la description annonce << +2,2 degats et +0,45 de
+            // portee par niveau >> ; le code posait 2,5 et 0,35.
+            add(event, Attributes.ATTACK_DAMAGE, "shovel_halberd", 2.2 * sHalberd, ADD, mh);
+            add(event, Attributes.ENTITY_INTERACTION_RANGE, "shovel_halberd_reach", 0.45 * sHalberd, ADD, mh);
         }
 
         add(event, Attributes.ATTACK_DAMAGE, "sharp_edge", 1.0 * lvl(stack, "sharp_edge"), ADD, mh);
@@ -220,7 +229,7 @@ public final class RealAttributeModifierHandler {
         // sharpened_sharpness : seule la partie FIXE (1.5/niv) est reprise ici,
         // le bonus additionnel "si cible en armure" reste conditionnel (cf.
         // CombatStatsCalculator, même choix).
-        add(event, Attributes.ATTACK_DAMAGE, "sharpened_sharpness", 1.5 * lvl(stack, "sharpened_sharpness"), ADD, mh);
+        add(event, Attributes.ATTACK_DAMAGE, "sharpened_sharpness", 1.0 * lvl(stack, "sharpened_sharpness"), ADD, mh);
         int swiftStrike = lvl(stack, "swift_strike");
         add(event, Attributes.ATTACK_DAMAGE, "swift_strike", 1.0 * swiftStrike, ADD, mh);
         add(event, Attributes.ATTACK_SPEED, "swift_strike_spd", 0.25 * swiftStrike, ADD, mh);
@@ -236,8 +245,10 @@ public final class RealAttributeModifierHandler {
 
         int shortReach = lvl(stack, "short_reach");
         add(event, Attributes.ATTACK_DAMAGE, "short_reach", -1.0 * shortReach, ADD, mh);
-        add(event, Attributes.ENTITY_INTERACTION_RANGE, "short_reach_entity", -0.35 * shortReach, ADD, mh);
-        add(event, Attributes.BLOCK_INTERACTION_RANGE, "short_reach_block", -0.35 * shortReach, ADD, mh);
+        // T560-SHORT-REACH : la description annonce << -0,45 bloc par niveau >> sur la
+        // portee d'attaque ET d'interaction ; le code retirait 0,35.
+        add(event, Attributes.ENTITY_INTERACTION_RANGE, "short_reach_entity", -0.45 * shortReach, ADD, mh);
+        add(event, Attributes.BLOCK_INTERACTION_RANGE, "short_reach_block", -0.45 * shortReach, ADD, mh);
 
         add(event, Attributes.ATTACK_SPEED, "titans_grasp", -Math.min(0.45, 0.15 * lvl(stack, "titans_grasp")), MULT, mh);
         // T306-FIX : blood_pact inflige désormais +2/niv de VRAIS dégâts ignorant l'armure (contre 1 PV)
