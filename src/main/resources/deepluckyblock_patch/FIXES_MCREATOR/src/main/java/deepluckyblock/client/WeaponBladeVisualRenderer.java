@@ -134,8 +134,8 @@ public final class WeaponBladeVisualRenderer {
         // « chaos_entropy » tombee du butin n'avait donc pas seulement perdu ses cubes : elle
         // n'entrait jamais dans le rendu. Les cubes sont un ornement d'ELEMENT, ils ne
         // peuvent pas dependre de la presence d'une animation de lame.
-        final boolean voidCubes = montreElement(stack, layers, DeepElement.VOID);
-        final boolean chaosCubes = montreElement(stack, layers, DeepElement.CHAOS);
+        final boolean voidCubes = montreElement(stack, DeepElement.VOID, layers);
+        final boolean chaosCubes = montreElement(stack, DeepElement.CHAOS, layers);
         if (layers.isEmpty() && !voidCubes && !chaosCubes) return;
         // T378-NO-JITTER : la lame suit la main, et ses noeuds avancent le long du fil. Ses
         // pixels se deplacent donc en permanence dans le repere ou emitVoxelCube tire ses
@@ -371,7 +371,7 @@ public final class WeaponBladeVisualRenderer {
     private static float cubeChargeFactor(ItemStack stack, DeepElement element,
                                           List<WeaponVisualEffectId.ResolvedLayer> layers,
                                           long gameTime) {
-        if (!montreElement(stack, layers, element)) return 0.0f;
+        if (!montreElement(stack, element, layers)) return 0.0f;
 
         // L'arme porte-t-elle une COMPETENCE de cet element ? Si non, il n'y a pas de
         // recharge a signaler : les cubes sont a pleine densite.
