@@ -121,10 +121,22 @@ public final class WeaponBladeVisualRenderer {
         boolean animSword = false;
         if (layers.isEmpty()) {
             WeaponVisualEffectId animFx = animationAuraEffect(stack);
-            if (animFx == null) return;
-            layers = java.util.List.of(new WeaponVisualEffectId.ResolvedLayer(animFx, 6));
-            animSword = true;
+            if (animFx != null) {
+                layers = java.util.List.of(new WeaponVisualEffectId.ResolvedLayer(animFx, 6));
+                animSword = true;
+            }
         }
+        // T561 — SECONDE MOITIE DE LA REGRESSION DES CUBES.
+        //
+        // Le test ci-dessus SORTAIT de la methode des qu'aucune couche n'etait resolue. Or,
+        // depuis T445, une arme de melee sans competence accordee ne resout AUCUNE couche —
+        // meme quand elle porte un enchantement du Vide ou du Chaos. Une epee « warp » ou
+        // « chaos_entropy » tombee du butin n'avait donc pas seulement perdu ses cubes : elle
+        // n'entrait jamais dans le rendu. Les cubes sont un ornement d'ELEMENT, ils ne
+        // peuvent pas dependre de la presence d'une animation de lame.
+        final boolean voidCubes = montreElement(stack, layers, DeepElement.VOID);
+        final boolean chaosCubes = montreElement(stack, layers, DeepElement.CHAOS);
+        if (layers.isEmpty() && !voidCubes && !chaosCubes) return;
         // T378-NO-JITTER : la lame suit la main, et ses noeuds avancent le long du fil. Ses
         // pixels se deplacent donc en permanence dans le repere ou emitVoxelCube tire ses
         // variations. Cette classe module deja sa propre variance par l'INDICE du noeud
@@ -170,13 +182,37 @@ public final class WeaponBladeVisualRenderer {
             long skillNow = 0L;
             var mcLevel = Minecraft.getInstance().level;
             if (mcLevel != null) skillNow = mcLevel.getGameTime();
-            boolean voidReady = deepluckyblock.enchantments.WeaponSkill
-                    .hasChargedSkillOfElement(stack, DeepElement.VOID, skillNow);
-            boolean chaosReady = deepluckyblock.enchantments.WeaponSkill
-                    .hasChargedSkillOfElement(stack, DeepElement.CHAOS, skillNow);
+
+            // T561 — LA REGRESSION DES CUBES.
+            //
+            // Le defaut signale : « sur les armes qui ont des skills chaos tu as retire les
+            // petits cubes uniques qui flottaient autour de l'arme », idem pour le Vide, et
+            // idem pour la demo /anim chaos et /anim void.
+            //
+            // Cause exacte. T418 avait remplace « l'arme porte un effet du Vide / du Chaos »
+            // par « l'arme porte une COMPETENCE de cet element, et elle est PRETE », lu par
+            // WeaponSkill.hasChargedSkillOfElement. Or cette methode interroge allOn(), qui,
+            // depuis T425/T445, ne rend plus que la competence ACCORDEE (marque
+            // dlbSkillGranted). Deux consequences, toutes deux visibles a l'ecran :
+            //   1. une arme du Vide ou du Chaos SANS competence accordee n'a plus aucun cube,
+            //      alors que c'est precisement ces armes-la qui en portaient ;
+            //   2. l'epee de demonstration /anim chaos ou /anim void n'a AUCUN enchantement —
+            //      elle ne peut donc jamais satisfaire le test, et sort nue.
+            // Et meme sur une arme a competence, les cubes s'eteignaient pendant toute la
+            // recharge, soit 30 a 90 s : l'effet paraissait supprime, pas mis en veille.
+            //
+            // La regle retablie : les cubes appartiennent a l'ELEMENT QUE L'ARME MONTRE, pas
+            // a l'etat d'une recharge. La competence chargee garde son mot a dire, mais en
+            // DENSITE (elle passe de pleine a reduite pendant la recharge), jamais en
+            // tout-ou-rien : un signal qui s'eteint une minute et demie n'est pas un signal,
+            // c'est une disparition. Voir cubeChargeFactor().
+            final float voidDensity =
+                    cubeChargeFactor(stack, DeepElement.VOID, layers, skillNow);
+            final float chaosDensity =
+                    cubeChargeFactor(stack, DeepElement.CHAOS, layers, skillNow);
 
             // L'aura decide des PIXELS DE LAME (regle de minorite posee au loot, T409) ; la
-            // competence chargee decide des CUBES. Une arme sans aura mais a competence prete
+            // famille elementaire de l'arme decide des CUBES. Une arme sans aura mais du Vide
             // garde donc sa lame nue et sort quand meme ses cubes.
             // T470 — UNE COMPETENCE ACCORDEE N'EST PLUS CENSUREE PAR LE TIRAGE D'AURA.
             //
@@ -198,7 +234,7 @@ public final class WeaponBladeVisualRenderer {
                     && deepluckyblock.enchantments.WeaponSkill.retainedOn(stack) != null;
             boolean bladePixels = animSword || deepluckyblock.util.DeepNbt.hasLuckyWeaponAura(stack)
                     || skillPixels;
-            if (!bladePixels && !voidReady && !chaosReady) return;
+            if (!bladePixels && voidDensity <= 0.0f && chaosDensity <= 0.0f) return;
             WeaponWorldVfxManager.setAlphaFloor(armActive ? 0 : 172);
             WeaponWorldVfxManager.beginFrame(WeaponWorldVfxManager.smoothTimeSeconds());
 
@@ -225,15 +261,15 @@ public final class WeaponBladeVisualRenderer {
                 // T392 : LES CUBES D'ABYSSE DE L'ARME DU VIDE. Dessinés APRÈS toutes les
                 // couches voxel, et pas entre deux : entrelacer deux RenderType non
                 // « fixed » sur la même BufferSource remonte en « Not building! ».
-                if (voidReady) {
-                    renderVoidPortalCubes(bufferSource, mat, tmp, nodes, time);
+                if (voidDensity > 0.0f) {
+                    renderVoidPortalCubes(bufferSource, mat, tmp, nodes, time, voidDensity);
                 }
 
                 // T401 : LES PIXELS 3D QUI GRAVITENT AUTOUR DE L'ARME DU CHAOS. Même
                 // précaution que ci-dessus — après toutes les couches voxel, jamais entre
                 // deux — et pour la même raison.
-                if (chaosReady) {
-                    renderChaosPixelOrbit(bufferSource, mat, nodes, time);
+                if (chaosDensity > 0.0f) {
+                    renderChaosPixelOrbit(bufferSource, mat, nodes, time, chaosDensity);
                 }
             } catch (Throwable ignored) {
                 // Tolérance totale avec ImmediatelyFast / Sodium / Iris
@@ -243,6 +279,124 @@ public final class WeaponBladeVisualRenderer {
             }
         } finally {
             WeaponWorldVfxManager.endFrozenDetail(previousFrozen);
+        }
+    }
+
+    /** Densité plancher des cubes pendant la recharge d'une compétence de leur élément. */
+    private static final float CUBE_DENSITE_RECHARGE = 0.55f;
+
+    /**
+     * T561 — CETTE ARME MONTRE-T-ELLE CET ELEMENT ?
+     *
+     * <p>Trois sources, dans cet ordre, et la premiere qui repond oui suffit :</p>
+     * <ol>
+     *   <li>la couche d'animation resolue — c'est le cas normal d'une arme animee ;</li>
+     *   <li>la famille {@code DlbAnimFamily} de l'epee {@code /anim <famille>}, qui n'a
+     *       aucun enchantement ;</li>
+     *   <li>les enchantements REELLEMENT portes, traduits par la table d'alias. C'est la
+     *       regle de T392 — « toute arme portant un effet du Vide » — qui avait disparu
+     *       quand T445 a reserve les couches aux seules competences accordees.</li>
+     * </ol>
+     *
+     * <p>Le troisieme point est un ornement, pas un pouvoir : n'importe quelle arme qui
+     * porte un enchantement du Vide ou du Chaos retrouve ses cubes, qu'elle ait ou non
+     * gagne une competence au tirage a 5 %.</p>
+     */
+    private static boolean montreElement(ItemStack stack, DeepElement element,
+                                         List<WeaponVisualEffectId.ResolvedLayer> layers) {
+        if (element == null) return false;
+        if (layers != null) {
+            for (WeaponVisualEffectId.ResolvedLayer l : layers) {
+                if (l != null && l.effect() != null && l.effect().element() == element) return true;
+            }
+        }
+        // La famille NBT porte EXACTEMENT le nom d'une constante de DeepElement
+        // (fire / void / chaos / wood...), renommee par AnimFamily. On la convertit donc
+        // directement : passer par fromEnchantPath ferait dependre la reponse des mots-cles
+        // de l'heuristique de glint (« shadow » y tombe aussi par isCursePath).
+        String famille = familyOf(stack);
+        if (famille != null && elementDeFamille(famille) == element) return true;
+        try {
+            for (net.minecraft.world.item.enchantment.Enchantment tenu
+                    : deepluckyblock.util.DeepEnchant.map(stack).keySet()) {
+                net.minecraft.resources.ResourceLocation loc =
+                        deepluckyblock.util.DeepEnchant.getKeySafe(tenu);
+                // T561 : uniquement les enchantements du MOD. La table d'alias reconnait
+                // 24 enchantements vanilla (loyalty, infinity...) ; leur rouvrir les cubes
+                // rejouerait exactement le defaut corrige en T445 — un arc qui « fait du
+                // Vide » parce qu'il porte Fidelite.
+                if (loc == null || !"deep_lucky_block".equals(loc.getNamespace())) continue;
+                WeaponVisualEffectId fx = WeaponVisualEffectId.forEnchantmentLocation(loc);
+                if (fx != null && fx.element() == element) return true;
+            }
+        } catch (Throwable ignored) {
+            // Pile sans enchantements lisibles : pas de cubes, jamais d'exception en rendu.
+        }
+        return false;
+    }
+
+    /** Traduit une famille canonique d'{@code AnimFamily} en element, ou {@code null}. */
+    private static DeepElement elementDeFamille(String famille) {
+        if (famille == null) return null;
+        try {
+            return DeepElement.valueOf(famille.toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException ignored) {
+            return DeepElement.fromEnchantPath(famille);
+        }
+    }
+
+    /**
+     * T561 — COMBIEN DE CUBES, ET POURQUOI.
+     *
+     * <p><b>Ce que faisait le test precedent.</b> {@code hasChargedSkillOfElement} repondait
+     * oui/non, et « oui » exigeait une competence <i>accordee</i> par le tirage a 5 % et
+     * actuellement <i>prete</i>. Une arme du Vide ou du Chaos sans competence accordee —
+     * c'est-a-dire l'immense majorite de celles qui portent ces elements — n'obtenait donc
+     * aucun cube. L'epee de demonstration {@code /anim chaos} et {@code /anim void} n'a
+     * aucun enchantement : elle ne pouvait jamais satisfaire le test, et sortait nue.</p>
+     *
+     * <p><b>Ce qui decide maintenant.</b> L'element que l'arme MONTRE, c'est-a-dire celui de
+     * sa couche d'animation resolue (ou celui de sa famille {@code DlbAnimFamily} pour l'epee
+     * de demonstration). Il n'y a plus besoin d'enchantement ni de marque : un cube flottant
+     * est un ornement d'element, pas un temoin de competence.</p>
+     *
+     * <p><b>Ce que la recharge fait encore.</b> Elle module la densite — pleine quand une
+     * competence de cet element est chargee, reduite pendant la recharge. Un facteur, jamais
+     * un interrupteur : un signal qui s'eteint une minute et demie n'est pas mis en veille,
+     * il est supprime.</p>
+     *
+     * @return 0 si l'arme ne porte pas cet element, sinon une densite dans
+     *         [{@value #CUBE_DENSITE_RECHARGE}, 1.0]
+     */
+    private static float cubeChargeFactor(ItemStack stack, DeepElement element,
+                                          List<WeaponVisualEffectId.ResolvedLayer> layers,
+                                          long gameTime) {
+        if (!montreElement(stack, layers, element)) return 0.0f;
+
+        // L'arme porte-t-elle une COMPETENCE de cet element ? Si non, il n'y a pas de
+        // recharge a signaler : les cubes sont a pleine densite.
+        boolean aCompetence = false;
+        for (deepluckyblock.enchantments.WeaponSkill.Found f
+                : deepluckyblock.enchantments.WeaponSkill.scan(stack)) {
+            if (f.entry() != null && f.entry().element() == element) {
+                aCompetence = true;
+                break;
+            }
+        }
+        if (!aCompetence) return 1.0f;
+        return deepluckyblock.enchantments.WeaponSkill.isCharged(stack, gameTime)
+                ? 1.0f : CUBE_DENSITE_RECHARGE;
+    }
+
+    /** Famille {@code DlbAnimFamily} de l'epee de demonstration, ou {@code null}. */
+    private static String familyOf(ItemStack stack) {
+        try {
+            var tag = deepluckyblock.util.DeepNbt.tag(stack);
+            if (tag == null) return null;
+            String family = deepluckyblock.util.AnimFamily.canonical(tag.getString("DlbAnimFamily"));
+            return (family == null || family.isEmpty()) ? null : family;
+        } catch (Throwable ignored) {
+            return null;
         }
     }
 
@@ -289,7 +443,8 @@ public final class WeaponBladeVisualRenderer {
     }
 
     private static void renderVoidPortalCubes(MultiBufferSource bufferSource, Matrix4f mat,
-                                              Vector3f tmp, List<VoxelNode> nodes, float time) {
+                                              Vector3f tmp, List<VoxelNode> nodes, float time,
+                                              float density) {
         int count = nodes.size();
         if (count <= 0) return;
         VertexConsumer vc;
@@ -300,7 +455,13 @@ public final class WeaponBladeVisualRenderer {
         }
         if (vc == null) return;
 
-        final int cubes = 14;
+        // T561 : la densite remplace l'interrupteur. Quatorze cubes quand la competence de
+        // l'element est prete, huit pendant sa recharge — jamais zero, sinon l'arme du Vide
+        // redevient une arme ordinaire une minute et demie sur trois.
+        final int cubes = Math.max(4, Math.round(14 * density));
+        // La taille suit la densite : moins de cubes, mais un peu plus discrets, pour que la
+        // recharge se lise comme un ralentissement et non comme une panne.
+        final float sizeMul = 0.78f + 0.22f * density;
         for (int i = 0; i < cubes; i++) {
             // L'ancre : un nœud sur la lame, choisi par pas d'angle d'or dans la liste.
             VoxelNode anchor = nodes.get((int) ((long) i * 0.61803399 * count) % count);
@@ -313,7 +474,8 @@ public final class WeaponBladeVisualRenderer {
             float oz = Mth.sin(swim * 0.61f + 1.1f) * spread;
             // La taille respire, mais jamais jusqu'à disparaître : un cube qui clignote
             // ressemble à un défaut de rendu, pas à un effet.
-            float half = 0.0165f + 0.0075f * (0.5f + 0.5f * Mth.sin(time * 1.9f + phase * 1.7f));
+            float half = (0.0165f + 0.0075f * (0.5f + 0.5f * Mth.sin(time * 1.9f + phase * 1.7f)))
+                    * sizeMul;
             VoidPortalFx.cube(vc, mat, tmp,
                     anchor.x() + ox, anchor.y() + oy, anchor.z() + oz,
                     half, swim * 0.9f);
@@ -349,7 +511,7 @@ public final class WeaponBladeVisualRenderer {
     private static final float CHAOS_ORBIT_SECONDS = 8.0f;
 
     private static void renderChaosPixelOrbit(MultiBufferSource bufferSource, Matrix4f mat,
-                                              List<VoxelNode> nodes, float time) {
+                                              List<VoxelNode> nodes, float time, float density) {
         int count = nodes.size();
         if (count <= 0) return;
         VertexConsumer vc;
@@ -376,7 +538,10 @@ public final class WeaponBladeVisualRenderer {
         final float tau = (float) (Math.PI * 2.0);
         // UN tour, et tout le reste en est un multiple entier : c'est ce qui ferme la boucle.
         final float turn = time * (tau / CHAOS_ORBIT_SECONDS);
-        final int orbiters = 7;
+        // T561 : sept trajectoires quand la competence du Chaos est prete, quatre pendant la
+        // recharge. La geometrie ne change pas — seules les courbes non tirees s'effacent —
+        // pour que l'arme reste lisible d'une image a l'autre.
+        final int orbiters = Math.max(3, Math.round(7 * density));
 
         for (int i = 0; i < orbiters; i++) {
             float a = turn + i * (tau / orbiters);

@@ -4072,3 +4072,44 @@ plafond de sept mille cubes par image.
 * Une arme du Vide en main, immobile : les quatorze cubes doivent **rester collés** à la
   lame, et leur ronde ne doit pas se refermer.
 * `F3+T` pendant qu'une signature tourne, et `/dlbvfx stop`.
+
+---
+
+## §53 — T561 · les cubes du Vide et du Chaos reviennent sur les armes, et sur `/anim`
+
+**Le défaut signalé.** « Sur les armes qui ont des skills chaos tu as retiré les petits cubes
+uniques qui flottaient autour de l'arme », idem pour le Vide et pour `/anim chaos` / `/anim void`.
+
+**La cause, en deux temps, dans `WeaponBladeVisualRenderer`.**
+
+1. `renderWeaponOverlays` **sortait** dès qu'aucune couche d'animation n'était résolue. Depuis
+   T445 une arme de mêlée ne résout une couche que si une **compétence lui a été accordée** au
+   tirage à 5 % : une épée `warp` ou `chaos_entropy` tombée du butin n'entrait donc jamais dans
+   le rendu, cubes compris. Et l'épée de démonstration `/anim <famille>` n'a **aucun**
+   enchantement — elle ne pouvait structurellement pas passer ce test.
+2. Les cubes eux-mêmes étaient gardés par
+   `WeaponSkill.hasChargedSkillOfElement(...)`, qui interroge `allOn()`. Depuis T425/T445, `allOn`
+   ne rend plus que la compétence **accordée** : le test ne pouvait être vrai que sur une arme
+   déjà servie par le tirage à 5 %, et seulement hors recharge. Pendant les 30 à 90 s de
+   recharge, les cubes s'éteignaient : l'effet paraissait supprimé, pas mis en veille.
+
+**La règle rétablie.** Les cubes sont un **ornement d'élément**, pas un témoin de compétence.
+`montreElement(...)` répond à la question « cette arme montre-t-elle cet élément ? » par trois
+sources, la première qui dit oui suffisant :
+
+| source | cas couvert |
+|---|---|
+| la couche d'animation résolue | arme animée par sa compétence |
+| la famille `DlbAnimFamily` | épée de démonstration `/anim <famille>` |
+| les enchantements **du mod** réellement portés, via la table d'alias | arme du Vide ou du Chaos sans compétence accordée — la règle de T392 |
+
+Les enchantements **vanilla** restent exclus de la troisième source : leur rouvrir les cubes
+rejouerait le défaut corrigé en T445 (un arc « qui fait du Vide » parce qu'il porte Fidélité).
+
+**Ce que la recharge fait encore.** Elle module la **densité**, jamais l'existence :
+14 cubes → 8 et 7 trajectoires → 4 pendant la recharge (`CUBE_DENSITE_RECHARGE = 0,55`). Sur une
+arme sans compétence de l'élément, il n'y a pas de recharge à signaler : densité pleine.
+
+**À vérifier en jeu.** `/anim chaos` et `/anim void` : les cubes doivent tourner **dès la main**,
+sans frapper, et `60 %` de slash conservé. Une arme `warp` sans compétence : cubes présents.
+Une arme à compétence : densité pleine quand elle est prête, réduite pendant la recharge.
