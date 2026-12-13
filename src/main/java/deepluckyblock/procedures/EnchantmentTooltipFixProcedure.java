@@ -990,11 +990,23 @@ public final class EnchantmentTooltipFixProcedure {
         // Priorite a la langue active, puis repli sur l'anglais (toujours
         // present) afin qu'une langue partiellement traduite ne prive pas
         // le filet de secours des cles encore absentes de sa propre langue.
-        loadLangFileIntoCache("/assets/deep_lucky_block/lang/" + langCode + ".json");
+        // T562 — LE PATCH PASSE AVANT LES ASSETS.
+        //
+        // Ces deux fichiers portent les MEMES cles. Le premier lu gagne, puisque le
+        // remplissage se fait en putIfAbsent. Or l'ordre etait assets -> patch : toute
+        // description corrigee par l'audit etait donc MASQUEE par la version perimee que
+        // MCreator regenere depuis son .mcreator. Consequence exacte, constatee sur le
+        // src 5.0 du 13/12 : « extension » annoncait +0,35 de portee de combat et
+        // « undead_curse » rendait +50 % aux vivants, alors que le code et le patch
+        // disaient l'inverse.
+        //
+        // deepluckyblock_patch/ est la COUCHE DE CORRECTION : elle doit gagner. C'est le
+        // meme ordre que ClientTranslationInjector, qui faisait deja patch puis assets.
         loadLangFileIntoCache("/deepluckyblock_patch/lang/" + langCode + ".json");
+        loadLangFileIntoCache("/assets/deep_lucky_block/lang/" + langCode + ".json");
         if (!"en_us".equals(langCode)) {
-            loadLangFileIntoCache("/assets/deep_lucky_block/lang/en_us.json");
             loadLangFileIntoCache("/deepluckyblock_patch/lang/en_us.json");
+            loadLangFileIntoCache("/assets/deep_lucky_block/lang/en_us.json");
         }
     }
 

@@ -613,9 +613,13 @@ public class UniversalEnchantmentHandler {
             }
         }
         int executeLvl = getEnchantLvl(weapon, "deep_lucky_block:guillotine");
+        // T562-GUILLOTINE : mon audit avait aligne la DESCRIPTION sur le code (7 %/niv
+        // annonces, plafond 90 % ajoute au texte) sans verifier le taux du code, qui
+        // tirait 6 %/niv. Le texte promettait donc 7 % et le jeu en donnait 6 : c'est le
+        // code qui avait tort, pas la description de l'auteur. Bareme retabli a 7.
         if (executeLvl > 0) {
             float targetHpPct = event.getEntity().getHealth() / Math.max(1f, event.getEntity().getMaxHealth());
-            if (targetHpPct <= 0.35f && player.level().random.nextInt(100) < Math.min(90, 6 * executeLvl)) {
+            if (targetHpPct <= 0.35f && player.level().random.nextInt(100) < Math.min(90, 7 * executeLvl)) {
                 event.setAmount(event.getEntity().getMaxHealth() * 10f);
                 EnchantmentParticleFX.burstOnEntity(event.getEntity(), ParticleTypes.FLASH, 1, 0.0, 0.0);
             }

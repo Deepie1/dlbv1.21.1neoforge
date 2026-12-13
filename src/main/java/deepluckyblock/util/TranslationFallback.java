@@ -80,11 +80,14 @@ public final class TranslationFallback {
         if (langCode.equals(LOADED_LANG)) return;
         CACHE.clear();
         LOADED_LANG = langCode;
-        loadLangFileIntoCache("/assets/deep_lucky_block/lang/" + langCode + ".json");
+        // T562 : le patch AVANT les assets, comme dans ClientTranslationInjector.
+        // Le premier lu gagne (putIfAbsent) ; dans l'ordre inverse, la version perimee
+        // regeneree par MCreator masquait chaque correction de l'audit.
         loadLangFileIntoCache("/deepluckyblock_patch/lang/" + langCode + ".json");
+        loadLangFileIntoCache("/assets/deep_lucky_block/lang/" + langCode + ".json");
         if (!"en_us".equals(langCode)) {
-            loadLangFileIntoCache("/assets/deep_lucky_block/lang/en_us.json");
             loadLangFileIntoCache("/deepluckyblock_patch/lang/en_us.json");
+            loadLangFileIntoCache("/assets/deep_lucky_block/lang/en_us.json");
         }
     }
 

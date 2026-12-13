@@ -1,0 +1,374 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// DEEP LUCKY BLOCK — REPARATION AUTOMATIQUE (script d'initialisation Gradle)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// EMPLACEMENT : %USERPROFILE%\.mcreator\gradle\init.d\
+//
+// POURQUOI ICI ?
+//   MCreator reecrit build.gradle ET mcreator.gradle a chaque regeneration du
+//   projet. Toute reparation placee dans le workspace est donc effacee avant
+//   meme d'avoir servi. En revanche, MCreator ne touche JAMAIS au dossier
+//   .mcreator\gradle : c'est son GRADLE_USER_HOME, il n'y stocke que des caches.
+//
+//   Gradle execute automatiquement tout fichier .gradle present dans
+//   GRADLE_USER_HOME\init.d\ AVANT de configurer le projet. Cette reparation
+//   s'applique donc a chaque build, y compris quand MCreator lance le jeu
+//   via son bouton Play, et survit a toutes les regenerations.
+//
+// CE QU'ELLE FAIT
+//   MCreator 2026.1 genere 8 fichiers "cadre" avec un generateur 1.21.1 bugue :
+//   son DeepLuckyBlockMod.java ne declare pas le constructeur
+//       public DeepLuckyBlockMod(IEventBus modBus, ModContainer modContainer)
+//   d'ou 27 erreurs "cannot find symbol: variable modBus / modContainer".
+//   Ce script restaure les versions corrigees AVANT chaque compilation, depuis
+//       src/main/resources/deepluckyblock_patch/FIXES_MCREATOR/
+//   (dossier sous resources/, que MCreator conserve toujours).
+//
+// PORTEE
+//   Le garde-fou "si le kit n'existe pas, on ne fait rien" garantit que ce
+//   script n'a aucun effet sur les autres workspaces MCreator.
+// ═══════════════════════════════════════════════════════════════════════════
+
+gradle.rootProject { p ->
+
+    def kit = new File(p.projectDir, 'src/main/resources/deepluckyblock_patch/FIXES_MCREATOR')
+
+    // Autre projet que Deep Lucky Block : on ne fait rien du tout.
+    if (!kit.exists()) return
+
+    p.afterEvaluate {
+
+        def patch = p.tasks.register('applyMcreatorPatch') {
+            doLast {
+                int done = 0
+
+                // ── 1) les 8 fichiers cadre regeneres (et casses) par MCreator ──
+                ['DeepLuckyBlockMod.java',
+                 'init/DeepLuckyBlockModEntities.java',
+                 'init/DeepLuckyBlockModEntityRenderers.java',
+                 'init/DeepLuckyBlockModItems.java',
+                 'init/DeepLuckyBlockModModels.java',
+                 'init/DeepLuckyBlockModTabs.java',
+                 'network/DeepLuckyBlockModVariables.java',
+                 'mixin/MultiBufferSourceEnchantMixin.java.disabled'].each { rel ->
+                    def from = new File(kit, 'src/main/java/deepluckyblock/' + rel)
+                    if (!from.exists()) {
+                        throw new GradleException('[DLB-PATCH] Fichier absent du kit : ' + from)
+                    }
+                    def to = new File(p.projectDir, 'src/main/java/deepluckyblock/' + rel)
+                    to.parentFile.mkdirs()
+                    to.bytes = from.bytes
+                    done++
+                }
+
+                // Le mixin SANS le suffixe .disabled casse la compilation.
+                def brokenMixin = new File(p.projectDir,
+                    'src/main/java/deepluckyblock/mixin/MultiBufferSourceEnchantMixin.java')
+                if (brokenMixin.exists()) brokenMixin.delete()
+
+                // ── 2) les deux ressources ──
+                ['META-INF/neoforge.mods.toml', 'deepluckyblock.mixins.json'].each { rel ->
+                    def from = new File(kit, 'src/main/resources/' + rel)
+                    if (!from.exists()) return
+                    def to = new File(p.projectDir, 'src/main/resources/' + rel)
+                    to.parentFile.mkdirs()
+                    to.bytes = from.bytes
+                    done++
+                }
+
+                // MCreator ecrit parfois "neoforgeD.mods.toml" : nom invalide.
+                def wrongToml = new File(p.projectDir,
+                    'src/main/resources/META-INF/neoforged.mods.toml')
+                if (wrongToml.exists()) wrongToml.delete()
+
+                // ── 3) les 51 advancements ──
+                // Ceux de MCreator utilisent le critere "minecraft:tick", toujours
+                // vrai : tous les succes se debloquaient a l'entree dans le monde.
+                def advKit = new File(kit, 'data/deep_lucky_block/advancement')
+                if (advKit.exists()) {
+                    def advTarget = new File(p.projectDir,
+                        'src/main/resources/data/deep_lucky_block/advancement')
+                    advTarget.mkdirs()
+                    advKit.eachFile { f ->
+                        if (f.isFile()) { new File(advTarget, f.name).bytes = f.bytes; done++ }
+                    }
+                }
+
+                // ── 4) les fichiers PARASITES, que seule une suppression regle ──
+                // T462. Un colis de sources (DLB_src.zip) ajoute et ecrase, mais
+                // il ne supprime RIEN. Un fichier retire du depot survit donc
+                // indefiniment dans le workspace. Cas constate :
+                // assets/deep_lucky_block/font/PIXEL_MUSKETEER_LICENSE.txt, retire
+                // du depot il y a des dizaines de commits, provoquait encore a
+                // chaque lancement « Invalid path in pack: ... ignoring » -- une
+                // ERROR visible par tout joueur. Minecraft refuse tout fichier qui
+                // n'est pas une ressource valide dans un dossier d'assets.
+                ['assets/deep_lucky_block/font/PIXEL_MUSKETEER_LICENSE.txt'].each { rel ->
+                    def stale = new File(p.projectDir, 'src/main/resources/' + rel)
+                    if (stale.exists() && stale.delete()) {
+                        logger.lifecycle('[DLB-PATCH] fichier parasite supprime : ' + rel)
+                        done++
+                    }
+                }
+
+                // T472. Meme mecanique, cote SOURCES cette fois. L'outil d'audit de
+                // terrain livre au tour precedent a ete retire du depot : son approche
+                // etait mauvaise -- il etait appele depuis le pipeline du lac, donc
+                // impossible a supprimer sans casser la compilation -- et il est
+                // remplace par dev/DevTerrainScan.java, autonome. Mais le colis de
+                // sources qui l'avait installe ne peut pas le reprendre. Sans cette
+                // suppression, le workspace garderait indefiniment 989 lignes de code
+                // mort. Il compile encore, puisqu'il ne dependait que de SafeSurface,
+                // et c'est precisement le probleme : rien ne signalerait sa presence.
+                //
+                // T501. Meme liste, etendue au SCAN DE TERRAIN et a la banniere de
+                // diagnostic. Le dev a pose la condition des le debut : « cette fonction
+                // ne devait servir qu'a toi ». Le mod doit donc fonctionner sans elle, et
+                // le workspace ne doit pas en garder une copie qui compile encore :
+                // DevTerrainScan.java (2964 lignes, commande /dlbscan) n'etait nomme par
+                // aucune autre classe, et SlbDiagnostics.java n'etait plus appele que par
+                // la banniere retiree de DeepLuckyBlockMod.init. Les laisser la ferait
+                // diverger en silence -- exactement le cas T472.
+                ['src/main/java/deepluckyblock/util/TerrainAudit.java',
+                 'src/main/resources/deepluckyblock_patch/tools/terrainauditcheck.py',
+                 'src/main/java/deepluckyblock/dev/DevTerrainScan.java',
+                 'src/main/java/deepluckyblock/SlbDiagnostics.java'].each { rel ->
+                    def stale = new File(p.projectDir, rel)
+                    if (stale.exists() && stale.delete()) {
+                        logger.lifecycle('[DLB-PATCH] source parasite supprimee : ' + rel)
+                        done++
+                    }
+                }
+
+                // ── 5) LES ORPHELINS DU KIT, QUE RIEN NE NETTOYAIT ────────
+                // T544. Le kit FIXES_MCREATOR part dans le jar : processResources
+                // n'exclut pas deepluckyblock_patch. Tout fichier qu'il contient
+                // voyage donc chez le joueur, meme si aucun script ne le lit. Or le
+                // paragraphe 4 ne supprime que dans le WORKSPACE ; le kit lui-meme
+                // n'etait jamais nettoye. Consequence mesuree au T544 : le workspace
+                // du dev avait accumule 162 fichiers morts dans le kit (892 Ko),
+                // dont 140 copies d'enchantments, 15 config/enchant_*.json en
+                // version 10 et 3 ressources a l'ancien nom. Aucun ne servait ; tous
+                // partaient dans le jar.
+                //
+                // POURQUOI CE N'EST PAS UNE LISTE DE 162 CHEMINS
+                //   Une liste serait perimee au fichier suivant. La regle est donc
+                //   structurelle, et elle a ete jouee sur le kit reel avant d'etre
+                //   ecrite ici. Deux versions fausses ont ete mesurees avant celle-ci :
+                //     - garder seulement les 2 ressources du paragraphe 2 supprimait
+                //       les 51 advancements que le paragraphe 3 RECOPIE ;
+                //     - garder le kit entier supprimait 33 fichiers SUIVIS par le
+                //       depot (les shaders void_pixel, la license, la texture, le
+                //       journal WATER_SIGNATURES.md).
+                //   La regle retenue garde donc ce que le script lit, ET ce que le
+                //   depot assume explicitement de livrer :
+                //     a) sous src/main/java, uniquement des .java / .java.disabled.
+                //        Les 26 JSON figes qui y trainaient (config/enchant_*.json en
+                //        version 1, advancements, modeles) sont inertes : le seul
+                //        lecteur de config/enchant_*.json passe par
+                //        getResourceAsStream, donc par src/main/resources ;
+                //     b) les 2 ressources que le paragraphe 2 recopie ;
+                //     c) kit/data/ : les 51 advancements que le paragraphe 3 recopie ;
+                //     d) les 6 livrables volontaires du kit, inchanges depuis des
+                //        dizaines de commits (shaders void_pixel, license, texture,
+                //        journal).
+                //   Eprouve : 0 suppression sur le kit du depot, 186 sur le kit
+                //   derive, et jamais un fichier suivi par git. Les fichiers de
+                //   gestion de version et de systeme (desktop.ini, Thumbs.db,
+                //   .DS_Store) partent aussi : ils n'ont rien a faire dans un kit.
+                // T545. length() avec des PARENTHESES : en Groovy, .length sur une
+                // chaine est une methode, pas une propriete. Sans les parentheses,
+                // Groovy cherche une propriete nommee length, ne la trouve pas, et
+                // le script entier tombe a la compilation :
+                //     MissingPropertyException: No such property: length
+                //     for class: java.lang.String
+                // C'est la 2e panne Groovy en deux runs, toutes deux invisibles aux
+                // 18 bancs. Elles sont desormais comptees par kitproprecheck.
+                String PREFIXE_RESSOURCES = 'src/main/resources/'
+                def kitLus = ['META-INF/neoforge.mods.toml',
+                              'deepluckyblock.mixins.json'] as Set
+                def kitLivres = ['src/main/resources/assets/deep_lucky_block/shaders/',
+                                 'src/main/resources/assets/deep_lucky_block/textures/item/lunettesdupatron.png',
+                                 'src/main/resources/licenses/',
+                                 'WATER_SIGNATURES.md'] as List
+                def jetables = ['.ini', '.db', '.ds_store'] as Set
+                int orphelins = 0
+                kit.eachFileRecurse { f ->
+                    if (!f.isFile()) return
+                    String rel = kit.toPath().relativize(f.toPath()).toString()
+                            .replace('\\', '/')
+                    boolean estJava = rel.startsWith('src/main/java/') &&
+                            (f.name.endsWith('.java') || f.name.endsWith('.java.disabled'))
+                    boolean estRessourceLue = rel.startsWith('src/main/resources/') &&
+                            kitLus.contains(rel.substring(PREFIXE_RESSOURCES.length()))
+                    boolean estAdvancement = rel.startsWith('data/deep_lucky_block/advancement/')
+                    boolean estLivre = kitLivres.any { rel == it || rel.startsWith(it) }
+                    boolean estJetable = jetables.any { f.name.toLowerCase().endsWith(it) }
+                    if (estJava || estRessourceLue || estAdvancement || estLivre || estJetable) return
+                    if (f.delete()) {
+                        logger.lifecycle('[DLB-PATCH] orphelin du kit supprime : ' + rel)
+                        orphelins++
+                        done++
+                    }
+                }
+                if (orphelins > 0) {
+                    logger.lifecycle('[DLB-PATCH] ' + orphelins + ' orphelin(s) retire(s) du kit : '
+                            + 'ils ne partiront plus dans le jar')
+                }
+
+                // ── 6) EMPREINTE DES SOURCES ────────────────────────────────
+                // T490. Trois lancements de suite ont crashe avec le meme
+                // message alors que le correctif etait livre depuis des heures :
+                // les fichiers du poste n'avaient pas bouge, et RIEN ne le
+                // disait. Seule la ligne « compileJava UP-TO-DATE », noyee dans
+                // deux mille lignes, le trahissait. Cette empreinte repond a la
+                // question « quelle version tourne ? » en une ligne, a chaque
+                // build. Elle est comparee a celle annoncee avec la livraison.
+                // Definition identique a tools/empreinte_sources.py, verifiee
+                // par le banc GitHub : chemins relatifs tries en ordre d'octets,
+                // pour chacun chemin + \n + contenu + \n, SHA-1, 12 hex.
+                try {
+                    def base = new File(p.projectDir, 'src/main/java')
+                    if (base.isDirectory()) {
+                        def entrees = []
+                        base.eachFileRecurse { f ->
+                            if (f.isFile() && f.name.endsWith('.java')) {
+                                entrees << [base.toPath().relativize(f.toPath())
+                                                .toString().replace('\\', '/'), f]
+                            }
+                        }
+                        entrees.sort { a, b ->
+                            byte[] x = a[0].getBytes('UTF-8')
+                            byte[] y = b[0].getBytes('UTF-8')
+                            int n = Math.min(x.length, y.length)
+                            for (int i = 0; i < n; i++) {
+                                int d = (x[i] & 0xFF) - (y[i] & 0xFF)
+                                if (d != 0) return d
+                            }
+                            return x.length - y.length
+                        }
+                        def md = java.security.MessageDigest.getInstance('SHA-1')
+                        entrees.each { e ->
+                            md.update(e[0].getBytes('UTF-8'))
+                            md.update((byte) 10)
+                            md.update(e[1].bytes)
+                            md.update((byte) 10)
+                        }
+                        def hex = md.digest().collect { String.format('%02x', it) }
+                                    .join('').substring(0, 12)
+                        logger.lifecycle('[DLB-PATCH] empreinte des sources Java : ' +
+                            hex + ' (' + entrees.size() + ' fichiers)')
+                    }
+                } catch (Exception e) {
+                    logger.lifecycle('[DLB-PATCH] empreinte non calculee : ' + e)
+                }
+
+                // ── 7) GARDE-FOU @SubscribeEvent ────────────────────────────
+                // T489. Une methode utilitaire inseree ENTRE une annotation
+                // @SubscribeEvent et la methode qu'elle annotait a detourne
+                // l'annotation : NeoForge a refuse de charger le mod et le jeu
+                // a crashe au demarrage, trois fois.
+                // La regle appliquee ici est volontairement ETROITE et de
+                // nature stylistique : aucun commentaire ne doit s'intercaler
+                // entre @SubscribeEvent et sa declaration. C'est exactement la
+                // forme qui masque le defaut, et elle n'apparait nulle part
+                // dans les 224 sources saines (verifie).
+                // Ce n'est PAS le controle complet : celui-la vit dans
+                // subscribecheck.py et dans le banc de demarrage GitHub, qui
+                // compile et lance reellement un serveur. Ici on veut seulement
+                // transformer un crash de deux mille lignes en une phrase.
+                // DLB_PATCH_GUARD=off desarme la garde (le banc s'en sert pour
+                // prouver que le defaut casse encore le jeu en aval).
+                try {
+                    if (System.getenv('DLB_PATCH_GUARD') != 'off') {
+                        def motif = ~/@SubscribeEvent[ \t]*\r?\n[ \t]*\/\*/
+                        def coupables = []
+                        def base2 = new File(p.projectDir, 'src/main/java')
+                        if (base2.isDirectory()) {
+                            base2.eachFileRecurse { f ->
+                                if (f.isFile() && f.name.endsWith('.java') &&
+                                    motif.matcher(f.getText('UTF-8')).find()) {
+                                    coupables << f.name
+                                }
+                            }
+                        }
+                        if (coupables) {
+                            throw new GradleException(
+                                '[DLB-PATCH] Un commentaire est intercale entre une annotation ' +
+                                '@SubscribeEvent et sa declaration, dans : ' + coupables.join(', ') +
+                                '. L\'annotation porte alors sur la MAUVAISE methode et NeoForge ' +
+                                'refusera de charger le mod (« must have only one parameter that ' +
+                                'is an Event subtype »). C\'est la panne du 25 novembre. Si vous ' +
+                                'n\'avez pas touche a ce fichier, votre workspace est perime : ' +
+                                'lancez le script de mise a jour :\n' +
+                                '  https://raw.githubusercontent.com/Deepie1/dlbv1.21.1neoforge'+
+                                '/refs/heads/arena/605e67fb-dlbv1-21-1neoforge/deliverables/METTRE-A-JOUR.ps1\n' +
+                                '(clic droit > Enregistrer la cible, puis clic droit sur le fichier\n' +
+                                ' > Executer avec PowerShell). Il installera les bonnes sources et\n' +
+                                ' vous montrera l empreinte avant / apres.')
+                        }
+                    }
+                } catch (GradleException ge) {
+                    throw ge
+                } catch (Exception e) {
+                    logger.lifecycle('[DLB-PATCH] garde @SubscribeEvent inoperante : ' + e)
+                }
+
+                logger.lifecycle('[DLB-PATCH] ' + done +
+                    ' fichiers restaures (cadre MCreator + ressources + advancements).')
+            }
+        }
+
+        // ── 8) LE JAR NE DOIT PORTER QUE CE QUE LE MOD LIT ────────────
+        // T552. Le paragraphe 5 nettoie le KIT ; il ne dit rien de ce que
+        // processResources ramasse. Or src/main/resources porte aussi :
+        //     deepluckyblock_patch/FIXES_MCREATOR/   8,3 Mo, 285 fichiers
+        //     deepluckyblock_patch/tools/            1,0 Mo,  40 fichiers
+        //     deepluckyblock_patch/*.md, REPARER.bat
+        // Aucun n'est lu a l'execution. Une recherche dans les 225 sources ne
+        // trouve qu'UN chemin de ce dossier : /deepluckyblock_patch/lang/, que
+        // trois classes chargent pour le repli de traduction. Tout le reste
+        // partait donc dans le jar du joueur -- dix fois le poids du lang, et
+        // des scripts de build au milieu des ressources du mod.
+        //
+        // Ce n'est PAS verifie par la CI. La compilation deplace bien ces
+        // fichiers, mais aucun banc ne regarde le jar, et je n'ai pas de JDK
+        // ici pour le faire moi-meme. Autrement dit : ce bloc est du Groovy
+        // non eprouve, exactement ce qui a casse la compilation trois fois au
+        // T545. Deux precautions, donc :
+        //   - le motif deja prouve dans ce fichier (tasks.named), pas un
+        //     withType(...) dont je ne peux pas essayer l'API ;
+        //   - tout est sous try/catch : si l'appel echoue, le build CONTINUE
+        //     avec un jar trop gros. Un jar trop gros n'empeche pas de jouer ;
+        //     un build casse, si.
+        //
+        // Et si un jour les traductions disparaissent en jeu, c'est ici qu'il
+        // faudra regarder : lang/ ne doit JAMAIS entrer dans cette liste.
+        ['deepluckyblock_patch/FIXES_MCREATOR/**',
+         'deepluckyblock_patch/tools/**',
+         'deepluckyblock_patch/*.md',
+         'deepluckyblock_patch/*.bat'].each { motifJar ->
+            try {
+                p.tasks.named('processResources') { t -> t.exclude(motifJar) }
+            } catch (Exception ignored) {
+                p.logger.lifecycle('[DLB-PATCH] exclusion impossible : ' + motifJar)
+            }
+        }
+        p.logger.lifecycle('[DLB-PATCH] jar : le kit, les outils et les notices ' +
+                'du dossier deepluckyblock_patch sont exclus (lang/ conserve)')
+
+        // ⚠️ tasks.named et NON tasks.matching{}.configureEach{} : le branchement
+        //    paresseux peut ne jamais se declencher quand Gradle recalcule son
+        //    graphe, et le mauvais graphe part ensuite en cache de configuration.
+        //    Le try/catch couvre le cas ou la tache n'existerait pas encore.
+        ['compileJava', 'processResources'].each { n ->
+            try {
+                p.tasks.named(n) { dependsOn patch }
+            } catch (Exception ignored) {
+                p.logger.lifecycle('[DLB-PATCH] tache ' + n + ' introuvable, branchement ignore.')
+            }
+        }
+
+        p.logger.lifecycle('[DLB-PATCH] Reparation armee pour ' + p.projectDir.name)
+    }
+}

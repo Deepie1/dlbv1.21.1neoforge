@@ -4113,3 +4113,55 @@ arme sans compétence de l'élément, il n'y a pas de recharge à signaler : den
 **À vérifier en jeu.** `/anim chaos` et `/anim void` : les cubes doivent tourner **dès la main**,
 sans frapper, et `60 %` de slash conservé. Une arme `warp` sans compétence : cubes présents.
 Une arme à compétence : densité pleine quand elle est prête, réduite pendant la recharge.
+
+---
+
+## §54 — T562 · vérification du `src 5.0` du 13/12 : ce qui était pris, ce qui ne l'était pas
+
+**La demande.** Comparer les 449 enchantements du `src 5.0 13.12.2026.zip` (copie faite avant le
+correctif des cubes) à l'état du dépôt, un par un.
+
+### Ce qui est IDENTIQUE — et c'est le plus gros
+
+| contrôle | résultat |
+|---|---|
+| fichiers `.java` | **226 / 226** présents, **225 identiques à l'octet**. Le seul écart est `WeaponBladeVisualRenderer`, postérieur au zip (T561) |
+| localisations de code des **449** enchantements | **0 écart** : chaque enchantement est cité aux mêmes fichiers, aux mêmes nombres d'occurrences |
+| `patch/lang` fr et en du zip | **identiques aux nôtres**, donc les 16 corrections de descriptions y sont |
+| `.mcreator` du dépôt | **identique à `patch/lang`** — la source unique est intacte |
+| textes codés en dur dans `ClientTranslationInjector` | ordre `patch` **puis** `assets` : correct |
+
+Autrement dit : **tout le code de l'audit est bien dans ta copie**, et les 449 enchantements y
+répondent au même endroit que chez nous. Rien n'a été perdu à la copie.
+
+### Ce qui N'ÉTAIT PAS pris — deux défauts réels
+
+**1. `assets/deep_lucky_block/lang/*.json` est resté à l'état d'avant l'audit.**
+Ce fichier est la sortie de MCreator, régénérée à chaque export depuis son `.mcreator`.
+Contrôle : les 16 descriptions corrigées y sont **toutes** dans leur version d'origine.
+Exemples : `extension` y annonce encore `+0,35` de portée de combat (le barème est `+0,7`),
+`undead_curse` y rend encore `+50 %` aux vivants (une malédiction ne rend rien),
+`curse_of_the_end` y rend encore `+30 %` hors de l'End.
+
+**2. Et il gagnait sur le patch.** `EnchantmentTooltipFixProcedure:1004` et
+`TranslationFallback:83` chargeaient `assets` **avant** `patch`, en `putIfAbsent` : le premier
+lu gagne. Les infobulles affichaient donc la version périmée **malgré** le colis correct.
+`ClientTranslationInjector` faisait déjà l'inverse — deux classes sur trois avaient le bon ordre,
+la troisième décidait de l'écran.
+
+**Correction.** L'ordre est retourné dans les deux classes : `deepluckyblock_patch/lang` passe
+en premier, `assets` en repli. Une seule règle, écrite en tête de chaque méthode : *le patch est
+la couche de correction, il gagne*.
+
+### Une erreur de MON audit, corrigée ici
+
+`guillotine` : j'avais **aligné la description sur le code** (plafond 90 % ajouté au texte) sans
+contrôler le taux du code, qui tirait **6 %/niv** quand la description de l'auteur dit **7 %/niv**.
+C'était le code qui avait tort. `UniversalEnchantmentHandler:618` passe à `7 * executeLvl`.
+
+Les quinze autres corrections sont conformes des deux côtés ; je les ai revérifiées ligne par ligne
+(`brutal` 2,5/−8 % · `extension` +1/+0,7/+1 · les cinq malédictions négatives partout ·
+`exhaustion` faim **ou** souffle · `leech` 8 %/niv + Lenteur + épuisement · `lone_wolf` −12 %/niv ·
+`mass_slaughter` 3 mobs/6 blocs · `new_edge` +1 %/niv **et** par % de durabilité ·
+`poison_fang` 3 s + 2 s/niv jusqu'à II · `soul_reaping_sickle` 1 %/niv **et** houe seulement ·
+`heavy_slow_hit` Lenteur croissante + élan vertical annulé).
