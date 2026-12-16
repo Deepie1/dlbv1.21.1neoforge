@@ -4165,3 +4165,23 @@ Les quinze autres corrections sont conformes des deux côtés ; je les ai revér
 `mass_slaughter` 3 mobs/6 blocs · `new_edge` +1 %/niv **et** par % de durabilité ·
 `poison_fang` 3 s + 2 s/niv jusqu'à II · `soul_reaping_sickle` 1 %/niv **et** houe seulement ·
 `heavy_slow_hit` Lenteur croissante + élan vertical annulé).
+
+---
+## T563 — Extension et maledictions : correction du  nouveau bareme
+
+Le joueur a remplace le bareme precedent : Extension donne seulement **+1 portee
+combat et +1,5 portee bloc par niveau**, sans degats. Plus d'attribut de degats,
+ni poids de degats dans le calibrage de butin. Le lien avec la competence de
+combat Allonge Fantome est aussi retire, y compris pour les armes deja marquees :
+cette competence infligeait des degats et donnait de l'absorption. Les autres
+porteurs de la signature visuelle ne sont pas modifies.
+
+Malédiction des morts-vivants : -60 % sur les entites du tag vanilla UNDEAD,
+-40 % sur les autres. Champion aux Os de Verre : seul le gestionnaire existant
+applique +25 %/niv de degats subis et -15 %/niv de degats infliges (plancher
+40 %). L'ancien bonus offensif de +25 %/niv, reste actif dans un autre
+handler, est supprime. L'ancien verdict « quinze autres conformes » etait faux.
+
+Les traductions FR et EN sont mises a jour dans le MCreator et les quatre JSON.
+Le test `tools/extensioncursecheck.py` verifie statiquement les invariants : il
+ne remplace ni la compilation ni les tests en jeu.

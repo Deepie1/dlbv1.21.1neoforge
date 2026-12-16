@@ -239,7 +239,8 @@ public enum WeaponVisualEffectId {
         register(SUPREME_PRISM_EDGE, "advanced_sharpness", "sharpened_sharpness", "ultra_sharpness",
                 "extreme_sharpness", "supreme_sharpness", "peerless");
         // #03 Allonge Fantôme
-        register(SPECTRAL_REACH, "extension", "titans_grasp", "heavy_range", "short_reach");
+        // Extension ne porte ni signature de combat ni degats additionnels (T563).
+        register(SPECTRAL_REACH, "titans_grasp", "heavy_range", "short_reach");
         // #04 Double Rémanence d'Écho
         register(STORMCALL_JUDGMENT, "echo_strike", "combo_slash", "swift_strike", "duelists_mastery",
                 "instant_shot", "ricochet", "bounce", "minecraft:multishot");

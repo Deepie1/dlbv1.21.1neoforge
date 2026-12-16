@@ -3290,7 +3290,6 @@ public class GenerateLuckyItemProcedure {
             Map.entry("deep_lucky_block:reinforced_sharpness", 2.0),
             Map.entry("deep_lucky_block:sharpened_sharpness", 1.5),
             Map.entry("deep_lucky_block:swift_strike", 1.0),
-            Map.entry("deep_lucky_block:extension", 1.2),
             Map.entry("deep_lucky_block:blood_pact", 2.0),
             Map.entry("deep_lucky_block:peerless", 6.0),          // flat 4.0 + ~0.5*base(~4) mult
             Map.entry("deep_lucky_block:extreme_sharpness", 7.0),  // flat 5.0 + ~0.12*base mult

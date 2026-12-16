@@ -71,7 +71,7 @@ public final class CombatStatsCalculator {
      * dit, {@code baseDamage} ci-dessous INCLUT DÉJÀ brutal, mighty_strike,
      * sighing_strike, shovel_*, sharp_edge, reinforced/advanced/extreme
      * sharpness, ultra_edge, supreme_sharpness, cursed_blade, peerless,
-     * swift_strike, extension, blood_pact, blunt. Les RÉ-AJOUTER ici ferait
+     * swift_strike, blood_pact, blunt. Extension ne donne pas de dégâts. Les RÉ-AJOUTER ici ferait
      * un DOUBLE COMPTAGE.
      *
      * <p>RÉVISION : last_stand_slayer/focused_ambush/armor_pry/cavalier/

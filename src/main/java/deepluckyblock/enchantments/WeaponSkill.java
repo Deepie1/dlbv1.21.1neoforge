@@ -220,7 +220,8 @@ public final class WeaponSkill {
         put(WeaponVisualEffectId.VENOM_BRIAR_FANG, "poison_fang", 36);
         put(WeaponVisualEffectId.MIASMA_SHROUD, "miasma_shroud", 60);
         put(WeaponVisualEffectId.PLAGUE_NOVA, "plague_nova", 36);
-        put(WeaponVisualEffectId.SPECTRAL_REACH, "extension", 36);
+        // T563 : Extension ne donne que de la portee, pas de competence de combat.
+        // Retirer le chemin empeche aussi les anciennes armes marquees de l'activer.
         put(WeaponVisualEffectId.WITHER_SHADOW_RIFT, "wither_blade", 42);
         put(WeaponVisualEffectId.ECLIPSE_VEIL, "eclipse_veil", 56);
         put(WeaponVisualEffectId.CHAIN_VOLT_ARC, "thundercall_pact", 54);

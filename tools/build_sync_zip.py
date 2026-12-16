@@ -69,6 +69,8 @@ CORRECTIONS = [
     # de 300 Ko : c'est le plus gros des correctifs et le moins cher a poser.
     "src/main/resources/deepluckyblock_patch/lang/en_us.json",
     "src/main/resources/deepluckyblock_patch/lang/fr_fr.json",
+    "src/main/resources/assets/deep_lucky_block/lang/en_us.json",
+    "src/main/resources/assets/deep_lucky_block/lang/fr_fr.json",
     # T555 : LES SHADERS. ModShaders les charge au demarrage via
     # RegisterShadersEvent, et une exception la fait echouer -- ce n'est pas de
     # la decoration de client, c'est le chemin de chargement du mod. Trois

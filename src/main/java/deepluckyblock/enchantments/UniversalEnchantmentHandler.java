@@ -306,16 +306,8 @@ public class UniversalEnchantmentHandler {
         if (!(event.getSource().getEntity() instanceof LivingEntity player)) return;
         ItemStack weapon = player.getMainHandItem();
 
-        // T560-GLASS-CHAMPION : la malédiction du Champion aux Os de Verre annonce
-        // DEUX effets : +25 %/niv de degats infliges ET +25 %/niv de degats subis.
-        // Seul le second existait (EquipmentExpansionHandler, ligne du setAmount sur
-        // les degats recus). Le premier etait absent : la malédiction ne coutait que
-        // du malus, sans jamais le compenser. Il se place ici, ou l'on tient
-        // l'attaquant -- en defensif on ne voit que ce que le joueur encaisse.
-        int glassChampion = getArmorEnchantLvl(player, "deep_lucky_block:curse_of_the_glass_boned_champion");
-        if (glassChampion > 0) {
-            event.setAmount(event.getAmount() * (1f + 0.25f * glassChampion));
-        }
+        // T563 : aucun bonus offensif pour la malediction du Champion de verre.
+        // EquipmentExpansionHandler applique seul les deux malus (subis et infliges).
 
         // T556-SALAMANDER-OFFENSE : le volet offensif du Voeu de la Salamandre.
         // La description du casque annonce << +20 % de degats >> tant qu'on est en
@@ -935,10 +927,10 @@ public class UniversalEnchantmentHandler {
         }
         int unCurse = getEnchantLvl(weapon, "deep_lucky_block:undead_curse");
         if (unCurse > 0) {
-            // T560-CURSE-NEGATIVE : le << +50 % sur les vivants >> etait le prix a payer
-            // pour le -60 %. Le joueur a tranche : une curse ne compense rien, elle
-            // frappe. On garde le malus partout, on retire la recompense.
-            event.setAmount(event.getAmount() * 0.4f);
+            // T563 : -60 % contre les morts-vivants, -40 % contre les autres.
+            // Le tag vanilla couvre aussi les morts-vivants ajoutes par des mods.
+            boolean undead = event.getEntity().getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD);
+            event.setAmount(event.getAmount() * (undead ? 0.4f : 0.6f));
         }
         int ovCurse = getEnchantLvl(weapon, "deep_lucky_block:overworld_curse");
         int neCurse = getEnchantLvl(weapon, "deep_lucky_block:nether_curse");

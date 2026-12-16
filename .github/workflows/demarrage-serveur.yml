@@ -148,6 +148,9 @@ jobs:
           done
           echo "bancs en echec : $echecs / 20"
 
+      - name: Garde Extension et maledictions
+        run: python3 tools/extensioncursecheck.py
+
       - name: Garde bloquante du profil neige, de la carte et des sabotages
         # Ces verrous font echouer le job avant compilation si le champ continu,
         # la carte colonne par colonne ou la detection des regressions est rompue.
