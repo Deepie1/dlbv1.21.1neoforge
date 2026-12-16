@@ -4185,3 +4185,14 @@ handler, est supprime. L'ancien verdict « quinze autres conformes » etait faux
 Les traductions FR et EN sont mises a jour dans le MCreator et les quatre JSON.
 Le test `tools/extensioncursecheck.py` verifie statiquement les invariants : il
 ne remplace ni la compilation ni les tests en jeu.
+
+---
+## T564 — Champion aux Os de Verre : exception voulue par le joueur
+
+Le joueur a explicitement choisi une exception a la regle generale des curses :
+**+50 %/niveau de degats infliges**, **+100 %/niveau de degats recus**.
+I = +50 % / +100 % ; II = +100 % / +200 % ; III = +150 % / +300 %.
+Les deux effets vivent uniquement dans `EquipmentExpansionHandler`, sans doublon
+avec `UniversalEnchantmentHandler`. Les autres maledictions restent inchangees.
+Descriptions FR/EN du MCreator et des quatre JSON synchronisees ; garde statique
+`extensioncursecheck.py` actualisee. Ces controles ne remplacent pas un essai en jeu.

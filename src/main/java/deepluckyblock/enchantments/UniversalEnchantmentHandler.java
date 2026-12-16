@@ -306,8 +306,8 @@ public class UniversalEnchantmentHandler {
         if (!(event.getSource().getEntity() instanceof LivingEntity player)) return;
         ItemStack weapon = player.getMainHandItem();
 
-        // T563 : aucun bonus offensif pour la malediction du Champion de verre.
-        // EquipmentExpansionHandler applique seul les deux malus (subis et infliges).
+        // T564 : exception Champion de verre voulue par le joueur. Ses deux effets
+        // sont appliques uniquement par EquipmentExpansionHandler, sans doublon.
 
         // T556-SALAMANDER-OFFENSE : le volet offensif du Voeu de la Salamandre.
         // La description du casque annonce << +20 % de degats >> tant qu'on est en

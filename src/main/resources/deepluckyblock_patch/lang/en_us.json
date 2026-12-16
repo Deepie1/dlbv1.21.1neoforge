@@ -949,7 +949,7 @@
   "enchantment.deep_lucky_block.curse_of_the_end": "Curse of the End",
   "enchantment.deep_lucky_block.curse_of_the_end.desc": "\u00a77\u2022 \u00a7cCurse of the End: \u00a7fYour hits deal \u00a7c-60 %\u00a7f in the End and \u00a7c-30 %\u00a7f in every other dimension. A curse never turns into an advantage.",
   "enchantment.deep_lucky_block.curse_of_the_glass_boned_champion": "Curse of the Glass-Boned Champion",
-  "enchantment.deep_lucky_block.curse_of_the_glass_boned_champion.desc": "\u00a77\u2022 \u00a7cCurse of the Glass-Boned Champion: \u00a7fYour bones are glass: you take \u00a7c+25 %/lvl\u00a7f damage, and your own hits only land at \u00a7c-15 %/lvl\u00a7f. A curse never rewards the one who bears it.",
+  "enchantment.deep_lucky_block.curse_of_the_glass_boned_champion.desc": "\u00a77\u2022 \u00a7cCurse of the Glass-Boned Champion: \u00a7fYou deal \u00a7b+50 %/level\u00a7f damage, but take \u00a7c+100 %/level\u00a7f damage.",
   "enchantment.deep_lucky_block.curse_of_the_hostile_boomerang": "Curse of the Hostile Boomerang",
   "enchantment.deep_lucky_block.curse_of_the_hostile_boomerang.desc": "\u00a77\u2022 \u00a7cCurse of the Hostile Boomerang: \u00a7fA returning trident has 12% chance per level to damage its owner.",
   "enchantment.deep_lucky_block.curse_of_the_lightning_rod": "Curse of the Lightning Rod",
