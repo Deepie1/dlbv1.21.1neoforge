@@ -15,7 +15,8 @@ public class ShadowMirrorUtilityCraftProcedure {
         Map<Enchantment, Integer> enchantments = deepluckyblock.util.DeepEnchant.map(craftedItem);
 
         if (!enchantments.isEmpty()) {
-            enchantments.forEach((e, l) -> deepluckyblock.util.DeepEnchant.setLevel(craftedItem, e, l * 2));
+            enchantments.forEach((e, l) -> deepluckyblock.util.DeepEnchant.setLevel(craftedItem, e,
+                        deepluckyblock.util.NormalEnchantLevels.increase(e, l, l * 2)));
         }
     }
 }

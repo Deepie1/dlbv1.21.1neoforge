@@ -61,6 +61,11 @@ CORRECTIONS = [
     "src/main/resources/META-INF/neoforge.mods.toml",
     "src/main/resources/deepluckyblock.mixins.json",
     "src/main/resources/deep_lucky_block.mixins.json",
+    # Both copies: the MCreator patch restores the kit over live advancements.
+    "src/main/resources/data/deep_lucky_block/advancement/first_ultimate.json",
+    "src/main/resources/data/deep_lucky_block/advancement/grade_eternal.json",
+    "src/main/resources/deepluckyblock_patch/FIXES_MCREATOR/data/deep_lucky_block/advancement/first_ultimate.json",
+    "src/main/resources/deepluckyblock_patch/FIXES_MCREATOR/data/deep_lucky_block/advancement/grade_eternal.json",
     # Les traductions sont LUES A L'EXECUTION par trois classes du mod
     # (ClientTranslationInjector, EnchantmentTooltipFixProcedure,
     # TranslationFallback) ; elles ne sont pas de la decoration. Une version

@@ -182,9 +182,12 @@ public class DeepLuckyBlockAdvancementIntegration {
             if (bonus > 0) {
                 // NOTE : cappé au niveau max vanilla. Supprime Math.min pour autoriser
                 // à DÉPASSER le niveau max (ex. Sharpness VIII).
-                int newLevel = Math.min(currentLevel + bonus, maxLevel);
-                newEnchantments.put(enchant, newLevel);
-                modified = true;
+                int newLevel = deepluckyblock.util.NormalEnchantLevels.increase(enchant, currentLevel,
+                        Math.min(currentLevel + bonus, maxLevel));
+                if (newLevel > currentLevel) {
+                    newEnchantments.put(enchant, newLevel);
+                    modified = true;
+                }
             }
         }
 

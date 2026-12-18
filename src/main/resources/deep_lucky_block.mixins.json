@@ -4,8 +4,12 @@
   "package": "deepluckyblock.mixin",
   "compatibilityLevel": "JAVA_21",
   "plugin": "deepluckyblock.mixin.DlbMixinPlugin",
-  "mixins": [],
+  "mixins": [
+    "AnvilNormalLevelMixin",
+    "EnchantmentSelectionCapMixin"
+  ],
   "client": [
+    "EnchantedBookModelMixin",
     "ItemRendererEnchantMixin",
     "RenderTypeEnchantMixin",
     "HumanoidArmorLayerEnchantMixin",

@@ -1283,7 +1283,7 @@ public class GenerateLuckyItemProcedure {
         tryReplacePositiveRewardWithBoCube(result, profile, random);
 
         // 🏆 Achievement "Premier ULTIMATE" : le grade max = ETERNAL (luck 100),
-        //    l'objet possédant l'unique enchantement level 100.
+        //    le palier ETERNAL (sans changer les maxima du registre).
         if (branchLuck >= 100 && nearestSP != null) {
             DeepLuckyBlockAdvancements.grantFirstUltimate(nearestSP);
         }
@@ -2843,7 +2843,7 @@ public class GenerateLuckyItemProcedure {
         if (isEternal) {
             List<String> all = weightedOrderByRarity(filteredPool, effectiveLuck, random);
 
-            // L'unique niveau 100 vient exclusivement du pool JSON dédié. Ce
+            // Le bonus ETERNAL vient exclusivement du pool JSON dédié. Ce
             // pool ne contient que des enchantements MODDÉS, simples et COMMON.
             List<String> commonGodPool = loadEternalLevel100Pool(type.configKey);
             Collections.shuffle(commonGodPool, new java.util.Random(random.nextLong()));
@@ -2857,8 +2857,7 @@ public class GenerateLuckyItemProcedure {
                 chosen = tryAddEternalCommonGodEnchant(stack, commonFallback);
             }
 
-            // ETERNAL reçoit 4 à 6 extras bas niveau, plus l'unique niveau 100 :
-            // total normal 5 à 7, sans second niveau 100.
+            // ETERNAL reçoit 4 à 6 extras bas niveau, en plus du bonus principal.
             Set<String> appliedEternal = getExistingEnchantIds(stack);
             int extra = 4 + random.nextInt(3);
             int added = 0;
@@ -3634,7 +3633,8 @@ public class GenerateLuckyItemProcedure {
         else if (luck == 99) cap = 15;
         else cap = 100;
         int m = Math.min(cap, Math.max(1, range.maxLevel()));
-        return Math.min(m, Math.max(1, ench.getMaxLevel()));
+        ResourceLocation key = deepluckyblock.util.DeepEnchant.getKeySafe(ench);
+        return Math.min(m, deepluckyblock.util.NormalEnchantLevels.maximum(ench, key));
     }
 
     /** Pose un niveau précis directement dans le NBT (sans caps génériques). */
@@ -3642,7 +3642,8 @@ public class GenerateLuckyItemProcedure {
         if (ench == null || level <= 0 || stack == null || stack.isEmpty()) return;
         try {
             removeEnchantment(stack, ench);
-            deepluckyblock.util.DeepEnchant.setLevel(stack, ench, Math.min(200, level));
+            int capped = deepluckyblock.util.NormalEnchantLevels.increase(ench, 0, Math.min(200, level));
+            deepluckyblock.util.DeepEnchant.setLevel(stack, ench, capped);
         } catch (Exception ignored) {}
     }
 
@@ -4095,10 +4096,9 @@ public class GenerateLuckyItemProcedure {
     }
 
     /**
-     * Pose l'unique niveau 100 d'un ETERNAL. Les candidats ont déjà été limités
-     * au pool COMMON du JSON. Vanilla et tout enchantement dont le niveau max
-     * naturel est inférieur à III sont refusés : aucun niveau I/II ne peut être
-     * artificiellement transformé en niveau 100.
+     * Pose le bonus principal d'un ETERNAL depuis le pool COMMON du JSON.
+     * Les enchantements du mod restent au plus à leur maximum normal (10 au plus),
+     * sans modifier le maximum du registre utilisable par les commandes.
      */
     private static String tryAddEternalCommonGodEnchant(ItemStack stack, List<String> candidates) {
         if (stack == null || stack.isEmpty() || candidates == null) return null;
@@ -4109,7 +4109,8 @@ public class GenerateLuckyItemProcedure {
             Enchantment enchantment = deepluckyblock.util.DeepEnchant.reg(deepluckyblock.util.DeepEnchant.access()).get(rl);
             if (enchantment == null || enchantment.getMaxLevel() < 3
                     || DeepEnchant.getLevel(stack, enchantment) > 0) continue;
-            DeepEnchant.setLevel(stack, enchantment, 100);
+            int level = deepluckyblock.util.NormalEnchantLevels.increase(enchantment, 0, 100);
+            DeepEnchant.setLevel(stack, enchantment, level);
             return id;
         }
         return null;
@@ -4156,6 +4157,7 @@ public class GenerateLuckyItemProcedure {
             lvl = en.getMaxLevel();
         }
 
+        lvl = deepluckyblock.util.NormalEnchantLevels.increase(en, 0, lvl);
         deepluckyblock.util.DeepEnchant.setLevel(stack, en, Math.max(1, Math.min(200, lvl)));
         // 🎨 NOUVEAU ENVIRONNEMENT : glint COLORÉ selon le thème de l'enchantement.
         // No-op si la lib Glint & Glamour n'est pas bundle/installée.

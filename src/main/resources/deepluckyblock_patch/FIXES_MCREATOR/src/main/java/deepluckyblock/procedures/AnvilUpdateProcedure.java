@@ -26,7 +26,8 @@ public class AnvilUpdateProcedure {
 
                 // PORT 1.21.1 : les enchantements ne sont plus dans la NBT
                 // ("Enchantments") mais dans le composant ItemEnchantments.
-                enchantments.forEach((e, l) -> deepluckyblock.util.DeepEnchant.setLevel(output, e, l * 2));
+                enchantments.forEach((e, l) -> deepluckyblock.util.DeepEnchant.setLevel(output, e,
+                        deepluckyblock.util.NormalEnchantLevels.increase(e, l, l * 2)));
 
                 menu.setMaximumCost(2);
                 menu.repairItemCountCost = 0;

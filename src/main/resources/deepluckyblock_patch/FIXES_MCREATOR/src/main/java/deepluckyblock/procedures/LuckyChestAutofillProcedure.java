@@ -542,7 +542,11 @@ public class LuckyChestAutofillProcedure {
             if (added >= enchantsCount) break;
             if (ench == null) continue;
 
-            int maxLvl = ench.getMaxLevel();
+            // Limite du BUTIN normal, sans changer le max du registre : les niveaux
+            // superieurs restent donc possibles via commandes et autres codes explicites.
+            // Ne pas modifier les regles des enchantements des autres mods.
+            net.minecraft.resources.ResourceLocation enchantmentId = currentReg.getKey(ench);
+            int maxLvl = deepluckyblock.util.NormalEnchantLevels.maximum(ench, enchantmentId);
             int lvl = 1 + random.nextInt(Math.max(1, maxLvl));
 
             try {

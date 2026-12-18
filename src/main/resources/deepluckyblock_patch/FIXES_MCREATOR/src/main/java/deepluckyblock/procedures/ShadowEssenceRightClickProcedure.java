@@ -49,7 +49,17 @@ public class ShadowEssenceRightClickProcedure {
             return;
         }
 
-        enchants.forEach((e, l) -> deepluckyblock.util.DeepEnchant.setLevel(offHand, e, l * 2));
+        Map<Enchantment, Integer> increases = new HashMap<>();
+        enchants.forEach((e, l) -> {
+            int next = deepluckyblock.util.NormalEnchantLevels.increase(e, l, l * 2);
+            if (next > l) increases.put(e, next);
+        });
+        // Ne pas consommer l'essence si tous les niveaux sont déjà au plafond.
+        if (increases.isEmpty()) {
+            player.sendSystemMessage(Component.literal("§cLes enchantements sont déjà au niveau maximum !"));
+            return;
+        }
+        increases.forEach((e, l) -> deepluckyblock.util.DeepEnchant.setLevel(offHand, e, l));
 
         mainHand.shrink(1);
 
@@ -57,6 +67,6 @@ public class ShadowEssenceRightClickProcedure {
             player.giveExperienceLevels(-2);
         }
 
-        player.sendSystemMessage(Component.literal("§aEnchantements doublés avec succès !"));
+        player.sendSystemMessage(Component.literal("§aEnchantements améliorés (dans la limite du niveau normal) !"));
     }
 }

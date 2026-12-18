@@ -8,7 +8,7 @@
       "text": "Grade: ETERNAL"
     },
     "description": {
-      "text": "Obtained an ETERNAL grade item (level 100)."
+      "text": "Obtained an ETERNAL grade item."
     },
     "frame": "challenge",
     "show_toast": true,
