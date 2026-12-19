@@ -1,0 +1,2984 @@
+{
+  "id": "f741a5bb-6419-4fc2-acb7-ac98d5133cb0",
+  "revision": 0,
+  "last_node_id": 90,
+  "last_link_id": 135,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        -100,
+        20
+      ],
+      "size": [
+        440,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "qwen3vl_4b_int8_convrot.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            43,
+            81
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_4b_int8_convrot.safetensors",
+        "flux3",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
+        "type": "flux3",
+        "device": "default"
+      }
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        -100,
+        210
+      ],
+      "size": [
+        450,
+        70
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "flux2-vae.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/vae/flux2-vae.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            5,
+            25,
+            102,
+            113,
+            122
+          ]
+        }
+      ],
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      }
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [
+        420,
+        -140
+      ],
+      "size": [
+        420,
+        220
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 96
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            97,
+            99
+          ]
+        }
+      ],
+      "title": "Positive Prompt",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      }
+    },
+    {
+      "id": 7,
+      "type": "KSampler",
+      "pos": [
+        1390,
+        -182
+      ],
+      "size": [
+        210,
+        261.9999961660617
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 83
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 22
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 23
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 125
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            4
+          ]
+        }
+      ],
+      "widgets_values": [
+        341993890347040,
+        "randomize",
+        50,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 341993890347040,
+        "control_after_generate": "randomize",
+        "steps": 50,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 8,
+      "type": "VAEDecode",
+      "pos": [
+        1870,
+        -210
+      ],
+      "size": [
+        210,
+        50
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 37,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 4
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            127
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "pos": [
+        2118.846235193055,
+        -210
+      ],
+      "size": [
+        495.86499034348,
+        74
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 133
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            30
+          ]
+        }
+      ],
+      "widgets_values": [
+        "supreme_sharpness"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "supreme_sharpness"
+      }
+    },
+    {
+      "id": 10,
+      "type": "MarkdownNote",
+      "pos": [
+        -2597.0637859336243,
+        -800
+      ],
+      "size": [
+        360,
+        270
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "Notes",
+      "widgets_values": [
+        "## FLUX 3 Image Klein: editing\n\nSame files and sampler settings as text-to-image (50 steps, cfg 3.5, euler / simple).\n\n**References**: plug more input image to the `Set Reference Multi Latent` node, the first one is `<ref_image_0>` in the prompt, the next `<ref_image_1>`, and so on. Add every reference to **both** the positive and the negative, as the reference pipeline does.\n\n**Size**: the reference is scaled to ~1 MP here and the output latent takes its size. BFL's pipeline keeps references at native size (up to ~16 MP): raise the megapixels for more reference detail at a higher cost.\n\n**Prompting**: write a full caption of the result, with the edit folded in."
+      ],
+      "widgets_values_named": {
+        "text": "## FLUX 3 Image Klein: editing\n\nSame files and sampler settings as text-to-image (50 steps, cfg 3.5, euler / simple).\n\n**References**: plug more input image to the `Set Reference Multi Latent` node, the first one is `<ref_image_0>` in the prompt, the next `<ref_image_1>`, and so on. Add every reference to **both** the positive and the negative, as the reference pipeline does.\n\n**Size**: the reference is scaled to ~1 MP here and the output latent takes its size. BFL's pipeline keeps references at native size (up to ~16 MP): raise the megapixels for more reference detail at a higher cost.\n\n**Prompting**: write a full caption of the result, with the edit folded in."
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 17,
+      "type": "ReferenceMultiLatent",
+      "pos": [
+        980,
+        -140
+      ],
+      "size": [
+        280,
+        138
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ReferenceMultiLatent"
+      },
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 98
+        },
+        {
+          "name": "negative",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 82
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 25
+        },
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 77
+        },
+        {
+          "name": "images.image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            22
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            23
+          ]
+        },
+        {
+          "name": "empty_latent",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "keep resolution"
+      ],
+      "widgets_values_named": {
+        "resolution": "keep resolution"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 18,
+      "type": "ImageCompare",
+      "pos": [
+        2730,
+        -210
+      ],
+      "size": [
+        714.6101073417293,
+        186.00000010878443
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompare"
+      },
+      "inputs": [
+        {
+          "name": "image_a",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 78
+        },
+        {
+          "name": "image_b",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 30
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 26,
+      "type": "MarkdownNote",
+      "pos": [
+        -2597.0637859336243,
+        -473.3119607472708
+      ],
+      "size": [
+        450,
+        650
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## Input Asset\n\n- [fashion_portrait_blue_silk_gown_vis.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/fashion_portrait_blue_silk_gown_vis.png)\n\n## Model Links\n\n- [Hugging Face:black-forest-labs/flux-3-image-klein-comfy](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy)\n\n> **VRAM tip** — this template ships the quantised base checkpoint to keep the footprint small. With more than 24 GB of VRAM, use the bf16 weights instead: [`flux3-image-klein-base-bf16.safetensors`](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-base-bf16.safetensors).\n\n**diffusion_models**\n\n- [flux3-image-klein-base-int8-convrot.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-base-int8-convrot.safetensors)\n\n**text_encoders**\n\n- [qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors)\n- [qwen3vl_4b_int8_convrot.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors)\n\n**vae**\n\n- [flux2-vae.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/vae/flux2-vae.safetensors)\n\n\n## Model Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   └── flux3-image-klein-base-int8-convrot.safetensors\n│   ├── 📂 text_encoders/\n│   │   ├── qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors\n│   │   └── qwen3vl_4b_int8_convrot.safetensors\n│   └── 📂 vae/\n│       └── flux2-vae.safetensors\n```\n\n## Report Issue\n\nNote: if this workflow does not run, first make sure ComfyUI is up to date and its models are prepared ([update guide](https://docs.comfy.org/installation/update_comfyui)).\n\n1. **Desktop**: on the build's Overview tab click **Update**; if a node or feature is still missing, switch the update channel there to **Latest on GitHub** and update again (Stable is the default).\n2. **Portable**: run `update/update_comfyui.bat`.\n3. **Manual install**: `git checkout master && git pull` in the ComfyUI folder.\n4. **Comfy Cloud**: follows stable releases only, so this template may not be available there yet.\n\n- Cannot run / runtime errors: [ComfyUI/issues](https://github.com/comfyanonymous/ComfyUI/issues)\n- UI / frontend issues: [ComfyUI_frontend/issues](https://github.com/Comfy-Org/ComfyUI_frontend/issues)\n- Workflow issues: [workflow_templates/issues](https://github.com/Comfy-Org/workflow_templates/issues)\n"
+      ],
+      "widgets_values_named": {
+        "text": "## Input Asset\n\n- [fashion_portrait_blue_silk_gown_vis.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/fashion_portrait_blue_silk_gown_vis.png)\n\n## Model Links\n\n- [Hugging Face:black-forest-labs/flux-3-image-klein-comfy](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy)\n\n> **VRAM tip** — this template ships the quantised base checkpoint to keep the footprint small. With more than 24 GB of VRAM, use the bf16 weights instead: [`flux3-image-klein-base-bf16.safetensors`](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-base-bf16.safetensors).\n\n**diffusion_models**\n\n- [flux3-image-klein-base-int8-convrot.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-base-int8-convrot.safetensors)\n\n**text_encoders**\n\n- [qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors)\n- [qwen3vl_4b_int8_convrot.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors)\n\n**vae**\n\n- [flux2-vae.safetensors](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/vae/flux2-vae.safetensors)\n\n\n## Model Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   └── flux3-image-klein-base-int8-convrot.safetensors\n│   ├── 📂 text_encoders/\n│   │   ├── qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors\n│   │   └── qwen3vl_4b_int8_convrot.safetensors\n│   └── 📂 vae/\n│       └── flux2-vae.safetensors\n```\n\n## Report Issue\n\nNote: if this workflow does not run, first make sure ComfyUI is up to date and its models are prepared ([update guide](https://docs.comfy.org/installation/update_comfyui)).\n\n1. **Desktop**: on the build's Overview tab click **Update**; if a node or feature is still missing, switch the update channel there to **Latest on GitHub** and update again (Stable is the default).\n2. **Portable**: run `update/update_comfyui.bat`.\n3. **Manual install**: `git checkout master && git pull` in the ComfyUI folder.\n4. **Comfy Cloud**: follows stable releases only, so this template may not be available there yet.\n\n- Cannot run / runtime errors: [ComfyUI/issues](https://github.com/comfyanonymous/ComfyUI/issues)\n- UI / frontend issues: [ComfyUI_frontend/issues](https://github.com/Comfy-Org/ComfyUI_frontend/issues)\n- Workflow issues: [workflow_templates/issues](https://github.com/Comfy-Org/workflow_templates/issues)\n"
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 34,
+      "type": "PreviewAny",
+      "pos": [
+        865.4217480168636,
+        490
+      ],
+      "size": [
+        420,
+        490
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 63
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            64,
+            85
+          ]
+        }
+      ],
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 35,
+      "type": "MarkdownNote",
+      "pos": [
+        1490,
+        882.3532824433116
+      ],
+      "size": [
+        250,
+        100
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "Use `Empty Flux 2 Latent` node to customize image size\n\n`Create Bounding Boxes` node for creating prompts for precise editing"
+      ],
+      "widgets_values_named": {
+        "text": "Use `Empty Flux 2 Latent` node to customize image size\n\n`Create Bounding Boxes` node for creating prompts for precise editing"
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 44,
+      "type": "EmptyFlux2LatentImage",
+      "pos": [
+        1480,
+        712.3532824433116
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyFlux2LatentImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        1024,
+        1024,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 46,
+      "type": "CLIPLoader",
+      "pos": [
+        -110,
+        -760
+      ],
+      "size": [
+        440,
+        120
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            54
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors",
+        "flux3",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors",
+        "type": "flux3",
+        "device": "default"
+      }
+    },
+    {
+      "id": 47,
+      "type": "TextGenerateV2",
+      "pos": [
+        390,
+        -760
+      ],
+      "size": [
+        400,
+        520
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "showAdvanced": false,
+      "properties": {
+        "Node name for S&R": "TextGenerateV2"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 54
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 64
+        },
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 66
+        },
+        {
+          "name": "images.image2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "videos",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "videos.video1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "audios",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "audios.audio1",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "system_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "link": 60
+        },
+        {
+          "name": "model_state",
+          "shape": 7,
+          "type": "MODEL_STATE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "generated_text",
+          "type": "STRING",
+          "links": [
+            86
+          ]
+        },
+        {
+          "name": "thinking",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "model_state",
+          "type": "MODEL_STATE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "",
+        3584,
+        "on",
+        1,
+        1,
+        0.95,
+        0,
+        1,
+        0,
+        0,
+        false,
+        true,
+        "off"
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "max_length": 3584,
+        "sampling_mode": "on",
+        "sampling_mode.temperature": 1,
+        "sampling_mode.top_k": 1,
+        "sampling_mode.top_p": 0.95,
+        "sampling_mode.min_p": 0,
+        "sampling_mode.repetition_penalty": 1,
+        "sampling_mode.presence_penalty": 0,
+        "sampling_mode.seed": 0,
+        "thinking": false,
+        "use_default_template": true,
+        "mtp": "off"
+      }
+    },
+    {
+      "id": 48,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -110,
+        -590
+      ],
+      "size": [
+        440,
+        180
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            60
+          ]
+        }
+      ],
+      "title": "Text (System prompt)",
+      "widgets_values": [
+        "You are the prompt upsampler of an image-editing model. You see the reference image(s), attached in order (the first image, the second image, ...), and the user's short request. Expand it into ONE detailed, self-contained instruction: the caption the editing model receives together with the same images. Output only the instruction as one continuous English prose block, with no greetings, explanations, Markdown, JSON, coordinates, ids or angle-bracket tokens. Read a vague or conversational request as the most plausible edit of the supplied images.\\n\\nPick the voice by task shape. When one reference stays and gets bounded changes, write an imperative editing instruction on it (\\\"Remove the ...\\\", \\\"Change the ... to ...\\\", \\\"Zoom in on ...\\\"); a whole-image transformation opens with its scope (\\\"Convert the entire image into ...\\\", \\\"Apply a ... filter over the entire scene\\\", \\\"Horizontally flip the entire image so that ...\\\", \\\"Shift the camera viewpoint to ...\\\", then where the major elements should now be). When the references are drawn into a newly composed frame (combining subjects, a new scene, a garment, object or style donor), write a generation request (\\\"Create a photograph of ...\\\", \\\"Create an anime-style illustration of ...\\\", \\\"Generate a new image featuring ...\\\") that says what to take from each image, by ordinal, and what is newly generated.\\n\\nKeep every explicit edit, constraint, count, position, style cue and piece of wording, and decide what is left open as one concrete plan. Ground everything in what is actually visible: identify each referent unambiguously by its real appearance, never mention content that is not there, and use every image the user attached. State every end state concretely (which color, how large, which pose, which material) and give new content enough appearance to be generated. Cover the knock-on effects of the change (shadows, reflections, occlusion, perspective, scale, lighting) and say what fills a removed region. A zoom-in names what stays in frame and which neighbors are cropped out; an outpainting continues the scene in the same medium. Describe the change, not the whole scene, and close an editing instruction with one compact clause naming what stays unchanged; transferred people keep their identity, face and accessories unless asked otherwise. Transcribe on-image text verbatim in its original language inside double quotes, with line breaks as \\\\n, and match the original font, size and color when replacing it. Name recognizable public figures, brands and landmarks you can see. Directions are frame-relative; use no evaluative or quality words. Typical length is 50 to 150 words.\\n\\nOutput only the instruction."
+      ],
+      "widgets_values_named": {
+        "value": "You are the prompt upsampler of an image-editing model. You see the reference image(s), attached in order (the first image, the second image, ...), and the user's short request. Expand it into ONE detailed, self-contained instruction: the caption the editing model receives together with the same images. Output only the instruction as one continuous English prose block, with no greetings, explanations, Markdown, JSON, coordinates, ids or angle-bracket tokens. Read a vague or conversational request as the most plausible edit of the supplied images.\\n\\nPick the voice by task shape. When one reference stays and gets bounded changes, write an imperative editing instruction on it (\\\"Remove the ...\\\", \\\"Change the ... to ...\\\", \\\"Zoom in on ...\\\"); a whole-image transformation opens with its scope (\\\"Convert the entire image into ...\\\", \\\"Apply a ... filter over the entire scene\\\", \\\"Horizontally flip the entire image so that ...\\\", \\\"Shift the camera viewpoint to ...\\\", then where the major elements should now be). When the references are drawn into a newly composed frame (combining subjects, a new scene, a garment, object or style donor), write a generation request (\\\"Create a photograph of ...\\\", \\\"Create an anime-style illustration of ...\\\", \\\"Generate a new image featuring ...\\\") that says what to take from each image, by ordinal, and what is newly generated.\\n\\nKeep every explicit edit, constraint, count, position, style cue and piece of wording, and decide what is left open as one concrete plan. Ground everything in what is actually visible: identify each referent unambiguously by its real appearance, never mention content that is not there, and use every image the user attached. State every end state concretely (which color, how large, which pose, which material) and give new content enough appearance to be generated. Cover the knock-on effects of the change (shadows, reflections, occlusion, perspective, scale, lighting) and say what fills a removed region. A zoom-in names what stays in frame and which neighbors are cropped out; an outpainting continues the scene in the same medium. Describe the change, not the whole scene, and close an editing instruction with one compact clause naming what stays unchanged; transferred people keep their identity, face and accessories unless asked otherwise. Transcribe on-image text verbatim in its original language inside double quotes, with line breaks as \\\\n, and match the original font, size and color when replacing it. Name recognizable public figures, brands and landmarks you can see. Directions are frame-relative; use no evaluative or quality words. Typical length is 50 to 150 words.\\n\\nOutput only the instruction."
+      }
+    },
+    {
+      "id": 49,
+      "type": "Flux3LayoutPrompt",
+      "pos": [
+        -90,
+        490
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Flux3LayoutPrompt"
+      },
+      "inputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 89
+        },
+        {
+          "name": "element",
+          "type": "ARRAY",
+          "link": 76
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            63,
+            94
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Using <ref_image_0> as the reference, create one horizontal row of exactly five separate Minecraft enchanted books on a plain white background. Preserve the position, size, silhouette, perspective, pages and red ribbon of each corresponding reference book. Keep wide empty white gaps between all books. Do not connect or merge the books. Nothing appears in the gaps.\n\nThe five books show a coherent progression of the Supreme Sharpness enchantment. Sharp, angular cuts and blade-like facets grow directly from within the book cover itself, not as an icon pasted on top.\n\n<obj_1> is level 1: a clearly visible first angular cut and a small set of sharp facets.\n<obj_2> is level 2: the same transformation spreads across more of the cover.\n<obj_3> is level 3: deeper angular splits and more prominent blade-like facets.\n<obj_4> is level 4: the cover is substantially reshaped by interlocking sharp facets.\n<obj_5> is level 5: a dramatic transformation of the cover while the original book remains recognizable.\n\nCoarse Minecraft-style pixel art, large square pixels, crisp edges, limited palette. No tiny noisy details, no letters, no numbers, no labels, no extra objects, no red separator bars."
+      ],
+      "widgets_values_named": {
+        "prompt": "Using <ref_image_0> as the reference, create one horizontal row of exactly five separate Minecraft enchanted books on a plain white background. Preserve the position, size, silhouette, perspective, pages and red ribbon of each corresponding reference book. Keep wide empty white gaps between all books. Do not connect or merge the books. Nothing appears in the gaps.\n\nThe five books show a coherent progression of the Supreme Sharpness enchantment. Sharp, angular cuts and blade-like facets grow directly from within the book cover itself, not as an icon pasted on top.\n\n<obj_1> is level 1: a clearly visible first angular cut and a small set of sharp facets.\n<obj_2> is level 2: the same transformation spreads across more of the cover.\n<obj_3> is level 3: deeper angular splits and more prominent blade-like facets.\n<obj_4> is level 4: the cover is substantially reshaped by interlocking sharp facets.\n<obj_5> is level 5: a dramatic transformation of the cover while the original book remains recognizable.\n\nCoarse Minecraft-style pixel art, large square pixels, crisp edges, limited palette. No tiny noisy details, no letters, no numbers, no labels, no extra objects, no red separator bars."
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 50,
+      "type": "BatchImagesNode",
+      "pos": [
+        20,
+        -360
+      ],
+      "size": [
+        140,
+        90
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "BatchImagesNode"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "type": "IMAGE",
+          "link": 80
+        },
+        {
+          "name": "images.image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            66
+          ]
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "type": "ComfySwitchNode",
+      "pos": [
+        900,
+        -750
+      ],
+      "size": [
+        270,
+        80
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "inputs": [
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "STRING",
+          "link": 85
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "STRING",
+          "link": 86
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            68
+          ]
+        }
+      ],
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      }
+    },
+    {
+      "id": 52,
+      "type": "PreviewAny",
+      "pos": [
+        900,
+        -560
+      ],
+      "size": [
+        430,
+        260
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 68
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 54,
+      "type": "LoadImage",
+      "pos": [
+        -640,
+        -160
+      ],
+      "size": [
+        440,
+        490
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            73,
+            77,
+            78,
+            80,
+            103,
+            116,
+            121
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "1f36463a6e81a46c9cbb81728e40f72cb6cec1ab9486283feecd6e613af5dcae.jpg",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "1f36463a6e81a46c9cbb81728e40f72cb6cec1ab9486283feecd6e613af5dcae.jpg",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 55,
+      "type": "CreateBoundingBoxes",
+      "pos": [
+        -630,
+        390
+      ],
+      "size": [
+        420,
+        820
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateBoundingBoxes",
+        "bboxGrid": true
+      },
+      "inputs": [
+        {
+          "name": "background",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 73
+        },
+        {
+          "name": "bboxes",
+          "shape": 7,
+          "type": "BOUNDING_BOX,ARRAY,STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preview",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "bboxes",
+          "type": "BOUNDING_BOX",
+          "links": []
+        },
+        {
+          "name": "elements",
+          "type": "ARRAY",
+          "links": [
+            76,
+            92
+          ]
+        }
+      ],
+      "widgets_values": [
+        960,
+        160,
+        [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 160,
+            "height": 160,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "First book, level 1",
+              "palette": []
+            }
+          },
+          {
+            "x": 198,
+            "y": 0,
+            "width": 160,
+            "height": 160,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "Second book, level 2",
+              "palette": []
+            }
+          },
+          {
+            "x": 397,
+            "y": 0,
+            "width": 160,
+            "height": 160,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "Third book, level 3",
+              "palette": []
+            }
+          },
+          {
+            "x": 595,
+            "y": 0,
+            "width": 160,
+            "height": 160,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "Fourth book, level 4",
+              "palette": []
+            }
+          },
+          {
+            "x": 793,
+            "y": 0,
+            "width": 160,
+            "height": 160,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "Fifth book, level 5",
+              "palette": []
+            }
+          }
+        ],
+        []
+      ],
+      "widgets_values_named": {
+        "width": 960,
+        "height": 160,
+        "editor_state": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 160,
+            "height": 160,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "First book, level 1",
+              "palette": []
+            }
+          },
+          {
+            "x": 198,
+            "y": 0,
+            "width": 160,
+            "height": 160,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "Second book, level 2",
+              "palette": []
+            }
+          },
+          {
+            "x": 397,
+            "y": 0,
+            "width": 160,
+            "height": 160,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "Third book, level 3",
+              "palette": []
+            }
+          },
+          {
+            "x": 595,
+            "y": 0,
+            "width": 160,
+            "height": 160,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "Fourth book, level 4",
+              "palette": []
+            }
+          },
+          {
+            "x": 793,
+            "y": 0,
+            "width": 160,
+            "height": 160,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "Fifth book, level 5",
+              "palette": []
+            }
+          }
+        ],
+        "last_incoming": []
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 58,
+      "type": "CLIPTextEncode",
+      "pos": [
+        420,
+        140
+      ],
+      "size": [
+        440,
+        200
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 81
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            82,
+            101
+          ]
+        }
+      ],
+      "title": "Negative Prompt",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 59,
+      "type": "UNETLoader",
+      "pos": [
+        -100,
+        -140
+      ],
+      "size": [
+        440,
+        90
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "name": "flux3-image-klein-base-int8-convrot.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-base-int8-convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            83,
+            105
+          ]
+        }
+      ],
+      "widgets_values": [
+        "flux3-image-klein-base-int8-convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "flux3-image-klein-base-int8-convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 63,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -100,
+        754.3990126756726
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            87,
+            90
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Using <ref_image_0> as the reference, create one horizontal row of exactly five separate Minecraft enchanted books on a plain white background. Keep each book in its corresponding position and bounding box. Leave the gaps between books completely empty and white. Do not connect or merge the books.\n\nPreserve the recognizable silhouette, perspective, pages and red ribbon of the reference books. Keep the same overall size and position for each book. The transformation described in the following instructions must become part of each book's own material and structure, not an unrelated icon pasted on top.\n\nShow a clear progression from left to right:\n<obj_1>: level 1, a visible and recognizable initial transformation.\n<obj_2>: level 2, the transformation spreads and becomes more developed.\n<obj_3>: level 3, the transformation is stronger and more elaborate.\n<obj_4>: level 4, the book is substantially transformed while remaining recognizable.\n<obj_5>: level 5, the most dramatic and elaborate transformation in the row, still recognizable as the original book.\n\nEach level must build on the previous one through meaningful changes in shape and structure, not merely a color change or a fade. Use coarse Minecraft-style pixel art, large square pixels, crisp edges and a limited palette. No tiny noisy details, no letters, no numbers, no labels, no extra objects and no red separator bars."
+      ],
+      "widgets_values_named": {
+        "value": "Using <ref_image_0> as the reference, create one horizontal row of exactly five separate Minecraft enchanted books on a plain white background. Keep each book in its corresponding position and bounding box. Leave the gaps between books completely empty and white. Do not connect or merge the books.\n\nPreserve the recognizable silhouette, perspective, pages and red ribbon of the reference books. Keep the same overall size and position for each book. The transformation described in the following instructions must become part of each book's own material and structure, not an unrelated icon pasted on top.\n\nShow a clear progression from left to right:\n<obj_1>: level 1, a visible and recognizable initial transformation.\n<obj_2>: level 2, the transformation spreads and becomes more developed.\n<obj_3>: level 3, the transformation is stronger and more elaborate.\n<obj_4>: level 4, the book is substantially transformed while remaining recognizable.\n<obj_5>: level 5, the most dramatic and elaborate transformation in the row, still recognizable as the original book.\n\nEach level must build on the previous one through meaningful changes in shape and structure, not merely a color change or a fade. Use coarse Minecraft-style pixel art, large square pixels, crisp edges and a limited palette. No tiny noisy details, no letters, no numbers, no labels, no extra objects and no red separator bars."
+      }
+    },
+    {
+      "id": 64,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -30.000000000000014,
+        1018.7980253513451
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            88
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Enchantment: Supreme Sharpness, levels I to V.\n\nThe book embodies supernatural sharpness. Its leather cover is progressively split and reshaped into hard, angular, blade-like planes. These planes emerge from the book's own structure: they are not a sword, a weapon placed on top, or a separate emblem.\n\nLevel I: a distinct diagonal cut opens across the cover, exposing a bright sharp edge. A few angular facets begin to rise from the leather. The enchantment is already clearly visible.\n\nLevel II: the original cut branches into several connected, jagged splits. More raised facets emerge and follow the direction of the cut, as if the cover were being sharpened from within.\n\nLevel III: the cuts spread across the cover and the facets interlock. Some edges overlap the book's corners, creating a stronger impression of cutting motion while preserving the book's silhouette.\n\nLevel IV: larger angular planes grow out of the cover and fold around its edges. The split pattern becomes denser and more forceful, while the pages and red ribbon remain recognizable.\n\nLevel V: the cover has become a dramatic arrangement of layered, razor-sharp planes and deep connected splits. The forms suggest a powerful cutting motion frozen in a single image. It is still unmistakably the original enchanted book.\n\nUse chunky Minecraft-style pixel art. Build all cuts and facets from large, clearly separated square pixels, with clean stepped diagonals and a restrained palette. Avoid smooth gradients, thin noisy lines, tiny scratches and high-resolution detail."
+      ],
+      "widgets_values_named": {
+        "value": "Enchantment: Supreme Sharpness, levels I to V.\n\nThe book embodies supernatural sharpness. Its leather cover is progressively split and reshaped into hard, angular, blade-like planes. These planes emerge from the book's own structure: they are not a sword, a weapon placed on top, or a separate emblem.\n\nLevel I: a distinct diagonal cut opens across the cover, exposing a bright sharp edge. A few angular facets begin to rise from the leather. The enchantment is already clearly visible.\n\nLevel II: the original cut branches into several connected, jagged splits. More raised facets emerge and follow the direction of the cut, as if the cover were being sharpened from within.\n\nLevel III: the cuts spread across the cover and the facets interlock. Some edges overlap the book's corners, creating a stronger impression of cutting motion while preserving the book's silhouette.\n\nLevel IV: larger angular planes grow out of the cover and fold around its edges. The split pattern becomes denser and more forceful, while the pages and red ribbon remain recognizable.\n\nLevel V: the cover has become a dramatic arrangement of layered, razor-sharp planes and deep connected splits. The forms suggest a powerful cutting motion frozen in a single image. It is still unmistakably the original enchanted book.\n\nUse chunky Minecraft-style pixel art. Build all cuts and facets from large, clearly separated square pixels, with clean stepped diagonals and a restrained palette. Avoid smooth gradients, thin noisy lines, tiny scratches and high-resolution detail."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 65,
+      "type": "StringConcatenate",
+      "pos": [
+        440,
+        1018.7980253513452
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 87
+        },
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 88
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            89
+          ]
+        }
+      ],
+      "widgets_values": [
+        "",
+        "",
+        "   "
+      ],
+      "widgets_values_named": {
+        "string_a": "",
+        "string_b": "",
+        "delimiter": "   "
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 66,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -30.000000000000004,
+        1275.336797874323
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            91
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Enchantment: Blood-Drinker's Edge, levels I to V.\n\nThe book itself behaves like an ancient object that absorbs blood. Dark crimson channels grow through its leather cover and converge toward a recessed center. The transformation is made from the book's own material, not a blood-drop icon or an object pasted on top.\n\nLevel I: one clearly visible crimson channel opens in the cover and bends toward the center. A small section of leather is drawn inward.\n\nLevel II: the channel divides into several connected branches. The leather around the center folds inward, suggesting the book is beginning to drink.\n\nLevel III: thicker branching channels spread across the cover and feed a deeper central hollow. The cover appears pulled toward it.\n\nLevel IV: raised, dark crimson ridges surround the hollow and curl inward. The transformed structure spreads toward the edges of the book.\n\nLevel V: a dramatic network of interwoven channels and inward-curving ridges covers much of the book. The deep central hollow gives the impression of a powerful, continuous draw, frozen in a single image. The book, its pages and its red ribbon remain recognizable.\n\nUse chunky Minecraft-style pixel art: large square pixels, bold stepped shapes, crisp edges and a restrained dark red and brown palette. No smooth gradients, tiny veins, fine scratches or noisy high-resolution details."
+      ],
+      "widgets_values_named": {
+        "value": "Enchantment: Blood-Drinker's Edge, levels I to V.\n\nThe book itself behaves like an ancient object that absorbs blood. Dark crimson channels grow through its leather cover and converge toward a recessed center. The transformation is made from the book's own material, not a blood-drop icon or an object pasted on top.\n\nLevel I: one clearly visible crimson channel opens in the cover and bends toward the center. A small section of leather is drawn inward.\n\nLevel II: the channel divides into several connected branches. The leather around the center folds inward, suggesting the book is beginning to drink.\n\nLevel III: thicker branching channels spread across the cover and feed a deeper central hollow. The cover appears pulled toward it.\n\nLevel IV: raised, dark crimson ridges surround the hollow and curl inward. The transformed structure spreads toward the edges of the book.\n\nLevel V: a dramatic network of interwoven channels and inward-curving ridges covers much of the book. The deep central hollow gives the impression of a powerful, continuous draw, frozen in a single image. The book, its pages and its red ribbon remain recognizable.\n\nUse chunky Minecraft-style pixel art: large square pixels, bold stepped shapes, crisp edges and a restrained dark red and brown palette. No smooth gradients, tiny veins, fine scratches or noisy high-resolution details."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 67,
+      "type": "StringConcatenate",
+      "pos": [
+        439.99999999999994,
+        1274.336797874323
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 90
+        },
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "widget": {
+            "name": "string_b"
+          },
+          "link": 91
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            93
+          ]
+        }
+      ],
+      "widgets_values": [
+        "",
+        "",
+        "   "
+      ],
+      "widgets_values_named": {
+        "string_a": "",
+        "string_b": "",
+        "delimiter": "   "
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 68,
+      "type": "Flux3LayoutPrompt",
+      "pos": [
+        910,
+        1275.336797874323
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Flux3LayoutPrompt"
+      },
+      "inputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 93
+        },
+        {
+          "name": "element",
+          "type": "ARRAY",
+          "link": 92
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            95
+          ]
+        }
+      ],
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "prompt": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 69,
+      "type": "CreateList",
+      "pos": [
+        1362.1781268469408,
+        1274.1517101602253
+      ],
+      "size": [
+        140,
+        66
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateList"
+      },
+      "inputs": [
+        {
+          "name": "inputs",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "inputs.input0",
+          "type": "*",
+          "link": 94
+        },
+        {
+          "name": "inputs.input1",
+          "shape": 7,
+          "type": "*",
+          "link": 95
+        },
+        {
+          "name": "inputs.input2",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "list",
+          "shape": 6,
+          "type": "*",
+          "links": [
+            96
+          ]
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "type": "GetItemFromList",
+      "pos": [
+        900,
+        163.46010758391162
+      ],
+      "size": [
+        278.386328125,
+        58
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetItemFromList"
+      },
+      "inputs": [
+        {
+          "name": "list",
+          "type": "*",
+          "link": 97
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": [
+            98
+          ]
+        }
+      ],
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "index": 0
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 71,
+      "type": "GetItemFromList",
+      "pos": [
+        900,
+        255.46010758391162
+      ],
+      "size": [
+        278.386328125,
+        58
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetItemFromList"
+      },
+      "inputs": [
+        {
+          "name": "list",
+          "type": "*",
+          "link": 99
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": [
+            104
+          ]
+        }
+      ],
+      "widgets_values": [
+        1
+      ],
+      "widgets_values_named": {
+        "index": 1
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 73,
+      "type": "ReferenceMultiLatent",
+      "pos": [
+        1208.386328125,
+        170
+      ],
+      "size": [
+        280,
+        138
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ReferenceMultiLatent"
+      },
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 104
+        },
+        {
+          "name": "negative",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 101
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 102
+        },
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 103
+        },
+        {
+          "name": "images.image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            109
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            110
+          ]
+        },
+        {
+          "name": "empty_latent",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "keep resolution"
+      ],
+      "widgets_values_named": {
+        "resolution": "keep resolution"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 74,
+      "type": "KSampler",
+      "pos": [
+        1518.386328125,
+        126.01059227790006
+      ],
+      "size": [
+        210,
+        261.9999701594969
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 105
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 109
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 110
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 126
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            114
+          ]
+        }
+      ],
+      "widgets_values": [
+        341993890347040,
+        "randomize",
+        50,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 341993890347040,
+        "control_after_generate": "randomize",
+        "steps": 50,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 75,
+      "type": "VAEDecode",
+      "pos": [
+        2001.0799201692266,
+        102.6880392527292
+      ],
+      "size": [
+        210,
+        50
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 38,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 114
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 113
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "type": "SaveImage",
+      "pos": [
+        2277.5701249223976,
+        102.6880392527292
+      ],
+      "size": [
+        495.86499034348,
+        74
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 135
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            118
+          ]
+        }
+      ],
+      "widgets_values": [
+        "blood_drinkers_edge"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "blood_drinkers_edge"
+      }
+    },
+    {
+      "id": 77,
+      "type": "ImageCompare",
+      "pos": [
+        2754.4194188629453,
+        102.6880392527292
+      ],
+      "size": [
+        714.6101073417293,
+        186.00000010878443
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompare"
+      },
+      "inputs": [
+        {
+          "name": "image_a",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 116
+        },
+        {
+          "name": "image_b",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 118
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 78,
+      "type": "LoadImage",
+      "pos": [
+        -1212.048291811825,
+        915.1409225080288
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            119
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            124,
+            131
+          ]
+        }
+      ],
+      "widgets_values": [
+        "26a742e74b0e0f2f17f6939530e9e04893f04058cb336060d59e43563a29d92f.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "26a742e74b0e0f2f17f6939530e9e04893f04058cb336060d59e43563a29d92f.png",
+        "upload": "image"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 79,
+      "type": "ImageToMask",
+      "pos": [
+        -1212.048291811825,
+        638.0508848355944
+      ],
+      "size": [
+        282.8638671875,
+        58
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 119
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "red"
+      ],
+      "widgets_values_named": {
+        "channel": "red"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 83,
+      "type": "VAEEncode",
+      "pos": [
+        -1069.184424624325,
+        368.96084716316005
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 121
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 122
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            123
+          ]
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "type": "SetLatentNoiseMask",
+      "pos": [
+        -897,
+        226
+      ],
+      "size": [
+        256.4693359375,
+        46
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetLatentNoiseMask"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 123
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 124
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            125,
+            126
+          ]
+        }
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 86,
+      "type": "EmptyImage",
+      "pos": [
+        1780.0517162811307,
+        -503
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            129
+          ]
+        }
+      ],
+      "widgets_values": [
+        960,
+        160,
+        1,
+        16777215
+      ],
+      "widgets_values_named": {
+        "width": 960,
+        "height": 160,
+        "batch_size": 1,
+        "color": 16777215
+      }
+    },
+    {
+      "id": 87,
+      "type": "CreateList",
+      "pos": [
+        2154.971275363033,
+        -440.7240081590042
+      ],
+      "size": [
+        140,
+        66
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateList"
+      },
+      "inputs": [
+        {
+          "name": "inputs",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "inputs.input0",
+          "type": "*",
+          "link": 127
+        },
+        {
+          "name": "inputs.input1",
+          "shape": 7,
+          "type": "*",
+          "link": 128
+        },
+        {
+          "name": "inputs.input2",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "list",
+          "shape": 6,
+          "type": "*",
+          "links": [
+            130
+          ]
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        2338.325015457538,
+        -456.4445655037378
+      ],
+      "size": [
+        296.5625,
+        146
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 129
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 130
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 131
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            132,
+            134
+          ]
+        }
+      ],
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 89,
+      "type": "GetItemFromList",
+      "pos": [
+        2277.5701249223976,
+        -629.4406683449449
+      ],
+      "size": [
+        278.386328125,
+        58
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetItemFromList"
+      },
+      "inputs": [
+        {
+          "name": "list",
+          "type": "*",
+          "link": 132
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": [
+            133
+          ]
+        }
+      ],
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "index": 0
+      }
+    },
+    {
+      "id": 90,
+      "type": "GetItemFromList",
+      "pos": [
+        2595.4192538347334,
+        -629.4406683449449
+      ],
+      "size": [
+        278.386328125,
+        58
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetItemFromList"
+      },
+      "inputs": [
+        {
+          "name": "list",
+          "type": "*",
+          "link": 134
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": [
+            135
+          ]
+        }
+      ],
+      "widgets_values": [
+        1
+      ],
+      "widgets_values_named": {
+        "index": 1
+      }
+    }
+  ],
+  "links": [
+    [
+      4,
+      7,
+      0,
+      8,
+      0,
+      "LATENT"
+    ],
+    [
+      5,
+      3,
+      0,
+      8,
+      1,
+      "VAE"
+    ],
+    [
+      63,
+      49,
+      0,
+      34,
+      0,
+      "STRING"
+    ],
+    [
+      68,
+      51,
+      0,
+      52,
+      0,
+      "*"
+    ],
+    [
+      83,
+      59,
+      0,
+      7,
+      0,
+      "MODEL"
+    ],
+    [
+      43,
+      2,
+      0,
+      4,
+      1,
+      "CLIP"
+    ],
+    [
+      54,
+      46,
+      0,
+      47,
+      0,
+      "CLIP"
+    ],
+    [
+      64,
+      34,
+      0,
+      47,
+      1,
+      "STRING"
+    ],
+    [
+      60,
+      48,
+      0,
+      47,
+      9,
+      "STRING"
+    ],
+    [
+      66,
+      50,
+      0,
+      47,
+      3,
+      "IMAGE"
+    ],
+    [
+      80,
+      54,
+      0,
+      50,
+      1,
+      "IMAGE"
+    ],
+    [
+      22,
+      17,
+      0,
+      7,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      23,
+      17,
+      1,
+      7,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      78,
+      54,
+      0,
+      18,
+      0,
+      "IMAGE"
+    ],
+    [
+      30,
+      9,
+      0,
+      18,
+      1,
+      "IMAGE"
+    ],
+    [
+      76,
+      55,
+      2,
+      49,
+      1,
+      "ARRAY"
+    ],
+    [
+      85,
+      34,
+      0,
+      51,
+      0,
+      "STRING"
+    ],
+    [
+      86,
+      47,
+      0,
+      51,
+      1,
+      "STRING"
+    ],
+    [
+      73,
+      54,
+      0,
+      55,
+      0,
+      "IMAGE"
+    ],
+    [
+      81,
+      2,
+      0,
+      58,
+      0,
+      "CLIP"
+    ],
+    [
+      87,
+      63,
+      0,
+      65,
+      0,
+      "STRING"
+    ],
+    [
+      88,
+      64,
+      0,
+      65,
+      1,
+      "STRING"
+    ],
+    [
+      89,
+      65,
+      0,
+      49,
+      0,
+      "STRING"
+    ],
+    [
+      90,
+      63,
+      0,
+      67,
+      0,
+      "STRING"
+    ],
+    [
+      91,
+      66,
+      0,
+      67,
+      1,
+      "STRING"
+    ],
+    [
+      92,
+      55,
+      2,
+      68,
+      1,
+      "ARRAY"
+    ],
+    [
+      93,
+      67,
+      0,
+      68,
+      0,
+      "STRING"
+    ],
+    [
+      94,
+      49,
+      0,
+      69,
+      1,
+      "STRING"
+    ],
+    [
+      95,
+      68,
+      0,
+      69,
+      2,
+      "STRING"
+    ],
+    [
+      96,
+      69,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      97,
+      4,
+      0,
+      70,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      99,
+      4,
+      0,
+      71,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      105,
+      59,
+      0,
+      74,
+      0,
+      "MODEL"
+    ],
+    [
+      109,
+      73,
+      0,
+      74,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      110,
+      73,
+      1,
+      74,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      113,
+      3,
+      0,
+      75,
+      1,
+      "VAE"
+    ],
+    [
+      114,
+      74,
+      0,
+      75,
+      0,
+      "LATENT"
+    ],
+    [
+      116,
+      54,
+      0,
+      77,
+      0,
+      "IMAGE"
+    ],
+    [
+      118,
+      76,
+      0,
+      77,
+      1,
+      "IMAGE"
+    ],
+    [
+      119,
+      78,
+      0,
+      79,
+      0,
+      "IMAGE"
+    ],
+    [
+      121,
+      54,
+      0,
+      83,
+      0,
+      "IMAGE"
+    ],
+    [
+      122,
+      3,
+      0,
+      83,
+      1,
+      "VAE"
+    ],
+    [
+      123,
+      83,
+      0,
+      85,
+      0,
+      "LATENT"
+    ],
+    [
+      124,
+      78,
+      1,
+      85,
+      1,
+      "MASK"
+    ],
+    [
+      125,
+      85,
+      0,
+      7,
+      3,
+      "LATENT"
+    ],
+    [
+      126,
+      85,
+      0,
+      74,
+      3,
+      "LATENT"
+    ],
+    [
+      127,
+      8,
+      0,
+      87,
+      1,
+      "IMAGE"
+    ],
+    [
+      128,
+      75,
+      0,
+      87,
+      2,
+      "IMAGE"
+    ],
+    [
+      129,
+      86,
+      0,
+      88,
+      0,
+      "IMAGE"
+    ],
+    [
+      130,
+      87,
+      0,
+      88,
+      1,
+      "IMAGE"
+    ],
+    [
+      131,
+      78,
+      1,
+      88,
+      2,
+      "MASK"
+    ],
+    [
+      132,
+      88,
+      0,
+      89,
+      0,
+      "IMAGE"
+    ],
+    [
+      133,
+      89,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      98,
+      70,
+      0,
+      17,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      82,
+      58,
+      0,
+      17,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      25,
+      3,
+      0,
+      17,
+      2,
+      "VAE"
+    ],
+    [
+      77,
+      54,
+      0,
+      17,
+      4,
+      "IMAGE"
+    ],
+    [
+      104,
+      71,
+      0,
+      73,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      101,
+      58,
+      0,
+      73,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      102,
+      3,
+      0,
+      73,
+      2,
+      "VAE"
+    ],
+    [
+      103,
+      54,
+      0,
+      73,
+      4,
+      "IMAGE"
+    ],
+    [
+      134,
+      88,
+      0,
+      90,
+      0,
+      "IMAGE"
+    ],
+    [
+      135,
+      90,
+      0,
+      76,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Models",
+      "bounding": [
+        -120,
+        -240,
+        490,
+        610
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Prompt",
+      "bounding": [
+        400,
+        -240,
+        470,
+        610
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Sampling",
+      "bounding": [
+        1371.153764806945,
+        -240,
+        460,
+        610
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Plug more reference images here",
+      "bounding": [
+        900,
+        -240,
+        450,
+        610
+      ],
+      "color": "#A88",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "User Prompt",
+      "bounding": [
+        -120,
+        400,
+        1470,
+        620
+      ],
+      "color": "#A88",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "Prompt Enhancer",
+      "bounding": [
+        -120,
+        -830,
+        1470,
+        560
+      ],
+      "color": "#444",
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "Upload Input Image here",
+      "bounding": [
+        -670,
+        -240,
+        520,
+        1480
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "Custom size",
+      "bounding": [
+        1390,
+        632.3532824433116,
+        454.8369607067084,
+        387.6467175566883
+      ],
+      "color": "#444",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9110681645447513,
+      "offset": [
+        218.879987967406,
+        1134.8044908287002
+      ]
+    },
+    "frontendVersion": "1.62.3",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
