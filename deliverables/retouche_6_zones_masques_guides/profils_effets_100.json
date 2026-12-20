@@ -1,0 +1,802 @@
+[
+  {
+    "index": 1,
+    "enchantment": "supreme_sharpness",
+    "declared_maximum": 100,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": true,
+    "motion": "A directional silvery cutting glint follows a cover facet; in the strongest allowed book only, short sparse rays may radiate without becoming a sword."
+  },
+  {
+    "index": 2,
+    "enchantment": "blood_drinkers_edge",
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "A viscous dark-crimson channel curls inward; at stronger permitted stages, one or two heavy short droplets can cling below the cover while the central siphon stays readable."
+  },
+  {
+    "index": 3,
+    "enchantment": "feigenbaum_cascade",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "The direction of movement is from the single stem toward the crowded terminating side. Arrange the branch lengths and offsets to suggest an accelerating succession of splits frozen in one frame."
+  },
+  {
+    "index": 4,
+    "enchantment": "sandpile_critical",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "All falling forms share the same downward diagonal, with a clear high origin and lower landing region. Vary size and spacing in intentional block clusters: do not distribute uniform speckles across the entire cover."
+  },
+  {
+    "index": 5,
+    "enchantment": "titan_grasp",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "The motion is centripetal and physical: fingers originate at the edges of the book, arc inward and progressively close around the center. In the strongest candidate, make the narrowing opening between the stone segments visibly smaller than at II."
+  },
+  {
+    "index": 6,
+    "enchantment": "miasma_shroud",
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "strong_aura_art_direction": false,
+    "motion": "Dirty swamp-green and muted violet cover folds develop raised olive warts and an attached, sagging miasma veil; at the maximal candidate a compact asymmetrical burst ejects a few coarse green-violet dust clumps, not a radial Plague Nova. The book, ribbon and pages remain visible."
+  },
+  {
+    "index": 7,
+    "enchantment": "plague_nova",
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "strong_aura_art_direction": true,
+    "motion": "A sparse, incomplete outward plague front uses irregular sickly olive spore clusters, distinct from the clinging miasma veil; keep the center and book clear."
+  },
+  {
+    "index": 8,
+    "enchantment": "eclipse_veil",
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "strong_aura_art_direction": true,
+    "motion": "A tiny dark eclipsed center is integrated in the cover; only the strongest permitted state can have an incomplete pale-gold and violet corona, not a generic star."
+  },
+  {
+    "index": 9,
+    "enchantment": "null_rift",
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "strong_aura_art_direction": false,
+    "motion": "An inward black-violet tear pulls one or two adjacent blocky fragments toward a recessed cover seam; do not turn it into an outward fire burst."
+  },
+  {
+    "index": 10,
+    "enchantment": "horizon_gate",
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "strong_aura_art_direction": true,
+    "motion": "An integrated violet framed passage has a sparse inward/outward directional trace; only its strongest permitted state may use a restrained horizon glow."
+  },
+  {
+    "index": 11,
+    "enchantment": "chain_collapse",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "The action travels along the sequence before converging into the final collapse. Use changes in segment spacing, angle and visible fracture state to show a time-ordered domino effect frozen in one frame."
+  },
+  {
+    "index": 12,
+    "enchantment": "sandstorm_dune",
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "strong_aura_art_direction": false,
+    "motion": "Use tan stepped grains trailing horizontally downwind; no white-gray fog or circular blast."
+  },
+  {
+    "index": 13,
+    "enchantment": "tempest",
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "strong_aura_art_direction": true,
+    "motion": "A compact hollow teal cyclone has stepped intake and a few upward wind facets; only its strongest permitted candidate may extend slightly upward."
+  },
+  {
+    "index": 14,
+    "enchantment": "thorn_maw",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Arrange each root from a visible origin at the cover or binding through a bent joint to its inward-pointing tip. The scene reads as capture then biting, not as random foliage."
+  },
+  {
+    "index": 15,
+    "enchantment": "verdant_sap_bloom",
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "strong_aura_art_direction": true,
+    "motion": "Bright amber sap emerges among living green roots: a slow viscous attached bead and, only at the strongest allowed candidate, a restrained crown of golden rays."
+  },
+  {
+    "index": 16,
+    "enchantment": "wildwood_awakening",
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "strong_aura_art_direction": true,
+    "motion": "Interlocking woody roots and a low foliage canopy suggest a banyan grove; only strongest allowed candidate gets a few pale green facets rising above the cover."
+  },
+  {
+    "index": 17,
+    "enchantment": "advanced_sharpness",
+    "declared_maximum": 25,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Keep the visual trajectory legible: incoming line of force, shared facet, secondary outgoing trajectory. Spread the edge by changing its geometry and raised material, not by simply adding random sparkle."
+  },
+  {
+    "index": 18,
+    "enchantment": "extreme_sharpness",
+    "declared_maximum": 20,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Emphasize a single directional entry-to-exit strike: a thick bright cutting plane, deep channel and differently displaced heavy plates. Preserve one dominant cut instead of many identical slashes or dense visual noise."
+  },
+  {
+    "index": 19,
+    "enchantment": "ultra_sharpness",
+    "declared_maximum": 15,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Use coherent parallel motion with staggered depths: near plane, recessed channel, next plane. Let the number, shape and coverage of planes grow across five candidates, preserving a continuous binding and visible page block."
+  },
+  {
+    "index": 20,
+    "enchantment": "titan_slayer",
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Show an unambiguous cause and effect: focused entry into a massive seam, plates displaced away from the impact, controlled low shock. Large heavy faces should dominate over the relatively small bright impact."
+  },
+  {
+    "index": 21,
+    "enchantment": "giant_slayer",
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Keep the sequence directional and grounded: tall mass, low support cut, progressively wider notch, increasingly obvious lean. Use a few massive surfaces and readable gaps, not a cloud of rubble."
+  },
+  {
+    "index": 22,
+    "enchantment": "swift_strike",
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Make speed visible by a consistent direction, ordered offsets, short repeated silhouettes and a clear leading edge. Increase the span and complexity of the book structure at each step, not simply the number of isolated streaks."
+  },
+  {
+    "index": 23,
+    "enchantment": "extension",
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "The viewer must read a single continuous route from book spine to elbow to wrist to open fingertips. Increase length and articulation left to right; foreshortening and broad dark joints convey distance while the five books keep equal overall positions."
+  },
+  {
+    "index": 24,
+    "enchantment": "cursed_blade",
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Use large separated structural fractures and visibly loosened connections to convey risk at a glance. Increase instability and exposure across the five candidates; leave enough solid book to remain identifiable."
+  },
+  {
+    "index": 25,
+    "enchantment": "battle_hardened",
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Show wear accumulating at consistent corners and along the same primary gouge. Emphasize the contrast between removed outer leather and exposed reinforced inner material."
+  },
+  {
+    "index": 26,
+    "enchantment": "new_edge",
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Convey freshness through uninterrupted contours, broad clean surfaces and deliberate reflective highlights. Increase the size and arrangement of cutting planes through the sequence while preserving the same immaculate materials."
+  },
+  {
+    "index": 27,
+    "enchantment": "bloodthirst",
+    "declared_maximum": 10,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "Show a crimson life-return current flowing inward with at most a heavy short attached drip, not an outward blood explosion."
+  },
+  {
+    "index": 28,
+    "enchantment": "bloodthirsty",
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "Use crimson inward channels plus a short asymmetric speed trail, distinctly faster than the slower Bloodthirst siphon."
+  },
+  {
+    "index": 29,
+    "enchantment": "blood_pact",
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "Show a small red outgoing channel feeding a different stronger strike; the exchange stays bounded, no healing aura."
+  },
+  {
+    "index": 30,
+    "enchantment": "blood_transfusion",
+    "declared_maximum": 10,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "A gentle rose-red outward transfer remains attached and nonviolent; use a rounded viscous bead rather than an aggressive bloody spray."
+  },
+  {
+    "index": 31,
+    "enchantment": "blood_edge",
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "Keep crimson recovery inward and a separate olive-green venom seep outward; their directions and viscosities differ."
+  },
+  {
+    "index": 32,
+    "enchantment": "wither_edge",
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "Dry, charcoal-gray and violet withering edges crumble into a few blocky ash fragments; no red blood or flame."
+  },
+  {
+    "index": 33,
+    "enchantment": "wither_blade",
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "The motion is an inward, concentrated strike into a previously damaged layer, not an expanding decay from a fresh cut. The entrance grows wider and the split becomes deeper from left to right; a few angular plates can lift but should not resemble exploding shrapnel or flames."
+  },
+  {
+    "index": 34,
+    "enchantment": "crit_rate",
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "The force gathers inward through converging book edges, then makes one short bright outward snap. Later books extend and reshape the convergence into layered beveled ridges; they do not simply add star particles."
+  },
+  {
+    "index": 35,
+    "enchantment": "dive_strike",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Lead the eye diagonally from the high trailing facets, through the plunging cover, to a low compact lateral pressure ripple. Later forms deepen the downward wedge and spread the ground ripple, never turning the trail into a comet tail."
+  },
+  {
+    "index": 36,
+    "enchantment": "meteoric_slam",
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "A descending dark molten edge gives a small orange ember trail and compact point of impact; do not make an uncontrolled ring."
+  },
+  {
+    "index": 37,
+    "enchantment": "combo_slash",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Show a readable temporal rhythm from an early shorter cut to later larger offset cuts, like successive frames captured on one object. Increase overlap, interruption and forward momentum without turning the whole cover into uniform parallel stripes."
+  },
+  {
+    "index": 38,
+    "enchantment": "annihilating_sweep",
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": true,
+    "motion": "A wide compressed steel-gray pressure arc, not flame; only the strongest permitted state can produce a short broken outward force halo."
+  },
+  {
+    "index": 39,
+    "enchantment": "fiery_sweep",
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "A single open orange-gold directional flame sweep may shed a few rare chunky ember flecks outside the cover; never fill the background with fire."
+  },
+  {
+    "index": 40,
+    "enchantment": "sweeping_burn_slash",
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "A low broken warm red-orange burning band has heavier cooled trailing blocks suggesting drag; avoid ice, generic yellow sparks or a full halo."
+  },
+  {
+    "index": 41,
+    "enchantment": "unbreakable",
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "There is no attack motion or repair animation: show resistance through compression and continuous unbroken load paths. In later alternatives change the architecture and overlap of the shell, making its structure more complete without implying more than the single registered level."
+  },
+  {
+    "index": 42,
+    "enchantment": "soul_bound",
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "The visual story is departure and return, directed back toward the anchored binding. Increase the length and depth of the folded ribbon in successive alternatives while keeping a quiet central light and a recognizably intact book; no full ghostly character is needed."
+  },
+  {
+    "index": 43,
+    "enchantment": "beheading",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Begin with compression at the spine, continue through a short decisive diagonal downward cut into the broken slab, and end in a restrained forward surge. The first two elements must remain physically legible; the surge should convey strength and speed without becoming fire or extra attacks."
+  },
+  {
+    "index": 44,
+    "enchantment": "decapitation",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "This scene is deliberately still and collectible. Later designs deepen the reliquary and arrange more protective cover architecture around the same single trophy silhouette."
+  },
+  {
+    "index": 45,
+    "enchantment": "guillotine",
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "A vertical stepped descent dominates the composition: upper weight, open gap, threatened lower plane. Later proposals bring the slab closer and reshape the rails, with a compact compressed impact at the end."
+  },
+  {
+    "index": 46,
+    "enchantment": "summon_army",
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "The movement goes from the book’s central binding outward into a compact formation, like a call being answered. Use stacked architectural planes and coherent offsets rather than tiny noisy crowds."
+  },
+  {
+    "index": 47,
+    "enchantment": "shadow_hunt",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "The eye moves from the small lit corner into a sheltered dark channel and along the forward ridge to a compact striking point. Expand the structured darkness and hidden strength in later positions, keeping the lighting condition legible and the page block visible."
+  },
+  {
+    "index": 48,
+    "enchantment": "plunder_wealth",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "A seam opens across the cover to reveal an increasing quantity and scale of green treasure. A few facets may protrude but stay attached to or near the book; the composition remains one book rather than a loose pile of loot."
+  },
+  {
+    "index": 49,
+    "enchantment": "weakness_wound",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "The visual direction is inward attempted closure that stalls at the dark wound. As alternatives progress, deepen the recessed seam and build a clearer offset between the opposing repair-like planes, while avoiding gory details."
+  },
+  {
+    "index": 50,
+    "enchantment": "weakness_trauma",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Read one forceful inward compression, a short outward burst of sparks, then lagging offset cover segments. Later designs enlarge the concussive depression and displaced planes rather than increasing a continuous wound or adding unrelated lightning."
+  },
+  {
+    "index": 51,
+    "enchantment": "brutal",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "The arc is short and deliberate: a large cover mass presses forward, contacts the receiving slab, then sends it outward. Show knockback by offset displacement and open gaps, not long thin speed lines or constant rapid slashes."
+  },
+  {
+    "index": 52,
+    "enchantment": "mighty_strike",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Concentrate force along a single forward axis: stable spine, firm cover striker, compact contact, then a displaced front segment. Later alternatives strengthen the mass and distance of this straight push without the bulky slow wind-up of Brutal."
+  },
+  {
+    "index": 53,
+    "enchantment": "sighing_strike",
+    "declared_maximum": 3,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "A desaturated soul-blue exhalation has a short heavy trailing curl, not a fire plume or plague cloud."
+  },
+  {
+    "index": 54,
+    "enchantment": "flint_strike",
+    "declared_maximum": 3,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "Two flint-like facets meet at one localized orange contact: at high eligible stages only one or two sparse blocky sparks emerge."
+  },
+  {
+    "index": 55,
+    "enchantment": "promising_blade",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Frozen impact concept: the edge advances into a solid plane, that plane deforms around the point of contact, and a restrained geometric shimmer indicates the force. A future animation could cycle compression and release but no animation is generated by this JSON."
+  },
+  {
+    "index": 56,
+    "enchantment": "minor_dive_strike",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Suggested frozen action: a falling book-shaped mass descends along a diagonal, its air trail follows above, and a small contact facet lights up. A prospective animation could shift those facets downward, but the workflow outputs a single still image."
+  },
+  {
+    "index": 57,
+    "enchantment": "poison_scar",
+    "declared_maximum": 3,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "A previously poisoned dark green seam ruptures locally, letting a thick olive toxic bead escape; no red healing current."
+  },
+  {
+    "index": 58,
+    "enchantment": "predators_scent",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Frozen animation concept: the marked fragment becomes visible, a compact crimson pulse appears at the pre-existing injury, and a forward ridge accelerates toward it. A later loop could pulse the outline and shift the short speed facets, but this file does not create animation."
+  },
+  {
+    "index": 59,
+    "enchantment": "sense",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Frozen animation idea: the cover edge makes contact, then the outline lights around the target-like slab. A possible future animation would brighten and dim the same contour without moving the book; the present workflow creates only a still image."
+  },
+  {
+    "index": 60,
+    "enchantment": "desperate_kill",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Frozen action logic: the low ember contracts, a narrow channel funnels its remaining energy forward, then the cover edge commits to one decisive strike. A future animation might pulse the inner ember and advance the edge, but the JSON outputs one static composition."
+  },
+  {
+    "index": 61,
+    "enchantment": "food_power_strike",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Frozen action: a full warm reservoir compresses, a thick amber channel moves toward the striking edge, and a compact impact facet brightens. A prospective loop could pulse the channel; this single image cannot provide an actual animated texture."
+  },
+  {
+    "index": 62,
+    "enchantment": "devour",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Frozen animation sequence: an outer contact has ended, the garnet and gold facets return inward, then both settle into the central binding. A future animation could move large blocks along the same path and fade; no frames or actual animation are generated here."
+  },
+  {
+    "index": 63,
+    "enchantment": "experience_harvest",
+    "declared_maximum": 3,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "A compact experience-green light gathers inward. At the maximum eligible variant use only a few short stepped highlights, not an enormous sun-shaped halo."
+  },
+  {
+    "index": 64,
+    "enchantment": "blaze_sanctuary",
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "A frozen visual beat: outward flames meet the dark sanctuary edge and curl away, leaving a quiet clear interior. A possible later animation could cycle the outer flame tips without changing the inner page geometry; this workflow generates one still only."
+  },
+  {
+    "index": 65,
+    "enchantment": "straight_punch_gauntlet",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze a three-beat straight punch: anchored binding, forward block, compact contact and a few coarse hit sparks. If animated later, the block could extend and retract along one axis, but the current image is a single still."
+  },
+  {
+    "index": 66,
+    "enchantment": "lone_wolf",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Frozen visual rhythm: one lone pointed form advances; its short pale trail follows; the dark rear flank remains close as protection. A prospective animation could shift the trail and subtly pulse the rear plane, but this JSON supplies only one still image."
+  },
+  {
+    "index": 67,
+    "enchantment": "mass_slaughter",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Frozen action: several directions converge, the central ridge braces, and a compact outward contact becomes stronger. A later animation could slightly compress the outer planes then brighten the central point, but this workflow is static."
+  },
+  {
+    "index": 68,
+    "enchantment": "sluggish_weakness",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze a buildup rather than a single impact: successive plates settle on the cover and the lowest plane compresses under their weight. A future animation could add plates one at a time, but the present workflow outputs a static image."
+  },
+  {
+    "index": 69,
+    "enchantment": "heavy_slow_hit",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "One still image should tell the immediate sequence: ascending plane reaches the bar, the thick horizontal plane arrests it, and motion dies at the contact. If later animated the rising facet could stop suddenly; this JSON has no animation output."
+  },
+  {
+    "index": 70,
+    "enchantment": "duelists_mastery",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze a measured one-on-one exchange: a precise cover edge advances to the meeting point, while its protective plane holds close to the binding. A hypothetical loop could shift the two planes toward and away from the notch; the current output is a still image."
+  },
+  {
+    "index": 71,
+    "enchantment": "sharp_edge",
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Frozen pose: the clean edge advances into an existing seam and a restrained glint occurs at the contact. A potential future animation would slide one small highlight along the bevel; this workflow generates a still, not an animated glint."
+  },
+  {
+    "index": 72,
+    "enchantment": "reinforced_sharpness",
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "A frozen visual beat: the braced spine transfers force through wide internal ribs into a stable, sharpened leading edge. A future animation might briefly brighten the contact and compress the supports, but this workflow has no actual animation output."
+  },
+  {
+    "index": 73,
+    "enchantment": "sharpened_sharpness",
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze the instant a sharpened plane presses into a resistant armored layer: incoming edge, compact contact, localized deformation. A possible future animation could briefly compress the plate and move a glint along the edge; this workflow produces only one static image."
+  },
+  {
+    "index": 74,
+    "enchantment": "blazing_trauma",
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "A localized red-orange ignition with a sagging dark weakened surface can release a few rare sparks, not a surrounding ring of fire."
+  },
+  {
+    "index": 75,
+    "enchantment": "blazing_soul_sweep",
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "A cyan soul-fire arc sheds a few cold angular tongues moving in the same direction; no orange flame and no implied wither mechanic."
+  },
+  {
+    "index": 76,
+    "enchantment": "sweeping_fire",
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "A localized charged fire contact can have a sparse lateral fan of orange embers rather than a whole burning backdrop."
+  },
+  {
+    "index": 77,
+    "enchantment": "sweeping_enhancement",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "A single frozen lateral sweep leaves a broad, controlled silver cover edge and a short supporting after-plane. A future animation might move a highlight along the arc, but no animated output is included."
+  },
+  {
+    "index": 78,
+    "enchantment": "sweeping_strike",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze one sweep: the cover rotates laterally, the edge passes the center, and a couple of large cloud-colored blocks or cover planes shift outward. A later animation could move those few facets along the same path, but this file generates only a still."
+  },
+  {
+    "index": 79,
+    "enchantment": "sweeping_slash",
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "An integrated crimson circular slash has a restrained short swept trace; do not imply bleeding or add blood droplets."
+  },
+  {
+    "index": 80,
+    "enchantment": "agony_breaker",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze a chain of visual events: the dark wedge reaches the protective plane, large fragments separate, and the return channel ends at the rupture. If later animated the segments might move outward slightly, but the JSON generates only a still."
+  },
+  {
+    "index": 81,
+    "enchantment": "focused_ambush",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze the first point of contact: the intact slab is still largely unbroken, the narrow edge just meets it, and a small glint appears at the junction. A future animation could contract a highlight toward that point; no frame sequence is generated by this workflow."
+  },
+  {
+    "index": 82,
+    "enchantment": "cavalier",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze a charge: the lower support leans forward, the upper striking ridge follows the same axis, and one or two warm short trail facets sit behind the binding. A hypothetical animation could advance the supporting profile and the ridge together, but this workflow outputs a single still."
+  },
+  {
+    "index": 83,
+    "enchantment": "leader",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze the moment two short bands extend from the center to the allied panels and settle. A possible future animation could pulse those bands outward, but this workflow generates only one still image; no spritesheet, frame sequence or animated texture is created."
+  },
+  {
+    "index": 84,
+    "enchantment": "peerless",
+    "declared_maximum": 10,
+    "outside_gate": "positions_2_3_4_5",
+    "strong_aura_art_direction": true,
+    "motion": "A singular steel-blue reinforced cut can emit a few sharply directional pale rays at the strongest permitted state; keep the book dominant."
+  },
+  {
+    "index": 85,
+    "enchantment": "poison_fang",
+    "declared_maximum": 3,
+    "outside_gate": "positions_3_4_5",
+    "strong_aura_art_direction": false,
+    "motion": "A fang-like puncture forms a compact venom-green pocket and, only on allowed high-level alternatives, one small thick green bead; do not conflate it with Poison Scar."
+  },
+  {
+    "index": 86,
+    "enchantment": "reinforced_sweeping",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze the charged release: compressed spine, reinforced edge opening laterally, and outward-leaning panels. A later animation could flex the ribs and slide the edge along its path, but the present JSON produces one still."
+  },
+  {
+    "index": 87,
+    "enchantment": "lumberjack",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze a compact chain: the base notch starts the trunk separation, upper log-like planes follow, and nearby leafy facets lift from the canopy. A future animation could show that sequence, but no actual animation or separate frames are output by this workflow."
+  },
+  {
+    "index": 88,
+    "enchantment": "tree_felling",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "One frozen instant depicts a cut followed by connected log sections stepping apart upward. A possible animation could propagate the separation from bottom to top, but the workflow outputs only a static image; do not draw a sequence of pictures."
+  },
+  {
+    "index": 89,
+    "enchantment": "extracting",
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze one localized extraction: an inner mineral facet lifts from its ore pocket while the surrounding plates remain still. A hypothetical animation could raise and settle that facet, but this JSON contains only one still image."
+  },
+  {
+    "index": 90,
+    "enchantment": "core_harvesting",
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze the act of lifting one dense core plane out of a stubborn frame, leaving a dark rectangular recess. A hypothetical animation could raise that plane slightly; the workflow creates only a still image and does not alter mining behavior."
+  },
+  {
+    "index": 91,
+    "enchantment": "molten",
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze the conversion path from rough source to glowing seam to refined output. A future animation could pulse the seam and move two chunky hot facets along the channel; the present workflow only produces one still."
+  },
+  {
+    "index": 92,
+    "enchantment": "vein_miner",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze the propagation: first cell opens, the next connected cell begins to separate, and the final cell remains joined to the path. A possible animation could progress this activation from cell to cell, but the workflow produces no frames or animated texture."
+  },
+  {
+    "index": 93,
+    "enchantment": "burrowing",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze a directional excavation: a blunt book-cover front removes a compact layer, an inset passage recedes behind it and a faint mint plane suggests seeing underground. A possible future animation could advance the cover edge into successive layers; this workflow generates one still only."
+  },
+  {
+    "index": 94,
+    "enchantment": "shovel_halberd",
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze a long, straight reach: anchored binding, elongated supporting ridge, broad shovel-like edge and distant compact contact. A later animation could extend the ridge and restore it, but this JSON produces one static image rather than a moving texture."
+  },
+  {
+    "index": 95,
+    "enchantment": "heavy_hit",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze one slow heavy blow: the thick cover mass advances, the front slab is displaced and one muted trailing plane lags. A future animation could compress and release this one contact; the current workflow provides no moving frames."
+  },
+  {
+    "index": 96,
+    "enchantment": "armor_pry",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze a prying movement: the wedge meets the seam, a single panel edge lifts and the dark gap opens. A future animation could gently tilt that one panel; the JSON itself produces only a still, not an animation or a change in game mechanics."
+  },
+  {
+    "index": 97,
+    "enchantment": "shovel_blade",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze a quick singular action: the shovel-like lip moves laterally, its short steel after-plane follows, and the binding remains stable. A possible future animation could sweep the highlight from spine to fore-edge; this JSON generates one still, not animated frames."
+  },
+  {
+    "index": 98,
+    "enchantment": "scooping",
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze the skim: the forward lip enters below one thin layer, the layer lifts as a broad flat plane, and a small sifted facet is exposed. A hypothetical animation might slide the layer sideways; this workflow outputs one still image only."
+  },
+  {
+    "index": 99,
+    "enchantment": "snow_remover",
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze one local clearing pass: a broad lip pushes a cluster of snow blocks to the side and reveals the unbroken underlying cover. A possible future animation could move the snow cluster away; this workflow creates only a single still image."
+  },
+  {
+    "index": 100,
+    "enchantment": "phasing_bolts",
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "strong_aura_art_direction": false,
+    "motion": "Freeze a single no-drop transit: an incoming straight ridge meets the panel, its middle becomes recessed and muted, and the same aligned ridge exits on the far side. Soul-blue and portal-violet accents echo inspected particles as visual inspiration; a future animation could shift the highlight along the line, but this JSON is static."
+  }
+]
