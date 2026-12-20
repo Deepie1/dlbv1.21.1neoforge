@@ -1,0 +1,3499 @@
+[
+  {
+    "index": 1,
+    "enchantment": "supreme_sharpness",
+    "prompt_node": 64,
+    "declared_maximum": 100,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#49301C",
+      "#80603B",
+      "#303A42",
+      "#879AA0",
+      "#DDEAE3",
+      "#83D4DD",
+      "#C6A365",
+      "#E2DED0",
+      "#B52A40"
+    ],
+    "surface_directions": {
+      "band": "fine diagonal cutting facet",
+      "clasp": "polished silver junction at the cut",
+      "pages": "ivory sheets with a crisp steel-tinted edge"
+    },
+    "position_reference_cues": [
+      "A bold diagonal cut opens across the cover.",
+      "The first cut extends across more of the cover and branches into two connected paths.",
+      "Several deep diagonal splits now divide much of the cover into interlocking angular sections.",
+      "The cover has become a dramatic layered arrangement of large, sharp planes and deep connected openings.",
+      "The visible cover is profoundly transformed into a powerful structure of interlocking razor-sharp planes, wide diagonal splits and bold bright cutting edges."
+    ],
+    "pass_nodes": [
+      1009,
+      1109,
+      1117,
+      1125,
+      1133,
+      1141
+    ]
+  },
+  {
+    "index": 2,
+    "enchantment": "blood_drinkers_edge",
+    "prompt_node": 66,
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#49301F",
+      "#34151E",
+      "#6C1B30",
+      "#96243A",
+      "#CB4B55",
+      "#C5A467",
+      "#E1D5C3",
+      "#B52A40"
+    ],
+    "surface_directions": {
+      "band": "inward dark-crimson channels",
+      "clasp": "contained central siphon in dark red",
+      "pages": "ivory leaves with a restrained inward crimson stain"
+    },
+    "position_reference_cues": [
+      "A broad dark-crimson channel opens across a visible section of the cover and bends toward a small recessed hollow.",
+      "The first channel branches into several thick, connected paths.",
+      "A network of bold, interconnected crimson channels spreads across much of the cover and converges on a pronounced central hollow.",
+      "The hollow grows wider and deeper.",
+      "Most of the visible cover is transformed into a dramatic network of deep channels, raised ridges and folded leather converging into a powerful central hollow."
+    ],
+    "pass_nodes": [
+      1010,
+      1149,
+      1157,
+      1165,
+      1173,
+      1181
+    ]
+  },
+  {
+    "index": 3,
+    "enchantment": "feigenbaum_cascade",
+    "prompt_node": 91,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#262533",
+      "#545366",
+      "#B7B4C4",
+      "#59E4E6",
+      "#A561DF",
+      "#EB74BD"
+    ],
+    "surface_directions": {
+      "band": "one ridge splitting into finer branches",
+      "clasp": "bifurcated nested junction",
+      "pages": "pale leaves with branching cyan-violet edge facets"
+    },
+    "position_reference_cues": [
+      "A broad silver-gray ridge emerges directly from one corner of the cover and travels diagonally across it.",
+      "The first two arms bend farther apart and each begins a short secondary split; one secondary arm is longer than the other, making repeated doubling visible before the full four-arm formation.",
+      "The original stem is wider and longer; each of its two arms divides once more into two sturdy arms, giving a readable one-to-two-to-four structure.",
+      "Four main arms occupy more of the cover; several tips split again and compress toward one edge, where orderly forks begin to drift apart.",
+      "The central stem and the four main arms now split into a dense but readable cascade of progressively shorter, blocky forks, spreading across most of the cover."
+    ],
+    "pass_nodes": [
+      1011,
+      1189,
+      1197,
+      1205,
+      1213,
+      1221
+    ]
+  },
+  {
+    "index": 4,
+    "enchantment": "sandpile_critical",
+    "prompt_node": 100,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#302C31",
+      "#65616B",
+      "#A39CA7",
+      "#D3CDD0",
+      "#66D8D6",
+      "#A56BE0"
+    ],
+    "surface_directions": {
+      "band": "layered unstable grains sliding downslope",
+      "clasp": "one stepped critical-pressure joint",
+      "pages": "gray-ivory sheets with sparse displaced grain blocks"
+    },
+    "position_reference_cues": [
+      "The cover has lifted into a small asymmetrical stepped mound made from several large gray mineral-like blocks.",
+      "The extra block tips over the crest and dislodges two neighboring slabs.",
+      "The mound becomes taller and wider and its crest visibly begins to fail.",
+      "The crest has broken into several slabs and the downward stream becomes broader and longer.",
+      "The critical point has passed: most of the cover has been transformed into a dramatic stepped avalanche."
+    ],
+    "pass_nodes": [
+      1012,
+      1229,
+      1237,
+      1245,
+      1253,
+      1261
+    ]
+  },
+  {
+    "index": 5,
+    "enchantment": "titan_grasp",
+    "prompt_node": 109,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#483323",
+      "#554E49",
+      "#857769",
+      "#AE825E",
+      "#D4B08A"
+    ],
+    "surface_directions": {
+      "band": "broad stony gripping segments",
+      "clasp": "compressed central stone clasp",
+      "pages": "pale stone-tinted sheets under a readable grip"
+    },
+    "position_reference_cues": [
+      "Two thick stone-like segments push out from the book binding and curl slightly inward over one corner of the cover, while a third low ridge begins to rise on the opposite side.",
+      "The two first rocky fingers thicken and curl farther inward while the opposite ridge rises into a short third finger.",
+      "The raised segments have developed into several chunky finger-like stone forms emerging from the cover and binding.",
+      "Stone fingers now grow from both sides and their tips approach the center, visibly narrowing the opening.",
+      "The titan grasp has almost closed: massive, connected stone fingers curl from both sides of the cover toward a compressed central area, with one prominent thumb-like block bracing from below."
+    ],
+    "pass_nodes": [
+      1013,
+      1269,
+      1277,
+      1285,
+      1293,
+      1301
+    ]
+  },
+  {
+    "index": 6,
+    "enchantment": "miasma_shroud",
+    "prompt_node": 118,
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "palette": [
+      "#4D6945",
+      "#463451",
+      "#7D9B4C",
+      "#B4D36B",
+      "#DBE7A0",
+      "#77537F"
+    ],
+    "surface_directions": {
+      "band": "sickly olive leather with dirty swollen raised warts",
+      "clasp": "aged plum clasp with one olive wart",
+      "pages": "pale dirty green-ivory leaves with sparse purple shadow"
+    },
+    "position_reference_cues": [
+      "A compact green-violet fold emerges directly from one edge of the cover and curls back over the leather like a small clinging veil.",
+      "The first clinging fold rolls farther across the cover and splits into two broad green-violet lobes.",
+      "The first curled veil grows into several connected, layered folds that creep over the cover and hang around two sides of the binding.",
+      "The hanging veil thickens and begins to envelop the opposite side of the cover, its upper layers sagging toward the book.",
+      "The book is substantially shrouded by a dense, irregular canopy of interlocking green-violet folds growing from the transformed cover."
+    ],
+    "pass_nodes": [
+      1014,
+      1309,
+      1317,
+      1325,
+      1333,
+      1341
+    ]
+  },
+  {
+    "index": 7,
+    "enchantment": "plague_nova",
+    "prompt_node": 127,
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "palette": [
+      "#3D5134",
+      "#654F75",
+      "#82A34B",
+      "#B6D752",
+      "#E4ED94"
+    ],
+    "surface_directions": {
+      "band": "cracked sickly olive plates carrying an outward front",
+      "clasp": "irregular swollen center under pressure",
+      "pages": "pale sickly leaves with restrained olive staining"
+    },
+    "position_reference_cues": [
+      "A distinct swollen eruption breaks open a small part of the cover.",
+      "The initial split expands into two broken arc segments around the swollen center, and several large outward steps begin to emerge from the cover.",
+      "The central eruption becomes wider and breaks the cover into multiple connected swollen plates.",
+      "The broken radial front extends around more sides of the ruptured cover.",
+      "The central cover has ruptured into an irregular, layered source of plague surrounded by a powerful expanding stepped ring."
+    ],
+    "pass_nodes": [
+      1015,
+      1349,
+      1357,
+      1365,
+      1373,
+      1381
+    ]
+  },
+  {
+    "index": 8,
+    "enchantment": "eclipse_veil",
+    "prompt_node": 136,
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "palette": [
+      "#161222",
+      "#2D224B",
+      "#52377B",
+      "#A16ED3",
+      "#D7B7EA",
+      "#F4E7CB"
+    ],
+    "surface_directions": {
+      "band": "dark violet veil with a restrained pale-gold rim",
+      "clasp": "shadowed clasp with one thin luminous facet",
+      "pages": "ivory leaves fading to distinct plum shadow blocks"
+    },
+    "position_reference_cues": [
+      "One section of the cover darkens into a small, partly occluded circular recess with a short bright lavender crescent built into its rim.",
+      "The violet-black fold covers more of the bright recessed disk, leaving a wider but incomplete crescent.",
+      "The darkened sun-recess grows and its luminous rim wraps around more of its perimeter, though it remains partly covered.",
+      "The darkened recess is nearly surrounded by a segmented luminous rim; several heavy folds descend from it over both sides of the cover.",
+      "A nearly complete dark eclipse with a sharply segmented pale crown dominates the transformed cover."
+    ],
+    "pass_nodes": [
+      1016,
+      1389,
+      1397,
+      1405,
+      1413,
+      1421
+    ]
+  },
+  {
+    "index": 9,
+    "enchantment": "null_rift",
+    "prompt_node": 145,
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "palette": [
+      "#100E19",
+      "#38224B",
+      "#70647A",
+      "#9518E2",
+      "#D7B4F7",
+      "#4B5295"
+    ],
+    "surface_directions": {
+      "band": "separated jagged violet-edged lips",
+      "clasp": "intact clasp bridging a dark recessed split",
+      "pages": "light paper with a short dark tear and violet edging"
+    },
+    "position_reference_cues": [
+      "A short, clearly open zigzag tear splits a visible part of the cover.",
+      "The short rift opens into a wider stepped gap and its two lips shift in different directions.",
+      "The original tear lengthens and widens into an uneven wedge.",
+      "The jagged gap expands and the displaced lips begin to peel into larger asymmetric cover pieces.",
+      "A large asymmetric fissure tears through much of the cover."
+    ],
+    "pass_nodes": [
+      1017,
+      1429,
+      1437,
+      1445,
+      1453,
+      1461
+    ]
+  },
+  {
+    "index": 10,
+    "enchantment": "horizon_gate",
+    "prompt_node": 154,
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "palette": [
+      "#111323",
+      "#292944",
+      "#4B5295",
+      "#7951A6",
+      "#9518E2",
+      "#D7B4F7",
+      "#D8D2A4"
+    ],
+    "surface_directions": {
+      "band": "folded violet frame with an inward pull",
+      "clasp": "attached gateway junction with a pale rim",
+      "pages": "ivory paper with bounded purple passage facets"
+    },
+    "position_reference_cues": [
+      "A small, recognizable stepped opening forms inside the cover.",
+      "The opening widens slightly and the folded edges begin to form a partial structural frame.",
+      "The gate widens into a clear framed aperture occupying a larger part of the cover.",
+      "The framed dark passage occupies more of the cover, and a pale strip is visibly entering one side while a short offset piece begins to emerge from the other.",
+      "A powerful framed horizon dominates the transformed cover."
+    ],
+    "pass_nodes": [
+      1018,
+      1469,
+      1477,
+      1485,
+      1493,
+      1501
+    ]
+  },
+  {
+    "index": 11,
+    "enchantment": "chain_collapse",
+    "prompt_node": 163,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#171521",
+      "#383146",
+      "#716B83",
+      "#7951A6",
+      "#9518E2",
+      "#D7B4F7"
+    ],
+    "surface_directions": {
+      "band": "connected segmented binding failing in sequence",
+      "clasp": "one compressed linked joint",
+      "pages": "gray-ivory sheets with a short sequence of broken edge blocks"
+    },
+    "position_reference_cues": [
+      "Two or three broad angular link-like sections rise directly from the binding and remain connected across a visible corner of the cover.",
+      "The first fractured joint opens wider, pushing the adjacent connected segment off alignment.",
+      "The original linked sequence extends across much more of the cover.",
+      "The chain-like structure spans more of the cover, with several successive broken joints and a still-connected final segment bending inward.",
+      "Most of the cover is restructured into a dramatic connected lattice of thick, angular segments collapsing toward a concentrated dark center."
+    ],
+    "pass_nodes": [
+      1019,
+      1509,
+      1517,
+      1525,
+      1533,
+      1541
+    ]
+  },
+  {
+    "index": 12,
+    "enchantment": "sandstorm_dune",
+    "prompt_node": 172,
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "palette": [
+      "#513B2B",
+      "#A9784B",
+      "#C99A5B",
+      "#E2BD7D",
+      "#F1D9A6",
+      "#6E7373"
+    ],
+    "surface_directions": {
+      "band": "sand-colored windward ridges sweeping sideways",
+      "clasp": "weathered amber windward clasp",
+      "pages": "warm paper with restrained tan swept edge blocks"
+    },
+    "position_reference_cues": [
+      "One broad dune-like ridge grows from a clearly visible section of the cover and bends toward one side under a steady wind.",
+      "A second low dune ridge rises behind the first, with both crests leaning in the same wind direction.",
+      "Several connected dune ridges of different heights form across a larger part of the cover.",
+      "Layered dune crests cover more of the book, and an ochre band of wind-driven sand curls farther around its edge.",
+      "The cover becomes a dramatic landscape of layered stepped dune crests swept by a concentrated wall of sand."
+    ],
+    "pass_nodes": [
+      1020,
+      1549,
+      1557,
+      1565,
+      1573,
+      1581
+    ]
+  },
+  {
+    "index": 13,
+    "enchantment": "tempest",
+    "prompt_node": 181,
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "palette": [
+      "#253C4D",
+      "#677F8C",
+      "#50B7BE",
+      "#A8DDE0",
+      "#E5F4EB",
+      "#F2D277"
+    ],
+    "surface_directions": {
+      "band": "teal curved intake moving toward a hollow eye",
+      "clasp": "compact teal intake junction",
+      "pages": "cool pale sheets with a short upward-stepped edge"
+    },
+    "position_reference_cues": [
+      "A broad slate-blue flap at one corner of the cover curls toward a dark central opening.",
+      "The first curl develops into two offset, connected wind bands.",
+      "A narrow cyclone funnel rises from the binding with a hollow center and three stepped arcs wrapping it.",
+      "The spiral is taller and widens upward.",
+      "The full storm climbs from the book into a broad open funnel, with a dark eye, thick ascending stepped currents and a small silhouette near its open top."
+    ],
+    "pass_nodes": [
+      1021,
+      1589,
+      1597,
+      1605,
+      1613,
+      1621
+    ]
+  },
+  {
+    "index": 14,
+    "enchantment": "thorn_maw",
+    "prompt_node": 190,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#382719",
+      "#76503A",
+      "#D2BD82",
+      "#31513A",
+      "#5D8448",
+      "#94B859"
+    ],
+    "surface_directions": {
+      "band": "wo woody thorned roots bending inward",
+      "clasp": "root-bound central joint with one blunt thorn",
+      "pages": "pale parchment with muted green root-shadow blocks"
+    },
+    "position_reference_cues": [
+      "Two thick bark-root hooks emerge from opposite binding corners and angle toward a small dark central gap.",
+      "Each original hook extends and bends inward through a visible dark joint.",
+      "Several connected roots arch from both cover edges, forming a three-dimensional open jaw with interlocking pale stepped teeth.",
+      "The root jaws close further: the front hook overlaps a rear hook in depth, and three distinct thorn tips point inward.",
+      "A compact cage of interwoven thorn roots nearly closes around a dark central pocket."
+    ],
+    "pass_nodes": [
+      1022,
+      1629,
+      1637,
+      1645,
+      1653,
+      1661
+    ]
+  },
+  {
+    "index": 15,
+    "enchantment": "verdant_sap_bloom",
+    "prompt_node": 199,
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "palette": [
+      "#4B3526",
+      "#866244",
+      "#3E7B45",
+      "#88BA60",
+      "#E2B84F",
+      "#F1DDA2"
+    ],
+    "surface_directions": {
+      "band": "living green root feeding amber sap upward",
+      "clasp": "warm-gold sap joint at the root",
+      "pages": "ivory leaves with restrained green and honey-amber edge accents"
+    },
+    "position_reference_cues": [
+      "A short living-wood shoot splits the book spine, with two thick roots folding outward along the cover and a small two-cluster green crown above the binding.",
+      "The trunk rises to a fork and the roots curve inward around a small dark pocket in the book.",
+      "A recognizable sacred tree grows through the spine: three thick roots wrap the transformed cover, a branch supports an asymmetric green canopy, and two golden fruit blocks hang inside it.",
+      "The trunk and canopy become fuller with clearly separated foreground and background leaf masses.",
+      "The cover and binding form a rooted sacred tree with an open, wide stepped canopy, bright gold fruit and a visible channel of living sap running from roots to crown."
+    ],
+    "pass_nodes": [
+      1023,
+      1669,
+      1677,
+      1685,
+      1693,
+      1701
+    ]
+  },
+  {
+    "index": 16,
+    "enchantment": "wildwood_awakening",
+    "prompt_node": 208,
+    "declared_maximum": 3,
+    "outside_gate": "dernier",
+    "palette": [
+      "#42372A",
+      "#76624A",
+      "#586C42",
+      "#36563C",
+      "#A8B57C",
+      "#D7DEAE"
+    ],
+    "surface_directions": {
+      "band": "old bark and several hanging root strands",
+      "clasp": "aged bark joint with tiny pale-green facet",
+      "pages": "warm leaves with bark-brown and moss-green edge shading"
+    },
+    "position_reference_cues": [
+      "Two broad gnarled roots lift and split one edge of the cover while a short, thick banyan trunk rises from the spine.",
+      "The first trunk thickens, a neighboring secondary trunk grows from the opposite binding and a third root pushes outward across the cover.",
+      "Several pillar-like branches rise from a shared network of spreading roots.",
+      "The grove spreads across most of the book: thick roots radiate in several distinct directions, while tall and short trunk sections form depth under the canopy.",
+      "An ancient banyan crown occupies the upper part of the book, supported by multiple massive connected trunks and a radial network of curling roots."
+    ],
+    "pass_nodes": [
+      1024,
+      1709,
+      1717,
+      1725,
+      1733,
+      1741
+    ]
+  },
+  {
+    "index": 17,
+    "enchantment": "advanced_sharpness",
+    "prompt_node": 217,
+    "declared_maximum": 25,
+    "outside_gate": "aucun",
+    "palette": [
+      "#253B50",
+      "#607D91",
+      "#AEC6CF",
+      "#70D5DF",
+      "#D6B975"
+    ],
+    "surface_directions": {
+      "band": "one polished prismatic edge with reflected direction",
+      "clasp": "controlled cyan-silver beveled joint",
+      "pages": "ivory sheets with a narrow cool prismatic edge"
+    },
+    "position_reference_cues": [
+      "One corner of the cover folds into a broad visibly sharpened steel-blue bevel.",
+      "The first bevel extends along more of the cover and the facet thickens into two stepped planes.",
+      "Two connected steel-blue cover planes form a clean V-shaped cutting architecture, with one bright incident path arriving at the meeting point and a shorter cyan-reflected path leaving it.",
+      "The main bevel grows across the spine and a second raised edge supports the redirected path.",
+      "The book becomes an elaborate precision-cut folding of steel-blue facets, with a dominant diagonal bevel and a bright path splitting at a broad reflective joint into a clear secondary ricochet."
+    ],
+    "pass_nodes": [
+      1025,
+      1749,
+      1757,
+      1765,
+      1773,
+      1781
+    ]
+  },
+  {
+    "index": 18,
+    "enchantment": "extreme_sharpness",
+    "prompt_node": 226,
+    "declared_maximum": 20,
+    "outside_gate": "aucun",
+    "palette": [
+      "#262833",
+      "#525D68",
+      "#8F384A",
+      "#C4D0D6",
+      "#F5EFE7"
+    ],
+    "surface_directions": {
+      "band": "one powerful sheared dark steel seam",
+      "clasp": "one large offset metal facet",
+      "pages": "ivory sheets with a short deep shear shadow"
+    },
+    "position_reference_cues": [
+      "A deep diagonal cut opens across one corner of the cover; one side rises as a thick iron bevel with a white cutting lip and the other stays lower in shadow.",
+      "The same diagonal channel extends toward the opposite edge.",
+      "Two distinct iron slabs are sheared apart by a deep diagonal channel, exposing a dark underlayer.",
+      "The main fracture reaches across most of the cover and forces a larger slab upward at the exit.",
+      "A dramatic bright cutting lip traverses the transformed book, separating several massive offset cover plates along one dominant path."
+    ],
+    "pass_nodes": [
+      1026,
+      1789,
+      1797,
+      1805,
+      1813,
+      1821
+    ]
+  },
+  {
+    "index": 19,
+    "enchantment": "ultra_sharpness",
+    "prompt_node": 235,
+    "declared_maximum": 15,
+    "outside_gate": "aucun",
+    "palette": [
+      "#26253A",
+      "#635C8A",
+      "#ADB9D4",
+      "#A889E3",
+      "#E5E9F5"
+    ],
+    "surface_directions": {
+      "band": "multiple staggered nested violet-steel edges",
+      "clasp": "interlocked layered metal joint",
+      "pages": "pale leaves with two distinct lavender-steel edge layers"
+    },
+    "position_reference_cues": [
+      "The top cover folds into one broad silver-violet blade-like plane with a clearly thick base.",
+      "The front plane lengthens and a second staggered plane emerges from the binding, partly behind it.",
+      "Three substantial stepped bevels overlap at different depths along one sweeping diagonal.",
+      "The layered planes spread farther across the book and curve slightly in one direction, creating a readable sequence of cuts.",
+      "A coherent cascade of interlocking violet-steel cutting planes folds across most of the cover, each layer offset and visibly anchored."
+    ],
+    "pass_nodes": [
+      1027,
+      1829,
+      1837,
+      1845,
+      1853,
+      1861
+    ]
+  },
+  {
+    "index": 20,
+    "enchantment": "titan_slayer",
+    "prompt_node": 244,
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "palette": [
+      "#373434",
+      "#55545A",
+      "#8B674A",
+      "#BE8A51",
+      "#C8B499",
+      "#F1DFC2"
+    ],
+    "surface_directions": {
+      "band": "massive armored stone plates at one vulnerable seam",
+      "clasp": "bronze-stone compressed plate joint",
+      "pages": "warm parchment under a heavy dark-stone edge"
+    },
+    "position_reference_cues": [
+      "One massive blocky stone-iron plate rises from the book cover.",
+      "A second much larger plate overlaps the first, and the impact wedge penetrates more deeply between them.",
+      "Three broad armored stone faces form a heavy monumental surface above the book.",
+      "The weak seam opens wider and several huge plate faces tilt apart in depth.",
+      "A massive layered titan-like armor structure is visibly broken at a concentrated central seam."
+    ],
+    "pass_nodes": [
+      1028,
+      1869,
+      1877,
+      1885,
+      1893,
+      1901
+    ]
+  },
+  {
+    "index": 21,
+    "enchantment": "giant_slayer",
+    "prompt_node": 253,
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "palette": [
+      "#44372F",
+      "#887B6C",
+      "#738065",
+      "#B9936B",
+      "#D3C7AF",
+      "#CCD8D6"
+    ],
+    "surface_directions": {
+      "band": "one leaning giant-scale stone support with a low notch",
+      "clasp": "weight-bearing notched joint",
+      "pages": "light leaves under a stepped earth-and-stone shadow"
+    },
+    "position_reference_cues": [
+      "A single blocky stone-like upright section rises from the book cover, clearly taller than the surrounding binding.",
+      "The support notch deepens into a visible diagonal cut and a second heavy layer projects from the upright mass.",
+      "A tall stepped cover structure leans clearly over its weakened base.",
+      "The tilted upper mass separates into two large offset sections above a widening base notch.",
+      "A monumental upright mass has visibly begun to topple over the book, its broad layered upper section leaning away from the deeply cut base."
+    ],
+    "pass_nodes": [
+      1029,
+      1909,
+      1917,
+      1925,
+      1933,
+      1941
+    ]
+  },
+  {
+    "index": 22,
+    "enchantment": "swift_strike",
+    "prompt_node": 262,
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "palette": [
+      "#25394B",
+      "#4F7D9B",
+      "#B6CED5",
+      "#79DDE0",
+      "#E7D4A7",
+      "#D3B36D"
+    ],
+    "surface_directions": {
+      "band": "staggered short cool-steel streaks along one direction",
+      "clasp": "streamlined steel joint with offset facet",
+      "pages": "ivory sheets with a few aligned short steel edge steps"
+    },
+    "position_reference_cues": [
+      "One edge of the cover bends forward into a raised steel-blue bevel; immediately behind it, one short pale stepped afterimage echoes its direction.",
+      "The forward edge lengthens across the binding and a second short offset contour emerges behind the first.",
+      "Three graduated cover ridges sweep diagonally in a clear common direction, each offset slightly from the previous one.",
+      "The successive ridges extend across more of the book and fan slightly in depth, with the foremost plane leading.",
+      "A strong leading bevel and several staggered stepped cover ridges convey a fast successive strike across the book."
+    ],
+    "pass_nodes": [
+      1030,
+      1949,
+      1957,
+      1965,
+      1973,
+      1981
+    ]
+  },
+  {
+    "index": 23,
+    "enchantment": "extension",
+    "prompt_node": 271,
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "palette": [
+      "#272B45",
+      "#565173",
+      "#77AFC6",
+      "#B4E4DE",
+      "#DBE3D8"
+    ],
+    "surface_directions": {
+      "band": "an extended binding reaching along its own axis",
+      "clasp": "extending connected joint, not a weapon",
+      "pages": "pale leaves with a long orderly structural edge"
+    },
+    "position_reference_cues": [
+      "A short articulated indigo extension unfolds from the spine toward the upper corner of the cover.",
+      "Two hinged cover segments extend farther outward, joined by a clearly darker joint.",
+      "Three progressively narrower but still broad spectral plates form a long bent arm across the cover, ending in a clear open grasp.",
+      "The elongated arm folds over the book in two distinct articulated bends and reaches toward the cell’s far side.",
+      "A long, dimensional spectral reach extends from the binding in a succession of broad hinged segments."
+    ],
+    "pass_nodes": [
+      1031,
+      1989,
+      1997,
+      2005,
+      2013,
+      2021
+    ]
+  },
+  {
+    "index": 24,
+    "enchantment": "cursed_blade",
+    "prompt_node": 280,
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "palette": [
+      "#211D2A",
+      "#51465F",
+      "#B4AAA1",
+      "#673443",
+      "#D5CDCA"
+    ],
+    "surface_directions": {
+      "band": "fragile cursed dark bindings with a failing seam",
+      "clasp": "cracked dark joint held together precariously",
+      "pages": "dim parchment with restrained ominous dark fissures"
+    },
+    "position_reference_cues": [
+      "One edge of the dark cover rises into a brittle uneven bevel.",
+      "The strained knot opens at one side and a second broad fracture divides the cover plane.",
+      "The cover is split into three uneven raised plates around a dark central fissure.",
+      "The broken strap pulls away from the spine and the pale crack spreads through more of the material.",
+      "The book is dramatically unstable: large cracked dark plates lean away from a deep violet central void, and a broken ribbon barely links the two sides."
+    ],
+    "pass_nodes": [
+      1032,
+      2029,
+      2037,
+      2045,
+      2053,
+      2061
+    ]
+  },
+  {
+    "index": 25,
+    "enchantment": "battle_hardened",
+    "prompt_node": 289,
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "palette": [
+      "#654A37",
+      "#494B4D",
+      "#A27850",
+      "#9B5550",
+      "#CFBFA1"
+    ],
+    "surface_directions": {
+      "band": "worn repaired battle leather with exposed layers",
+      "clasp": "scarred reinforced joint",
+      "pages": "aged parchment with worn but intact layered edges"
+    },
+    "position_reference_cues": [
+      "A broad steel reinforcement emerges through a worn cover corner, next to one large stepped gouge and a creased binding strap.",
+      "The original gouge deepens and a second worn edge exposes a bronze underlayer.",
+      "A substantial chipped iron plate and two torn leather layers overlap across the cover.",
+      "The frayed cover splits around a raised weathered core, and a bent reinforcement becomes more prominent where the ribbon crosses it.",
+      "Most of the cover reads as an aged, chipped and repeatedly repaired surface: heavy overlapping iron, exposed bronze and broad dark gouges framed by remaining leather."
+    ],
+    "pass_nodes": [
+      1033,
+      2069,
+      2077,
+      2085,
+      2093,
+      2101
+    ]
+  },
+  {
+    "index": 26,
+    "enchantment": "new_edge",
+    "prompt_node": 298,
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "palette": [
+      "#343E50",
+      "#BFCAD4",
+      "#E9E7DB",
+      "#86B6CA",
+      "#D5BC7C"
+    ],
+    "surface_directions": {
+      "band": "pristine clean forged leather and sharp edges",
+      "clasp": "immaculate polished joint",
+      "pages": "clean ivory leaves with neat bright edge facets"
+    },
+    "position_reference_cues": [
+      "A clean cool-silver bevel lifts from a navy cover corner and catches one broad ivory glint.",
+      "The pristine bevel extends along the cover edge and a short second polished face appears behind it.",
+      "Two interlocking immaculate cover planes span the book, creating a wide faceted cutting profile.",
+      "The clean faces unfold into a more elaborate stepped edge: a broad primary plane, a raised secondary lip and a visible polished spine section.",
+      "The book’s cover forms a fully developed immaculate multi-plane edge with a continuous luminous ivory highlight and carefully aligned cool-blue reflective blocks."
+    ],
+    "pass_nodes": [
+      1034,
+      2109,
+      2117,
+      2125,
+      2133,
+      2141
+    ]
+  },
+  {
+    "index": 27,
+    "enchantment": "bloodthirst",
+    "prompt_node": 307,
+    "declared_maximum": 10,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#4F2533",
+      "#7D3345",
+      "#BF4C51",
+      "#D86C67",
+      "#EAB9A7",
+      "#302830"
+    ],
+    "surface_directions": {
+      "band": "one slow crimson return channel toward the binding",
+      "clasp": "quiet inward-flow junction",
+      "pages": "light paper with a restrained inward wine-red edge"
+    },
+    "position_reference_cues": [
+      "A broad crimson cover channel starts at the outer edge and bends inward to a warm rose-colored recess near the binding.",
+      "The returning channel becomes wider and an inner branch curves around one side of the central recess.",
+      "Two connected scarlet streams join at a central warm reservoir, with broad blocky flow shapes entering from the cover edge.",
+      "The incoming paths extend across more of the book and converge in a luminous rose core.",
+      "The book shows a strong returning crimson current spiraling inward to a clearly bounded warm central reservoir, with several large scarlet stream segments and an intact dark rim."
+    ],
+    "pass_nodes": [
+      1035,
+      2149,
+      2157,
+      2165,
+      2173,
+      2181
+    ]
+  },
+  {
+    "index": 28,
+    "enchantment": "bloodthirsty",
+    "prompt_node": 316,
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#3E1F2B",
+      "#7D2C3A",
+      "#CF4A50",
+      "#ECB1A6",
+      "#83CDD2"
+    ],
+    "surface_directions": {
+      "band": "fast crimson inward channel plus one short aligned motion step",
+      "clasp": "compact red return joint with a backward speed facet",
+      "pages": "ivory leaves with restrained swift red edge facets"
+    },
+    "position_reference_cues": [
+      "A thick scarlet channel bends toward the binding while the cover’s leading edge leans forward.",
+      "The inward channel widens and the leading cover flap reaches farther forward.",
+      "Two strong crimson bands sweep into a recessed warm center as three short, ordered speed afterimages follow the rear edge.",
+      "The returning crimson structure wraps around the spine and its forward flap unfolds into a more dynamic leading plane.",
+      "A vivid but controlled inward crimson surge feeds a warm central fold as a long leading cover plane and several staggered stepped contours convey a burst of speed."
+    ],
+    "pass_nodes": [
+      1036,
+      2189,
+      2197,
+      2205,
+      2213,
+      2221
+    ]
+  },
+  {
+    "index": 29,
+    "enchantment": "blood_pact",
+    "prompt_node": 325,
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#542435",
+      "#A93A4C",
+      "#69476F",
+      "#D589B2",
+      "#E9D6BA",
+      "#C2A46C"
+    ],
+    "surface_directions": {
+      "band": "small crimson source channel feeding a brighter strike",
+      "clasp": "bounded dark-red exchange junction",
+      "pages": "light paper with two distinct dark-red and warm highlights"
+    },
+    "position_reference_cues": [
+      "A small dark-red recessed reservoir at one cover edge connects by a thick crimson channel to a violet-pink facet near the opposite edge.",
+      "The connecting channel becomes longer and bends around the spine.",
+      "The cover folds into two substantial connected basins: a dim red source and a raised violet output.",
+      "The source recess deepens, the conducting ridge wraps farther around the binding, and the violet output opens into two stepped faces.",
+      "A visibly depleted dark-crimson source sends a coherent channel across the book into a substantial violet-pink magical release."
+    ],
+    "pass_nodes": [
+      1037,
+      2229,
+      2237,
+      2245,
+      2253,
+      2261
+    ]
+  },
+  {
+    "index": 30,
+    "enchantment": "blood_transfusion",
+    "prompt_node": 334,
+    "declared_maximum": 10,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#A54250",
+      "#673043",
+      "#D9807B",
+      "#F0C5B0",
+      "#E8D9BF",
+      "#A3BB95"
+    ],
+    "surface_directions": {
+      "band": "gentle rose-red outward transfer along intact binding",
+      "clasp": "rounded rose-gold transfer joint",
+      "pages": "clean pale paper with a soft-looking but opaque rose edge"
+    },
+    "position_reference_cues": [
+      "A warm rose reservoir opens in the spine and feeds one broad outward-moving crimson ribbon formed from the cover.",
+      "The flowing strip extends through a second gentle bend toward the pale fold.",
+      "Two connected thick rose-red paths leave the warm source and arrive at a larger luminous pale folded region.",
+      "The flow becomes more developed and the receiving region unfolds into two welcoming, pale stepped surfaces.",
+      "A strong but gentle outward flow connects the binding’s warm source to a bright, sheltered receiving fold at the cover edge."
+    ],
+    "pass_nodes": [
+      1038,
+      2269,
+      2277,
+      2285,
+      2293,
+      2301
+    ]
+  },
+  {
+    "index": 31,
+    "enchantment": "blood_edge",
+    "prompt_node": 343,
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#642437",
+      "#BD4751",
+      "#41634D",
+      "#80AC67",
+      "#E8D4B8",
+      "#C4D493"
+    ],
+    "surface_directions": {
+      "band": "one inward crimson line and one separate olive-green seep",
+      "clasp": "two-tone red-and-olive joint kept distinct",
+      "pages": "ivory leaves with separate restrained crimson and green stains"
+    },
+    "position_reference_cues": [
+      "One broad dark-red cover edge angles toward a corner, with a few venom-green blocks embedded along its outer lip.",
+      "The cutting plane lengthens and the green patch follows its outer margin, branching into two thick stepped segments.",
+      "A stronger red beveled cover reaches across the book.",
+      "The venomous green expands along two large cutting notches and a pale green accent highlights the outermost contaminated area.",
+      "A dramatic crimson cover-edge and clear inward life-return path contrast with broad poisonous green growth along the far cutting lip."
+    ],
+    "pass_nodes": [
+      1039,
+      2309,
+      2317,
+      2325,
+      2333,
+      2341
+    ]
+  },
+  {
+    "index": 32,
+    "enchantment": "wither_edge",
+    "prompt_node": 352,
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#242328",
+      "#665F65",
+      "#B2A6A1",
+      "#514052",
+      "#80515B",
+      "#D5CBC3"
+    ],
+    "surface_directions": {
+      "band": "dry charcoal-violet withering along a sharpened edge",
+      "clasp": "dulled charcoal joint with one dry violet facet",
+      "pages": "gray-ivory leaves with brittle dark-violet edge blocks"
+    },
+    "position_reference_cues": [
+      "One cover corner becomes a dark ashen bevel, with a small desaturated patch and two coarse ash blocks breaking from the edge.",
+      "The withered area extends along the cutting lip, with a thick cracked gray plate lifting from the dark cover.",
+      "The edge extends across the book and its outer half fades into large disconnected ash-gray facets.",
+      "Decay spreads inward from the contact edge through several broad layers, leaving void-like gaps and distinct cold bone-gray fragments.",
+      "A deep shadowed cutting edge has withered much of the cover into stepped ash and fragmented gray plates."
+    ],
+    "pass_nodes": [
+      1040,
+      2349,
+      2357,
+      2365,
+      2373,
+      2381
+    ]
+  },
+  {
+    "index": 33,
+    "enchantment": "wither_blade",
+    "prompt_node": 361,
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "palette": [
+      "#25212C",
+      "#66616A",
+      "#B8ACA0",
+      "#38343B",
+      "#79647B",
+      "#DFD4BD"
+    ],
+    "surface_directions": {
+      "band": "a dark cut entering an already withered seam",
+      "clasp": "dark armored joint at the existing withered gap",
+      "pages": "muted pale leaves with separate charcoal and violet damaged edges"
+    },
+    "position_reference_cues": [
+      "An unmistakable armored book: a broad soot-colored plate folds over one corner and a dry ivory-gray underlayer is already exposed.",
+      "The armor gains two overlapping broad plates.",
+      "A diagonal impact channel crosses the armored face.",
+      "The wedge sinks beneath an armored ridge and pries two substantial armor flaps apart.",
+      "The most elaborate single-level interpretation opens a formidable layered armored cover around a deep converging penetration."
+    ],
+    "pass_nodes": [
+      1041,
+      2389,
+      2397,
+      2405,
+      2413,
+      2421
+    ]
+  },
+  {
+    "index": 34,
+    "enchantment": "crit_rate",
+    "prompt_node": 370,
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "palette": [
+      "#1B2B47",
+      "#506E8A",
+      "#D9A93F",
+      "#F5D77A",
+      "#F3EAD4",
+      "#A3453D"
+    ],
+    "surface_directions": {
+      "band": "one compact bright critical impact at a precise seam",
+      "clasp": "a single focused high-contrast joint",
+      "pages": "light pages with one sharply defined metallic edge"
+    },
+    "position_reference_cues": [
+      "A navy cover has a visibly pinched golden corner and two converging thick ridges.",
+      "The bevels become asymmetrical crossed planes that converge on a deeper notch.",
+      "Three heavy blue-steel planes converge from different edges into one sharp gold-white impact.",
+      "A broader folded impact geometry lifts part of the cover into a crown of angled steel-blue facets.",
+      "The strongest interpretation forms a layered starburst of thick, book-integrated bevels around one brilliant but compact impact notch."
+    ],
+    "pass_nodes": [
+      1042,
+      2429,
+      2437,
+      2445,
+      2453,
+      2461
+    ]
+  },
+  {
+    "index": 35,
+    "enchantment": "dive_strike",
+    "prompt_node": 379,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#315774",
+      "#536C7B",
+      "#AAC9CE",
+      "#293741",
+      "#D1C3A1",
+      "#F1EAD5"
+    ],
+    "surface_directions": {
+      "band": "one descending steel impact direction into a low contact point",
+      "clasp": "compressed low impact joint",
+      "pages": "pale pages with downward-stepped impact shading"
+    },
+    "position_reference_cues": [
+      "One corner of the blue cover angles downward as a recognizable dive prow, with a thick pale air-step behind it.",
+      "The prow becomes a double-layered diagonal plane and two broad cool motion bands trail behind.",
+      "A stronger downward wedge extends from the spine toward a central lower contact.",
+      "The cover compresses into a steep angular descending shape.",
+      "The final dive is a dense downward blue wedge with a pronounced stepped air wake and a powerful low, flattened impact ring."
+    ],
+    "pass_nodes": [
+      1043,
+      2469,
+      2477,
+      2485,
+      2493,
+      2501
+    ]
+  },
+  {
+    "index": 36,
+    "enchantment": "meteoric_slam",
+    "prompt_node": 388,
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#28252B",
+      "#54362F",
+      "#B4542C",
+      "#EE9D38",
+      "#F4D797",
+      "#73615A"
+    ],
+    "surface_directions": {
+      "band": "descending dark-metal mass with a localized warm impact",
+      "clasp": "weighty charcoal joint with tiny orange contact facet",
+      "pages": "ivory sheets with dark and muted ember-toned lower shading"
+    },
+    "position_reference_cues": [
+      "A blocky basalt cover has a compressed dark impact corner, one broad amber fracture and a short ragged warm wake on its upper edge.",
+      "The basalt shell thickens into two overlapping rough plates with a glowing seam.",
+      "A substantial descending rocky prow presses into a broken ring of dark plates.",
+      "The landing compresses multiple basalt layers into a deeper central depression.",
+      "A massive but recognizable book-shaped basalt body crashes into an integrated stepped crater."
+    ],
+    "pass_nodes": [
+      1044,
+      2509,
+      2517,
+      2525,
+      2533,
+      2541
+    ]
+  },
+  {
+    "index": 37,
+    "enchantment": "combo_slash",
+    "prompt_node": 397,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#3C253A",
+      "#624166",
+      "#C4A9D0",
+      "#B96E54",
+      "#F1C6A6",
+      "#262333"
+    ],
+    "surface_directions": {
+      "band": "several connected successive slashes building one direction",
+      "clasp": "segmented linked joint following the slash sequence",
+      "pages": "ivory sheets with aligned increasing steel edge facets"
+    },
+    "position_reference_cues": [
+      "Two clear offset cuts mark the wine-colored cover: a short recessed first slash followed by a larger copper-edged second slash.",
+      "Three slashes step diagonally across the face with different lengths and distinct overlap.",
+      "The cut sequence curves around the binding in three staggered directions.",
+      "Several thick overlapping cover planes form a compact spiral of successive impacts without becoming a full circle.",
+      "A rich but readable cascade of interlocking slash planes builds toward one dominant final strike."
+    ],
+    "pass_nodes": [
+      1045,
+      2549,
+      2557,
+      2565,
+      2573,
+      2581
+    ]
+  },
+  {
+    "index": 38,
+    "enchantment": "annihilating_sweep",
+    "prompt_node": 406,
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#27313A",
+      "#536978",
+      "#A8BBC2",
+      "#E5E5D9",
+      "#A99068",
+      "#394953"
+    ],
+    "surface_directions": {
+      "band": "a broad compressed steel-gray sweep releasing outward pressure",
+      "clasp": "strong load-bearing steel joint",
+      "pages": "pale leaves with one broad controlled gray pressure edge"
+    },
+    "position_reference_cues": [
+      "The gunmetal cover bows under compression around the spine.",
+      "Two overlapping stepped plates open from the compressed binding into a wider silver pressure lip.",
+      "A broad sweeping front crosses the upper face and extends a little beyond the book inside its cell.",
+      "The pressure front divides into a main steel arc and a secondary low ridge that follow the same sweep.",
+      "A monumental but contained layered shockwave unfurls from a tightly compressed spine across the entire cover."
+    ],
+    "pass_nodes": [
+      1046,
+      2589,
+      2597,
+      2605,
+      2613,
+      2621
+    ]
+  },
+  {
+    "index": 39,
+    "enchantment": "fiery_sweep",
+    "prompt_node": 415,
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#2D2425",
+      "#8F3327",
+      "#DC6328",
+      "#F6A83D",
+      "#FFE399",
+      "#604239"
+    ],
+    "surface_directions": {
+      "band": "one orange-gold sweeping edge with sparse embedded embers",
+      "clasp": "warm forged clasp with a tiny ember facet",
+      "pages": "ivory leaves with a restrained warm orange edge, not a blaze"
+    },
+    "position_reference_cues": [
+      "A charred cover opens into one broad orange sweeping lip.",
+      "The flame fan widens into two staggered curving cover planes with dark red roots and bright angular tips.",
+      "A long directional fan sweeps across the cover with three distinct stepped flame lobes, anchored at the spine.",
+      "The arc opens farther and rolls over a second charred cover edge, producing a layered fan of large tongues.",
+      "A powerful asymmetric fire fan emerges from a blackened binding and sweeps across the entire book."
+    ],
+    "pass_nodes": [
+      1047,
+      2629,
+      2637,
+      2645,
+      2653,
+      2661
+    ]
+  },
+  {
+    "index": 40,
+    "enchantment": "sweeping_burn_slash",
+    "prompt_node": 424,
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#44282A",
+      "#CC4E2C",
+      "#C47742",
+      "#F0BD72",
+      "#69505B",
+      "#302D32"
+    ],
+    "surface_directions": {
+      "band": "a low red-orange broken arc with a heavier dragging tail",
+      "clasp": "dark warm joint with a short weighted trailing facet",
+      "pages": "ivory leaves with muted red-brown heated edge shading"
+    },
+    "position_reference_cues": [
+      "A maroon cover has a short hot copper curved bevel around its front corner, followed by a thick cool plum-gray trailing section.",
+      "The bevel wraps farther around two sides of the book as a broken low ellipse.",
+      "Three chunky segments trace an almost circular searing slash around the cover without touching into a frame.",
+      "The ellipse acquires layered depth, with a bright front slice and an offset lower return path.",
+      "A powerful broken circular slash nearly surrounds the book: a concentrated vermilion-amber leading blade is followed by several thick displaced and cooling copper-plum segments."
+    ],
+    "pass_nodes": [
+      1048,
+      2669,
+      2677,
+      2685,
+      2693,
+      2701
+    ]
+  },
+  {
+    "index": 41,
+    "enchantment": "unbreakable",
+    "prompt_node": 433,
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "palette": [
+      "#35444D",
+      "#788E96",
+      "#C7D2CF",
+      "#E7DFCC",
+      "#AE986F",
+      "#252E34"
+    ],
+    "surface_directions": {
+      "band": "continuous intact reinforced material without fracture",
+      "clasp": "seamless solid protective joint",
+      "pages": "clean pale sheets enclosed by a continuous dark binding"
+    },
+    "position_reference_cues": [
+      "The first book already has a continuous iron spine brace, thick fitted corner caps and a broad steel cover plate.",
+      "A second plate slides beneath the first and overlaps the reinforced corners.",
+      "Broad steel ribs wrap across the top cover and meet substantial corner braces without gaps.",
+      "The cover becomes a layered exoskeleton with a wide central slab, two substantial edge caps and a reinforced spine.",
+      "The strongest visual alternative forms a continuous, elaborate fortress-like book shell: deep overlapping steel planes, complete reinforced corners and a massive spine channel protect the luminous pages."
+    ],
+    "pass_nodes": [
+      1049,
+      2709,
+      2717,
+      2725,
+      2733,
+      2741
+    ]
+  },
+  {
+    "index": 42,
+    "enchantment": "soul_bound",
+    "prompt_node": 442,
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "palette": [
+      "#29273F",
+      "#514C79",
+      "#5DA9A5",
+      "#A5DFD2",
+      "#E8E6D6",
+      "#8D9BA4"
+    ],
+    "surface_directions": {
+      "band": "one continuous ethereal return bond woven into the ribbon",
+      "clasp": "intact pale returning-bond joint",
+      "pages": "pale leaves with restrained cool ethereal edge facets"
+    },
+    "position_reference_cues": [
+      "An indigo cover opens around a small pale soul-light.",
+      "The spectral ribbon makes a longer stepped path around the luminous opening, with one section disappearing below the cover and re-emerging next to the binding.",
+      "Two interwoven but connected ribbon planes encircle the inner light, their ends both traceable to the spine.",
+      "A broader returning path arches above the cover and passes through a carved channel back to the binding.",
+      "A complex but readable anchored spectral ribbon loops outward, folds back through the cover and returns to the spine around a bright ivory inner light."
+    ],
+    "pass_nodes": [
+      1050,
+      2749,
+      2757,
+      2765,
+      2773,
+      2781
+    ]
+  },
+  {
+    "index": 43,
+    "enchantment": "beheading",
+    "prompt_node": 451,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#482B30",
+      "#66666B",
+      "#AA654A",
+      "#DD9A60",
+      "#E4D4BE",
+      "#29272B"
+    ],
+    "surface_directions": {
+      "band": "a focused finishing impact with a short post-strike surge",
+      "clasp": "concentrated warm-metal contact joint",
+      "pages": "pale leaves with one short directional impact edge"
+    },
+    "position_reference_cues": [
+      "A broad iron-red cover bevel presses diagonally into a visibly fractured smaller dark slab.",
+      "A heavier raised cutting plane descends from the binding into two displaced portions of the weakened slab.",
+      "The compressed bevel folds over a recessed fault that breaks the smaller opposing plane into distinct angular pieces.",
+      "A thick execution plane reaches across most of the cover, forcing the cracked material down.",
+      "A formidable charged iron bevel closes onto a fragmented low plane, with a deep shadowed compression channel."
+    ],
+    "pass_nodes": [
+      1051,
+      2789,
+      2797,
+      2805,
+      2813,
+      2821
+    ]
+  },
+  {
+    "index": 44,
+    "enchantment": "decapitation",
+    "prompt_node": 460,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#463730",
+      "#C6B69A",
+      "#E3D6BA",
+      "#9F7950",
+      "#292828",
+      "#827A70"
+    ],
+    "surface_directions": {
+      "band": "contained trophy-like facets integrated into the binding",
+      "clasp": "one small trophy-toned metallic joint",
+      "pages": "warm parchment with restrained trophy-metal edge accents"
+    },
+    "position_reference_cues": [
+      "A dark walnut cover is already carved into a deep bone-framed recess with two clear square shadow cavities and a stepped lower edge.",
+      "The skull-shaped recess becomes deeper and slightly asymmetrical; broad ivory corner plates overlap its upper edge.",
+      "A blocky bone arch frames the dark trophy recess, while two squared eye-like openings and a separated lower ledge remain readable at small scale.",
+      "The reliquary becomes three-dimensional: stepped bone plates project from the cover, dark side recesses give depth, and substantial bronze brackets lock it to the spine.",
+      "A richly carved, book-shaped trophy reliquary combines a deep skull-silhouette opening, broad ivory block planes and a heavy bronze-edged lower shelf."
+    ],
+    "pass_nodes": [
+      1052,
+      2829,
+      2837,
+      2845,
+      2853,
+      2861
+    ]
+  },
+  {
+    "index": 45,
+    "enchantment": "guillotine",
+    "prompt_node": 469,
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "palette": [
+      "#343438",
+      "#5D3439",
+      "#92979A",
+      "#A55549",
+      "#D5D6CB",
+      "#242327"
+    ],
+    "surface_directions": {
+      "band": "a heavy descending finishing edge with an ominous stopping point",
+      "clasp": "a weighty dark metal junction",
+      "pages": "pale leaves beneath a sharply separated dark descending plane"
+    },
+    "position_reference_cues": [
+      "A suspended dark-steel cover slab hangs above a notched lower cover on a single thick side rail.",
+      "The weighted slab descends farther between two asymmetrical book-edge guides.",
+      "A deeper channel integrates two squared rail-like binding structures into the spine and fore-edge.",
+      "The descending slab compresses the space above the lower cover, which lifts into two stepped halves around the impact point.",
+      "The final interpretation shows a massive falling cover-wedge nearly meeting an inset damaged plane."
+    ],
+    "pass_nodes": [
+      1053,
+      2869,
+      2877,
+      2885,
+      2893,
+      2901
+    ]
+  },
+  {
+    "index": 46,
+    "enchantment": "summon_army",
+    "prompt_node": 478,
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "palette": [
+      "#273D39",
+      "#687A70",
+      "#745F47",
+      "#80BC91",
+      "#E3DCC6",
+      "#BAA16A"
+    ],
+    "surface_directions": {
+      "band": "linked orderly legion-like facets emerging from one binding",
+      "clasp": "central reinforced muster joint",
+      "pages": "ivory leaves with restrained aligned warm-metal structural facets"
+    },
+    "position_reference_cues": [
+      "A forest-dark book becomes a small raised muster platform.",
+      "A brighter stepped summoning channel divides the cover, and a second overlapping rank of simplified loyal ally facets begins to emerge.",
+      "The platform develops two layered terraces on the cover.",
+      "A tall stepped jade gateway forms from the open spine while ranked wolf-like and allied figures unfold along two cover terraces.",
+      "A commanding book-shaped muster dais opens around a bright jade binding."
+    ],
+    "pass_nodes": [
+      1054,
+      2909,
+      2917,
+      2925,
+      2933,
+      2941
+    ]
+  },
+  {
+    "index": 47,
+    "enchantment": "shadow_hunt",
+    "prompt_node": 487,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#222334",
+      "#49445F",
+      "#465A72",
+      "#A4B5BB",
+      "#887B9D",
+      "#CFCAC0"
+    ],
+    "surface_directions": {
+      "band": "deep shadow concealing one purposeful cutting direction",
+      "clasp": "dark joint with one small pale glint",
+      "pages": "gray-ivory leaves with a crisp low-light shadow edge"
+    },
+    "position_reference_cues": [
+      "A pale corner of the cover gives way to a deep indigo recessed region.",
+      "The shadowed channel widens and turns along the spine, enclosing a stronger tapered ridge.",
+      "A layered dark overhang shelters the cover ridge, which advances toward a compact pale striking facet.",
+      "Multiple large stepped shadow plates fold around the elongated hunting ridge.",
+      "A deep, articulated shadow canopy envelops most of the cover without hiding the spine."
+    ],
+    "pass_nodes": [
+      1055,
+      2949,
+      2957,
+      2965,
+      2973,
+      2981
+    ]
+  },
+  {
+    "index": 48,
+    "enchantment": "plunder_wealth",
+    "prompt_node": 496,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#304039",
+      "#62493B",
+      "#218254",
+      "#63C789",
+      "#C0E4BC",
+      "#B99A56",
+      "#E5D9BC"
+    ],
+    "surface_directions": {
+      "band": "contained emerald facets embedded in worn material",
+      "clasp": "muted gold joint with a single emerald facet",
+      "pages": "pale parchment with small integrated emerald-green edge accents"
+    },
+    "position_reference_cues": [
+      "A chestnut cover opens along one thick green-lit seam, revealing two large squared emerald facets embedded in a shallow book-shaped compartment.",
+      "The opening becomes a stepped inset tray with three differently sized emerald planes.",
+      "Two hinged-looking cover plates part around a small cluster of emerald blocks.",
+      "The cache opens wider into a tiered emerald-lined recess.",
+      "An abundant but controlled cluster of large bright emerald facets fills a deep compartment built into the book."
+    ],
+    "pass_nodes": [
+      1056,
+      2989,
+      2997,
+      3005,
+      3013,
+      3021
+    ]
+  },
+  {
+    "index": 49,
+    "enchantment": "weakness_wound",
+    "prompt_node": 505,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#70494B",
+      "#8A6F78",
+      "#45464D",
+      "#BC9696",
+      "#DCCDC0",
+      "#8B9990"
+    ],
+    "surface_directions": {
+      "band": "muted weakened seam and interrupted healing layer",
+      "clasp": "a dulled joint crossed by one dark interruption",
+      "pages": "gray-pale paper with one subdued interrupted red-gray edge"
+    },
+    "position_reference_cues": [
+      "A visibly split dusty-rose cover has a broad dark recessed seam.",
+      "The wound becomes an angled stepped channel across two cover layers.",
+      "A long dark fault divides the upper cover into asymmetrical slabs.",
+      "The sunken wound forks into a few large blocky recesses, with a desaturated rose rim.",
+      "A pronounced shadowed channel runs through a layered dusty cover; broad pale return planes curve toward it and visibly fail to close."
+    ],
+    "pass_nodes": [
+      1057,
+      3029,
+      3037,
+      3045,
+      3053,
+      3061
+    ]
+  },
+  {
+    "index": 50,
+    "enchantment": "weakness_trauma",
+    "prompt_node": 514,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#35383F",
+      "#6B6475",
+      "#87949C",
+      "#DFD9C6",
+      "#9A8569",
+      "#A69DA7"
+    ],
+    "surface_directions": {
+      "band": "one heavy impact followed by a subdued trailing plane",
+      "clasp": "dark compressed joint with a single restrained spark facet",
+      "pages": "ivory leaves with a heavy muted impact-shadow edge"
+    },
+    "position_reference_cues": [
+      "A graphite cover bends around a compact central impact depression.",
+      "The impact pocket deepens under a thick diagonal striking plane.",
+      "A heavy cover ridge compresses into a visible bowl-like stepped recess.",
+      "Two large displaced cover layers lag behind a stronger central collision, creating a jagged but compact shock pattern.",
+      "A forceful charged impact folds several heavy book-cover planes around a deep central pocket."
+    ],
+    "pass_nodes": [
+      1058,
+      3069,
+      3077,
+      3085,
+      3093,
+      3101
+    ]
+  },
+  {
+    "index": 51,
+    "enchantment": "brutal",
+    "prompt_node": 523,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#302C2C",
+      "#78483B",
+      "#AD6B50",
+      "#605451",
+      "#C6B8A5",
+      "#DED0BC"
+    ],
+    "surface_directions": {
+      "band": "broad heavy slow metal plane with forceful displacement",
+      "clasp": "weighty dark metal joint under compression",
+      "pages": "thick ivory leaves with one bold offset shadow edge"
+    },
+    "position_reference_cues": [
+      "A heavy rust-iron cover plate presses into a smaller attached block slab, which is displaced beyond the front lip.",
+      "The striking mass gains a second broad layered plate and a blunt leading face.",
+      "A large compressed cover wedge advances into two offset receiving plates.",
+      "The reinforced striking block folds out from the spine and drives a heavier front slab outward.",
+      "A massive uneven iron-and-rust cover mass delivers a single ponderous impact into a visibly expelled layered slab."
+    ],
+    "pass_nodes": [
+      1059,
+      3109,
+      3117,
+      3125,
+      3133,
+      3141
+    ]
+  },
+  {
+    "index": 52,
+    "enchantment": "mighty_strike",
+    "prompt_node": 532,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#293D47",
+      "#597984",
+      "#B7A287",
+      "#BCCDD0",
+      "#E8DCCA",
+      "#25323A"
+    ],
+    "surface_directions": {
+      "band": "one direct strong strike pushing one connected plane",
+      "clasp": "sturdy force-transfer junction",
+      "pages": "pale leaves with a single broad displaced steel edge"
+    },
+    "position_reference_cues": [
+      "A deep teal cover forms a broad steel-blue forward striker that meets a pale raised front plate.",
+      "The striker extends into two connected bevels, pushing the receiving plate a short step beyond the cover.",
+      "A straight central cover ridge channels the blow into a thicker displaced plate.",
+      "A firm blue-steel front wedge drives a layered receiving slab forward; a second offset segment follows the same axis.",
+      "A powerful linear arrangement connects the anchored spine to a substantial angular striker and a broad outward-displaced cover slab."
+    ],
+    "pass_nodes": [
+      1060,
+      3149,
+      3157,
+      3165,
+      3173,
+      3181
+    ]
+  },
+  {
+    "index": 53,
+    "enchantment": "sighing_strike",
+    "prompt_node": 541,
+    "declared_maximum": 3,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#283847",
+      "#65A7A7",
+      "#A5C4C4",
+      "#DBE4D9",
+      "#666E80",
+      "#D7CFBD"
+    ],
+    "surface_directions": {
+      "band": "one cool soul-blue exhalation curling in the strike direction",
+      "clasp": "pale spectral joint with a subdued blue facet",
+      "pages": "ivory leaves with restrained desaturated soul-blue shading"
+    },
+    "position_reference_cues": [
+      "Make the cover already substantially transformed: a navy front bevel sweeps across one corner while one substantial pale-teal breath ribbon unfurls from the spine.",
+      "Divide the cover bevel into two layered, offset slabs, with the forward slab ending in a cool silver contact face.",
+      "Give the strike a longer, sharply stepped leading cover and three broad spirit-breath planes of different depths.",
+      "Recompose the same maximum level as a compressed, spiral-like exhale: a thick teal cover lip folds inward at the spine, then releases one wide crescent of pale fog.",
+      "Make the physical and spectral halves meet at a prominent forward notch."
+    ],
+    "pass_nodes": [
+      1061,
+      3189,
+      3197,
+      3205,
+      3213,
+      3221
+    ]
+  },
+  {
+    "index": 54,
+    "enchantment": "flint_strike",
+    "prompt_node": 550,
+    "declared_maximum": 3,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#333338",
+      "#74716B",
+      "#A0442B",
+      "#DF6B2D",
+      "#F6B34F",
+      "#EAD8B4"
+    ],
+    "surface_directions": {
+      "band": "flint-like dark facets meeting at one warm contact point",
+      "clasp": "dark flint joint with one orange contact block",
+      "pages": "pale pages with one tiny warm edge accent, not open fire"
+    },
+    "position_reference_cues": [
+      "Carve a broad charcoal-flint plate into the upper cover and expose one sharp pale stone contact corner.",
+      "Split the flint cover into two overlapping chipped planes, one raised slightly above the other.",
+      "Form a pronounced stepped flint ridge across the cover, ending at a deep hot impact notch.",
+      "Use a close-cropped diagonal flint collision integrated into the cover: one broad slate plate overlaps a darker opposite plate and a bright amber flare peeks through their compressed seam.",
+      "Make the leading corner a three-layer chipped flint jaw around a compact fire pocket, with a large pale spark leaping just above it."
+    ],
+    "pass_nodes": [
+      1062,
+      3229,
+      3237,
+      3245,
+      3253,
+      3261
+    ]
+  },
+  {
+    "index": 55,
+    "enchantment": "promising_blade",
+    "prompt_node": 559,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#304559",
+      "#A5BAC1",
+      "#45545D",
+      "#C3A168",
+      "#E6DFC9",
+      "#252F37"
+    ],
+    "surface_directions": {
+      "band": "a clean focused edge testing a heavy resistant plane",
+      "clasp": "a restrained steel-and-gold pressure joint",
+      "pages": "light pages with a clear resistant steel-colored edge"
+    },
+    "position_reference_cues": [
+      "A strong blue cover ridge advances into a thick dark, sturdy lower-cover slab.",
+      "Strengthen the ridge with a second inset steel plane and make the resistant slab curve back around it on both sides.",
+      "A substantial blue-steel edge reaches deep across the cover into a layered solid mass.",
+      "Keep the same strength but redesign the mass as stacked slate slabs across the front half of the book.",
+      "Form a broad, clean wedge from the upper cover and confront it with one massive dark plane anchored near the page edge."
+    ],
+    "pass_nodes": [
+      1063,
+      3269,
+      3277,
+      3285,
+      3293,
+      3301
+    ]
+  },
+  {
+    "index": 56,
+    "enchantment": "minor_dive_strike",
+    "prompt_node": 568,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#486878",
+      "#718990",
+      "#BCD0C9",
+      "#E4D6BA",
+      "#344852",
+      "#C9D5CE"
+    ],
+    "surface_directions": {
+      "band": "one small controlled falling strike without a shockwave",
+      "clasp": "compact downward steel joint",
+      "pages": "ivory leaves with a short descending gray edge"
+    },
+    "position_reference_cues": [
+      "Rework the upper cover into a short sky-blue descending prow.",
+      "Extend the prow into two overlapping blue-slate planes, both aimed along the same downward diagonal.",
+      "Form a confident but still compact diving wedge across the cover, with three nested airflow planes and one bright, localized impact facet.",
+      "Shift the maximum-level design to a steep, slender centerline: a tall pale-blue air step follows a dark pointed cover plane, and a recessed silver notch marks contact.",
+      "Use a broader diagonal cover wing folding into a short plunging tip."
+    ],
+    "pass_nodes": [
+      1064,
+      3309,
+      3317,
+      3325,
+      3333,
+      3341
+    ]
+  },
+  {
+    "index": 57,
+    "enchantment": "poison_scar",
+    "prompt_node": 577,
+    "declared_maximum": 3,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#273C32",
+      "#4B8D46",
+      "#9BC85A",
+      "#D4D66F",
+      "#514254",
+      "#D5D2B3"
+    ],
+    "surface_directions": {
+      "band": "an already poisoned green seam rupturing locally",
+      "clasp": "dark olive joint with a compact toxic recess",
+      "pages": "pale paper with a bounded olive-violet stain at one edge"
+    },
+    "position_reference_cues": [
+      "A dark moss cover is already split by a wide green internal seam.",
+      "Lengthen the old green seam across two cover planes and create a recessed bend at the impact point.",
+      "Make the toxic channel substantial and visibly pre-existing, with dark raised borders and a layered lime interior.",
+      "Place the old poisoned seam diagonally through a dark green slab and concentrate the rupture at its upper end.",
+      "Build a wider crater-like indentation only within the existing cover scar, not in a landscape."
+    ],
+    "pass_nodes": [
+      1065,
+      3349,
+      3357,
+      3365,
+      3373,
+      3381
+    ]
+  },
+  {
+    "index": 58,
+    "enchantment": "predators_scent",
+    "prompt_node": 586,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#4A303A",
+      "#A34C4D",
+      "#61546C",
+      "#E7A49A",
+      "#E7D9C8",
+      "#3C4651"
+    ],
+    "surface_directions": {
+      "band": "a muted wounded-trail facet and a focused reveal accent",
+      "clasp": "a small dark-red tracking joint",
+      "pages": "ivory leaves with a short red trail and subtle reveal-colored facet"
+    },
+    "position_reference_cues": [
+      "A dark maroon cover is divided by a small pre-existing red notch.",
+      "Expand the outlined target-like plane into two broken but connected surfaces, with the dark-red wound at their junction.",
+      "A deep wine-colored wounded plane becomes framed by an angular luminous coral outline, with a small crimson contact pulse embedded in its notch.",
+      "Place the wounded fragment near the book’s front edge and use a broken crescent of pale coral to reveal it against the dark cover.",
+      "Use a more vertical pursuit composition: a lifted outlined slab recedes into the cover while an angular maroon ridge advances below it."
+    ],
+    "pass_nodes": [
+      1066,
+      3389,
+      3397,
+      3405,
+      3413,
+      3421
+    ]
+  },
+  {
+    "index": 59,
+    "enchantment": "sense",
+    "prompt_node": 595,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#28374D",
+      "#355C63",
+      "#6DC6C6",
+      "#C2EBDF",
+      "#D2BD7A",
+      "#E7E1D2"
+    ],
+    "surface_directions": {
+      "band": "one direct contact followed by a clean reveal outline",
+      "clasp": "clear pale highlight at the contact joint",
+      "pages": "light sheets with one sharply bounded revealing edge"
+    },
+    "position_reference_cues": [
+      "A dark teal cover has a distinct forward impact edge that touches an attached square front slab.",
+      "Raise the front slab above a dark recessed base and trace three of its edges with stepped aqua facets.",
+      "Build a larger three-dimensional revealed plane from several dark cover facets, each edged selectively by pale aqua.",
+      "Reorient the same reveal as a diagonally tilted slab within the cover, rimmed by thick cyan front and underside facets.",
+      "Frame a forward-facing indigo cover panel with separated, broad aqua outline segments that wrap around its depth."
+    ],
+    "pass_nodes": [
+      1067,
+      3429,
+      3437,
+      3445,
+      3453,
+      3461
+    ]
+  },
+  {
+    "index": 60,
+    "enchantment": "desperate_kill",
+    "prompt_node": 604,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#35262C",
+      "#794149",
+      "#D98063",
+      "#D3BBA8",
+      "#494044",
+      "#E8D5BE"
+    ],
+    "surface_directions": {
+      "band": "fragile dark material focusing into one desperate edge",
+      "clasp": "a stressed dark-red metal joint",
+      "pages": "pale sheets with restrained worn red-gray shadow blocks"
+    },
+    "position_reference_cues": [
+      "A black-burgundy binding exposes a small dim ember inside a dark recess.",
+      "The spine compresses around the dim ember and two interlocking cover planes funnel its energy toward a larger pale-red impact lip.",
+      "Build a powerful forward edge from several layered burgundy and dark-iron cover planes, all converging on the small recessed ember in the binding.",
+      "Arrange the same critical-reserve theme as a vertical cleft near the spine with a small amber-red core low inside.",
+      "Use a long triangular channel across the cover, starting at a dim recessed red fragment and widening into one pale-iron strike face."
+    ],
+    "pass_nodes": [
+      1068,
+      3469,
+      3477,
+      3485,
+      3493,
+      3501
+    ]
+  },
+  {
+    "index": 61,
+    "enchantment": "food_power_strike",
+    "prompt_node": 613,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#694938",
+      "#C39555",
+      "#D9BD82",
+      "#4D5942",
+      "#E9DAB7",
+      "#3A3935"
+    ],
+    "surface_directions": {
+      "band": "full warm-gold stored energy feeding a focused strike",
+      "clasp": "a compact warm-gold energy junction",
+      "pages": "ivory leaves with restrained nourishing amber edge accents"
+    },
+    "position_reference_cues": [
+      "A chestnut binding holds several broad wheat-colored facets as a visibly full, integrated reservoir.",
+      "Enlarge the interlocking warm facets within the spine and form a two-layer gold channel across the cover.",
+      "Construct a substantial full reservoir from large chestnut and toasted-gold plates surrounding the binding.",
+      "Recompose the well-fed state as a raised layered golden chamber on the rear cover, linked to the striker by a single broad, angled amber bridge.",
+      "Use tightly interlocked wheat-beige plates across the spine and a tapered bronze channel that pushes a slate cover plane forward."
+    ],
+    "pass_nodes": [
+      1069,
+      3509,
+      3517,
+      3525,
+      3533,
+      3541
+    ]
+  },
+  {
+    "index": 62,
+    "enchantment": "devour",
+    "prompt_node": 622,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#452C38",
+      "#7E434B",
+      "#AD6460",
+      "#D3A75F",
+      "#E6D7C1",
+      "#789986"
+    ],
+    "surface_directions": {
+      "band": "inward return of warm life and nourishment to the binding",
+      "clasp": "a rounded warm red-gold return joint",
+      "pages": "pale leaves with restrained inward red and amber accents"
+    },
+    "position_reference_cues": [
+      "A dark plum cover opens a short inward-pointing channel from the front edge to a recessed binding.",
+      "Extend the two inward lanes into layered cover channels with a dark divider.",
+      "Build a deeper open receiving structure with thick burgundy cover wings and two distinct flowing planes converging on the spine.",
+      "Arrange the currents as interlocking wide ribbons: a garnet facet curves from the front-left cover and a gold facet returns from the front-right, both meeting inside a dark protected spine pocket.",
+      "Use a pronounced central receiving basin built into the binding, fed by a low gold channel and an upper muted-red channel."
+    ],
+    "pass_nodes": [
+      1070,
+      3549,
+      3557,
+      3565,
+      3573,
+      3581
+    ]
+  },
+  {
+    "index": 63,
+    "enchantment": "experience_harvest",
+    "prompt_node": 631,
+    "declared_maximum": 3,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#28443C",
+      "#41956A",
+      "#B4D76B",
+      "#E6EDB8",
+      "#95835F",
+      "#DCD8BD"
+    ],
+    "surface_directions": {
+      "band": "small experience-green facets gathering toward the spine",
+      "clasp": "a compact bright green gathering joint",
+      "pages": "ivory leaves with a few discrete experience-green edge blocks"
+    },
+    "position_reference_cues": [
+      "Turn the near-black green cover into two broad inward-sloping planes.",
+      "Deepen the central pocket and divide the cover into three staggered channels that converge on the same green-gold cluster.",
+      "Transform most of the cover into a structured collector, with large stepped emerald channels radiating inward from three edges.",
+      "Use a diagonal collecting trough that begins at the fore-edge and bends toward a deeper pocket beneath the ribbon.",
+      "Compose the collector as two hinged, dark-green cover wings folded around an inset luminous cluster."
+    ],
+    "pass_nodes": [
+      1071,
+      3589,
+      3597,
+      3605,
+      3613,
+      3621
+    ]
+  },
+  {
+    "index": 64,
+    "enchantment": "blaze_sanctuary",
+    "prompt_node": 640,
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "palette": [
+      "#342E32",
+      "#743E36",
+      "#AE7650",
+      "#E07A3A",
+      "#E4CCAB",
+      "#F2E5CB"
+    ],
+    "surface_directions": {
+      "band": "one sheltered dark boundary resisting a localized orange heat",
+      "clasp": "a protected dark joint with a small warm facet",
+      "pages": "pale leaves sheltered behind restrained ember-brown shading"
+    },
+    "position_reference_cues": [
+      "A thick dark cover arch wraps one corner and shelters a luminous ivory paper plane.",
+      "Extend the sanctuary into two overlapping basalt cover ribs around a small calm parchment core.",
+      "Form a deep dark recess in the upper cover, with a substantial garnet arch spanning the spine and fore-edge.",
+      "Design an asymmetrical protective canopy: one heavy basalt cover wing rises above a recessed ivory panel while a second low wing returns toward the binding.",
+      "Build a more elaborate sanctuary from layered book-shaped arches and a reinforced spine, surrounding a clear, light inner core."
+    ],
+    "pass_nodes": [
+      1072,
+      3629,
+      3637,
+      3645,
+      3653,
+      3661
+    ]
+  },
+  {
+    "index": 65,
+    "enchantment": "straight_punch_gauntlet",
+    "prompt_node": 649,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#745749",
+      "#AE7958",
+      "#3B4146",
+      "#B1B8AC",
+      "#E5D7BE",
+      "#F2E5D0"
+    ],
+    "surface_directions": {
+      "band": "a compact unarmed forward impact formed by the binding",
+      "clasp": "a broad contact joint without a separate fist icon",
+      "pages": "ivory leaves with a short compact impact edge"
+    },
+    "position_reference_cues": [
+      "Shape a compact copper-and-iron front cover block as a forward fist-like plane connected directly to the spine by one broad rectangular fold.",
+      "Add a second overlapping iron plate to the forward mass and extend its straight binding-fold slightly farther toward the fore-edge.",
+      "Build a more substantial straight striking block out of three large copper and iron cover facets.",
+      "Transform the upper cover into a longer, layered direct-punch structure: a wide straight cuff-like fold at the binding supports a raised fist-shaped cover mass.",
+      "A powerful but book-integrated fist-like mass projects along a single straight path from a heavy reinforced binding."
+    ],
+    "pass_nodes": [
+      1073,
+      3669,
+      3677,
+      3685,
+      3693,
+      3701
+    ]
+  },
+  {
+    "index": 66,
+    "enchantment": "lone_wolf",
+    "prompt_node": 658,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#293746",
+      "#353A40",
+      "#9BA9A7",
+      "#C8D1C6",
+      "#625C70",
+      "#D9D2BC"
+    ],
+    "surface_directions": {
+      "band": "one independent forward edge surrounded by quiet shadow",
+      "clasp": "a solitary steel-blue joint",
+      "pages": "pale leaves with restrained blue-gray solitary edge facets"
+    },
+    "position_reference_cues": [
+      "Shape one dark-blue cover edge into a compact forward-pointing wolf-like profile made of three broad angular facets, with no eyes or face.",
+      "Lengthen the leading silhouette and build a layered silver-gray ridge above a deep charcoal cover.",
+      "Add a raised violet-gray outer plane that frames the lone forward form without encircling it completely.",
+      "Rebuild the cover as a longer, offset hunting profile with a prominent silver leading edge and a layered trailing fin.",
+      "Create an unmistakable single hunter-like angular book silhouette: a strong silver-blue prow, several graduated short motion steps, and a deep protective rear wing around the spine."
+    ],
+    "pass_nodes": [
+      1074,
+      3709,
+      3717,
+      3725,
+      3733,
+      3741
+    ]
+  },
+  {
+    "index": 67,
+    "enchantment": "mass_slaughter",
+    "prompt_node": 667,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#352D32",
+      "#75474E",
+      "#9F5E50",
+      "#DF9B79",
+      "#D9C9B8",
+      "#514253"
+    ],
+    "surface_directions": {
+      "band": "several separate pressure points feeding one central strike",
+      "clasp": "a compact central joint with few linked facets",
+      "pages": "ivory sheets with small distinct dark pressure-edge blocks"
+    },
+    "position_reference_cues": [
+      "A short central maroon cover ridge points forward while three broad darker cover planes approach from different directions.",
+      "Raise the central ridge into two layered iron-copper facets and stagger the surrounding dark planes at different heights.",
+      "Several substantial maroon and violet cover wedges crowd toward an inset central strike.",
+      "Fold the cover into a deeper central channel braced against four or more broad surrounding planes.",
+      "Create a dense, carefully ordered convergence of large bruised-maroon planes around a powerful central iron-copper striker."
+    ],
+    "pass_nodes": [
+      1075,
+      3749,
+      3757,
+      3765,
+      3773,
+      3781
+    ]
+  },
+  {
+    "index": 68,
+    "enchantment": "sluggish_weakness",
+    "prompt_node": 676,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#55545E",
+      "#363A44",
+      "#87969A",
+      "#766A7B",
+      "#C8C8BB",
+      "#D5CFBE"
+    ],
+    "surface_directions": {
+      "band": "progressively weighted sluggish material sagging downward",
+      "clasp": "a dark heavy joint with a downward-stepped facet",
+      "pages": "pale leaves with muted weighted lower-edge shading"
+    },
+    "position_reference_cues": [
+      "A heavy lead-colored cover already bears two offset, broad burden plates, one pressing down the other.",
+      "Introduce a third substantial offset plane that partially covers the first two, each with a visible dark undercut.",
+      "Build a clear staggered stack of heavy slate and worn-violet cover plates over a compressed central seam.",
+      "Extend the weight across the spine and fore-edge using wide asymmetrical plates with increasingly low offsets.",
+      "Create a substantial, varied architecture of burden plates interlocked across the cover, compressing a deep central channel."
+    ],
+    "pass_nodes": [
+      1076,
+      3789,
+      3797,
+      3805,
+      3813,
+      3821
+    ]
+  },
+  {
+    "index": 69,
+    "enchantment": "heavy_slow_hit",
+    "prompt_node": 685,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#303D46",
+      "#586F7D",
+      "#87969A",
+      "#CAD0C7",
+      "#554E5F",
+      "#DCD3BF"
+    ],
+    "surface_directions": {
+      "band": "one upward plane arrested by a heavy downward block",
+      "clasp": "a compressed gray-blue stopping joint",
+      "pages": "ivory sheets with a single abrupt opposing edge step"
+    },
+    "position_reference_cues": [
+      "A short pale-blue cover facet rises from the lower book edge and stops directly beneath a thick dark lead bar integrated into the binding.",
+      "Strengthen the horizontal bar with an overlapping iron plane and lengthen the rising facet up to the same contact.",
+      "Build a deep central junction where a broad sky-slate cover plane meets a massive lead crossbar.",
+      "Tilt the rising plane diagonally but keep its upper end squarely arrested under an asymmetric dark book-edge brace.",
+      "Use a stronger overhanging iron cover slab that clamps a wide vertical-looking pale plane at the front of the book."
+    ],
+    "pass_nodes": [
+      1077,
+      3829,
+      3837,
+      3845,
+      3853,
+      3861
+    ]
+  },
+  {
+    "index": 70,
+    "enchantment": "duelists_mastery",
+    "prompt_node": 694,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#283A50",
+      "#8CA6AC",
+      "#B69B6A",
+      "#DFDFCF",
+      "#36545B",
+      "#242E3C"
+    ],
+    "surface_directions": {
+      "band": "two balanced opposing steel planes held in one clear duel",
+      "clasp": "a centered balanced two-tone junction",
+      "pages": "pale leaves with two distinct restrained opposing edge facets"
+    },
+    "position_reference_cues": [
+      "Two large dark-teal cover planes face each other across one compact pale steel notch.",
+      "Lift each opposing panel into two layered facets, keeping exactly two dominant sides.",
+      "Give the offensive plane a longer narrow steel edge and the protected plane a broader navy shoulder, both directed toward one central contact.",
+      "Construct a deeper interlocking duel: one angular cover ridge advances from the fore-edge, and one reinforced dark-teal cover plate shields the spine side.",
+      "Create a masterful two-sided composition of layered navy and steel cover geometry."
+    ],
+    "pass_nodes": [
+      1078,
+      3869,
+      3877,
+      3885,
+      3893,
+      3901
+    ]
+  },
+  {
+    "index": 71,
+    "enchantment": "sharp_edge",
+    "prompt_node": 703,
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "palette": [
+      "#2E4053",
+      "#4C6070",
+      "#A5BBC2",
+      "#E0E5D9",
+      "#A89169",
+      "#27343C"
+    ],
+    "surface_directions": {
+      "band": "one sharp charged edge meeting an armored facet",
+      "clasp": "a clean steel joint at the contact seam",
+      "pages": "ivory pages with steel and muted armor-colored edges"
+    },
+    "position_reference_cues": [
+      "Shape a visibly transformed cobalt cover into a long silver leading bevel, anchored at the spine and dark underneath.",
+      "Extend the bevel and add a second dark-steel side plane that narrows toward the tip.",
+      "Create a more substantial stepped leading edge that crosses the cover diagonally from spine to fore-edge.",
+      "Reinforce the edge with a slim cobalt backing plane and a long pale-steel face, both tapering cleanly into a pronounced dark seam.",
+      "A long, striking silver cover bevel forms a highly legible continuous cutting line, supported by dark-blue planes and entering a deep, angular cover seam."
+    ],
+    "pass_nodes": [
+      1079,
+      3909,
+      3917,
+      3925,
+      3933,
+      3941
+    ]
+  },
+  {
+    "index": 72,
+    "enchantment": "reinforced_sharpness",
+    "prompt_node": 712,
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "palette": [
+      "#343C42",
+      "#776656",
+      "#85979A",
+      "#C1C9C0",
+      "#E4DDCD",
+      "#293138"
+    ],
+    "surface_directions": {
+      "band": "one sharp edge reinforced by sturdy binding ribs",
+      "clasp": "a broad reinforced steel joint",
+      "pages": "pale leaves with an orderly reinforced cool-steel edge"
+    },
+    "position_reference_cues": [
+      "Give the dark graphite cover one strong silver leading lip and one broad bronze-gray reinforcing rib connecting it to the spine.",
+      "Add a second substantial rib set at a different angle so both supports meet the front lip.",
+      "Build three interlocking steel and graphite support planes that carry the binding forward into a broad cutting lip.",
+      "Deepen the structural frame with a reinforced spine rail, two long oblique ribs and a broad segmented steel cutting edge.",
+      "Construct a powerful, book-shaped truss of heavy graphite and bronze-steel support planes converging on a broad, continuous silver edge."
+    ],
+    "pass_nodes": [
+      1080,
+      3949,
+      3957,
+      3965,
+      3973,
+      3981
+    ]
+  },
+  {
+    "index": 73,
+    "enchantment": "sharpened_sharpness",
+    "prompt_node": 721,
+    "declared_maximum": 10,
+    "outside_gate": "aucun",
+    "palette": [
+      "#2B3B50",
+      "#687E88",
+      "#B0C6C9",
+      "#27333C",
+      "#AE956C",
+      "#E3E2D3"
+    ],
+    "surface_directions": {
+      "band": "a sharpened edge meeting an attached armor-like plane",
+      "clasp": "a compact metal junction with a resistant facet",
+      "pages": "ivory sheets with distinct steel and armor-gray edge blocks"
+    },
+    "position_reference_cues": [
+      "Form a dark-blue upper cover with a visibly sharpened silver lip aimed toward a small thick armor-like panel attached at the front.",
+      "Extend the silver bevel and split the armor-like panel into two overlapping broad steel facets.",
+      "Give the edge a long blue-steel supporting plane and a wide cold-silver face.",
+      "Lift a large armor-like front slab above an underlying steel layer, with the sharpened bevel entering their shared contact point.",
+      "Create a powerful continuous sharpened cover edge meeting a deep multi-layered steel armor panel at one focused point."
+    ],
+    "pass_nodes": [
+      1081,
+      3989,
+      3997,
+      4005,
+      4013,
+      4021
+    ]
+  },
+  {
+    "index": 74,
+    "enchantment": "blazing_trauma",
+    "prompt_node": 730,
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#342A2A",
+      "#68443D",
+      "#AF4830",
+      "#DF7436",
+      "#8F8177",
+      "#E6D2B5"
+    ],
+    "surface_directions": {
+      "band": "one localized orange contact on a weakened dark plane",
+      "clasp": "a dark joint with a small ember and sagging facet",
+      "pages": "pale leaves with restrained brown-orange edge discoloration"
+    },
+    "position_reference_cues": [
+      "Cut a strong dark notch into a charcoal cover and light its interior with one red-orange flame facet.",
+      "Add a second dark iron cover layer that presses toward the burning notch.",
+      "Deepen the ignition pocket between three broad burnt-cover planes.",
+      "Fold a heavy charcoal striking ridge into the hot notch and offset two faded trailing planes below it.",
+      "Build a formidable dark cover impact with a compact bright flame core and several substantial sagging ash-gray planes behind it."
+    ],
+    "pass_nodes": [
+      1082,
+      4029,
+      4037,
+      4045,
+      4053,
+      4061
+    ]
+  },
+  {
+    "index": 75,
+    "enchantment": "blazing_soul_sweep",
+    "prompt_node": 739,
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#253D47",
+      "#3D8490",
+      "#80C6CA",
+      "#C8E9DE",
+      "#504958",
+      "#D8DDCF"
+    ],
+    "surface_directions": {
+      "band": "a controlled cyan soul-fire sweep integrated into the ribbon",
+      "clasp": "a cool blue joint with one cyan flame-like facet",
+      "pages": "ivory leaves with restrained cool cyan edge blocks, no orange"
+    },
+    "position_reference_cues": [
+      "Fold a dark-teal cover into a short open crescent with two broad icy-blue flame tongues at its forward lip.",
+      "Extend the crescent along the book’s front and add a second dark-violet underplane.",
+      "Open a broad layered teal arc from the spine across most of the cover.",
+      "Raise the upper crescent above a thicker shadowed return plane, creating depth without a second attack.",
+      "A powerful book-integrated sweep unfurls from a deep teal binding into a wide layered crescent."
+    ],
+    "pass_nodes": [
+      1083,
+      4069,
+      4077,
+      4085,
+      4093,
+      4101
+    ]
+  },
+  {
+    "index": 76,
+    "enchantment": "sweeping_fire",
+    "prompt_node": 748,
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#46322B",
+      "#973E2A",
+      "#D96A2B",
+      "#F3AC49",
+      "#D8C7A5",
+      "#322B28"
+    ],
+    "surface_directions": {
+      "band": "a directional warm fire sweep with sparse attached embers",
+      "clasp": "a dark metal joint with a small orange contact",
+      "pages": "pale sheets with a restrained amber edge accent"
+    },
+    "position_reference_cues": [
+      "A dark umber cover compresses into a small center notch.",
+      "Divide the cover around the central contact into three substantial neighboring planes.",
+      "Strengthen the center notch and arrange three distinct stepped flame clusters around it on offset cover planes.",
+      "A broad central impact compresses multiple cover sections, each carrying a locally rooted orange flame.",
+      "Create a dramatic but contained central impact surrounded by several distinct burning cover pockets."
+    ],
+    "pass_nodes": [
+      1084,
+      4109,
+      4117,
+      4125,
+      4133,
+      4141
+    ]
+  },
+  {
+    "index": 77,
+    "enchantment": "sweeping_enhancement",
+    "prompt_node": 757,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#31414A",
+      "#728D96",
+      "#C0D0CE",
+      "#B9A47E",
+      "#3D5960",
+      "#E4DFCE"
+    ],
+    "surface_directions": {
+      "band": "one broad strengthened sweep aligned with the binding",
+      "clasp": "a substantial steel joint following the sweep",
+      "pages": "ivory pages with a clean broad steel-toned edge"
+    },
+    "position_reference_cues": [
+      "A dark teal cover already folds into a broad pale-steel sweep along the front edge.",
+      "Lengthen the open curved front edge and enlarge its backing plane.",
+      "Develop a deep, coherent steel arc from spine to fore-edge with a broad light-facing face and one dark teal undercut.",
+      "Raise the leading sweep slightly above the cover and strengthen it with two large nested backing surfaces.",
+      "A substantial polished steel sweep spans the whole transformed cover, supported by layered teal and graphite planes."
+    ],
+    "pass_nodes": [
+      1085,
+      4149,
+      4157,
+      4165,
+      4173,
+      4181
+    ]
+  },
+  {
+    "index": 78,
+    "enchantment": "sweeping_strike",
+    "prompt_node": 766,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#2E3B45",
+      "#708996",
+      "#B4C4C5",
+      "#E6E6D7",
+      "#A99675",
+      "#43545B"
+    ],
+    "surface_directions": {
+      "band": "a circular steel sweep with one outward displaced facet",
+      "clasp": "a cool metal joint marking the directional curve",
+      "pages": "pale leaves with a few curved stepped steel edge facets"
+    },
+    "position_reference_cues": [
+      "A short storm-steel cover arc sweeps outward from a dark spine-side notch.",
+      "Widen the arc over two cover layers and offset one slate side plate at either end.",
+      "Give the book a substantial horizontal steel crescent with one light-facing outer edge and a dark inner trough.",
+      "Extend the sweep farther within the cell and add a second low pressure plane that follows the same path.",
+      "A wide, weighty blue-steel sweep emerges from a compressed binding and displaces several substantial cover planes outward."
+    ],
+    "pass_nodes": [
+      1086,
+      4189,
+      4197,
+      4205,
+      4213,
+      4221
+    ]
+  },
+  {
+    "index": 79,
+    "enchantment": "sweeping_slash",
+    "prompt_node": 775,
+    "declared_maximum": 5,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#382D3A",
+      "#783B47",
+      "#AF6064",
+      "#D99D97",
+      "#777A7B",
+      "#DED4C4"
+    ],
+    "surface_directions": {
+      "band": "a compact crimson circular slash, not dripping blood",
+      "clasp": "a dark red-metal sweep junction",
+      "pages": "ivory leaves with a restrained dry crimson edge"
+    },
+    "position_reference_cues": [
+      "Curl one dark-plum cover edge into a short open arc hugging the book.",
+      "Extend the open cut around two sides of the cover and add a short rose-gray trailing facet at the rear.",
+      "Fold the cover into a pronounced short-range curved cutting lip with two overlapping plum planes.",
+      "Build a deeper open circular path around the front half of the book, with a raised silver contact edge and a shadowed crimson return plane.",
+      "A powerful compact near-circular slash wraps around the cover without closing into a frame."
+    ],
+    "pass_nodes": [
+      1087,
+      4229,
+      4237,
+      4245,
+      4253,
+      4261
+    ]
+  },
+  {
+    "index": 80,
+    "enchantment": "agony_breaker",
+    "prompt_node": 784,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#332D3B",
+      "#BCA16D",
+      "#D8CFB7",
+      "#8C5258",
+      "#827E82",
+      "#4A4854"
+    ],
+    "surface_directions": {
+      "band": "one protective layer interrupted at a weakened seam",
+      "clasp": "a muted gold joint with a dark interruption",
+      "pages": "pale pages with a broken protective-gold edge and muted shadow"
+    },
+    "position_reference_cues": [
+      "A dark violet cover ridge reaches a pale-gold protective plate and opens a distinct angular seam.",
+      "Split the golden protective cover plane into two offset slabs around the pressing dark wedge.",
+      "Build a thicker two-layer protective structure and a sharper dark wedge that forces its upper pieces apart.",
+      "Enlarge the pale-gold barrier into several broad cover-integrated segments, with the center separated by a deep shadowed channel.",
+      "A forceful dark wedge divides a substantial layered golden protection plane into large recognizable segments."
+    ],
+    "pass_nodes": [
+      1088,
+      4269,
+      4277,
+      4285,
+      4293,
+      4301
+    ]
+  },
+  {
+    "index": 81,
+    "enchantment": "focused_ambush",
+    "prompt_node": 793,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#253D48",
+      "#69838A",
+      "#BDCFCA",
+      "#E7E3D2",
+      "#B7A474",
+      "#27333A"
+    ],
+    "surface_directions": {
+      "band": "one precise impact against a clean intact plane",
+      "clasp": "a restrained focused steel-gold contact joint",
+      "pages": "clean ivory leaves with one precise cool-metal edge"
+    },
+    "position_reference_cues": [
+      "A dark teal cover forms a clean short ridge pointed at an intact pale-steel attached slab.",
+      "Extend the focused ridge as two layered steel-blue planes converging at the same first-contact point.",
+      "A long, clean directional cover edge meets the near side of an unbroken raised slab.",
+      "Elevate the intact slab over a shadowed lower cover and sharpen the approaching ridge into several connected facets.",
+      "A commanding narrow steel-teal ridge travels from the spine to a single brilliant, compact first-contact facet on a large intact cover plane."
+    ],
+    "pass_nodes": [
+      1089,
+      4309,
+      4317,
+      4325,
+      4333,
+      4341
+    ]
+  },
+  {
+    "index": 82,
+    "enchantment": "cavalier",
+    "prompt_node": 802,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#503D35",
+      "#886747",
+      "#82949A",
+      "#D1AC6C",
+      "#E4D9C2",
+      "#312E2E"
+    ],
+    "surface_directions": {
+      "band": "one strong forward mounted-charge rhythm in attached forms",
+      "clasp": "a bronze-steel load-bearing forward joint",
+      "pages": "warm pale pages with a short forward bronze-gray edge"
+    },
+    "position_reference_cues": [
+      "Fold the lower chestnut cover into a compact stepped mount-like moving profile, and attach a short steel striking ridge above it.",
+      "Extend the upper steel ridge and thicken the lower moving cover profile, keeping both aimed along a common axis.",
+      "Give the lower profile a broader chestnut forward plane and the upper striker a long pale-steel edge.",
+      "Lean the two-layer book structure into a more forceful charge: a dark lower support advances beneath a raised steel ridge, both reinforced at the central binding.",
+      "Create a powerful but contained paired charge with a substantial abstract mount-like lower plane, a long bright upper striking ridge and a heavy saddle-brown spine connection."
+    ],
+    "pass_nodes": [
+      1090,
+      4349,
+      4357,
+      4365,
+      4373,
+      4381
+    ]
+  },
+  {
+    "index": 83,
+    "enchantment": "leader",
+    "prompt_node": 811,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#303C50",
+      "#B99C66",
+      "#829CA2",
+      "#E4DFCC",
+      "#3F6062",
+      "#D6B77A"
+    ],
+    "surface_directions": {
+      "band": "one central source joining smaller protective facets",
+      "clasp": "a central warm-gold and cool-blue shared joint",
+      "pages": "ivory leaves with small distinct allied blue-gold edge facets"
+    },
+    "position_reference_cues": [
+      "Raise a compact gold-and-indigo anchor from the binding and connect it to two smaller thick cover panels using one short gold band and one steel-blue band.",
+      "Expand the central anchor into two layered indigo planes with a gold front edge.",
+      "A substantial raised spine anchor sends two clearly distinguishable broad material paths toward a coordinated group of offset panels.",
+      "Place a wide central gold cap over the binding, then fan two asymmetrical, stepped support bands toward different corners of the book.",
+      "Recompose the maximum as a compact spine-side tower of interlocking cover material, with gold and teal ribbons branching into staggered adjacent panels."
+    ],
+    "pass_nodes": [
+      1091,
+      4389,
+      4397,
+      4405,
+      4413,
+      4421
+    ]
+  },
+  {
+    "index": 84,
+    "enchantment": "peerless",
+    "prompt_node": 820,
+    "declared_maximum": 10,
+    "outside_gate": "positions_2_3_4_5",
+    "palette": [
+      "#28394E",
+      "#3A4652",
+      "#A6BAC1",
+      "#E4E9DE",
+      "#C4AA78",
+      "#6B728B"
+    ],
+    "surface_directions": {
+      "band": "one singular steel-blue cut with a magnified bright edge",
+      "clasp": "a strong steel joint carrying one pale bright facet",
+      "pages": "ivory pages with one exceptionally crisp steel-blue edge"
+    },
+    "position_reference_cues": [
+      "Make the navy cover a substantial steel foundation with a broad pale-silver cutting lip attached to the binding.",
+      "Extend the reinforced foundation across the cover and add a second silver plane aligned with its leading edge.",
+      "Raise a pronounced elongated cutting plane above the dark cover, with a wider pale amplification layer following its contour.",
+      "Build a deeper, structured spine anchor feeding a long steel edge and two nested pearl-silver faces.",
+      "A commanding navy-and-graphite book supports one sweeping, continuous silver-pearl edge with a substantial amplified outer plane."
+    ],
+    "pass_nodes": [
+      1092,
+      4429,
+      4437,
+      4445,
+      4453,
+      4461
+    ]
+  },
+  {
+    "index": 85,
+    "enchantment": "poison_fang",
+    "prompt_node": 829,
+    "declared_maximum": 3,
+    "outside_gate": "positions_3_4_5",
+    "palette": [
+      "#294036",
+      "#487A50",
+      "#99C45D",
+      "#D1D677",
+      "#534855",
+      "#D7D6B9"
+    ],
+    "surface_directions": {
+      "band": "a compact fang-like puncture and green venom pocket",
+      "clasp": "a dark-green puncture joint with one pale olive facet",
+      "pages": "pale paper with a compact venom-green edge stain"
+    },
+    "position_reference_cues": [
+      "Transform the front cover into one substantial dark-jade pointed bevel.",
+      "Deepen the fang-shaped cover fold and add a second dark moss plane supporting it.",
+      "Make the fang a prominent layered cover point connected to the spine, pressing into a recessed channel with thick lime and yellow-green planes.",
+      "Recompose the same maximum level with a curved dark-jade cover lip entering an asymmetrical green pocket.",
+      "Give the book a twin-layered broad fang-shaped upper corner over a recessed lime channel."
+    ],
+    "pass_nodes": [
+      1093,
+      4469,
+      4477,
+      4485,
+      4493,
+      4501
+    ]
+  },
+  {
+    "index": 86,
+    "enchantment": "reinforced_sweeping",
+    "prompt_node": 838,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#303D45",
+      "#718A91",
+      "#B5C9C7",
+      "#A9916E",
+      "#E3E3D5",
+      "#3A535A"
+    ],
+    "surface_directions": {
+      "band": "a broad sweep supported by structural ribs",
+      "clasp": "a reinforced warm-steel ribbed joint",
+      "pages": "ivory sheets with a strong muted steel edge and rib accents"
+    },
+    "position_reference_cues": [
+      "A short pale-steel sweep emerges from a dark graphite spine, supported by one broad oblique rib and an undercut.",
+      "Extend the leading arc and add a second load-bearing steel rib.",
+      "A wide layered silver cleave spans most of the cover, held by broad graphite-teal supports.",
+      "Strengthen the ribs and make the outer edge a thicker segmented steel plane.",
+      "Build a formidable but contained silver sweep carried by a heavily braced spine and two interlocking support ribs."
+    ],
+    "pass_nodes": [
+      1094,
+      4509,
+      4517,
+      4525,
+      4533,
+      4541
+    ]
+  },
+  {
+    "index": 87,
+    "enchantment": "lumberjack",
+    "prompt_node": 847,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#594538",
+      "#A47A50",
+      "#D2B183",
+      "#668253",
+      "#394A38",
+      "#E2D2B7"
+    ],
+    "surface_directions": {
+      "band": "connected bark sections leading toward a cleared leafy edge",
+      "clasp": "a warm wood joint with a restrained green facet",
+      "pages": "warm pages with bark-brown and a few leaf-green edge blocks"
+    },
+    "position_reference_cues": [
+      "Give the dark-bark cover a short stepped trunk-like spine with a visible pale cut notch and a small blocky green canopy attached to its top.",
+      "Add a second broad log-like section above the notch and spread the canopy across two connected green cover planes.",
+      "A taller sequence of oak-brown blocks rises from the binding into a layered canopy.",
+      "The trunk-shaped cover pattern grows into multiple offset oak sections and a broader canopy of dark and light green planes.",
+      "A substantial trunk-and-canopy structure is fully integrated into the book cover: broad notched bark sections separate progressively upward, and a compact crown of green planes visibly opens."
+    ],
+    "pass_nodes": [
+      1095,
+      4549,
+      4557,
+      4565,
+      4573,
+      4581
+    ]
+  },
+  {
+    "index": 88,
+    "enchantment": "tree_felling",
+    "prompt_node": 856,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#4E4037",
+      "#84654B",
+      "#CFAC7D",
+      "#E4D4B7",
+      "#352D2A",
+      "#748162"
+    ],
+    "surface_directions": {
+      "band": "ordered connected trunk sections along one cut",
+      "clasp": "a simple bark-brown connected joint",
+      "pages": "ivory leaves with aligned cut-wood edge facets, no foliage"
+    },
+    "position_reference_cues": [
+      "Shape a short dark-walnut stack along the binding with one clear pale cut notch at its base.",
+      "Add a third broad bark-brown trunk facet, keeping the forms aligned along the spine.",
+      "Build a taller but still book-contained stack of thick wood planes with a pronounced base notch.",
+      "Recompose the maximum as a diagonal trunk stack across the book cover; a dark base cut leads to offset pale wood end-grain planes.",
+      "Arrange a wide low trunk base near the spine and a narrow series of stepped bark plates toward the fore-edge."
+    ],
+    "pass_nodes": [
+      1096,
+      4589,
+      4597,
+      4605,
+      4613,
+      4621
+    ]
+  },
+  {
+    "index": 89,
+    "enchantment": "extracting",
+    "prompt_node": 865,
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "palette": [
+      "#36434A",
+      "#6C7978",
+      "#6DAC9A",
+      "#C5DDC3",
+      "#B9A06E",
+      "#DED9C5"
+    ],
+    "surface_directions": {
+      "band": "one precise ore-bearing pocket leaving adjacent material intact",
+      "clasp": "a muted mineral joint with one restrained gem facet",
+      "pages": "pale leaves with one small mineral-green edge accent"
+    },
+    "position_reference_cues": [
+      "A dark slate cover contains one substantial square ore pocket with two teal mineral facets lifting slightly from its center.",
+      "Place an angled gray ore inset near the front edge and expose three broad raw-mineral planes within it.",
+      "Create a deeper single mineral cavity under the top cover with one substantial mint-colored facet emerging between two slate lips.",
+      "Recompose the ore pocket as a diagonal seam with a large gray-blue outer slab and three interlocking teal raw facets.",
+      "A broad intact slate cover frames a deep single extraction chamber, with chunky raw mineral planes lifted from its center and a compact pale experience glint inside."
+    ],
+    "pass_nodes": [
+      1097,
+      4629,
+      4637,
+      4645,
+      4653,
+      4661
+    ]
+  },
+  {
+    "index": 90,
+    "enchantment": "core_harvesting",
+    "prompt_node": 874,
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "palette": [
+      "#353539",
+      "#574666",
+      "#C2B991",
+      "#527C76",
+      "#DEDAC4",
+      "#27272D"
+    ],
+    "surface_directions": {
+      "band": "one protected dark core being carefully uncovered",
+      "clasp": "a dark protective joint with one muted teal core facet",
+      "pages": "ivory sheets with a restrained dark protective edge"
+    },
+    "position_reference_cues": [
+      "A charcoal cover frame surrounds one thick square core plane with a muted teal edge.",
+      "Deepen the bedrock-like frame with two broad overlapping dark slabs and raise the center farther.",
+      "Build a deep central square recess edged by charcoal and muted teal.",
+      "Reposition the opening toward the spine and create an asymmetrical heavy bedrock cover gate around a raised central block.",
+      "A formidable blocky charcoal frame opens around one large lifted core, with broad pale end-stone-colored faces and restrained teal and violet structural cues."
+    ],
+    "pass_nodes": [
+      1098,
+      4669,
+      4677,
+      4685,
+      4693,
+      4701
+    ]
+  },
+  {
+    "index": 91,
+    "enchantment": "molten",
+    "prompt_node": 883,
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "palette": [
+      "#383536",
+      "#76513E",
+      "#DB8138",
+      "#E8B35D",
+      "#A5AAA1",
+      "#E3D5BC"
+    ],
+    "surface_directions": {
+      "band": "one ore-bearing surface changing into warm refined metal",
+      "clasp": "a dark joint with one amber refined-metal facet",
+      "pages": "pale leaves with restrained orange-metal edge shading"
+    },
+    "position_reference_cues": [
+      "A charcoal ore-textured cover plane feeds into a narrow amber seam, ending in one smooth pale-steel output facet near the spine.",
+      "Broaden the rough dark input plate and connect it to a raised golden seam by a deep shadowed channel.",
+      "Create an asymmetric cover pipeline with a coarse charcoal source, a thick stepped amber transformation pocket and two overlapping refined-metal output planes.",
+      "Place the hot seam diagonally across the cover between a dark mottled ore block and one smooth pale-gold plate.",
+      "Build a deep book-integrated conversion channel: heavy charcoal source planes, a compact glowing amber joint, and broad cooled silver-gold output facets."
+    ],
+    "pass_nodes": [
+      1099,
+      4709,
+      4717,
+      4725,
+      4733,
+      4741
+    ]
+  },
+  {
+    "index": 92,
+    "enchantment": "vein_miner",
+    "prompt_node": 892,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#343E43",
+      "#647570",
+      "#65A59A",
+      "#BCD8C1",
+      "#AD986C",
+      "#DDD6C0"
+    ],
+    "surface_directions": {
+      "band": "an ordered connected chain of mineral cells",
+      "clasp": "a gray-green joint with small linked ore facets",
+      "pages": "ivory paper with a short sequence of mineral-green edge blocks"
+    },
+    "position_reference_cues": [
+      "Make the cover a dark stone frame around three connected square ore-like facets.",
+      "Extend the vein into a short bent path of connected slate cells with alternating broad teal inclusions.",
+      "Build a more substantial branching network across the cover, with large square mineral cells linked edge to edge.",
+      "Recompose the maximum as a diagonal vein from the spine to the fore-edge, with a smaller side branch.",
+      "Arrange a compact zigzag chain of large teal-inlaid cells within a thick slate cover frame."
+    ],
+    "pass_nodes": [
+      1100,
+      4749,
+      4757,
+      4765,
+      4773,
+      4781
+    ]
+  },
+  {
+    "index": 93,
+    "enchantment": "burrowing",
+    "prompt_node": 901,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#343F43",
+      "#765F4B",
+      "#87948D",
+      "#668F85",
+      "#BEDAC4",
+      "#DED5BD"
+    ],
+    "surface_directions": {
+      "band": "one compact cut-through passage with a pale vision cue",
+      "clasp": "a dark earth joint framing a muted light facet",
+      "pages": "ivory leaves with orderly earth-gray passage shading"
+    },
+    "position_reference_cues": [
+      "Construct a short tunnel recess in a dark shale cover, opening toward the fore-edge.",
+      "Deepen the passage using two offset stone-gray side planes and a dark upper cover lintel.",
+      "Form a pronounced tunnel-like channel that runs along the isometric cover from the binding toward the front.",
+      "Recompose the maximum-level passage diagonally across the upper book face, with a massive slate lintel and a warmer brown lower ledge.",
+      "Create a deeper asymmetrical opening near the spine, framed by interlocked shale and earth cover plates."
+    ],
+    "pass_nodes": [
+      1101,
+      4789,
+      4797,
+      4805,
+      4813,
+      4821
+    ]
+  },
+  {
+    "index": 94,
+    "enchantment": "shovel_halberd",
+    "prompt_node": 910,
+    "declared_maximum": 5,
+    "outside_gate": "aucun",
+    "palette": [
+      "#39464A",
+      "#839A9B",
+      "#80644D",
+      "#CED7CF",
+      "#B09B6E",
+      "#E2D7C3"
+    ],
+    "surface_directions": {
+      "band": "one long-reaching shovel-like edge kept part of the book",
+      "clasp": "a strong extended muted-steel joint",
+      "pages": "pale sheets with a long controlled steel-brown edge"
+    },
+    "position_reference_cues": [
+      "Give the book a chestnut-dark central supporting ridge that extends from the spine to a broad pale steel shovel-shaped cover lip.",
+      "Lengthen the steel-edged cover ridge and add a shadowed underplane that visually supports the longer reach.",
+      "Extend an integrated chestnut-and-iron support along much of the cover, ending in a substantial squared shovel-like blade.",
+      "Raise the supporting ridge over a darker lower cover plane and give its forward shovel edge two overlapping silver facets.",
+      "A long, reinforced spine-to-front ridge carries a broad squared steel shovel lip to a clearly distant book-integrated contact plane."
+    ],
+    "pass_nodes": [
+      1102,
+      4829,
+      4837,
+      4845,
+      4853,
+      4861
+    ]
+  },
+  {
+    "index": 95,
+    "enchantment": "heavy_hit",
+    "prompt_node": 919,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#404346",
+      "#70564A",
+      "#915D4C",
+      "#B9C1B8",
+      "#756D76",
+      "#DED3C1"
+    ],
+    "surface_directions": {
+      "band": "one heavy shovel-like plane displacing another plane",
+      "clasp": "a broad dark impact joint with a muted trailing facet",
+      "pages": "ivory leaves with a heavy gray-brown impact edge"
+    },
+    "position_reference_cues": [
+      "Turn the upper cover into a thick iron-brown shovel-like plate with a broad blunt front face.",
+      "Increase the mass of the striking cover using two overlapping iron plates, one light-facing and one deep shadow.",
+      "A broad squared shovel-like cover mass presses into a substantial front slab and visibly displaces it from the book’s center.",
+      "Use a more vertical heavy cover plate anchored at the spine, swinging into an asymmetric front slab that has shifted to one side.",
+      "Build the maximum as a low, very broad iron cover mass with a copper-rust edge and a heavy outward-offset slab."
+    ],
+    "pass_nodes": [
+      1103,
+      4869,
+      4877,
+      4885,
+      4893,
+      4901
+    ]
+  },
+  {
+    "index": 96,
+    "enchantment": "armor_pry",
+    "prompt_node": 928,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#303D45",
+      "#72858C",
+      "#B9C8C8",
+      "#A48C70",
+      "#4E4651",
+      "#DDDCD0"
+    ],
+    "surface_directions": {
+      "band": "one lever-like edge testing a resistant armored seam",
+      "clasp": "a steel joint at the intact armor-like seam",
+      "pages": "pale sheets with distinct dark-steel and armor-gray edges"
+    },
+    "position_reference_cues": [
+      "Give the dark book cover one heavy steel armor-like panel and a short graphite wedge rising from the binding into its seam.",
+      "Broaden the armor-like panel into two overlapping steel planes and extend the dark wedge under the foremost lip.",
+      "Create a substantial layered steel cover plate with one wide front section visibly lifted by a dark pointed book-edge lever.",
+      "Place the seam diagonally through an asymmetrical graphite-and-silver armor panel.",
+      "Use a heavy steel cover plate with a rounded stepped outer corner and a deep bronze-gray underside."
+    ],
+    "pass_nodes": [
+      1104,
+      4909,
+      4917,
+      4925,
+      4933,
+      4941
+    ]
+  },
+  {
+    "index": 97,
+    "enchantment": "shovel_blade",
+    "prompt_node": 937,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#31484D",
+      "#718E94",
+      "#C1D0C9",
+      "#8A7058",
+      "#B7A17D",
+      "#E2D9C8"
+    ],
+    "surface_directions": {
+      "band": "one nimble shovel-like cutting lip curving into a short sweep",
+      "clasp": "a cool-steel compact sweeping joint",
+      "pages": "ivory leaves with a short crisp steel-colored edge"
+    },
+    "position_reference_cues": [
+      "Give the book a compact pale steel shovel-like lip at the forward cover edge, tied to the spine by a short wood-brown plane.",
+      "Widen the shovel-like lip and layer a longer curved steel after-plane along its outward side.",
+      "A substantial but thin blue-steel scoop edge crosses the cover and turns into a broad short sweep.",
+      "Tilt the shovel-like lip diagonally across the cover and let a single pale crescent wrap around its front corner without closing.",
+      "Construct a squared silver scoop lip above the page block with two short staggered blue-steel trailing planes."
+    ],
+    "pass_nodes": [
+      1105,
+      4949,
+      4957,
+      4965,
+      4973,
+      4981
+    ]
+  },
+  {
+    "index": 98,
+    "enchantment": "scooping",
+    "prompt_node": 946,
+    "declared_maximum": 3,
+    "outside_gate": "aucun",
+    "palette": [
+      "#755E4A",
+      "#C2A47C",
+      "#50443A",
+      "#8E9690",
+      "#D6B56B",
+      "#E3D5BA"
+    ],
+    "surface_directions": {
+      "band": "one shallow skimming edge revealing a small embedded find",
+      "clasp": "a warm earth joint with one muted gold facet",
+      "pages": "pale parchment with restrained tan and gold edge accents"
+    },
+    "position_reference_cues": [
+      "Form a warm-brown cover with one thin sandy surface plane lifted above a dark shallow recess.",
+      "Extend the thin surface plane across a larger portion of the cover and give its leading edge an offset shadow.",
+      "A broad sandy surface layer lifts in two overlapping chunky plates above a dark low channel, with a steel-gray cover lip beneath.",
+      "Recompose the maximum as a diagonal shallow skim across the cover, with one wide tan plate sliding toward the fore-edge and an inset dark soil strip beneath.",
+      "Build a compact, wide low scoop integrated into the binding and support a lifted sandy layer above it."
+    ],
+    "pass_nodes": [
+      1106,
+      4989,
+      4997,
+      5005,
+      5013,
+      5021
+    ]
+  },
+  {
+    "index": 99,
+    "enchantment": "snow_remover",
+    "prompt_node": 955,
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "palette": [
+      "#E9F1ED",
+      "#A8C5CD",
+      "#6A8B98",
+      "#65564C",
+      "#8C9994",
+      "#D9D4C2"
+    ],
+    "surface_directions": {
+      "band": "snow-white blocky layers moving away from an intact cover",
+      "clasp": "a cool blue-gray joint partly rimmed with white",
+      "pages": "pale leaves with distinct snow-white and cool-shadow edge blocks"
+    },
+    "position_reference_cues": [
+      "A small cluster of thick white-blue snow planes rests on the book cover.",
+      "Arrange two substantial white snow layers at the front and one compact displaced clump to the side.",
+      "Create an asymmetrical snow cap over half the book, with a raised white layer shifting outward along a dark cover ledge.",
+      "A thick square-stepped snow slab lifts from the upper cover while a low dark-blue lip sweeps it laterally.",
+      "Use a dramatic but contained sweep of several large white snow planes over an intact dark cover."
+    ],
+    "pass_nodes": [
+      1107,
+      5029,
+      5037,
+      5045,
+      5053,
+      5061
+    ]
+  },
+  {
+    "index": 100,
+    "enchantment": "phasing_bolts",
+    "prompt_node": 964,
+    "declared_maximum": 1,
+    "outside_gate": "aucun",
+    "palette": [
+      "#2D304A",
+      "#625674",
+      "#70ADB2",
+      "#C5E6DF",
+      "#ACB9BF",
+      "#DEDACB"
+    ],
+    "surface_directions": {
+      "band": "one straight spectral ridge crossing an intact dark panel",
+      "clasp": "a muted violet joint with a straight teal passage facet",
+      "pages": "pale leaves with a thin-looking but blocky straight teal edge"
+    },
+    "position_reference_cues": [
+      "A deep indigo cover panel carries one straight pale-teal ridge aimed across it.",
+      "Strengthen the panel with two opaque violet cover planes and extend the entry and exit facets along the same straight axis.",
+      "A broad dark panel crosses a long spectral teal cover ridge, hiding a short central section while leaving the entry and exit precisely aligned.",
+      "Recompose the transit diagonally across the isometric cover: a straight silver-teal ridge enters a thick indigo slab, is muted within it, and exits as a pale stepped continuation.",
+      "Use a long, strong cyan-edged spectral ridge threading through two closely layered dark cover panels with a single straight trajectory."
+    ],
+    "pass_nodes": [
+      1108,
+      5069,
+      5077,
+      5085,
+      5093,
+      5101
+    ]
+  }
+]
