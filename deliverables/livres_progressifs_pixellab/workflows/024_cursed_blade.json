@@ -1,0 +1,803 @@
+{
+  "id": "b85eeecb-613e-4a0f-a44b-045c3aa452e7",
+  "revision": 0,
+  "last_node_id": 17,
+  "last_link_id": 16,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        -540,
+        -500
+      ],
+      "size": [
+        650,
+        260
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "LIVRES PROGRESSIFS PIXELLAB — 64×64. Un nœud par niveau réellement accessible via les livres de coffres, plafond normal du mod pris en compte. Charger les six PNG des masques dans les six nœuds CHARGER MASQUE. La référence est incluse dans le pack du nœud. Le niveau précédent est l’image inpaintée ; la référence d’origine est envoyée comme init_image. Les pages et le contour reprennent les pixels de l’original ; bandeau et boucle sont unis. Aura confinée au fond et aux bords de 64×64. L’autorisation est désactivée par défaut : chaque niveau peut facturer un appel PixelLab. Ce prototype nécessite un Custom Build et une configuration sécurisée de PIXELLAB_API_KEY. Aucune garantie de compatibilité Cloud, de coût, de qualité ou de progression. Ne pas relancer après un délai sans vérifier l’historique PixelLab."
+      ],
+      "title": "À LIRE — prototype non testé"
+    },
+    {
+      "id": 2,
+      "type": "DLBLivreBase",
+      "pos": [
+        -540,
+        -100
+      ],
+      "size": [
+        300,
+        150
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7,
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DLBLivreBase"
+      },
+      "widgets_values": [],
+      "title": "RÉFÉRENCE 64×64"
+    },
+    {
+      "id": 3,
+      "type": "DLBLivreAutorisation",
+      "pos": [
+        -540,
+        100
+      ],
+      "size": [
+        300,
+        150
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUTORISATION",
+          "type": "DLB_AUTORISATION",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DLBLivreAutorisation"
+      },
+      "widgets_values": [
+        false
+      ],
+      "title": "APPELS PAYANTS — OFF PAR DÉFAUT"
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        -1500,
+        -450
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "cuir.png",
+        "image"
+      ],
+      "title": "CHARGER MASQUE CUIR — cuir.png"
+    },
+    {
+      "id": 5,
+      "type": "ImageToMask",
+      "pos": [
+        -1100,
+        -450
+      ],
+      "size": [
+        300,
+        90
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "widgets_values": [
+        "red"
+      ],
+      "title": "MASQUE CUIR — canal rouge"
+    },
+    {
+      "id": 6,
+      "type": "LoadImage",
+      "pos": [
+        -1500,
+        -190
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "bandeau.png",
+        "image"
+      ],
+      "title": "CHARGER MASQUE BANDEAU — bandeau.png"
+    },
+    {
+      "id": 7,
+      "type": "ImageToMask",
+      "pos": [
+        -1100,
+        -190
+      ],
+      "size": [
+        300,
+        90
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "widgets_values": [
+        "red"
+      ],
+      "title": "MASQUE BANDEAU — canal rouge"
+    },
+    {
+      "id": 8,
+      "type": "LoadImage",
+      "pos": [
+        -1500,
+        70
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "boucle.png",
+        "image"
+      ],
+      "title": "CHARGER MASQUE BOUCLE — boucle.png"
+    },
+    {
+      "id": 9,
+      "type": "ImageToMask",
+      "pos": [
+        -1100,
+        70
+      ],
+      "size": [
+        300,
+        90
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "widgets_values": [
+        "red"
+      ],
+      "title": "MASQUE BOUCLE — canal rouge"
+    },
+    {
+      "id": 10,
+      "type": "LoadImage",
+      "pos": [
+        -1500,
+        330
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "pages.png",
+        "image"
+      ],
+      "title": "CHARGER MASQUE PAGES — pages.png"
+    },
+    {
+      "id": 11,
+      "type": "ImageToMask",
+      "pos": [
+        -1100,
+        330
+      ],
+      "size": [
+        300,
+        90
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "widgets_values": [
+        "red"
+      ],
+      "title": "MASQUE PAGES — canal rouge"
+    },
+    {
+      "id": 12,
+      "type": "LoadImage",
+      "pos": [
+        -1500,
+        590
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "contour.png",
+        "image"
+      ],
+      "title": "CHARGER MASQUE CONTOUR — contour.png"
+    },
+    {
+      "id": 13,
+      "type": "ImageToMask",
+      "pos": [
+        -1100,
+        590
+      ],
+      "size": [
+        300,
+        90
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "widgets_values": [
+        "red"
+      ],
+      "title": "MASQUE CONTOUR — canal rouge"
+    },
+    {
+      "id": 14,
+      "type": "LoadImage",
+      "pos": [
+        -1500,
+        850
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "fond.png",
+        "image"
+      ],
+      "title": "CHARGER MASQUE FOND — fond.png"
+    },
+    {
+      "id": 15,
+      "type": "ImageToMask",
+      "pos": [
+        -1100,
+        850
+      ],
+      "size": [
+        300,
+        90
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "widgets_values": [
+        "red"
+      ],
+      "title": "MASQUE FOND — canal rouge"
+    },
+    {
+      "id": 16,
+      "type": "DLBLivreNiveauPixelLab",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        390,
+        250
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "original",
+          "type": "IMAGE",
+          "link": 7
+        },
+        {
+          "name": "niveau_precedent",
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "name": "autorisation",
+          "type": "DLB_AUTORISATION",
+          "link": 9
+        },
+        {
+          "name": "masque_cuir",
+          "type": "MASK",
+          "link": 10
+        },
+        {
+          "name": "masque_bandeau",
+          "type": "MASK",
+          "link": 11
+        },
+        {
+          "name": "masque_boucle",
+          "type": "MASK",
+          "link": 12
+        },
+        {
+          "name": "masque_pages",
+          "type": "MASK",
+          "link": 13
+        },
+        {
+          "name": "masque_contour",
+          "type": "MASK",
+          "link": 14
+        },
+        {
+          "name": "masque_fond",
+          "type": "MASK",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DLBLivreNiveauPixelLab"
+      },
+      "widgets_values": [
+        "cursed_blade",
+        1,
+        1,
+        "One single closed Minecraft enchanted book, 64 by 64 pixels, same silhouette and view as source. Enchantment cursed_blade; actual level 1 of 1. Continue evolving the previous image, while preserving the original book structure and the protected pages. At this level develop the transformation in a visually readable way; avoid repeating unchanged motifs. A strictly ominous visual interpretation of a curse: the book’s sharpened cover is held together by fragile, failing bindings, and a threatening dark fissure creeps toward its exposed center. It should convey vulnerability and danger to its bearer, not a heroic power-up, damage bonus, blessing or protection. The cracked material and broken tension belong to the book construction itself; no separate sword, skull emblem or pictogram is pasted onto the cover.\n\nMaterial direction: fragile cursed dark bindings with a failing seam.\n\nVisual progression guidance: The book is dramatically unstable: large cracked dark plates lean away from a deep violet central void, and a broken ribbon barely links the two sides. A few cold blocky fragments hang near the fissure. The dominant feeling is fatal fragility, not power or protection.\n\nUse coarse deliberate blocks on the original 4 by 4 pixel grid. No text, letters, extra books, or symbols pasted on. Keep a single main cover colour, at most two cover detail colours, a uniform ribbon and gold clasp. Keep page pixels exactly as the reference. Any exterior effect must follow this theme: Use large separated structural fractures and visibly loosened connections to convey risk at a glance. Increase instability and exposure across the five candidates; leave enough solid book to remain identifiable.. Only change masked areas. The model receives the original reference and the previous level.",
+        "#51465F",
+        "#211D2A",
+        "#B4AAA1",
+        "#211D2A",
+        "#D9D6DC",
+        "aucun",
+        24001
+      ],
+      "title": "024 — cursed_blade — niveau 1"
+    },
+    {
+      "id": 17,
+      "type": "SaveImage",
+      "pos": [
+        0,
+        290
+      ],
+      "size": [
+        350,
+        120
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 16
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "livres/024_cursed_blade/niveau_01"
+      ],
+      "title": "SORTIE — cursed_blade niveau 1"
+    }
+  ],
+  "links": [
+    [
+      1,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      6,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      8,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      10,
+      0,
+      11,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      12,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      14,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      7,
+      2,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      8,
+      2,
+      0,
+      16,
+      1,
+      "IMAGE"
+    ],
+    [
+      9,
+      3,
+      0,
+      16,
+      2,
+      "DLB_AUTORISATION"
+    ],
+    [
+      10,
+      5,
+      0,
+      16,
+      3,
+      "MASK"
+    ],
+    [
+      11,
+      7,
+      0,
+      16,
+      4,
+      "MASK"
+    ],
+    [
+      12,
+      9,
+      0,
+      16,
+      5,
+      "MASK"
+    ],
+    [
+      13,
+      11,
+      0,
+      16,
+      6,
+      "MASK"
+    ],
+    [
+      14,
+      13,
+      0,
+      16,
+      7,
+      "MASK"
+    ],
+    [
+      15,
+      15,
+      0,
+      16,
+      8,
+      "MASK"
+    ],
+    [
+      16,
+      16,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
