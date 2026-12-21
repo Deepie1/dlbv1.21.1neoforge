@@ -1,0 +1,1233 @@
+[
+  {
+    "index": 1,
+    "enchantment": "supreme_sharpness",
+    "palette_originale": [
+      "#49301C",
+      "#80603B",
+      "#303A42",
+      "#879AA0",
+      "#DDEAE3",
+      "#83D4DD",
+      "#C6A365",
+      "#E2DED0",
+      "#B52A40"
+    ],
+    "couverture_principale": "#879AA0",
+    "detail_1": "#303A42",
+    "detail_2": "#83D4DD",
+    "bandeau": "#49301C",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#DEE3E5",
+      "collision_node": 5198,
+      "allowed_gate": "positions_3_4_5"
+    },
+    "save_node": 9,
+    "final_node": 5209,
+    "source_ai": 1148,
+    "first_composite": 5126,
+    "model_sampler": 7
+  },
+  {
+    "index": 2,
+    "enchantment": "blood_drinkers_edge",
+    "palette_originale": [
+      "#49301F",
+      "#34151E",
+      "#6C1B30",
+      "#96243A",
+      "#CB4B55",
+      "#C5A467",
+      "#E1D5C3",
+      "#B52A40"
+    ],
+    "couverture_principale": "#6C1B30",
+    "detail_1": "#34151E",
+    "detail_2": "#CB4B55",
+    "bandeau": "#34151E",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#DFCDD2",
+      "collision_node": 5253,
+      "allowed_gate": "positions_3_4_5"
+    },
+    "save_node": 76,
+    "final_node": 5264,
+    "source_ai": 1188,
+    "first_composite": 5127,
+    "model_sampler": 74
+  },
+  {
+    "index": 3,
+    "enchantment": "feigenbaum_cascade",
+    "palette_originale": [
+      "#262533",
+      "#545366",
+      "#B7B4C4",
+      "#59E4E6",
+      "#A561DF",
+      "#EB74BD"
+    ],
+    "couverture_principale": "#545366",
+    "detail_1": "#59E4E6",
+    "detail_2": "#A561DF",
+    "bandeau": "#262533",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 99,
+    "final_node": 5295,
+    "source_ai": 1228,
+    "first_composite": 98,
+    "model_sampler": 96
+  },
+  {
+    "index": 4,
+    "enchantment": "sandpile_critical",
+    "palette_originale": [
+      "#302C31",
+      "#65616B",
+      "#A39CA7",
+      "#D3CDD0",
+      "#66D8D6",
+      "#A56BE0"
+    ],
+    "couverture_principale": "#65616B",
+    "detail_1": "#66D8D6",
+    "detail_2": "#A56BE0",
+    "bandeau": "#302C31",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 108,
+    "final_node": 5326,
+    "source_ai": 1268,
+    "first_composite": 107,
+    "model_sampler": 105
+  },
+  {
+    "index": 5,
+    "enchantment": "titan_grasp",
+    "palette_originale": [
+      "#483323",
+      "#554E49",
+      "#857769",
+      "#AE825E",
+      "#D4B08A"
+    ],
+    "couverture_principale": "#554E49",
+    "detail_1": "#483323",
+    "detail_2": "#D4B08A",
+    "bandeau": "#483323",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 117,
+    "final_node": 5357,
+    "source_ai": 1308,
+    "first_composite": 116,
+    "model_sampler": 114
+  },
+  {
+    "index": 6,
+    "enchantment": "miasma_shroud",
+    "palette_originale": [
+      "#4D6945",
+      "#463451",
+      "#7D9B4C",
+      "#B4D36B",
+      "#DBE7A0",
+      "#77537F"
+    ],
+    "couverture_principale": "#4D6945",
+    "detail_1": "#463451",
+    "detail_2": "#7D9B4C",
+    "bandeau": "#463451",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#CBD4C9",
+      "collision_node": 5401,
+      "allowed_gate": "dernier"
+    },
+    "save_node": 126,
+    "final_node": 5412,
+    "source_ai": 1348,
+    "first_composite": 125,
+    "model_sampler": 123
+  },
+  {
+    "index": 7,
+    "enchantment": "plague_nova",
+    "palette_originale": [
+      "#3D5134",
+      "#654F75",
+      "#82A34B",
+      "#B6D752",
+      "#E4ED94"
+    ],
+    "couverture_principale": "#3D5134",
+    "detail_1": "#654F75",
+    "detail_2": "#82A34B",
+    "bandeau": "#654F75",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#CED3CB",
+      "collision_node": 5456,
+      "allowed_gate": "dernier"
+    },
+    "save_node": 135,
+    "final_node": 5467,
+    "source_ai": 1388,
+    "first_composite": 134,
+    "model_sampler": 132
+  },
+  {
+    "index": 8,
+    "enchantment": "eclipse_veil",
+    "palette_originale": [
+      "#161222",
+      "#2D224B",
+      "#52377B",
+      "#A16ED3",
+      "#D7B7EA",
+      "#F4E7CB"
+    ],
+    "couverture_principale": "#2D224B",
+    "detail_1": "#161222",
+    "detail_2": "#A16ED3",
+    "bandeau": "#161222",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#D2D0D9",
+      "collision_node": 5511,
+      "allowed_gate": "dernier"
+    },
+    "save_node": 144,
+    "final_node": 5522,
+    "source_ai": 1428,
+    "first_composite": 143,
+    "model_sampler": 141
+  },
+  {
+    "index": 9,
+    "enchantment": "null_rift",
+    "palette_originale": [
+      "#100E19",
+      "#38224B",
+      "#70647A",
+      "#9518E2",
+      "#D7B4F7",
+      "#4B5295"
+    ],
+    "couverture_principale": "#38224B",
+    "detail_1": "#100E19",
+    "detail_2": "#9518E2",
+    "bandeau": "#100E19",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#D4CFD8",
+      "collision_node": 5566,
+      "allowed_gate": "dernier"
+    },
+    "save_node": 153,
+    "final_node": 5577,
+    "source_ai": 1468,
+    "first_composite": 152,
+    "model_sampler": 150
+  },
+  {
+    "index": 10,
+    "enchantment": "horizon_gate",
+    "palette_originale": [
+      "#111323",
+      "#292944",
+      "#4B5295",
+      "#7951A6",
+      "#9518E2",
+      "#D7B4F7",
+      "#D8D2A4"
+    ],
+    "couverture_principale": "#4B5295",
+    "detail_1": "#111323",
+    "detail_2": "#9518E2",
+    "bandeau": "#111323",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#CED0E2",
+      "collision_node": 5621,
+      "allowed_gate": "dernier"
+    },
+    "save_node": 162,
+    "final_node": 5632,
+    "source_ai": 1508,
+    "first_composite": 161,
+    "model_sampler": 159
+  },
+  {
+    "index": 11,
+    "enchantment": "chain_collapse",
+    "palette_originale": [
+      "#171521",
+      "#383146",
+      "#716B83",
+      "#7951A6",
+      "#9518E2",
+      "#D7B4F7"
+    ],
+    "couverture_principale": "#383146",
+    "detail_1": "#171521",
+    "detail_2": "#716B83",
+    "bandeau": "#171521",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 171,
+    "final_node": 5663,
+    "source_ai": 1548,
+    "first_composite": 170,
+    "model_sampler": 168
+  },
+  {
+    "index": 12,
+    "enchantment": "sandstorm_dune",
+    "palette_originale": [
+      "#513B2B",
+      "#A9784B",
+      "#C99A5B",
+      "#E2BD7D",
+      "#F1D9A6",
+      "#6E7373"
+    ],
+    "couverture_principale": "#A9784B",
+    "detail_1": "#513B2B",
+    "detail_2": "#C99A5B",
+    "bandeau": "#513B2B",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#E0CFBE",
+      "collision_node": 5707,
+      "allowed_gate": "dernier"
+    },
+    "save_node": 180,
+    "final_node": 5718,
+    "source_ai": 1588,
+    "first_composite": 179,
+    "model_sampler": 177
+  },
+  {
+    "index": 13,
+    "enchantment": "tempest",
+    "palette_originale": [
+      "#253C4D",
+      "#677F8C",
+      "#50B7BE",
+      "#A8DDE0",
+      "#E5F4EB",
+      "#F2D277"
+    ],
+    "couverture_principale": "#50B7BE",
+    "detail_1": "#253C4D",
+    "detail_2": "#677F8C",
+    "bandeau": "#253C4D",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#A9DCDF",
+      "collision_node": 5762,
+      "allowed_gate": "dernier"
+    },
+    "save_node": 189,
+    "final_node": 5773,
+    "source_ai": 1628,
+    "first_composite": 188,
+    "model_sampler": 186
+  },
+  {
+    "index": 14,
+    "enchantment": "thorn_maw",
+    "palette_originale": [
+      "#382719",
+      "#76503A",
+      "#D2BD82",
+      "#31513A",
+      "#5D8448",
+      "#94B859"
+    ],
+    "couverture_principale": "#31513A",
+    "detail_1": "#382719",
+    "detail_2": "#94B859",
+    "bandeau": "#382719",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 198,
+    "final_node": 5804,
+    "source_ai": 1668,
+    "first_composite": 197,
+    "model_sampler": 195
+  },
+  {
+    "index": 15,
+    "enchantment": "verdant_sap_bloom",
+    "palette_originale": [
+      "#4B3526",
+      "#866244",
+      "#3E7B45",
+      "#88BA60",
+      "#E2B84F",
+      "#F1DDA2"
+    ],
+    "couverture_principale": "#3E7B45",
+    "detail_1": "#4B3526",
+    "detail_2": "#E2B84F",
+    "bandeau": "#4B3526",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#CCDCCE",
+      "collision_node": 5848,
+      "allowed_gate": "dernier"
+    },
+    "save_node": 207,
+    "final_node": 5859,
+    "source_ai": 1708,
+    "first_composite": 206,
+    "model_sampler": 204
+  },
+  {
+    "index": 16,
+    "enchantment": "wildwood_awakening",
+    "palette_originale": [
+      "#42372A",
+      "#76624A",
+      "#586C42",
+      "#36563C",
+      "#A8B57C",
+      "#D7DEAE"
+    ],
+    "couverture_principale": "#586C42",
+    "detail_1": "#42372A",
+    "detail_2": "#A8B57C",
+    "bandeau": "#42372A",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#CDD3C7",
+      "collision_node": 5903,
+      "allowed_gate": "dernier"
+    },
+    "save_node": 216,
+    "final_node": 5914,
+    "source_ai": 1748,
+    "first_composite": 215,
+    "model_sampler": 213
+  },
+  {
+    "index": 17,
+    "enchantment": "advanced_sharpness",
+    "palette_originale": [
+      "#253B50",
+      "#607D91",
+      "#AEC6CF",
+      "#70D5DF",
+      "#D6B975"
+    ],
+    "couverture_principale": "#607D91",
+    "detail_1": "#253B50",
+    "detail_2": "#70D5DF",
+    "bandeau": "#253B50",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 225,
+    "final_node": 5945,
+    "source_ai": 1788,
+    "first_composite": 224,
+    "model_sampler": 222
+  },
+  {
+    "index": 18,
+    "enchantment": "extreme_sharpness",
+    "palette_originale": [
+      "#262833",
+      "#525D68",
+      "#8F384A",
+      "#C4D0D6",
+      "#F5EFE7"
+    ],
+    "couverture_principale": "#525D68",
+    "detail_1": "#262833",
+    "detail_2": "#8F384A",
+    "bandeau": "#262833",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 234,
+    "final_node": 5976,
+    "source_ai": 1828,
+    "first_composite": 233,
+    "model_sampler": 231
+  },
+  {
+    "index": 19,
+    "enchantment": "ultra_sharpness",
+    "palette_originale": [
+      "#26253A",
+      "#635C8A",
+      "#ADB9D4",
+      "#A889E3",
+      "#E5E9F5"
+    ],
+    "couverture_principale": "#635C8A",
+    "detail_1": "#26253A",
+    "detail_2": "#ADB9D4",
+    "bandeau": "#26253A",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 243,
+    "final_node": 6007,
+    "source_ai": 1868,
+    "first_composite": 242,
+    "model_sampler": 240
+  },
+  {
+    "index": 20,
+    "enchantment": "titan_slayer",
+    "palette_originale": [
+      "#373434",
+      "#55545A",
+      "#8B674A",
+      "#BE8A51",
+      "#C8B499",
+      "#F1DFC2"
+    ],
+    "couverture_principale": "#55545A",
+    "detail_1": "#373434",
+    "detail_2": "#C8B499",
+    "bandeau": "#373434",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 252,
+    "final_node": 6038,
+    "source_ai": 1908,
+    "first_composite": 251,
+    "model_sampler": 249
+  },
+  {
+    "index": 21,
+    "enchantment": "giant_slayer",
+    "palette_originale": [
+      "#44372F",
+      "#887B6C",
+      "#738065",
+      "#B9936B",
+      "#D3C7AF",
+      "#CCD8D6"
+    ],
+    "couverture_principale": "#887B6C",
+    "detail_1": "#44372F",
+    "detail_2": "#B9936B",
+    "bandeau": "#44372F",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 261,
+    "final_node": 6069,
+    "source_ai": 1948,
+    "first_composite": 260,
+    "model_sampler": 258
+  },
+  {
+    "index": 22,
+    "enchantment": "swift_strike",
+    "palette_originale": [
+      "#25394B",
+      "#4F7D9B",
+      "#B6CED5",
+      "#79DDE0",
+      "#E7D4A7",
+      "#D3B36D"
+    ],
+    "couverture_principale": "#4F7D9B",
+    "detail_1": "#25394B",
+    "detail_2": "#79DDE0",
+    "bandeau": "#25394B",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 270,
+    "final_node": 6100,
+    "source_ai": 1988,
+    "first_composite": 269,
+    "model_sampler": 267
+  },
+  {
+    "index": 23,
+    "enchantment": "extension",
+    "palette_originale": [
+      "#272B45",
+      "#565173",
+      "#77AFC6",
+      "#B4E4DE",
+      "#DBE3D8"
+    ],
+    "couverture_principale": "#565173",
+    "detail_1": "#272B45",
+    "detail_2": "#77AFC6",
+    "bandeau": "#272B45",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 279,
+    "final_node": 6131,
+    "source_ai": 2028,
+    "first_composite": 278,
+    "model_sampler": 276
+  },
+  {
+    "index": 24,
+    "enchantment": "cursed_blade",
+    "palette_originale": [
+      "#211D2A",
+      "#51465F",
+      "#B4AAA1",
+      "#673443",
+      "#D5CDCA"
+    ],
+    "couverture_principale": "#51465F",
+    "detail_1": "#211D2A",
+    "detail_2": "#B4AAA1",
+    "bandeau": "#211D2A",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 288,
+    "final_node": 6162,
+    "source_ai": 2068,
+    "first_composite": 287,
+    "model_sampler": 285
+  },
+  {
+    "index": 25,
+    "enchantment": "battle_hardened",
+    "palette_originale": [
+      "#654A37",
+      "#494B4D",
+      "#A27850",
+      "#9B5550",
+      "#CFBFA1"
+    ],
+    "couverture_principale": "#654A37",
+    "detail_1": "#494B4D",
+    "detail_2": "#A27850",
+    "bandeau": "#494B4D",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 297,
+    "final_node": 6193,
+    "source_ai": 2108,
+    "first_composite": 296,
+    "model_sampler": 294
+  },
+  {
+    "index": 26,
+    "enchantment": "new_edge",
+    "palette_originale": [
+      "#343E50",
+      "#BFCAD4",
+      "#E9E7DB",
+      "#86B6CA",
+      "#D5BC7C"
+    ],
+    "couverture_principale": "#343E50",
+    "detail_1": "#86B6CA",
+    "detail_2": "#D5BC7C",
+    "bandeau": "#86B6CA",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 306,
+    "final_node": 6224,
+    "source_ai": 2148,
+    "first_composite": 305,
+    "model_sampler": 303
+  },
+  {
+    "index": 27,
+    "enchantment": "bloodthirst",
+    "palette_originale": [
+      "#4F2533",
+      "#7D3345",
+      "#BF4C51",
+      "#D86C67",
+      "#EAB9A7",
+      "#302830"
+    ],
+    "couverture_principale": "#4F2533",
+    "detail_1": "#302830",
+    "detail_2": "#D86C67",
+    "bandeau": "#302830",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#D8CFD2",
+      "collision_node": 6268,
+      "allowed_gate": "positions_3_4_5"
+    },
+    "save_node": 315,
+    "final_node": 6279,
+    "source_ai": 2188,
+    "first_composite": 314,
+    "model_sampler": 312
+  },
+  {
+    "index": 28,
+    "enchantment": "bloodthirsty",
+    "palette_originale": [
+      "#3E1F2B",
+      "#7D2C3A",
+      "#CF4A50",
+      "#ECB1A6",
+      "#83CDD2"
+    ],
+    "couverture_principale": "#7D2C3A",
+    "detail_1": "#3E1F2B",
+    "detail_2": "#CF4A50",
+    "bandeau": "#3E1F2B",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#E0CDD0",
+      "collision_node": 6323,
+      "allowed_gate": "positions_3_4_5"
+    },
+    "save_node": 324,
+    "final_node": 6334,
+    "source_ai": 2228,
+    "first_composite": 323,
+    "model_sampler": 321
+  },
+  {
+    "index": 29,
+    "enchantment": "blood_pact",
+    "palette_originale": [
+      "#542435",
+      "#A93A4C",
+      "#69476F",
+      "#D589B2",
+      "#E9D6BA",
+      "#C2A46C"
+    ],
+    "couverture_principale": "#542435",
+    "detail_1": "#A93A4C",
+    "detail_2": "#69476F",
+    "bandeau": "#69476F",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#D9CFD2",
+      "collision_node": 6378,
+      "allowed_gate": "positions_3_4_5"
+    },
+    "save_node": 333,
+    "final_node": 6389,
+    "source_ai": 2268,
+    "first_composite": 332,
+    "model_sampler": 330
+  },
+  {
+    "index": 30,
+    "enchantment": "blood_transfusion",
+    "palette_originale": [
+      "#A54250",
+      "#673043",
+      "#D9807B",
+      "#F0C5B0",
+      "#E8D9BF",
+      "#A3BB95"
+    ],
+    "couverture_principale": "#A54250",
+    "detail_1": "#673043",
+    "detail_2": "#D9807B",
+    "bandeau": "#673043",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#E6CBCF",
+      "collision_node": 6433,
+      "allowed_gate": "positions_3_4_5"
+    },
+    "save_node": 342,
+    "final_node": 6444,
+    "source_ai": 2308,
+    "first_composite": 341,
+    "model_sampler": 339
+  },
+  {
+    "index": 31,
+    "enchantment": "blood_edge",
+    "palette_originale": [
+      "#642437",
+      "#BD4751",
+      "#41634D",
+      "#80AC67",
+      "#E8D4B8",
+      "#C4D493"
+    ],
+    "couverture_principale": "#642437",
+    "detail_1": "#BD4751",
+    "detail_2": "#80AC67",
+    "bandeau": "#41634D",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#DCCED2",
+      "collision_node": 6488,
+      "allowed_gate": "positions_3_4_5"
+    },
+    "save_node": 351,
+    "final_node": 6499,
+    "source_ai": 2348,
+    "first_composite": 350,
+    "model_sampler": 348
+  },
+  {
+    "index": 32,
+    "enchantment": "wither_edge",
+    "palette_originale": [
+      "#242328",
+      "#665F65",
+      "#B2A6A1",
+      "#514052",
+      "#80515B",
+      "#D5CBC3"
+    ],
+    "couverture_principale": "#665F65",
+    "detail_1": "#242328",
+    "detail_2": "#B2A6A1",
+    "bandeau": "#242328",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#D3D1D2",
+      "collision_node": 6543,
+      "allowed_gate": "positions_3_4_5"
+    },
+    "save_node": 360,
+    "final_node": 6554,
+    "source_ai": 2388,
+    "first_composite": 359,
+    "model_sampler": 357
+  },
+  {
+    "index": 33,
+    "enchantment": "wither_blade",
+    "palette_originale": [
+      "#25212C",
+      "#66616A",
+      "#B8ACA0",
+      "#38343B",
+      "#79647B",
+      "#DFD4BD"
+    ],
+    "couverture_principale": "#66616A",
+    "detail_1": "#25212C",
+    "detail_2": "#B8ACA0",
+    "bandeau": "#25212C",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 369,
+    "final_node": 6585,
+    "source_ai": 2428,
+    "first_composite": 368,
+    "model_sampler": 366
+  },
+  {
+    "index": 34,
+    "enchantment": "crit_rate",
+    "palette_originale": [
+      "#1B2B47",
+      "#506E8A",
+      "#D9A93F",
+      "#F5D77A",
+      "#F3EAD4",
+      "#A3453D"
+    ],
+    "couverture_principale": "#506E8A",
+    "detail_1": "#1B2B47",
+    "detail_2": "#D9A93F",
+    "bandeau": "#1B2B47",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 378,
+    "final_node": 6616,
+    "source_ai": 2468,
+    "first_composite": 377,
+    "model_sampler": 375
+  },
+  {
+    "index": 35,
+    "enchantment": "dive_strike",
+    "palette_originale": [
+      "#315774",
+      "#536C7B",
+      "#AAC9CE",
+      "#293741",
+      "#D1C3A1",
+      "#F1EAD5"
+    ],
+    "couverture_principale": "#315774",
+    "detail_1": "#293741",
+    "detail_2": "#536C7B",
+    "bandeau": "#293741",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 387,
+    "final_node": 6647,
+    "source_ai": 2508,
+    "first_composite": 386,
+    "model_sampler": 384
+  },
+  {
+    "index": 36,
+    "enchantment": "meteoric_slam",
+    "palette_originale": [
+      "#28252B",
+      "#54362F",
+      "#B4542C",
+      "#EE9D38",
+      "#F4D797",
+      "#73615A"
+    ],
+    "couverture_principale": "#54362F",
+    "detail_1": "#28252B",
+    "detail_2": "#EE9D38",
+    "bandeau": "#28252B",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#D7D0CE",
+      "collision_node": 6691,
+      "allowed_gate": "positions_3_4_5"
+    },
+    "save_node": 396,
+    "final_node": 6702,
+    "source_ai": 2548,
+    "first_composite": 395,
+    "model_sampler": 393
+  },
+  {
+    "index": 37,
+    "enchantment": "combo_slash",
+    "palette_originale": [
+      "#3C253A",
+      "#624166",
+      "#C4A9D0",
+      "#B96E54",
+      "#F1C6A6",
+      "#262333"
+    ],
+    "couverture_principale": "#624166",
+    "detail_1": "#262333",
+    "detail_2": "#C4A9D0",
+    "bandeau": "#262333",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 405,
+    "final_node": 6733,
+    "source_ai": 2588,
+    "first_composite": 404,
+    "model_sampler": 402
+  },
+  {
+    "index": 38,
+    "enchantment": "annihilating_sweep",
+    "palette_originale": [
+      "#27313A",
+      "#536978",
+      "#A8BBC2",
+      "#E5E5D9",
+      "#A99068",
+      "#394953"
+    ],
+    "couverture_principale": "#536978",
+    "detail_1": "#27313A",
+    "detail_2": "#A8BBC2",
+    "bandeau": "#27313A",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#D1D7DB",
+      "collision_node": 6777,
+      "allowed_gate": "positions_3_4_5"
+    },
+    "save_node": 414,
+    "final_node": 6788,
+    "source_ai": 2628,
+    "first_composite": 413,
+    "model_sampler": 411
+  },
+  {
+    "index": 39,
+    "enchantment": "fiery_sweep",
+    "palette_originale": [
+      "#2D2425",
+      "#8F3327",
+      "#DC6328",
+      "#F6A83D",
+      "#FFE399",
+      "#604239"
+    ],
+    "couverture_principale": "#8F3327",
+    "detail_1": "#2D2425",
+    "detail_2": "#F6A83D",
+    "bandeau": "#2D2425",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#E3CCC9",
+      "collision_node": 6832,
+      "allowed_gate": "positions_3_4_5"
+    },
+    "save_node": 423,
+    "final_node": 6843,
+    "source_ai": 2668,
+    "first_composite": 422,
+    "model_sampler": 420
+  },
+  {
+    "index": 40,
+    "enchantment": "sweeping_burn_slash",
+    "palette_originale": [
+      "#44282A",
+      "#CC4E2C",
+      "#C47742",
+      "#F0BD72",
+      "#69505B",
+      "#302D32"
+    ],
+    "couverture_principale": "#44282A",
+    "detail_1": "#302D32",
+    "detail_2": "#C47742",
+    "bandeau": "#302D32",
+    "boucle": "#C6A365",
+    "aura": {
+      "color": "#D6D0D0",
+      "collision_node": 6887,
+      "allowed_gate": "positions_3_4_5"
+    },
+    "save_node": 432,
+    "final_node": 6898,
+    "source_ai": 2708,
+    "first_composite": 431,
+    "model_sampler": 429
+  },
+  {
+    "index": 41,
+    "enchantment": "unbreakable",
+    "palette_originale": [
+      "#35444D",
+      "#788E96",
+      "#C7D2CF",
+      "#E7DFCC",
+      "#AE986F",
+      "#252E34"
+    ],
+    "couverture_principale": "#788E96",
+    "detail_1": "#252E34",
+    "detail_2": "#35444D",
+    "bandeau": "#252E34",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 441,
+    "final_node": 6929,
+    "source_ai": 2748,
+    "first_composite": 440,
+    "model_sampler": 438
+  },
+  {
+    "index": 42,
+    "enchantment": "soul_bound",
+    "palette_originale": [
+      "#29273F",
+      "#514C79",
+      "#5DA9A5",
+      "#A5DFD2",
+      "#E8E6D6",
+      "#8D9BA4"
+    ],
+    "couverture_principale": "#514C79",
+    "detail_1": "#29273F",
+    "detail_2": "#5DA9A5",
+    "bandeau": "#29273F",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 450,
+    "final_node": 6960,
+    "source_ai": 2788,
+    "first_composite": 449,
+    "model_sampler": 447
+  },
+  {
+    "index": 43,
+    "enchantment": "beheading",
+    "palette_originale": [
+      "#482B30",
+      "#66666B",
+      "#AA654A",
+      "#DD9A60",
+      "#E4D4BE",
+      "#29272B"
+    ],
+    "couverture_principale": "#66666B",
+    "detail_1": "#29272B",
+    "detail_2": "#DD9A60",
+    "bandeau": "#29272B",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 459,
+    "final_node": 6991,
+    "source_ai": 2828,
+    "first_composite": 458,
+    "model_sampler": 456
+  },
+  {
+    "index": 44,
+    "enchantment": "decapitation",
+    "palette_originale": [
+      "#463730",
+      "#C6B69A",
+      "#E3D6BA",
+      "#9F7950",
+      "#292828",
+      "#827A70"
+    ],
+    "couverture_principale": "#463730",
+    "detail_1": "#292828",
+    "detail_2": "#C6B69A",
+    "bandeau": "#292828",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 468,
+    "final_node": 7022,
+    "source_ai": 2868,
+    "first_composite": 467,
+    "model_sampler": 465
+  },
+  {
+    "index": 45,
+    "enchantment": "guillotine",
+    "palette_originale": [
+      "#343438",
+      "#5D3439",
+      "#92979A",
+      "#A55549",
+      "#D5D6CB",
+      "#242327"
+    ],
+    "couverture_principale": "#5D3439",
+    "detail_1": "#242327",
+    "detail_2": "#92979A",
+    "bandeau": "#242327",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 477,
+    "final_node": 7053,
+    "source_ai": 2908,
+    "first_composite": 476,
+    "model_sampler": 474
+  },
+  {
+    "index": 46,
+    "enchantment": "summon_army",
+    "palette_originale": [
+      "#273D39",
+      "#687A70",
+      "#745F47",
+      "#80BC91",
+      "#E3DCC6",
+      "#BAA16A"
+    ],
+    "couverture_principale": "#687A70",
+    "detail_1": "#273D39",
+    "detail_2": "#80BC91",
+    "bandeau": "#273D39",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 486,
+    "final_node": 7084,
+    "source_ai": 2948,
+    "first_composite": 485,
+    "model_sampler": 483
+  },
+  {
+    "index": 47,
+    "enchantment": "shadow_hunt",
+    "palette_originale": [
+      "#222334",
+      "#49445F",
+      "#465A72",
+      "#A4B5BB",
+      "#887B9D",
+      "#CFCAC0"
+    ],
+    "couverture_principale": "#49445F",
+    "detail_1": "#222334",
+    "detail_2": "#A4B5BB",
+    "bandeau": "#222334",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 495,
+    "final_node": 7115,
+    "source_ai": 2988,
+    "first_composite": 494,
+    "model_sampler": 492
+  },
+  {
+    "index": 48,
+    "enchantment": "plunder_wealth",
+    "palette_originale": [
+      "#304039",
+      "#62493B",
+      "#218254",
+      "#63C789",
+      "#C0E4BC",
+      "#B99A56",
+      "#E5D9BC"
+    ],
+    "couverture_principale": "#304039",
+    "detail_1": "#62493B",
+    "detail_2": "#63C789",
+    "bandeau": "#62493B",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 504,
+    "final_node": 7146,
+    "source_ai": 3028,
+    "first_composite": 503,
+    "model_sampler": 501
+  },
+  {
+    "index": 49,
+    "enchantment": "weakness_wound",
+    "palette_originale": [
+      "#70494B",
+      "#8A6F78",
+      "#45464D",
+      "#BC9696",
+      "#DCCDC0",
+      "#8B9990"
+    ],
+    "couverture_principale": "#70494B",
+    "detail_1": "#45464D",
+    "detail_2": "#BC9696",
+    "bandeau": "#45464D",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 513,
+    "final_node": 7177,
+    "source_ai": 3068,
+    "first_composite": 512,
+    "model_sampler": 510
+  },
+  {
+    "index": 50,
+    "enchantment": "weakness_trauma",
+    "palette_originale": [
+      "#35383F",
+      "#6B6475",
+      "#87949C",
+      "#DFD9C6",
+      "#9A8569",
+      "#A69DA7"
+    ],
+    "couverture_principale": "#6B6475",
+    "detail_1": "#35383F",
+    "detail_2": "#A69DA7",
+    "bandeau": "#35383F",
+    "boucle": "#C6A365",
+    "aura": null,
+    "save_node": 522,
+    "final_node": 7208,
+    "source_ai": 3108,
+    "first_composite": 521,
+    "model_sampler": 519
+  }
+]
