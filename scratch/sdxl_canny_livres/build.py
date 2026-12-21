@@ -78,7 +78,7 @@ for row,e in enumerate(entries):
   make('SaveImage',prefix+' — SORTIE PNG',x+2790,y+100,[port('images','IMAGE',rgba)],[],[f"livres_sdxl/{e['index']:03d}_{e['enchantment']}/niveau_{level:02d}"],(270,120))
   prev=composite
 workflow={'id':str(uuid.uuid4()),'revision':0,'last_node_id':len(nodes),'last_link_id':len(links),'nodes':nodes,'links':links,'groups':[],'config':{},'extra':{},'version':0.4}
-(root/'workflow_livres_sdxl_canny64.json').write_text(json.dumps(workflow,ensure_ascii=False,indent=2)+'\n')
+(root/'deep_lucky_block_livres_enchantes.json').write_text(json.dumps(workflow,ensure_ascii=False,indent=2)+'\n')
 print(f'{len(nodes)} nodes / {len(links)} links / {len(entries)} enchantments / 264 levels')
 # Strict static wiring checks. No ComfyUI or model is run here.
 ns={n['id']:n for n in nodes}; ls={l[0]:l for l in links}

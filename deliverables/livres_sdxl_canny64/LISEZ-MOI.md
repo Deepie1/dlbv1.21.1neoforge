@@ -4,7 +4,7 @@
 
 ## Contenu
 
-- `workflow_livres_sdxl_canny64.json` : seul JSON ; 50 enchantements et 264 niveaux issus de l'inventaire antérieur.
+- `deep_lucky_block_livres_enchantes.json` : seul JSON ; 50 enchantements et 264 niveaux issus de l'inventaire antérieur.
 - `reference_livre.png` : référence 64 × 64 avec sa transparence, copiée à l'identique.
 - `masque_couverture.png` : copie inchangée du masque de couverture précédent, blanc = zone modifiable. **Il est approximatif : contrôlez qu'il ne mord pas sur les pages, le ruban, la boucle ou le contour.**
 - `masque_couverture_maskeditor.png` : copie de travail destinée au MaskEditor : l'alpha transparent sélectionne la zone modifiable. Elle est distincte du masque d'origine, qui reste intact.

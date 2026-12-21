@@ -4,7 +4,7 @@ from collections import Counter
 import json, numpy as np
 from PIL import Image
 p=Path('deliverables/livres_sdxl_canny64')
-w=json.loads((p/'workflow_livres_sdxl_canny64.json').read_text())
+w=json.loads((p/'deep_lucky_block_livres_enchantes.json').read_text())
 n={x['id']:x for x in w['nodes']}; l={x[0]:x for x in w['links']}; c=Counter(x['type'] for x in n.values())
 assert len(n)==len(w['nodes']) and len(l)==len(w['links'])
 for lid,s,si,d,di,typ in w['links']:
