@@ -1,0 +1,342 @@
+[
+  {
+    "index": 7,
+    "enchantment": "plague_nova",
+    "maximum_normal": 3,
+    "palette_couverture": [
+      "#3D5134",
+      "#362A3F",
+      "#82A34B"
+    ],
+    "bandeau": "#8E9A89",
+    "effet_pale": "#DBE2CE",
+    "canal_palette": "green",
+    "outputs": [
+      {
+        "niveau": 1,
+        "save_node": 1464,
+        "book_node": 1461,
+        "cover_sampler": 1447
+      },
+      {
+        "niveau": 2,
+        "save_node": 1487,
+        "book_node": 1484,
+        "cover_sampler": 1470
+      },
+      {
+        "niveau": 3,
+        "save_node": 1529,
+        "book_node": 1507,
+        "cover_sampler": 1493
+      }
+    ],
+    "effet": "An incomplete outward radial front of pale sickly spore segments; do not draw a clinging veil."
+  },
+  {
+    "index": 8,
+    "enchantment": "eclipse_veil",
+    "maximum_normal": 3,
+    "palette_couverture": [
+      "#2D224B",
+      "#161222",
+      "#A16ED3"
+    ],
+    "bandeau": "#857F97",
+    "effet_pale": "#E1D6EC",
+    "canal_palette": "blue",
+    "outputs": [
+      {
+        "niveau": 1,
+        "save_node": 1557,
+        "book_node": 1554,
+        "cover_sampler": 1540
+      },
+      {
+        "niveau": 2,
+        "save_node": 1580,
+        "book_node": 1577,
+        "cover_sampler": 1563
+      },
+      {
+        "niveau": 3,
+        "save_node": 1622,
+        "book_node": 1600,
+        "cover_sampler": 1586
+      }
+    ],
+    "effet": "A broken crescent corona near the eclipsed rim, not a star field."
+  },
+  {
+    "index": 9,
+    "enchantment": "null_rift",
+    "maximum_normal": 3,
+    "palette_couverture": [
+      "#38224B",
+      "#100E19",
+      "#9518E2"
+    ],
+    "bandeau": "#8C7F97",
+    "effet_pale": "#DFC3F0",
+    "canal_palette": "blue",
+    "outputs": [
+      {
+        "niveau": 1,
+        "save_node": 1650,
+        "book_node": 1647,
+        "cover_sampler": 1633
+      },
+      {
+        "niveau": 2,
+        "save_node": 1673,
+        "book_node": 1670,
+        "cover_sampler": 1656
+      },
+      {
+        "niveau": 3,
+        "save_node": 1715,
+        "book_node": 1693,
+        "cover_sampler": 1679
+      }
+    ],
+    "effet": "Two or three pale angular slivers displaced inward toward the rift, not an explosion."
+  },
+  {
+    "index": 10,
+    "enchantment": "horizon_gate",
+    "maximum_normal": 3,
+    "palette_couverture": [
+      "#4B5295",
+      "#111323",
+      "#9518E2"
+    ],
+    "bandeau": "#979BC2",
+    "effet_pale": "#DFC3F0",
+    "canal_palette": "blue",
+    "outputs": [
+      {
+        "niveau": 1,
+        "save_node": 1743,
+        "book_node": 1740,
+        "cover_sampler": 1726
+      },
+      {
+        "niveau": 2,
+        "save_node": 1766,
+        "book_node": 1763,
+        "cover_sampler": 1749
+      },
+      {
+        "niveau": 3,
+        "save_node": 1808,
+        "book_node": 1786,
+        "cover_sampler": 1772
+      }
+    ],
+    "effet": "A short pale trace bends into the passage and emerges offset."
+  },
+  {
+    "index": 11,
+    "enchantment": "chain_collapse",
+    "maximum_normal": 3,
+    "palette_couverture": [
+      "#383146",
+      "#171521",
+      "#716B83"
+    ],
+    "bandeau": "#8C8894",
+    "effet_pale": "#D7D6DB",
+    "canal_palette": "blue",
+    "outputs": [
+      {
+        "niveau": 1,
+        "save_node": 1836,
+        "book_node": 1833,
+        "cover_sampler": 1819
+      },
+      {
+        "niveau": 2,
+        "save_node": 1859,
+        "book_node": 1856,
+        "cover_sampler": 1842
+      },
+      {
+        "niveau": 3,
+        "save_node": 1901,
+        "book_node": 1879,
+        "cover_sampler": 1865
+      }
+    ],
+    "effet": "A few separated pale fragments follow the collapsing linked sequence toward its center."
+  },
+  {
+    "index": 12,
+    "enchantment": "sandstorm_dune",
+    "maximum_normal": 3,
+    "palette_couverture": [
+      "#A9784B",
+      "#513B2B",
+      "#C99A5B"
+    ],
+    "bandeau": "#CDB197",
+    "effet_pale": "#EAE0D2",
+    "canal_palette": "green",
+    "outputs": [
+      {
+        "niveau": 1,
+        "save_node": 1929,
+        "book_node": 1926,
+        "cover_sampler": 1912
+      },
+      {
+        "niveau": 2,
+        "save_node": 1952,
+        "book_node": 1949,
+        "cover_sampler": 1935
+      },
+      {
+        "niveau": 3,
+        "save_node": 1994,
+        "book_node": 1972,
+        "cover_sampler": 1958
+      }
+    ],
+    "effet": "Sparse stepped sand grains trail horizontally in one wind direction."
+  },
+  {
+    "index": 13,
+    "enchantment": "tempest",
+    "maximum_normal": 3,
+    "palette_couverture": [
+      "#50B7BE",
+      "#253C4D",
+      "#A2DCE0"
+    ],
+    "bandeau": "#367C81",
+    "effet_pale": "#E2EEEF",
+    "canal_palette": "red",
+    "outputs": [
+      {
+        "niveau": 1,
+        "save_node": 2022,
+        "book_node": 2019,
+        "cover_sampler": 2005
+      },
+      {
+        "niveau": 2,
+        "save_node": 2045,
+        "book_node": 2042,
+        "cover_sampler": 2028
+      },
+      {
+        "niveau": 3,
+        "save_node": 2087,
+        "book_node": 2065,
+        "cover_sampler": 2051
+      }
+    ],
+    "effet": "Short curved updraft facets rise around an open hollow funnel."
+  },
+  {
+    "index": 14,
+    "enchantment": "thorn_maw",
+    "maximum_normal": 3,
+    "palette_couverture": [
+      "#31513A",
+      "#382719",
+      "#94B859"
+    ],
+    "bandeau": "#889A8D",
+    "effet_pale": "#DFE6D2",
+    "canal_palette": "green",
+    "outputs": [
+      {
+        "niveau": 1,
+        "save_node": 2115,
+        "book_node": 2112,
+        "cover_sampler": 2098
+      },
+      {
+        "niveau": 2,
+        "save_node": 2138,
+        "book_node": 2135,
+        "cover_sampler": 2121
+      },
+      {
+        "niveau": 3,
+        "save_node": 2180,
+        "book_node": 2158,
+        "cover_sampler": 2144
+      }
+    ],
+    "effet": "One pale thorned root tip extends from the binding and bends inward, never an explosion."
+  },
+  {
+    "index": 15,
+    "enchantment": "verdant_sap_bloom",
+    "maximum_normal": 3,
+    "palette_couverture": [
+      "#3E7B45",
+      "#4B3526",
+      "#E2B84F"
+    ],
+    "bandeau": "#8FB293",
+    "effet_pale": "#F0E6CF",
+    "canal_palette": "red",
+    "outputs": [
+      {
+        "niveau": 1,
+        "save_node": 2208,
+        "book_node": 2205,
+        "cover_sampler": 2191
+      },
+      {
+        "niveau": 2,
+        "save_node": 2231,
+        "book_node": 2228,
+        "cover_sampler": 2214
+      },
+      {
+        "niveau": 3,
+        "save_node": 2273,
+        "book_node": 2251,
+        "cover_sampler": 2237
+      }
+    ],
+    "effet": "A tiny attached amber sap bead and a restrained crown of golden facets."
+  },
+  {
+    "index": 16,
+    "enchantment": "wildwood_awakening",
+    "maximum_normal": 3,
+    "palette_couverture": [
+      "#586C42",
+      "#42372A",
+      "#A8B57C"
+    ],
+    "bandeau": "#9EAA91",
+    "effet_pale": "#E3E6D9",
+    "canal_palette": "red",
+    "outputs": [
+      {
+        "niveau": 1,
+        "save_node": 2301,
+        "book_node": 2298,
+        "cover_sampler": 2284
+      },
+      {
+        "niveau": 2,
+        "save_node": 2324,
+        "book_node": 2321,
+        "cover_sampler": 2307
+      },
+      {
+        "niveau": 3,
+        "save_node": 2366,
+        "book_node": 2344,
+        "cover_sampler": 2330
+      }
+    ],
+    "effet": "A few pale spores rise above a low banyan canopy; no jaw and no radial blast."
+  }
+]
