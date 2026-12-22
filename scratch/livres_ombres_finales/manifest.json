@@ -1,0 +1,339 @@
+{
+  "patch": [
+    {
+      "index": 6,
+      "niveau": 1,
+      "before": 1086,
+      "shade": 3194,
+      "rgba": 1088,
+      "book": 1086,
+      "oldshade": 1422,
+      "anchor_d": 2391
+    },
+    {
+      "index": 6,
+      "niveau": 2,
+      "before": 1119,
+      "shade": 3195,
+      "rgba": 1121,
+      "book": 1119,
+      "oldshade": 1429,
+      "anchor_d": 2415
+    },
+    {
+      "index": 6,
+      "niveau": 3,
+      "before": 1172,
+      "shade": 3196,
+      "rgba": 1174,
+      "book": 1152,
+      "oldshade": 1436,
+      "anchor_d": 2439
+    },
+    {
+      "index": 7,
+      "niveau": 1,
+      "before": 1461,
+      "shade": 3197,
+      "rgba": 1463,
+      "book": 1461,
+      "oldshade": 1459,
+      "anchor_d": 2465
+    },
+    {
+      "index": 7,
+      "niveau": 2,
+      "before": 1484,
+      "shade": 3198,
+      "rgba": 1486,
+      "book": 1484,
+      "oldshade": 1482,
+      "anchor_d": 2489
+    },
+    {
+      "index": 7,
+      "niveau": 3,
+      "before": 1525,
+      "shade": 3199,
+      "rgba": 1528,
+      "book": 1507,
+      "oldshade": 1505,
+      "anchor_d": 2513
+    },
+    {
+      "index": 8,
+      "niveau": 1,
+      "before": 1554,
+      "shade": 3200,
+      "rgba": 1556,
+      "book": 1554,
+      "oldshade": 1552,
+      "anchor_d": 2539
+    },
+    {
+      "index": 8,
+      "niveau": 2,
+      "before": 1577,
+      "shade": 3201,
+      "rgba": 1579,
+      "book": 1577,
+      "oldshade": 1575,
+      "anchor_d": 2563
+    },
+    {
+      "index": 8,
+      "niveau": 3,
+      "before": 1618,
+      "shade": 3202,
+      "rgba": 1621,
+      "book": 1600,
+      "oldshade": 1598,
+      "anchor_d": 2587
+    },
+    {
+      "index": 9,
+      "niveau": 1,
+      "before": 1647,
+      "shade": 3203,
+      "rgba": 1649,
+      "book": 1647,
+      "oldshade": 1645,
+      "anchor_d": 2613
+    },
+    {
+      "index": 9,
+      "niveau": 2,
+      "before": 1670,
+      "shade": 3204,
+      "rgba": 1672,
+      "book": 1670,
+      "oldshade": 1668,
+      "anchor_d": 2637
+    },
+    {
+      "index": 9,
+      "niveau": 3,
+      "before": 1711,
+      "shade": 3205,
+      "rgba": 1714,
+      "book": 1693,
+      "oldshade": 1691,
+      "anchor_d": 2661
+    },
+    {
+      "index": 10,
+      "niveau": 1,
+      "before": 1740,
+      "shade": 3206,
+      "rgba": 1742,
+      "book": 1740,
+      "oldshade": 1738,
+      "anchor_d": 2687
+    },
+    {
+      "index": 10,
+      "niveau": 2,
+      "before": 1763,
+      "shade": 3207,
+      "rgba": 1765,
+      "book": 1763,
+      "oldshade": 1761,
+      "anchor_d": 2711
+    },
+    {
+      "index": 10,
+      "niveau": 3,
+      "before": 1804,
+      "shade": 3208,
+      "rgba": 1807,
+      "book": 1786,
+      "oldshade": 1784,
+      "anchor_d": 2735
+    },
+    {
+      "index": 11,
+      "niveau": 1,
+      "before": 1833,
+      "shade": 3209,
+      "rgba": 1835,
+      "book": 1833,
+      "oldshade": 1831,
+      "anchor_d": 2761
+    },
+    {
+      "index": 11,
+      "niveau": 2,
+      "before": 1856,
+      "shade": 3210,
+      "rgba": 1858,
+      "book": 1856,
+      "oldshade": 1854,
+      "anchor_d": 2785
+    },
+    {
+      "index": 11,
+      "niveau": 3,
+      "before": 1897,
+      "shade": 3211,
+      "rgba": 1900,
+      "book": 1879,
+      "oldshade": 1877,
+      "anchor_d": 2809
+    },
+    {
+      "index": 12,
+      "niveau": 1,
+      "before": 1926,
+      "shade": 3212,
+      "rgba": 1928,
+      "book": 1926,
+      "oldshade": 1924,
+      "anchor_d": 2835
+    },
+    {
+      "index": 12,
+      "niveau": 2,
+      "before": 1949,
+      "shade": 3213,
+      "rgba": 1951,
+      "book": 1949,
+      "oldshade": 1947,
+      "anchor_d": 2859
+    },
+    {
+      "index": 12,
+      "niveau": 3,
+      "before": 1990,
+      "shade": 3214,
+      "rgba": 1993,
+      "book": 1972,
+      "oldshade": 1970,
+      "anchor_d": 2883
+    },
+    {
+      "index": 13,
+      "niveau": 1,
+      "before": 2019,
+      "shade": 3215,
+      "rgba": 2021,
+      "book": 2019,
+      "oldshade": 2017,
+      "anchor_d": 2909
+    },
+    {
+      "index": 13,
+      "niveau": 2,
+      "before": 2042,
+      "shade": 3216,
+      "rgba": 2044,
+      "book": 2042,
+      "oldshade": 2040,
+      "anchor_d": 2933
+    },
+    {
+      "index": 13,
+      "niveau": 3,
+      "before": 2083,
+      "shade": 3217,
+      "rgba": 2086,
+      "book": 2065,
+      "oldshade": 2063,
+      "anchor_d": 2957
+    },
+    {
+      "index": 14,
+      "niveau": 1,
+      "before": 2112,
+      "shade": 3218,
+      "rgba": 2114,
+      "book": 2112,
+      "oldshade": 2110,
+      "anchor_d": 2983
+    },
+    {
+      "index": 14,
+      "niveau": 2,
+      "before": 2135,
+      "shade": 3219,
+      "rgba": 2137,
+      "book": 2135,
+      "oldshade": 2133,
+      "anchor_d": 3007
+    },
+    {
+      "index": 14,
+      "niveau": 3,
+      "before": 2176,
+      "shade": 3220,
+      "rgba": 2179,
+      "book": 2158,
+      "oldshade": 2156,
+      "anchor_d": 3031
+    },
+    {
+      "index": 15,
+      "niveau": 1,
+      "before": 2205,
+      "shade": 3221,
+      "rgba": 2207,
+      "book": 2205,
+      "oldshade": 2203,
+      "anchor_d": 3057
+    },
+    {
+      "index": 15,
+      "niveau": 2,
+      "before": 2228,
+      "shade": 3222,
+      "rgba": 2230,
+      "book": 2228,
+      "oldshade": 2226,
+      "anchor_d": 3081
+    },
+    {
+      "index": 15,
+      "niveau": 3,
+      "before": 2269,
+      "shade": 3223,
+      "rgba": 2272,
+      "book": 2251,
+      "oldshade": 2249,
+      "anchor_d": 3105
+    },
+    {
+      "index": 16,
+      "niveau": 1,
+      "before": 2298,
+      "shade": 3224,
+      "rgba": 2300,
+      "book": 2298,
+      "oldshade": 2296,
+      "anchor_d": 3131
+    },
+    {
+      "index": 16,
+      "niveau": 2,
+      "before": 2321,
+      "shade": 3225,
+      "rgba": 2323,
+      "book": 2321,
+      "oldshade": 2319,
+      "anchor_d": 3155
+    },
+    {
+      "index": 16,
+      "niveau": 3,
+      "before": 2362,
+      "shade": 3226,
+      "rgba": 2365,
+      "book": 2344,
+      "oldshade": 2342,
+      "anchor_d": 3179
+    }
+  ],
+  "mask": 3192,
+  "geometry": 3187,
+  "blue": 3184,
+  "soft": 3191,
+  "black": 3193
+}
