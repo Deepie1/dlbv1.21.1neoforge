@@ -1,5 +1,7 @@
 # Test Miasme I — motifs fins de 1 × 1 pixel
 
+> **Retiré : ne pas lancer ce test.** L'extraction par couleur laisse passer des pixels isolés et ne vérifie pas qu'un motif est un sprite lisible. Un contre-exemple synthétique a montré que 49 points jaunes isolés sur 49 traversent la sélection. La présence de pixels 1 × 1 ne prouve pas la présence d'un motif détaillé. Les indications ci-dessous documentent le fonctionnement de cette version, pas une solution validée.
+
 ## Principe
 
 La référence fait 64 × 64 pixels et ses gros blocs sont de 4 × 4 pixels. La sortie reste en 64 × 64 : les détails ajoutés peuvent donc utiliser le pixel élémentaire **1 × 1**, quatre fois plus fin en largeur et en hauteur que les gros blocs d'origine. Ce n'est pas un agrandissement flou.

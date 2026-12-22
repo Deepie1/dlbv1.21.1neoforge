@@ -47,8 +47,8 @@ prompt=('A single closed enchanted book, top-down isometric game inventory sprit
 'Large, clearly recognizable organic wart, not a letter, not a symbol, not a stripe, no text, no random isolated noise. '
 'Keep the leather outside the wart plain and even; keep the gold buckle, strap and pages in their original places.')
 n[1057]['widgets_values']=[prompt];n[1057]['widgets_values_named']['text']=prompt
-n[1]['title']='À LIRE — TEST I — MOTIFS 1×1 SUR FOND UNI'
-n[1]['widgets_values']=['Test expérimental : 1 sampler seulement. Le livre reste 64×64 ; ses gros pixels 4×4 sont conservés et les motifs peuvent utiliser des pixels 1×1. Le jaune détecté dans la génération est séparé du fond, puis recollé avec des creux sombres proches. Deux diagnostics et un masque de sélection permettent de repérer les échecs. Les seuils peuvent perdre ou sélectionner de faux motifs. Vérifier le coût Cloud avant lancement. Aucun rendu GPU vérifié.']
+n[1]['title']='NE PAS LANCER — extraction par couleur vulnérable au bruit'
+n[1]['widgets_values']=['NE PAS LANCER : ce test est retiré. La sélection par couleur peut conserver des pixels isolés sans former de sprite reconnaissable. Un contre-exemple synthétique confirme le problème. Un vrai motif détaillé et sa lisibilité ne sont pas garantis. Cette ancienne version reste disponible pour audit uniquement.']
 n[1]['widgets_values_named']['text']=n[1]['widgets_values'][0]
 # Protected area: exclude band and clasp even where the cover mask overlaps.
 allowed1=combine('Zone motif : couverture moins bandeau',18,22,'subtract')
