@@ -1,0 +1,8442 @@
+{
+  "id": "3848fe2e-5382-5377-bc49-acc6c04f8ab9",
+  "revision": 0,
+  "last_node_id": 3428,
+  "last_link_id": 6757,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        0,
+        -3300
+      ],
+      "size": [
+        1120,
+        420
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "À LIRE — TEST MIASME I — 1 SEUL SAMPLER",
+      "widgets_values": [
+        "TEST NIVEAU I UNIQUEMENT : 1 sampler SDXL, 24 étapes, 6 images enregistrées issues de la même génération. Deux sorties finales comparent la palette 3 couleurs d’origine et une quantification automatique 16 couleurs, sans deuxième génération. II et III ne sont pas inclus. Vérifier les images et modèles sélectionnés et le coût Cloud avant exécution. Expérimental : aucun rendu Comfy/GPU vérifié."
+      ],
+      "widgets_values_named": {
+        "text": "TEST NIVEAU I UNIQUEMENT : 1 sampler SDXL, 24 étapes, 6 images enregistrées issues de la même génération. Deux sorties finales comparent la palette 3 couleurs d’origine et une quantification automatique 16 couleurs, sans deuxième génération. II et III ne sont pas inclus. Vérifier les images et modèles sélectionnés et le coût Cloud avant exécution. Expérimental : aucun rendu Comfy/GPU vérifié."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        850,
+        -3300
+      ],
+      "size": [
+        300,
+        310
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            43,
+            2141,
+            2394,
+            6376,
+            6383,
+            6742,
+            6749
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "01 — CHARGER reference_livre.png",
+      "widgets_values": [
+        "54d180a23690c8759e965093bf20e17d1ae614fbd85d33075d8d50883c85cd91.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "54d180a23690c8759e965093bf20e17d1ae614fbd85d33075d8d50883c85cd91.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [
+        1700,
+        -3300
+      ],
+      "size": [
+        457.4732421875,
+        310
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "02 — CHARGER masque_couverture_complete_maskeditor.png",
+      "widgets_values": [
+        "8ec987915de6255156e9874d39fb6adb1659332525f1c95d5419b8cecd3511a6.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "8ec987915de6255156e9874d39fb6adb1659332525f1c95d5419b8cecd3511a6.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        2550,
+        -3300
+      ],
+      "size": [
+        435.4341796875,
+        310
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "03 — CHARGER masque_bandeau_complet_maskeditor.png",
+      "widgets_values": [
+        "d90f54faaa171ba0e329cafa6d8da41c2365f9a856a92241667443415f1b60cd.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "d90f54faaa171ba0e329cafa6d8da41c2365f9a856a92241667443415f1b60cd.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "pos": [
+        3400,
+        -3300
+      ],
+      "size": [
+        363.499609375,
+        310
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "04 — CHARGER masque_boucle_maskeditor.png",
+      "widgets_values": [
+        "80d39082406dec24286afbaac93fe1785d3f56e72d79470631343d0d75ebf388.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "80d39082406dec24286afbaac93fe1785d3f56e72d79470631343d0d75ebf388.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 6,
+      "type": "LoadImage",
+      "pos": [
+        4250,
+        -3300
+      ],
+      "size": [
+        432.4400390625,
+        310
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "05 — CHARGER masque_pages_protegees_maskeditor.png",
+      "widgets_values": [
+        "f7af5998640bf9fd57d779b7c71dba035f3205e16f666ff82f912375e0566c9c.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "f7af5998640bf9fd57d779b7c71dba035f3205e16f666ff82f912375e0566c9c.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 7,
+      "type": "LoadImage",
+      "pos": [
+        5100,
+        -3300
+      ],
+      "size": [
+        510.5884765625,
+        310
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "06 — ANCIEN contour protégé — conservé, non utilisé par les couches",
+      "widgets_values": [
+        "9b69be57beaf4e65b36e7912400c4a4ded8420db8a49a875780ff07a2305e21b.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "9b69be57beaf4e65b36e7912400c4a4ded8420db8a49a875780ff07a2305e21b.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 8,
+      "type": "LoadImage",
+      "pos": [
+        5950,
+        -3300
+      ],
+      "size": [
+        427.0533203125,
+        310
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "07 — CHARGER masque_effets_exterieurs_maskeditor.png",
+      "widgets_values": [
+        "ecf2708cf423899a38cc11d4f039c2202905ad82616fadb85418bd6a5c345f1d.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "ecf2708cf423899a38cc11d4f039c2202905ad82616fadb85418bd6a5c345f1d.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 42,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        0,
+        -2900
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            2133
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            45,
+            2122
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            2127,
+            2130,
+            2138
+          ]
+        }
+      ],
+      "title": "SDXL base 1.0",
+      "widgets_values": [
+        "sd_xl_base_1.0.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "sd_xl_base_1.0.safetensors"
+      }
+    },
+    {
+      "id": 43,
+      "type": "ControlNetLoader",
+      "pos": [
+        850,
+        -2900
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ControlNetLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CONTROL_NET",
+          "type": "CONTROL_NET",
+          "links": [
+            2125
+          ]
+        }
+      ],
+      "title": "ControlNet Canny SDXL",
+      "widgets_values": [
+        "lllyasviel__sd_control_collection__diffusers_xl_canny_full.safetensors"
+      ],
+      "widgets_values_named": {
+        "control_net_name": "lllyasviel__sd_control_collection__diffusers_xl_canny_full.safetensors"
+      }
+    },
+    {
+      "id": 1176,
+      "type": "EmptyImage",
+      "pos": [
+        1700,
+        -2900
+      ],
+      "size": [
+        311.77890625,
+        130
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6377,
+            6500
+          ]
+        }
+      ],
+      "title": "Palette couverture — base vert #4D6945",
+      "widgets_values": [
+        64,
+        64,
+        1,
+        5073221
+      ],
+      "widgets_values_named": {
+        "width": 64,
+        "height": 64,
+        "batch_size": 1,
+        "color": 5073221
+      }
+    },
+    {
+      "id": 1177,
+      "type": "EmptyImage",
+      "pos": [
+        2550,
+        -2900
+      ],
+      "size": [
+        370.4654296875,
+        130
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6501
+          ]
+        }
+      ],
+      "title": "Palette couverture — creux vert sombre #263B2C",
+      "widgets_values": [
+        64,
+        64,
+        1,
+        2505516
+      ],
+      "widgets_values_named": {
+        "width": 64,
+        "height": 64,
+        "batch_size": 1,
+        "color": 2505516
+      }
+    },
+    {
+      "id": 1178,
+      "type": "EmptyImage",
+      "pos": [
+        3400,
+        -2900
+      ],
+      "size": [
+        348.4947265625,
+        130
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6504
+          ]
+        }
+      ],
+      "title": "Palette couverture — verrues jaunes #D6C74A",
+      "widgets_values": [
+        64,
+        64,
+        1,
+        14075722
+      ],
+      "widgets_values_named": {
+        "width": 64,
+        "height": 64,
+        "batch_size": 1,
+        "color": 14075722
+      }
+    },
+    {
+      "id": 1179,
+      "type": "EmptyImage",
+      "pos": [
+        4250,
+        -2900
+      ],
+      "size": [
+        504.8736328125,
+        130
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2393,
+            6380,
+            6746
+          ]
+        }
+      ],
+      "title": "Bandeau plein vert sauge #90AB79",
+      "widgets_values": [
+        64,
+        64,
+        1,
+        9481081
+      ],
+      "widgets_values_named": {
+        "width": 64,
+        "height": 64,
+        "batch_size": 1,
+        "color": 9481081
+      }
+    },
+    {
+      "id": 1413,
+      "type": "LoadImage",
+      "pos": [
+        6800,
+        -3300
+      ],
+      "size": [
+        526.823828125,
+        310
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2808
+          ]
+        }
+      ],
+      "title": "08 — CHARGER masque_ombres_couverture_maskeditor.png — OMBRES",
+      "widgets_values": [
+        "c8297514547d46596ea4c5badac19d173b0d2816c355bcde8408b3e88bfe3bbb.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "c8297514547d46596ea4c5badac19d173b0d2816c355bcde8408b3e88bfe3bbb.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 2367,
+      "type": "LoadImage",
+      "pos": [
+        -600,
+        -3300
+      ],
+      "size": [
+        553.8873046875,
+        310
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6195
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "09 — CHARGER atlas_guides_thematiques.png — canal bleu = ombres finales",
+      "widgets_values": [
+        "8e823924cc213c5818de61e0688d17cb8bdca6fef4968e28c537c5f01becd138.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "8e823924cc213c5818de61e0688d17cb8bdca6fef4968e28c537c5f01becd138.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 3190,
+      "type": "SolidMask",
+      "pos": [
+        11100,
+        9000
+      ],
+      "size": [
+        274.3521484375,
+        120
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6208
+          ]
+        }
+      ],
+      "title": "Ombres utilisateur — intensité 10 %",
+      "widgets_values": [
+        0.1,
+        64,
+        64
+      ],
+      "widgets_values_named": {
+        "value": 0.1,
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": 3193,
+      "type": "EmptyImage",
+      "pos": [
+        11100,
+        9000
+      ],
+      "size": [
+        450.1177734375,
+        130
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6213,
+            6752
+          ]
+        }
+      ],
+      "title": "Ombres finales — noir translucide (assombrit chaque couleur)",
+      "widgets_values": [
+        64,
+        64,
+        1,
+        0
+      ],
+      "widgets_values_named": {
+        "width": 64,
+        "height": 64,
+        "batch_size": 1,
+        "color": 0
+      }
+    },
+    {
+      "id": 3230,
+      "type": "SolidMask",
+      "pos": [
+        18440,
+        1500
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6398,
+            6401,
+            6404
+          ]
+        }
+      ],
+      "title": "Palette RVB — échelle 0,5",
+      "widgets_values": [
+        0.5,
+        64,
+        64
+      ],
+      "widgets_values_named": {
+        "value": 0.5,
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": 3231,
+      "type": "SolidMask",
+      "pos": [
+        18920,
+        1500
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6406,
+            6407
+          ]
+        }
+      ],
+      "title": "Palette 0 — R 77/255 × 0,5",
+      "widgets_values": [
+        0.15098039215686274,
+        64,
+        64
+      ],
+      "widgets_values_named": {
+        "value": 0.15098039215686274,
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": 3232,
+      "type": "SolidMask",
+      "pos": [
+        19400,
+        1500
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6414,
+            6415
+          ]
+        }
+      ],
+      "title": "Palette 0 — V 105/255 × 0,5",
+      "widgets_values": [
+        0.20588235294117646,
+        64,
+        64
+      ],
+      "widgets_values_named": {
+        "value": 0.20588235294117646,
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": 3233,
+      "type": "SolidMask",
+      "pos": [
+        17000,
+        1710
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6422,
+            6423
+          ]
+        }
+      ],
+      "title": "Palette 0 — B 69/255 × 0,5",
+      "widgets_values": [
+        0.13529411764705881,
+        64,
+        64
+      ],
+      "widgets_values_named": {
+        "value": 0.13529411764705881,
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": 3234,
+      "type": "SolidMask",
+      "pos": [
+        17480,
+        1710
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6434,
+            6435
+          ]
+        }
+      ],
+      "title": "Palette 1 — R 38/255 × 0,5",
+      "widgets_values": [
+        0.07450980392156863,
+        64,
+        64
+      ],
+      "widgets_values_named": {
+        "value": 0.07450980392156863,
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": 3235,
+      "type": "SolidMask",
+      "pos": [
+        17960,
+        1710
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6442,
+            6443
+          ]
+        }
+      ],
+      "title": "Palette 1 — V 59/255 × 0,5",
+      "widgets_values": [
+        0.11568627450980393,
+        64,
+        64
+      ],
+      "widgets_values_named": {
+        "value": 0.11568627450980393,
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": 3236,
+      "type": "SolidMask",
+      "pos": [
+        18440,
+        1710
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6450,
+            6451
+          ]
+        }
+      ],
+      "title": "Palette 1 — B 44/255 × 0,5",
+      "widgets_values": [
+        0.08627450980392157,
+        64,
+        64
+      ],
+      "widgets_values_named": {
+        "value": 0.08627450980392157,
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": 3237,
+      "type": "SolidMask",
+      "pos": [
+        18920,
+        1710
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6462,
+            6463
+          ]
+        }
+      ],
+      "title": "Palette 2 — R 214/255 × 0,5",
+      "widgets_values": [
+        0.4196078431372549,
+        64,
+        64
+      ],
+      "widgets_values_named": {
+        "value": 0.4196078431372549,
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": 3238,
+      "type": "SolidMask",
+      "pos": [
+        19400,
+        1710
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6470,
+            6471
+          ]
+        }
+      ],
+      "title": "Palette 2 — V 199/255 × 0,5",
+      "widgets_values": [
+        0.39019607843137255,
+        64,
+        64
+      ],
+      "widgets_values_named": {
+        "value": 0.39019607843137255,
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": 3239,
+      "type": "SolidMask",
+      "pos": [
+        17000,
+        1920
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6478,
+            6479
+          ]
+        }
+      ],
+      "title": "Palette 2 — B 74/255 × 0,5",
+      "widgets_values": [
+        0.1450980392156863,
+        64,
+        64
+      ],
+      "widgets_values_named": {
+        "value": 0.1450980392156863,
+        "width": 64,
+        "height": 64
+      }
+    },
+    {
+      "id": 15,
+      "type": "InvertMask",
+      "pos": [
+        1700,
+        -2500
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "InvertMask"
+      },
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            11,
+            19,
+            25,
+            2188,
+            6197
+          ]
+        }
+      ],
+      "title": "Silhouette opaque de référence"
+    },
+    {
+      "id": 40,
+      "type": "ImageScale",
+      "pos": [
+        2550,
+        -2500
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            44
+          ]
+        }
+      ],
+      "title": "Référence 512 nearest",
+      "widgets_values": [
+        "nearest-exact",
+        512,
+        512,
+        "disabled"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "nearest-exact",
+        "width": 512,
+        "height": 512,
+        "crop": "disabled"
+      }
+    },
+    {
+      "id": 9,
+      "type": "ThresholdMask",
+      "pos": [
+        3400,
+        -2500
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ThresholdMask"
+      },
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "Masque binaire : couverture",
+      "widgets_values": [
+        0.5
+      ],
+      "widgets_values_named": {
+        "value": 0.5
+      }
+    },
+    {
+      "id": 10,
+      "type": "ThresholdMask",
+      "pos": [
+        4250,
+        -2500
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ThresholdMask"
+      },
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "Masque binaire : bandeau",
+      "widgets_values": [
+        0.5
+      ],
+      "widgets_values_named": {
+        "value": 0.5
+      }
+    },
+    {
+      "id": 11,
+      "type": "ThresholdMask",
+      "pos": [
+        5100,
+        -2500
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ThresholdMask"
+      },
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "title": "Masque binaire : boucle",
+      "widgets_values": [
+        0.5
+      ],
+      "widgets_values_named": {
+        "value": 0.5
+      }
+    },
+    {
+      "id": 12,
+      "type": "ThresholdMask",
+      "pos": [
+        5950,
+        -2500
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ThresholdMask"
+      },
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2368,
+            2369,
+            2370,
+            6198
+          ]
+        }
+      ],
+      "title": "Masque binaire : pages_protegees",
+      "widgets_values": [
+        0.5
+      ],
+      "widgets_values_named": {
+        "value": 0.5
+      }
+    },
+    {
+      "id": 44,
+      "type": "CLIPTextEncode",
+      "pos": [
+        850,
+        -2100
+      ],
+      "size": [
+        400,
+        180
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 45
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            2124
+          ]
+        }
+      ],
+      "title": "NÉGATIF COMMUN",
+      "widgets_values": [
+        "photograph, realistic, blur, anti-aliasing, noise, text, letters, extra book, frame"
+      ],
+      "widgets_values_named": {
+        "text": "photograph, realistic, blur, anti-aliasing, noise, text, letters, extra book, frame"
+      }
+    },
+    {
+      "id": 1057,
+      "type": "CLIPTextEncode",
+      "pos": [
+        2550,
+        0
+      ],
+      "size": [
+        420,
+        330
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2122
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            2123
+          ]
+        }
+      ],
+      "title": "006 miasma_shroud niveau 1 — couverture — consigne",
+      "widgets_values": [
+        "Pixel art inventory sprite of one closed enchanted book viewed from above in isometric perspective. The olive green leather cover is infected. On the exposed upper cover there is one prominent swollen yellow-green wart, raised above the leather, made of several connected irregular lobes. Dark green recessed fissures border the wart; pale yellow highlights and medium green shadows make its raised shape easy to read. The growth covers a noticeable portion of the cover, not tiny dots or random speckles. Sharp stepped pixel clusters, solid colors, high contrast, detailed handcrafted Minecraft-style item sprite. Keep the book shape, pages, strap and gold clasp recognizable."
+      ],
+      "widgets_values_named": {
+        "text": "Pixel art inventory sprite of one closed enchanted book viewed from above in isometric perspective. The olive green leather cover is infected. On the exposed upper cover there is one prominent swollen yellow-green wart, raised above the leather, made of several connected irregular lobes. Dark green recessed fissures border the wart; pale yellow highlights and medium green shadows make its raised shape easy to read. The growth covers a noticeable portion of the cover, not tiny dots or random speckles. Sharp stepped pixel clusters, solid colors, high contrast, detailed handcrafted Minecraft-style item sprite. Keep the book shape, pages, strap and gold clasp recognizable."
+      }
+    },
+    {
+      "id": 1414,
+      "type": "ThresholdMask",
+      "pos": [
+        6800,
+        -2890
+      ],
+      "size": [
+        418.884375,
+        150
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ThresholdMask"
+      },
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 2808
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2809
+          ]
+        }
+      ],
+      "title": "Ombres — masque binaire à modifier dans le Mask Editor",
+      "widgets_values": [
+        0.5
+      ],
+      "widgets_values_named": {
+        "value": 0.5
+      }
+    },
+    {
+      "id": 3183,
+      "type": "ImageCrop",
+      "pos": [
+        11100,
+        9000
+      ],
+      "size": [
+        453.2896484375,
+        160
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCrop"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6195
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6196
+          ]
+        }
+      ],
+      "title": "Ombres finales — géométrie commune depuis canal bleu atlas",
+      "widgets_values": [
+        64,
+        64,
+        0,
+        0
+      ],
+      "widgets_values_named": {
+        "width": 64,
+        "height": 64,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": 1087,
+      "type": "InvertMask",
+      "pos": [
+        5100,
+        0
+      ],
+      "size": [
+        387.35703125,
+        110
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "InvertMask"
+      },
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 2188
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2190,
+            6755
+          ]
+        }
+      ],
+      "title": "006 miasma_shroud niveau 1 — boucle — alpha final"
+    },
+    {
+      "id": 41,
+      "type": "Canny",
+      "pos": [
+        2550,
+        -2100
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Canny"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 44
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6385
+          ]
+        }
+      ],
+      "title": "Canny référence",
+      "widgets_values": [
+        0.3,
+        0.6
+      ],
+      "widgets_values_named": {
+        "low_threshold": 0.3,
+        "high_threshold": 0.6
+      }
+    },
+    {
+      "id": 17,
+      "type": "MaskComposite",
+      "pos": [
+        3400,
+        -2100
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 10
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "title": "cuir ∩ silhouette",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 21,
+      "type": "MaskComposite",
+      "pos": [
+        4250,
+        -2100
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 18
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "title": "bandeau ∩ silhouette",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 24,
+      "type": "MaskComposite",
+      "pos": [
+        5100,
+        -2100
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 24
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "title": "boucle ∩ silhouette",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3185,
+      "type": "MaskComposite",
+      "pos": [
+        11100,
+        9000
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6197
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6198
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6199
+          ]
+        }
+      ],
+      "title": "Ombres — silhouette sans pages",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3184,
+      "type": "ImageToMask",
+      "pos": [
+        11100,
+        9000
+      ],
+      "size": [
+        390,
+        145
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6196
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6201
+          ]
+        }
+      ],
+      "title": "Ombres finales — intensité progressive (canal bleu)",
+      "widgets_values": [
+        "blue"
+      ],
+      "widgets_values_named": {
+        "channel": "blue"
+      }
+    },
+    {
+      "id": 1058,
+      "type": "ControlNetApplyAdvanced",
+      "pos": [
+        850,
+        500
+      ],
+      "size": [
+        388.83359375,
+        186
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ControlNetApplyAdvanced"
+      },
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 2123
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 2124
+        },
+        {
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 2125
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6385
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 2127
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            2134
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            2135
+          ]
+        }
+      ],
+      "title": "TEST I — Canny moins contraignant 0.35 / fin 0.75",
+      "widgets_values": [
+        0.35,
+        0,
+        0.75
+      ],
+      "widgets_values_named": {
+        "strength": 0.35,
+        "start_percent": 0,
+        "end_percent": 0.75
+      }
+    },
+    {
+      "id": 18,
+      "type": "MaskComposite",
+      "pos": [
+        0,
+        -1700
+      ],
+      "size": [
+        465.040625,
+        126
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 12
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 2368
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2371,
+            2372,
+            2810,
+            6378,
+            6744
+          ]
+        }
+      ],
+      "title": "Couverture ∩ livre — sans pages, chevauche bandeau et boucle",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 22,
+      "type": "MaskComposite",
+      "pos": [
+        850,
+        -1700
+      ],
+      "size": [
+        426.4654296875,
+        126
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 20
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 2369
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2375,
+            6204,
+            6381,
+            6747
+          ]
+        }
+      ],
+      "title": "Bandeau ∩ livre — sans pages, passe aussi sous la boucle",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 25,
+      "type": "MaskComposite",
+      "pos": [
+        1700,
+        -1700
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 26
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 2370
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2378,
+            6200,
+            6206,
+            6384,
+            6750
+          ]
+        }
+      ],
+      "title": "Boucle ∩ livre — sans pages",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 28,
+      "type": "MaskToImage",
+      "pos": [
+        3400,
+        -1700
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskToImage"
+      },
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 2371
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            32
+          ]
+        }
+      ],
+      "title": "cuir masque vers image"
+    },
+    {
+      "id": 1415,
+      "type": "MaskComposite",
+      "pos": [
+        7200,
+        -2890
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 2809
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 2810
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6203
+          ]
+        }
+      ],
+      "title": "Ombres ∩ couverture complète — pages exclues",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3227,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        17000,
+        1500
+      ],
+      "size": [
+        431.6060546875,
+        146
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 6376
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 6377
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 6378
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6379
+          ]
+        }
+      ],
+      "title": "DÉPART I — couverture de fond uniforme sur référence",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 3186,
+      "type": "MaskComposite",
+      "pos": [
+        11100,
+        9000
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6199
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6200
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6202
+          ]
+        }
+      ],
+      "title": "Ombres — protéger boucle",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 29,
+      "type": "ImageScale",
+      "pos": [
+        5100,
+        -1700
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            33
+          ]
+        }
+      ],
+      "title": "cuir masque vers 512",
+      "widgets_values": [
+        "nearest-exact",
+        512,
+        512,
+        "disabled"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "nearest-exact",
+        "width": 512,
+        "height": 512,
+        "crop": "disabled"
+      }
+    },
+    {
+      "id": 3188,
+      "type": "MaskComposite",
+      "pos": [
+        11100,
+        9000
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 54,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6203
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6204
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6205
+          ]
+        }
+      ],
+      "title": "Ombres utilisateur — couverture sans bandeau",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3228,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        17480,
+        1500
+      ],
+      "size": [
+        431.6060546875,
+        146
+      ],
+      "flags": {},
+      "order": 55,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 6379
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 6380
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 6381
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6382
+          ]
+        }
+      ],
+      "title": "DÉPART I — bandeau continu couleur sauge",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 3187,
+      "type": "MaskComposite",
+      "pos": [
+        11100,
+        9000
+      ],
+      "size": [
+        423.847265625,
+        150
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6201
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6202
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6209
+          ]
+        }
+      ],
+      "title": "Ombres — géométrie limitée au livre sans pages ni boucle",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 30,
+      "type": "ImageToMask",
+      "pos": [
+        0,
+        -1300
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 57,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 33
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2132
+          ]
+        }
+      ],
+      "title": "cuir masque latent 512",
+      "widgets_values": [
+        "red"
+      ],
+      "widgets_values_named": {
+        "channel": "red"
+      }
+    },
+    {
+      "id": 3189,
+      "type": "MaskComposite",
+      "pos": [
+        11100,
+        9000
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6205
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6206
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6207
+          ]
+        }
+      ],
+      "title": "Ombres utilisateur — sans boucle",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3229,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        17960,
+        1500
+      ],
+      "size": [
+        431.6060546875,
+        146
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 6382
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 6383
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 6384
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6388
+          ]
+        }
+      ],
+      "title": "DÉPART I — boucle originale",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 3191,
+      "type": "MaskComposite",
+      "pos": [
+        11100,
+        9000
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6207
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6208
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6210
+          ]
+        }
+      ],
+      "title": "Ombres utilisateur — atténuation légère",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 1059,
+      "type": "ImageScale",
+      "pos": [
+        1700,
+        0
+      ],
+      "size": [
+        492.7603515625,
+        130
+      ],
+      "flags": {},
+      "order": 61,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6388
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2129
+          ]
+        }
+      ],
+      "title": "006 miasma_shroud niveau 1 — couverture — image précédente 512",
+      "widgets_values": [
+        "nearest-exact",
+        512,
+        512,
+        "disabled"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "nearest-exact",
+        "width": 512,
+        "height": 512,
+        "crop": "disabled"
+      }
+    },
+    {
+      "id": 3192,
+      "type": "MaskComposite",
+      "pos": [
+        11100,
+        9000
+      ],
+      "size": [
+        426.5748046875,
+        150
+      ],
+      "flags": {},
+      "order": 62,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6209
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6210
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6214,
+            6753
+          ]
+        }
+      ],
+      "title": "Ombres finales — masque utilisateur + bordure + bandeau",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 1060,
+      "type": "VAEEncode",
+      "pos": [
+        5950,
+        0
+      ],
+      "size": [
+        396.1001953125,
+        110
+      ],
+      "flags": {},
+      "order": 63,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 2129
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 2130
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            2131
+          ]
+        }
+      ],
+      "title": "006 miasma_shroud niveau 1 — couverture — encode"
+    },
+    {
+      "id": 1061,
+      "type": "SetLatentNoiseMask",
+      "pos": [
+        4250,
+        500
+      ],
+      "size": [
+        439.7134765625,
+        110
+      ],
+      "flags": {},
+      "order": 64,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetLatentNoiseMask"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 2131
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 2132
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            2136
+          ]
+        }
+      ],
+      "title": "006 miasma_shroud niveau 1 — couverture — masque latent"
+    },
+    {
+      "id": 1062,
+      "type": "KSampler",
+      "pos": [
+        5100,
+        500
+      ],
+      "size": [
+        417.48984375,
+        300
+      ],
+      "flags": {},
+      "order": 65,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2133
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 2134
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 2135
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 2136
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            2137
+          ]
+        }
+      ],
+      "title": "TEST I — 1 sampler — denoise 0.80",
+      "widgets_values": [
+        6001,
+        "fixed",
+        24,
+        7,
+        "euler",
+        "normal",
+        0.8
+      ],
+      "widgets_values_named": {
+        "seed": 6001,
+        "control_after_generate": "fixed",
+        "steps": 24,
+        "cfg": 7,
+        "sampler_name": "euler",
+        "scheduler": "normal",
+        "denoise": 0.8
+      }
+    },
+    {
+      "id": 1063,
+      "type": "VAEDecode",
+      "pos": [
+        5950,
+        500
+      ],
+      "size": [
+        401.671484375,
+        110
+      ],
+      "flags": {},
+      "order": 66,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 2137
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 2138
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2139,
+            6507
+          ]
+        }
+      ],
+      "title": "006 miasma_shroud niveau 1 — couverture — décoder"
+    },
+    {
+      "id": 1064,
+      "type": "ImageScale",
+      "pos": [
+        0,
+        1000
+      ],
+      "size": [
+        417.804296875,
+        130
+      ],
+      "flags": {},
+      "order": 67,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 2139
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6396,
+            6399,
+            6402,
+            6508,
+            6741
+          ]
+        }
+      ],
+      "title": "Niveau 1 — IA 512 → 64 direct, avant palette",
+      "widgets_values": [
+        "nearest-exact",
+        64,
+        64,
+        "disabled"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "nearest-exact",
+        "width": 64,
+        "height": 64,
+        "crop": "disabled"
+      }
+    },
+    {
+      "id": 3297,
+      "type": "SaveImage",
+      "pos": [
+        18920,
+        3810
+      ],
+      "size": [
+        388.3345703125,
+        115
+      ],
+      "flags": {},
+      "order": 68,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6507
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "DIAGNOSTIC niveau 1 — brut IA 512 (pas texture jeu)",
+      "widgets_values": [
+        "miasme_test_I/01_brut_512"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "miasme_test_I/01_brut_512"
+      }
+    },
+    {
+      "id": 3240,
+      "type": "ImageToMask",
+      "pos": [
+        17480,
+        1920
+      ],
+      "size": [
+        373.6509765625,
+        120
+      ],
+      "flags": {},
+      "order": 69,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6396
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6397
+          ]
+        }
+      ],
+      "title": "Niveau 1 — canal red IA",
+      "widgets_values": [
+        "red"
+      ],
+      "widgets_values_named": {
+        "channel": "red"
+      }
+    },
+    {
+      "id": 3242,
+      "type": "ImageToMask",
+      "pos": [
+        18440,
+        1920
+      ],
+      "size": [
+        373.6509765625,
+        120
+      ],
+      "flags": {},
+      "order": 70,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6399
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6400
+          ]
+        }
+      ],
+      "title": "Niveau 1 — canal green IA",
+      "widgets_values": [
+        "green"
+      ],
+      "widgets_values_named": {
+        "channel": "green"
+      }
+    },
+    {
+      "id": 3244,
+      "type": "ImageToMask",
+      "pos": [
+        19400,
+        1920
+      ],
+      "size": [
+        373.6509765625,
+        120
+      ],
+      "flags": {},
+      "order": 71,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6402
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6403
+          ]
+        }
+      ],
+      "title": "Niveau 1 — canal blue IA",
+      "widgets_values": [
+        "blue"
+      ],
+      "widgets_values_named": {
+        "channel": "blue"
+      }
+    },
+    {
+      "id": 3298,
+      "type": "SaveImage",
+      "pos": [
+        19400,
+        3810
+      ],
+      "size": [
+        424.8794921875,
+        115
+      ],
+      "flags": {},
+      "order": 72,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6508
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "DIAGNOSTIC niveau 1 — 64 avant palette (pas texture jeu)",
+      "widgets_values": [
+        "miasme_test_I/02_avant_palette_64"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "miasme_test_I/02_avant_palette_64"
+      }
+    },
+    {
+      "id": 3421,
+      "type": "ImageQuantize",
+      "pos": [
+        0,
+        2300
+      ],
+      "size": [
+        542.94296875,
+        110
+      ],
+      "flags": {},
+      "order": 73,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageQuantize"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6741
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6743,
+            6757
+          ]
+        }
+      ],
+      "title": "TEST I — quantification 16 couleurs sans trame (image entière)",
+      "widgets_values": [
+        16,
+        "none"
+      ],
+      "widgets_values_named": {
+        "colors": 16,
+        "dither": "none"
+      }
+    },
+    {
+      "id": 3241,
+      "type": "MaskComposite",
+      "pos": [
+        17960,
+        1920
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 74,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6397
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6398
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6405,
+            6408,
+            6433,
+            6436,
+            6461,
+            6464
+          ]
+        }
+      ],
+      "title": "Niveau 1 — canal red × 0,5",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3243,
+      "type": "MaskComposite",
+      "pos": [
+        18920,
+        1920
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 75,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6400
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6401
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6413,
+            6416,
+            6441,
+            6444,
+            6469,
+            6472
+          ]
+        }
+      ],
+      "title": "Niveau 1 — canal green × 0,5",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3245,
+      "type": "MaskComposite",
+      "pos": [
+        17000,
+        2130
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 76,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6403
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6404
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6421,
+            6424,
+            6449,
+            6452,
+            6477,
+            6480
+          ]
+        }
+      ],
+      "title": "Niveau 1 — canal blue × 0,5",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3422,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        0,
+        2600
+      ],
+      "size": [
+        431.6060546875,
+        146
+      ],
+      "flags": {},
+      "order": 77,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 6742
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 6743
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 6744
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6745
+          ]
+        }
+      ],
+      "title": "TEST I — variante 16 couleurs — Niveau 1 — collage couverture pleine",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 3428,
+      "type": "SaveImage",
+      "pos": [
+        1000,
+        2300
+      ],
+      "size": [
+        479.3755859375,
+        115
+      ],
+      "flags": {},
+      "order": 78,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6757
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "TEST I — diagnostic palette 16 couleurs avant collage",
+      "widgets_values": [
+        "miasme_test_I/04_palette_16_avant_collage"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "miasme_test_I/04_palette_16_avant_collage"
+      }
+    },
+    {
+      "id": 3246,
+      "type": "MaskComposite",
+      "pos": [
+        17480,
+        2130
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 79,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6405
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6406
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6409
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 0 — différence +",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3247,
+      "type": "MaskComposite",
+      "pos": [
+        17960,
+        2130
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 80,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6407
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6408
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6410
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 0 — différence −",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3260,
+      "type": "MaskComposite",
+      "pos": [
+        18440,
+        2550
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 81,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6433
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6434
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6437
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 0 — différence +",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3261,
+      "type": "MaskComposite",
+      "pos": [
+        18920,
+        2550
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 82,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6435
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6436
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6438
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 0 — différence −",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3274,
+      "type": "MaskComposite",
+      "pos": [
+        19400,
+        2970
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 83,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6461
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6462
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6465
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 0 — différence +",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3275,
+      "type": "MaskComposite",
+      "pos": [
+        17000,
+        3180
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 84,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6463
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6464
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6466
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 0 — différence −",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3250,
+      "type": "MaskComposite",
+      "pos": [
+        19400,
+        2130
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 85,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6413
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6414
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6417
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 1 — différence +",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3251,
+      "type": "MaskComposite",
+      "pos": [
+        17000,
+        2340
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 86,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6415
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6416
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6418
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 1 — différence −",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3264,
+      "type": "MaskComposite",
+      "pos": [
+        17480,
+        2760
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 87,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6441
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6442
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6445
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 1 — différence +",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3265,
+      "type": "MaskComposite",
+      "pos": [
+        17960,
+        2760
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 88,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6443
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6444
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6446
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 1 — différence −",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3278,
+      "type": "MaskComposite",
+      "pos": [
+        18440,
+        3180
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 89,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6469
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6470
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6473
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 1 — différence +",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3279,
+      "type": "MaskComposite",
+      "pos": [
+        18920,
+        3180
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 90,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6471
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6472
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6474
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 1 — différence −",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3254,
+      "type": "MaskComposite",
+      "pos": [
+        18440,
+        2340
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 91,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6421
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6422
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6425
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 2 — différence +",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3255,
+      "type": "MaskComposite",
+      "pos": [
+        18920,
+        2340
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 92,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6423
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6424
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6426
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 2 — différence −",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3268,
+      "type": "MaskComposite",
+      "pos": [
+        19400,
+        2760
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 93,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6449
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6450
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6453
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 2 — différence +",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3269,
+      "type": "MaskComposite",
+      "pos": [
+        17000,
+        2970
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 94,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6451
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6452
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6454
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 2 — différence −",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3282,
+      "type": "MaskComposite",
+      "pos": [
+        17480,
+        3390
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 95,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6477
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6478
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6481
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 2 — différence +",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3283,
+      "type": "MaskComposite",
+      "pos": [
+        17960,
+        3390
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 96,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6479
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6480
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6482
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 2 — différence −",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3423,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        850,
+        2600
+      ],
+      "size": [
+        428.6734375,
+        146
+      ],
+      "flags": {},
+      "order": 97,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 6745
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 6746
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 6747
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6748
+          ]
+        }
+      ],
+      "title": "TEST I — variante 16 couleurs — Niveau 1 — bandeau plein uniforme par-dessus couverture",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 3248,
+      "type": "MaskComposite",
+      "pos": [
+        18440,
+        2130
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 98,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6409
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6410
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6411,
+            6412
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 0 — différence absolue",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3262,
+      "type": "MaskComposite",
+      "pos": [
+        19400,
+        2550
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 99,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6437
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6438
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6439,
+            6440
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 0 — différence absolue",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3276,
+      "type": "MaskComposite",
+      "pos": [
+        17480,
+        3180
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 100,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6465
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6466
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6467,
+            6468
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 0 — différence absolue",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3252,
+      "type": "MaskComposite",
+      "pos": [
+        17480,
+        2340
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 101,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6417
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6418
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6419,
+            6420
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 1 — différence absolue",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3266,
+      "type": "MaskComposite",
+      "pos": [
+        18440,
+        2760
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 102,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6445
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6446
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6447,
+            6448
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 1 — différence absolue",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3280,
+      "type": "MaskComposite",
+      "pos": [
+        19400,
+        3180
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 103,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6473
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6474
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6475,
+            6476
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 1 — différence absolue",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3256,
+      "type": "MaskComposite",
+      "pos": [
+        19400,
+        2340
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 104,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6425
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6426
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6427,
+            6428
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 2 — différence absolue",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3270,
+      "type": "MaskComposite",
+      "pos": [
+        17480,
+        2970
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 105,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6453
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6454
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6455,
+            6456
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 2 — différence absolue",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3284,
+      "type": "MaskComposite",
+      "pos": [
+        18440,
+        3390
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 106,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6481
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6482
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6483,
+            6484
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 2 — différence absolue",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3424,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        1700,
+        2600
+      ],
+      "size": [
+        405.86875,
+        146
+      ],
+      "flags": {},
+      "order": 107,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 6748
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 6749
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 6750
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6751
+          ]
+        }
+      ],
+      "title": "TEST I — variante 16 couleurs — Niveau 1 — boucle originale dorée par-dessus bandeau",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 3249,
+      "type": "MaskComposite",
+      "pos": [
+        18920,
+        2130
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 108,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6411
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6412
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6429
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 0 — carré",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3263,
+      "type": "MaskComposite",
+      "pos": [
+        17000,
+        2760
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 109,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6439
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6440
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6457
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 0 — carré",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3277,
+      "type": "MaskComposite",
+      "pos": [
+        17960,
+        3180
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 110,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6467
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6468
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6485
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 0 — carré",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3253,
+      "type": "MaskComposite",
+      "pos": [
+        17960,
+        2340
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 111,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6419
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6420
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6430
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 1 — carré",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3267,
+      "type": "MaskComposite",
+      "pos": [
+        18920,
+        2760
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 112,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6447
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6448
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6458
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 1 — carré",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3281,
+      "type": "MaskComposite",
+      "pos": [
+        17000,
+        3390
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 113,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6475
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6476
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6486
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 1 — carré",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3257,
+      "type": "MaskComposite",
+      "pos": [
+        17000,
+        2550
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 114,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6427
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6428
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6432
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 2 — carré",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3271,
+      "type": "MaskComposite",
+      "pos": [
+        17960,
+        2970
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 115,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6455
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6456
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6460
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 2 — carré",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3285,
+      "type": "MaskComposite",
+      "pos": [
+        18920,
+        3390
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 116,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6483
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6484
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6488
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 2 — carré",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3425,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        2550,
+        2600
+      ],
+      "size": [
+        516.5220703125,
+        146
+      ],
+      "flags": {},
+      "order": 117,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 6751
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 6752
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 6753
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6754
+          ]
+        }
+      ],
+      "title": "TEST I — variante 16 couleurs — 006 miasma_shroud niveau 1 — OMBRES FINALES après objets et effets",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 3258,
+      "type": "MaskComposite",
+      "pos": [
+        17480,
+        2550
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 118,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6429
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6430
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6431
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 — distance R+V",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3272,
+      "type": "MaskComposite",
+      "pos": [
+        18440,
+        2970
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 119,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6457
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6458
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6459
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 — distance R+V",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3286,
+      "type": "MaskComposite",
+      "pos": [
+        19400,
+        3390
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 120,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6485
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6486
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6487
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 — distance R+V",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3426,
+      "type": "JoinImageWithAlpha",
+      "pos": [
+        3400,
+        2600
+      ],
+      "size": [
+        486.4849609375,
+        110
+      ],
+      "flags": {},
+      "order": 121,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "JoinImageWithAlpha"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6754
+        },
+        {
+          "name": "alpha",
+          "type": "MASK",
+          "link": 6755
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6756
+          ]
+        }
+      ],
+      "title": "TEST I — variante 16 couleurs — 006 miasma_shroud niveau 1 — boucle — image avec transparence"
+    },
+    {
+      "id": 3259,
+      "type": "MaskComposite",
+      "pos": [
+        17960,
+        2550
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 122,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6431
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6432
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6489,
+            6492
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 0 — distance RVB",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3273,
+      "type": "MaskComposite",
+      "pos": [
+        18920,
+        2970
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 123,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6459
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6460
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6490,
+            6494
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 1 — distance RVB",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3287,
+      "type": "MaskComposite",
+      "pos": [
+        17000,
+        3600
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 124,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6487
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6488
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6493,
+            6495
+          ]
+        }
+      ],
+      "title": "Niveau 1 palette 2 — distance RVB",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 3427,
+      "type": "SaveImage",
+      "pos": [
+        4250,
+        2600
+      ],
+      "size": [
+        336.4703125,
+        110
+      ],
+      "flags": {},
+      "order": 125,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6756
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "TEST I — variante 16 couleurs — 006 miasma_shroud niveau 1 — SORTIE PNG",
+      "widgets_values": [
+        "miasme_test_I/final_16_couleurs"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "miasme_test_I/final_16_couleurs"
+      }
+    },
+    {
+      "id": 3288,
+      "type": "MaskComposite",
+      "pos": [
+        17480,
+        3600
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 126,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6489
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6490
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6491
+          ]
+        }
+      ],
+      "title": "Niveau 1 — distance base moins sombre",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3290,
+      "type": "MaskComposite",
+      "pos": [
+        18440,
+        3600
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 127,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6492
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6493
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6496
+          ]
+        }
+      ],
+      "title": "Niveau 1 — distance base moins clair",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3291,
+      "type": "MaskComposite",
+      "pos": [
+        18920,
+        3600
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 128,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6494
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6495
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6497
+          ]
+        }
+      ],
+      "title": "Niveau 1 — distance sombre moins clair",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 3289,
+      "type": "ThresholdMask",
+      "pos": [
+        17960,
+        3600
+      ],
+      "size": [
+        392.7369140625,
+        120
+      ],
+      "flags": {},
+      "order": 129,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ThresholdMask"
+      },
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 6491
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6502
+          ]
+        }
+      ],
+      "title": "Niveau 1 — sombre plus proche que base",
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "value": 0
+      }
+    },
+    {
+      "id": 3292,
+      "type": "ThresholdMask",
+      "pos": [
+        19400,
+        3600
+      ],
+      "size": [
+        392.7369140625,
+        120
+      ],
+      "flags": {},
+      "order": 130,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ThresholdMask"
+      },
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 6496
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6498
+          ]
+        }
+      ],
+      "title": "Niveau 1 — clair plus proche que base",
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "value": 0
+      }
+    },
+    {
+      "id": 3293,
+      "type": "ThresholdMask",
+      "pos": [
+        17000,
+        3810
+      ],
+      "size": [
+        392.7369140625,
+        120
+      ],
+      "flags": {},
+      "order": 131,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ThresholdMask"
+      },
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 6497
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6499
+          ]
+        }
+      ],
+      "title": "Niveau 1 — clair plus proche que sombre",
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "value": 0
+      }
+    },
+    {
+      "id": 3295,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        17960,
+        3810
+      ],
+      "size": [
+        431.6060546875,
+        146
+      ],
+      "flags": {},
+      "order": 132,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 6500
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 6501
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 6502
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6503
+          ]
+        }
+      ],
+      "title": "Niveau 1 — appliquer couleur sombre choisie en RVB",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 3294,
+      "type": "MaskComposite",
+      "pos": [
+        17480,
+        3810
+      ],
+      "size": [
+        364.183203125,
+        150
+      ],
+      "flags": {},
+      "order": 133,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 6498
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 6499
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6505
+          ]
+        }
+      ],
+      "title": "Niveau 1 — clair plus proche des deux",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 3296,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        18440,
+        3810
+      ],
+      "size": [
+        431.6060546875,
+        146
+      ],
+      "flags": {},
+      "order": 134,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 6503
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 6504
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 6505
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6506,
+            6509
+          ]
+        }
+      ],
+      "title": "Niveau 1 — appliquer couleur claire choisie en RVB",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 1066,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        0,
+        1500
+      ],
+      "size": [
+        431.6060546875,
+        146
+      ],
+      "flags": {},
+      "order": 135,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 2141
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 6506
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 2372
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6391
+          ]
+        }
+      ],
+      "title": "Niveau 1 — collage couverture pleine",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 3299,
+      "type": "SaveImage",
+      "pos": [
+        17000,
+        4020
+      ],
+      "size": [
+        479.3755859375,
+        115
+      ],
+      "flags": {},
+      "order": 136,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6509
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "DIAGNOSTIC niveau 1 — 3 couleurs avant collage (pas texture jeu)",
+      "widgets_values": [
+        "miasme_test_I/03_palette_3_avant_collage"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "miasme_test_I/03_palette_3_avant_collage"
+      }
+    },
+    {
+      "id": 1076,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        2550,
+        1500
+      ],
+      "size": [
+        428.6734375,
+        146
+      ],
+      "flags": {},
+      "order": 137,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 6391
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 2393
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 2375
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2185
+          ]
+        }
+      ],
+      "title": "Niveau 1 — bandeau plein uniforme par-dessus couverture",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 1086,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        3400,
+        1500
+      ],
+      "size": [
+        405.86875,
+        146
+      ],
+      "flags": {},
+      "order": 138,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 2185
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 2394
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 2378
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6212
+          ]
+        }
+      ],
+      "title": "Niveau 1 — boucle originale dorée par-dessus bandeau",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 3194,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        11800,
+        18000
+      ],
+      "size": [
+        516.5220703125,
+        146
+      ],
+      "flags": {},
+      "order": 139,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 6212
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 6213
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 6214
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6215
+          ]
+        }
+      ],
+      "title": "006 miasma_shroud niveau 1 — OMBRES FINALES après objets et effets",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 1088,
+      "type": "JoinImageWithAlpha",
+      "pos": [
+        4250,
+        1500
+      ],
+      "size": [
+        486.4849609375,
+        110
+      ],
+      "flags": {},
+      "order": 140,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "JoinImageWithAlpha"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6215
+        },
+        {
+          "name": "alpha",
+          "type": "MASK",
+          "link": 2190
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2191
+          ]
+        }
+      ],
+      "title": "006 miasma_shroud niveau 1 — boucle — image avec transparence"
+    },
+    {
+      "id": 1089,
+      "type": "SaveImage",
+      "pos": [
+        5100,
+        1500
+      ],
+      "size": [
+        336.4703125,
+        110
+      ],
+      "flags": {},
+      "order": 141,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2191
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "006 miasma_shroud niveau 1 — SORTIE PNG",
+      "widgets_values": [
+        "miasme_test_I/final_palette_3_couleurs"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "miasme_test_I/final_palette_3_couleurs"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      3,
+      1,
+      9,
+      0,
+      "MASK"
+    ],
+    [
+      2,
+      4,
+      1,
+      10,
+      0,
+      "MASK"
+    ],
+    [
+      3,
+      5,
+      1,
+      11,
+      0,
+      "MASK"
+    ],
+    [
+      4,
+      6,
+      1,
+      12,
+      0,
+      "MASK"
+    ],
+    [
+      7,
+      2,
+      1,
+      15,
+      0,
+      "MASK"
+    ],
+    [
+      10,
+      9,
+      0,
+      17,
+      0,
+      "MASK"
+    ],
+    [
+      11,
+      15,
+      0,
+      17,
+      1,
+      "MASK"
+    ],
+    [
+      12,
+      17,
+      0,
+      18,
+      0,
+      "MASK"
+    ],
+    [
+      18,
+      10,
+      0,
+      21,
+      0,
+      "MASK"
+    ],
+    [
+      19,
+      15,
+      0,
+      21,
+      1,
+      "MASK"
+    ],
+    [
+      20,
+      21,
+      0,
+      22,
+      0,
+      "MASK"
+    ],
+    [
+      24,
+      11,
+      0,
+      24,
+      0,
+      "MASK"
+    ],
+    [
+      25,
+      15,
+      0,
+      24,
+      1,
+      "MASK"
+    ],
+    [
+      26,
+      24,
+      0,
+      25,
+      0,
+      "MASK"
+    ],
+    [
+      32,
+      28,
+      0,
+      29,
+      0,
+      "IMAGE"
+    ],
+    [
+      33,
+      29,
+      0,
+      30,
+      0,
+      "IMAGE"
+    ],
+    [
+      43,
+      2,
+      0,
+      40,
+      0,
+      "IMAGE"
+    ],
+    [
+      44,
+      40,
+      0,
+      41,
+      0,
+      "IMAGE"
+    ],
+    [
+      2123,
+      1057,
+      0,
+      1058,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      2124,
+      44,
+      0,
+      1058,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      2125,
+      43,
+      0,
+      1058,
+      2,
+      "CONTROL_NET"
+    ],
+    [
+      2129,
+      1059,
+      0,
+      1060,
+      0,
+      "IMAGE"
+    ],
+    [
+      2130,
+      42,
+      2,
+      1060,
+      1,
+      "VAE"
+    ],
+    [
+      2131,
+      1060,
+      0,
+      1061,
+      0,
+      "LATENT"
+    ],
+    [
+      2132,
+      30,
+      0,
+      1061,
+      1,
+      "MASK"
+    ],
+    [
+      2133,
+      42,
+      0,
+      1062,
+      0,
+      "MODEL"
+    ],
+    [
+      2137,
+      1062,
+      0,
+      1063,
+      0,
+      "LATENT"
+    ],
+    [
+      2138,
+      42,
+      2,
+      1063,
+      1,
+      "VAE"
+    ],
+    [
+      2139,
+      1063,
+      0,
+      1064,
+      0,
+      "IMAGE"
+    ],
+    [
+      2141,
+      2,
+      0,
+      1066,
+      0,
+      "IMAGE"
+    ],
+    [
+      2185,
+      1076,
+      0,
+      1086,
+      0,
+      "IMAGE"
+    ],
+    [
+      2188,
+      15,
+      0,
+      1087,
+      0,
+      "MASK"
+    ],
+    [
+      2190,
+      1087,
+      0,
+      1088,
+      1,
+      "MASK"
+    ],
+    [
+      2191,
+      1088,
+      0,
+      1089,
+      0,
+      "IMAGE"
+    ],
+    [
+      2368,
+      12,
+      0,
+      18,
+      1,
+      "MASK"
+    ],
+    [
+      2369,
+      12,
+      0,
+      22,
+      1,
+      "MASK"
+    ],
+    [
+      2370,
+      12,
+      0,
+      25,
+      1,
+      "MASK"
+    ],
+    [
+      2371,
+      18,
+      0,
+      28,
+      0,
+      "MASK"
+    ],
+    [
+      2393,
+      1179,
+      0,
+      1076,
+      1,
+      "IMAGE"
+    ],
+    [
+      2394,
+      2,
+      0,
+      1086,
+      1,
+      "IMAGE"
+    ],
+    [
+      2808,
+      1413,
+      1,
+      1414,
+      0,
+      "MASK"
+    ],
+    [
+      2809,
+      1414,
+      0,
+      1415,
+      0,
+      "MASK"
+    ],
+    [
+      2810,
+      18,
+      0,
+      1415,
+      1,
+      "MASK"
+    ],
+    [
+      6195,
+      2367,
+      0,
+      3183,
+      0,
+      "IMAGE"
+    ],
+    [
+      6196,
+      3183,
+      0,
+      3184,
+      0,
+      "IMAGE"
+    ],
+    [
+      6197,
+      15,
+      0,
+      3185,
+      0,
+      "MASK"
+    ],
+    [
+      6198,
+      12,
+      0,
+      3185,
+      1,
+      "MASK"
+    ],
+    [
+      6199,
+      3185,
+      0,
+      3186,
+      0,
+      "MASK"
+    ],
+    [
+      6200,
+      25,
+      0,
+      3186,
+      1,
+      "MASK"
+    ],
+    [
+      6201,
+      3184,
+      0,
+      3187,
+      0,
+      "MASK"
+    ],
+    [
+      6202,
+      3186,
+      0,
+      3187,
+      1,
+      "MASK"
+    ],
+    [
+      6203,
+      1415,
+      0,
+      3188,
+      0,
+      "MASK"
+    ],
+    [
+      6204,
+      22,
+      0,
+      3188,
+      1,
+      "MASK"
+    ],
+    [
+      6205,
+      3188,
+      0,
+      3189,
+      0,
+      "MASK"
+    ],
+    [
+      6206,
+      25,
+      0,
+      3189,
+      1,
+      "MASK"
+    ],
+    [
+      6207,
+      3189,
+      0,
+      3191,
+      0,
+      "MASK"
+    ],
+    [
+      6208,
+      3190,
+      0,
+      3191,
+      1,
+      "MASK"
+    ],
+    [
+      6209,
+      3187,
+      0,
+      3192,
+      0,
+      "MASK"
+    ],
+    [
+      6210,
+      3191,
+      0,
+      3192,
+      1,
+      "MASK"
+    ],
+    [
+      6212,
+      1086,
+      0,
+      3194,
+      0,
+      "IMAGE"
+    ],
+    [
+      6213,
+      3193,
+      0,
+      3194,
+      1,
+      "IMAGE"
+    ],
+    [
+      6215,
+      3194,
+      0,
+      1088,
+      0,
+      "IMAGE"
+    ],
+    [
+      6376,
+      2,
+      0,
+      3227,
+      0,
+      "IMAGE"
+    ],
+    [
+      6377,
+      1176,
+      0,
+      3227,
+      1,
+      "IMAGE"
+    ],
+    [
+      6379,
+      3227,
+      0,
+      3228,
+      0,
+      "IMAGE"
+    ],
+    [
+      6380,
+      1179,
+      0,
+      3228,
+      1,
+      "IMAGE"
+    ],
+    [
+      6382,
+      3228,
+      0,
+      3229,
+      0,
+      "IMAGE"
+    ],
+    [
+      6383,
+      2,
+      0,
+      3229,
+      1,
+      "IMAGE"
+    ],
+    [
+      6385,
+      41,
+      0,
+      1058,
+      3,
+      "IMAGE"
+    ],
+    [
+      6388,
+      3229,
+      0,
+      1059,
+      0,
+      "IMAGE"
+    ],
+    [
+      6391,
+      1066,
+      0,
+      1076,
+      0,
+      "IMAGE"
+    ],
+    [
+      6396,
+      1064,
+      0,
+      3240,
+      0,
+      "IMAGE"
+    ],
+    [
+      6397,
+      3240,
+      0,
+      3241,
+      0,
+      "MASK"
+    ],
+    [
+      6398,
+      3230,
+      0,
+      3241,
+      1,
+      "MASK"
+    ],
+    [
+      6399,
+      1064,
+      0,
+      3242,
+      0,
+      "IMAGE"
+    ],
+    [
+      6400,
+      3242,
+      0,
+      3243,
+      0,
+      "MASK"
+    ],
+    [
+      6401,
+      3230,
+      0,
+      3243,
+      1,
+      "MASK"
+    ],
+    [
+      6402,
+      1064,
+      0,
+      3244,
+      0,
+      "IMAGE"
+    ],
+    [
+      6403,
+      3244,
+      0,
+      3245,
+      0,
+      "MASK"
+    ],
+    [
+      6404,
+      3230,
+      0,
+      3245,
+      1,
+      "MASK"
+    ],
+    [
+      6405,
+      3241,
+      0,
+      3246,
+      0,
+      "MASK"
+    ],
+    [
+      6406,
+      3231,
+      0,
+      3246,
+      1,
+      "MASK"
+    ],
+    [
+      6407,
+      3231,
+      0,
+      3247,
+      0,
+      "MASK"
+    ],
+    [
+      6408,
+      3241,
+      0,
+      3247,
+      1,
+      "MASK"
+    ],
+    [
+      6409,
+      3246,
+      0,
+      3248,
+      0,
+      "MASK"
+    ],
+    [
+      6410,
+      3247,
+      0,
+      3248,
+      1,
+      "MASK"
+    ],
+    [
+      6411,
+      3248,
+      0,
+      3249,
+      0,
+      "MASK"
+    ],
+    [
+      6412,
+      3248,
+      0,
+      3249,
+      1,
+      "MASK"
+    ],
+    [
+      6413,
+      3243,
+      0,
+      3250,
+      0,
+      "MASK"
+    ],
+    [
+      6414,
+      3232,
+      0,
+      3250,
+      1,
+      "MASK"
+    ],
+    [
+      6415,
+      3232,
+      0,
+      3251,
+      0,
+      "MASK"
+    ],
+    [
+      6416,
+      3243,
+      0,
+      3251,
+      1,
+      "MASK"
+    ],
+    [
+      6417,
+      3250,
+      0,
+      3252,
+      0,
+      "MASK"
+    ],
+    [
+      6418,
+      3251,
+      0,
+      3252,
+      1,
+      "MASK"
+    ],
+    [
+      6419,
+      3252,
+      0,
+      3253,
+      0,
+      "MASK"
+    ],
+    [
+      6420,
+      3252,
+      0,
+      3253,
+      1,
+      "MASK"
+    ],
+    [
+      6421,
+      3245,
+      0,
+      3254,
+      0,
+      "MASK"
+    ],
+    [
+      6422,
+      3233,
+      0,
+      3254,
+      1,
+      "MASK"
+    ],
+    [
+      6423,
+      3233,
+      0,
+      3255,
+      0,
+      "MASK"
+    ],
+    [
+      6424,
+      3245,
+      0,
+      3255,
+      1,
+      "MASK"
+    ],
+    [
+      6425,
+      3254,
+      0,
+      3256,
+      0,
+      "MASK"
+    ],
+    [
+      6426,
+      3255,
+      0,
+      3256,
+      1,
+      "MASK"
+    ],
+    [
+      6427,
+      3256,
+      0,
+      3257,
+      0,
+      "MASK"
+    ],
+    [
+      6428,
+      3256,
+      0,
+      3257,
+      1,
+      "MASK"
+    ],
+    [
+      6429,
+      3249,
+      0,
+      3258,
+      0,
+      "MASK"
+    ],
+    [
+      6430,
+      3253,
+      0,
+      3258,
+      1,
+      "MASK"
+    ],
+    [
+      6431,
+      3258,
+      0,
+      3259,
+      0,
+      "MASK"
+    ],
+    [
+      6432,
+      3257,
+      0,
+      3259,
+      1,
+      "MASK"
+    ],
+    [
+      6433,
+      3241,
+      0,
+      3260,
+      0,
+      "MASK"
+    ],
+    [
+      6434,
+      3234,
+      0,
+      3260,
+      1,
+      "MASK"
+    ],
+    [
+      6435,
+      3234,
+      0,
+      3261,
+      0,
+      "MASK"
+    ],
+    [
+      6436,
+      3241,
+      0,
+      3261,
+      1,
+      "MASK"
+    ],
+    [
+      6437,
+      3260,
+      0,
+      3262,
+      0,
+      "MASK"
+    ],
+    [
+      6438,
+      3261,
+      0,
+      3262,
+      1,
+      "MASK"
+    ],
+    [
+      6439,
+      3262,
+      0,
+      3263,
+      0,
+      "MASK"
+    ],
+    [
+      6440,
+      3262,
+      0,
+      3263,
+      1,
+      "MASK"
+    ],
+    [
+      6441,
+      3243,
+      0,
+      3264,
+      0,
+      "MASK"
+    ],
+    [
+      6442,
+      3235,
+      0,
+      3264,
+      1,
+      "MASK"
+    ],
+    [
+      6443,
+      3235,
+      0,
+      3265,
+      0,
+      "MASK"
+    ],
+    [
+      6444,
+      3243,
+      0,
+      3265,
+      1,
+      "MASK"
+    ],
+    [
+      6445,
+      3264,
+      0,
+      3266,
+      0,
+      "MASK"
+    ],
+    [
+      6446,
+      3265,
+      0,
+      3266,
+      1,
+      "MASK"
+    ],
+    [
+      6447,
+      3266,
+      0,
+      3267,
+      0,
+      "MASK"
+    ],
+    [
+      6448,
+      3266,
+      0,
+      3267,
+      1,
+      "MASK"
+    ],
+    [
+      6449,
+      3245,
+      0,
+      3268,
+      0,
+      "MASK"
+    ],
+    [
+      6450,
+      3236,
+      0,
+      3268,
+      1,
+      "MASK"
+    ],
+    [
+      6451,
+      3236,
+      0,
+      3269,
+      0,
+      "MASK"
+    ],
+    [
+      6452,
+      3245,
+      0,
+      3269,
+      1,
+      "MASK"
+    ],
+    [
+      6453,
+      3268,
+      0,
+      3270,
+      0,
+      "MASK"
+    ],
+    [
+      6454,
+      3269,
+      0,
+      3270,
+      1,
+      "MASK"
+    ],
+    [
+      6455,
+      3270,
+      0,
+      3271,
+      0,
+      "MASK"
+    ],
+    [
+      6456,
+      3270,
+      0,
+      3271,
+      1,
+      "MASK"
+    ],
+    [
+      6457,
+      3263,
+      0,
+      3272,
+      0,
+      "MASK"
+    ],
+    [
+      6458,
+      3267,
+      0,
+      3272,
+      1,
+      "MASK"
+    ],
+    [
+      6459,
+      3272,
+      0,
+      3273,
+      0,
+      "MASK"
+    ],
+    [
+      6460,
+      3271,
+      0,
+      3273,
+      1,
+      "MASK"
+    ],
+    [
+      6461,
+      3241,
+      0,
+      3274,
+      0,
+      "MASK"
+    ],
+    [
+      6462,
+      3237,
+      0,
+      3274,
+      1,
+      "MASK"
+    ],
+    [
+      6463,
+      3237,
+      0,
+      3275,
+      0,
+      "MASK"
+    ],
+    [
+      6464,
+      3241,
+      0,
+      3275,
+      1,
+      "MASK"
+    ],
+    [
+      6465,
+      3274,
+      0,
+      3276,
+      0,
+      "MASK"
+    ],
+    [
+      6466,
+      3275,
+      0,
+      3276,
+      1,
+      "MASK"
+    ],
+    [
+      6467,
+      3276,
+      0,
+      3277,
+      0,
+      "MASK"
+    ],
+    [
+      6468,
+      3276,
+      0,
+      3277,
+      1,
+      "MASK"
+    ],
+    [
+      6469,
+      3243,
+      0,
+      3278,
+      0,
+      "MASK"
+    ],
+    [
+      6470,
+      3238,
+      0,
+      3278,
+      1,
+      "MASK"
+    ],
+    [
+      6471,
+      3238,
+      0,
+      3279,
+      0,
+      "MASK"
+    ],
+    [
+      6472,
+      3243,
+      0,
+      3279,
+      1,
+      "MASK"
+    ],
+    [
+      6473,
+      3278,
+      0,
+      3280,
+      0,
+      "MASK"
+    ],
+    [
+      6474,
+      3279,
+      0,
+      3280,
+      1,
+      "MASK"
+    ],
+    [
+      6475,
+      3280,
+      0,
+      3281,
+      0,
+      "MASK"
+    ],
+    [
+      6476,
+      3280,
+      0,
+      3281,
+      1,
+      "MASK"
+    ],
+    [
+      6477,
+      3245,
+      0,
+      3282,
+      0,
+      "MASK"
+    ],
+    [
+      6478,
+      3239,
+      0,
+      3282,
+      1,
+      "MASK"
+    ],
+    [
+      6479,
+      3239,
+      0,
+      3283,
+      0,
+      "MASK"
+    ],
+    [
+      6480,
+      3245,
+      0,
+      3283,
+      1,
+      "MASK"
+    ],
+    [
+      6481,
+      3282,
+      0,
+      3284,
+      0,
+      "MASK"
+    ],
+    [
+      6482,
+      3283,
+      0,
+      3284,
+      1,
+      "MASK"
+    ],
+    [
+      6483,
+      3284,
+      0,
+      3285,
+      0,
+      "MASK"
+    ],
+    [
+      6484,
+      3284,
+      0,
+      3285,
+      1,
+      "MASK"
+    ],
+    [
+      6485,
+      3277,
+      0,
+      3286,
+      0,
+      "MASK"
+    ],
+    [
+      6486,
+      3281,
+      0,
+      3286,
+      1,
+      "MASK"
+    ],
+    [
+      6487,
+      3286,
+      0,
+      3287,
+      0,
+      "MASK"
+    ],
+    [
+      6488,
+      3285,
+      0,
+      3287,
+      1,
+      "MASK"
+    ],
+    [
+      6489,
+      3259,
+      0,
+      3288,
+      0,
+      "MASK"
+    ],
+    [
+      6490,
+      3273,
+      0,
+      3288,
+      1,
+      "MASK"
+    ],
+    [
+      6491,
+      3288,
+      0,
+      3289,
+      0,
+      "MASK"
+    ],
+    [
+      6492,
+      3259,
+      0,
+      3290,
+      0,
+      "MASK"
+    ],
+    [
+      6493,
+      3287,
+      0,
+      3290,
+      1,
+      "MASK"
+    ],
+    [
+      6494,
+      3273,
+      0,
+      3291,
+      0,
+      "MASK"
+    ],
+    [
+      6495,
+      3287,
+      0,
+      3291,
+      1,
+      "MASK"
+    ],
+    [
+      6496,
+      3290,
+      0,
+      3292,
+      0,
+      "MASK"
+    ],
+    [
+      6497,
+      3291,
+      0,
+      3293,
+      0,
+      "MASK"
+    ],
+    [
+      6498,
+      3292,
+      0,
+      3294,
+      0,
+      "MASK"
+    ],
+    [
+      6499,
+      3293,
+      0,
+      3294,
+      1,
+      "MASK"
+    ],
+    [
+      6500,
+      1176,
+      0,
+      3295,
+      0,
+      "IMAGE"
+    ],
+    [
+      6501,
+      1177,
+      0,
+      3295,
+      1,
+      "IMAGE"
+    ],
+    [
+      6503,
+      3295,
+      0,
+      3296,
+      0,
+      "IMAGE"
+    ],
+    [
+      6504,
+      1178,
+      0,
+      3296,
+      1,
+      "IMAGE"
+    ],
+    [
+      6506,
+      3296,
+      0,
+      1066,
+      1,
+      "IMAGE"
+    ],
+    [
+      6507,
+      1063,
+      0,
+      3297,
+      0,
+      "IMAGE"
+    ],
+    [
+      6508,
+      1064,
+      0,
+      3298,
+      0,
+      "IMAGE"
+    ],
+    [
+      6509,
+      3296,
+      0,
+      3299,
+      0,
+      "IMAGE"
+    ],
+    [
+      45,
+      42,
+      1,
+      44,
+      0,
+      "CLIP"
+    ],
+    [
+      2122,
+      42,
+      1,
+      1057,
+      0,
+      "CLIP"
+    ],
+    [
+      2127,
+      42,
+      2,
+      1058,
+      4,
+      "VAE"
+    ],
+    [
+      6378,
+      18,
+      0,
+      3227,
+      2,
+      "MASK"
+    ],
+    [
+      6381,
+      22,
+      0,
+      3228,
+      2,
+      "MASK"
+    ],
+    [
+      6384,
+      25,
+      0,
+      3229,
+      2,
+      "MASK"
+    ],
+    [
+      2134,
+      1058,
+      0,
+      1062,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      2135,
+      1058,
+      1,
+      1062,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      2136,
+      1061,
+      0,
+      1062,
+      3,
+      "LATENT"
+    ],
+    [
+      6502,
+      3289,
+      0,
+      3295,
+      2,
+      "MASK"
+    ],
+    [
+      6505,
+      3294,
+      0,
+      3296,
+      2,
+      "MASK"
+    ],
+    [
+      2372,
+      18,
+      0,
+      1066,
+      2,
+      "MASK"
+    ],
+    [
+      2375,
+      22,
+      0,
+      1076,
+      2,
+      "MASK"
+    ],
+    [
+      2378,
+      25,
+      0,
+      1086,
+      2,
+      "MASK"
+    ],
+    [
+      6214,
+      3192,
+      0,
+      3194,
+      2,
+      "MASK"
+    ],
+    [
+      6741,
+      1064,
+      0,
+      3421,
+      0,
+      "IMAGE"
+    ],
+    [
+      6742,
+      2,
+      0,
+      3422,
+      0,
+      "IMAGE"
+    ],
+    [
+      6743,
+      3421,
+      0,
+      3422,
+      1,
+      "IMAGE"
+    ],
+    [
+      6744,
+      18,
+      0,
+      3422,
+      2,
+      "MASK"
+    ],
+    [
+      6745,
+      3422,
+      0,
+      3423,
+      0,
+      "IMAGE"
+    ],
+    [
+      6746,
+      1179,
+      0,
+      3423,
+      1,
+      "IMAGE"
+    ],
+    [
+      6747,
+      22,
+      0,
+      3423,
+      2,
+      "MASK"
+    ],
+    [
+      6748,
+      3423,
+      0,
+      3424,
+      0,
+      "IMAGE"
+    ],
+    [
+      6749,
+      2,
+      0,
+      3424,
+      1,
+      "IMAGE"
+    ],
+    [
+      6750,
+      25,
+      0,
+      3424,
+      2,
+      "MASK"
+    ],
+    [
+      6751,
+      3424,
+      0,
+      3425,
+      0,
+      "IMAGE"
+    ],
+    [
+      6752,
+      3193,
+      0,
+      3425,
+      1,
+      "IMAGE"
+    ],
+    [
+      6753,
+      3192,
+      0,
+      3425,
+      2,
+      "MASK"
+    ],
+    [
+      6754,
+      3425,
+      0,
+      3426,
+      0,
+      "IMAGE"
+    ],
+    [
+      6755,
+      1087,
+      0,
+      3426,
+      1,
+      "MASK"
+    ],
+    [
+      6756,
+      3426,
+      0,
+      3427,
+      0,
+      "IMAGE"
+    ],
+    [
+      6757,
+      3421,
+      0,
+      3428,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 2.210021851649126,
+      "offset": [
+        -770.3884407594005,
+        2287.373427849421
+      ]
+    },
+    "frontendVersion": "1.63.0",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
