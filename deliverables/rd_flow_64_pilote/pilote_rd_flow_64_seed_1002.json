@@ -1,0 +1,306 @@
+{
+  "id": "50eff5ef-0d0c-5b39-b771-7c18ac6783d6",
+  "revision": 0,
+  "last_node_id": 6,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        -700,
+        -250
+      ],
+      "size": [
+        1120,
+        420
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "À LIRE — essai RD Flow 64, pas le workflow final",
+      "widgets_values": [
+        "PILOTE RD FLOW 64 : 1 image générée nativement en 64×64, graine 1002 fixe, plus une copie d’aperçu ×4 sans lissage. Le modèle officiel reçoit uniquement du texte : la couverture à plat n’est pas fournie au modèle, il ne fait ni img2img, ni inpainting, ni ControlNet. Le résultat est un motif isolé expérimental, pas un livre final, et ne garantit ni dessin reconnaissable ni progression I–III. Vérifier la disponibilité des deux nœuds RD Flow 64 et le coût Cloud avant exécution ; aucun rendu GPU testé."
+      ],
+      "widgets_values_named": {
+        "text": "PILOTE RD FLOW 64 : 1 image générée nativement en 64×64, graine 1002 fixe, plus une copie d’aperçu ×4 sans lissage. Le modèle officiel reçoit uniquement du texte : la couverture à plat n’est pas fournie au modèle, il ne fait ni img2img, ni inpainting, ni ControlNet. Le résultat est un motif isolé expérimental, pas un livre final, et ne garantit ni dessin reconnaissable ni progression I–III. Vérifier la disponibilité des deux nœuds RD Flow 64 et le coût Cloud avant exécution ; aucun rendu GPU testé."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "RDFlow64Loader",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        340,
+        140
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "rd_flow_64",
+          "type": "RDFLOW64",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RDFlow64Loader"
+      },
+      "widgets_values": [
+        "auto",
+        "auto",
+        "auto",
+        ""
+      ],
+      "title": "RD Flow 64 Loader — officiel"
+    },
+    {
+      "id": 3,
+      "type": "RDFlow64Generate",
+      "pos": [
+        500,
+        0
+      ],
+      "size": [
+        400,
+        420
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "rd_flow_64",
+          "type": "RDFLOW64",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "name": "palette",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "rgba",
+          "type": "IMAGE",
+          "links": [
+            2,
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RDFlow64Generate"
+      },
+      "widgets_values": [
+        "A single diseased wart made as a carefully designed pixel art game asset, isolated on a transparent background. The wart is an organic raised growth with several unequal, rounded lobes that merge into one continuous and recognizable silhouette. The main material is dull yellow green, with olive midtones, dark recessed creases between the lobes, and a few restrained pale yellow highlights. Its shape is asymmetrical and slightly flattened, as if it belongs on the leather surface of an old enchanted book. Leave generous transparent space around the connected form. The outer contour is deliberately stepped and clearly readable. Inside, use coherent clusters of pixels to show thickness and overlap; place a few small one-pixel accents only where they reinforce the structure. The sprite has a limited, harmonious palette and consistent lighting from the upper left. It is not a flat letter, a geometric icon, a noisy texture, a book, a logo, or a collection of disconnected dots. The image is a single self-contained sprite and has no text or border.",
+        1002,
+        "fixed",
+        1,
+        "transparent",
+        16,
+        4.0,
+        1,
+        ""
+      ],
+      "title": "RD Flow 64 Generate — seed 1002 fixe, natif 64×64"
+    },
+    {
+      "id": 4,
+      "type": "SaveImage",
+      "pos": [
+        1050,
+        -80
+      ],
+      "size": [
+        388.3345703125,
+        115
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "SAUVER — motif 64×64 natif (pas un livre final)",
+      "widgets_values": [
+        "rdflow64_test/motif_I_natif_64"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "rdflow64_test/motif_I_natif_64"
+      }
+    },
+    {
+      "id": 5,
+      "type": "ImageScale",
+      "pos": [
+        1050,
+        320
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "APERÇU ×4 — nearest, ne crée pas de détails",
+      "widgets_values": [
+        "nearest-exact",
+        256,
+        256,
+        "disabled"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "nearest-exact",
+        "width": 256,
+        "height": 256,
+        "crop": "disabled"
+      }
+    },
+    {
+      "id": 6,
+      "type": "SaveImage",
+      "pos": [
+        1650,
+        320
+      ],
+      "size": [
+        388.3345703125,
+        115
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "SAUVER — aperçu 256×256 ×4",
+      "widgets_values": [
+        "rdflow64_test/apercu_motif_I_x4"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "rdflow64_test/apercu_motif_I_x4"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "RDFLOW64"
+    ],
+    [
+      2,
+      3,
+      3,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      3,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7,
+      "offset": [
+        700,
+        300
+      ]
+    }
+  },
+  "version": 0.4
+}
