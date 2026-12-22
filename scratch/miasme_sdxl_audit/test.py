@@ -3,6 +3,7 @@ from pathlib import Path
 import numpy as np
 out=Path('deliverables/miasme_sdxl_audit');w=json.loads((out/'deep_lucky_block_livres_enchantes.json').read_text());o=json.loads(Path('deliverables/livres_ombres_finales/deep_lucky_block_livres_enchantes.json').read_text());m=json.loads(Path('scratch/miasme_sdxl_audit/manifest.json').read_text());n={x['id']:x for x in w['nodes']};old={x['id']:x for x in o['nodes']};l={x[0]:x for x in w['links']}
 assert len(n)==len(w['nodes']) and len(l)==len(w['links'])
+assert w.get('groups')==[], 'Empty frames from the previous larger workflow must not be retained'
 def origin(i,name):return l[next(v['link'] for v in n[i]['inputs'] if v['name']==name)][1]
 for id in (2,3,4,5,6,7,8,1413,2367,42,43):assert n[id]['widgets_values']==old[id]['widgets_values'] and n[id].get('widgets_values_named')==old[id].get('widgets_values_named')
 for node in n.values():

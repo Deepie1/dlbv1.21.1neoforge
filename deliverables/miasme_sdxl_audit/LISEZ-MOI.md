@@ -4,6 +4,8 @@ Ce kit expérimental reprend ton JSON, tes sélections d'images et les ombres fi
 
 **Aucun rendu Comfy/GPU n'a été effectué.** Cette version peut encore produire du bruit, des formes illisibles ou trop peu de détails : elle sert à identifier où les détails disparaissent et à donner plus de liberté à SDXL, pas à promettre un résultat déjà réussi.
 
+**Mise à jour :** les dix groupes vides hérités des autres enchantements ont été retirés du canevas. C'est uniquement une correction d'affichage : elle ne répare pas les modèles signalés manquants par Cloud et ne garantit pas l'accès aux images. Les noms et branchements enregistrés restent conservés.
+
 ## Ce qui a changé
 
 - Les prompts de Miasme sont remplacés par des descriptions anglaises plus courtes, distinctes pour I, II, III et l'effet, qui décrivent la matière, les excroissances et les fissures. Il n'y a plus de consigne résiduelle demandant cinq variantes dans l'effet III.

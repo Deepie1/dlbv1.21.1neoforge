@@ -136,6 +136,9 @@ added=sorted(i for i in nodes if i>max(base))
 for j,i in enumerate(added):
  nodes[i]['pos']=[17000+(j%6)*480,1500+(j//6)*210]
  nodes[i]['size']=[max(320,min(float(nodes[i]['size'][0]),440)),max(115,min(float(nodes[i]['size'][1]),170))]
+# Only Miasme nodes survive pruning: remove the ten empty frames inherited
+# from the earlier 11-enchantment workflow. This is a layout fix only.
+w['groups']=[]
 w['nodes']=[nodes[i] for i in order];w['links']=list(links.values());w['last_node_id']=max(nodes);w['last_link_id']=max(links);w['id']=str(uuid.uuid4());w['revision']=0
 count=collections.Counter(n['type'] for n in nodes.values());assert count['KSampler']==4 and count['SaveImage']==13 and count['LoadImage']==9
 (out/'deep_lucky_block_livres_enchantes.json').write_text(json.dumps(w,ensure_ascii=False,indent=2)+'\n')
