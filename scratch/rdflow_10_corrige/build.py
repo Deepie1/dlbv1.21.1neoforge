@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""One RDFlow workflow for ten enchantments; colour controls + external effects.
+Uses masks and metadata from prior committed files. Builds only, no inference.
+"""
+from pathlib import Path
+from PIL import Image
+import numpy as np
+import collections,copy,io,json,subprocess,uuid
+P=Path('deliverables/rdflow_10_corrige');P.mkdir(parents=True,exist_ok=True)
+git=lambda f:subprocess.check_output(['git','show','FETCH_HEAD:'+f])
+base=json.loads(git('miasme_I_rdflow64_complet.json'));T={n['id']:n for n in base['nodes']}
+entries=json.loads(Path('scratch/dix_livres_07_16/niveaux_source.json').read_text())[:10]
+man={e['index']:e for e in json.loads(git('scratch/dix_livres_07_16/manifest.json'))}
+def pal(e):
+ i=e['index']
+ if i==6:return ['#4D6945','#263B2C','#D6C74A'],'#90AB79'
+ if i in man:return man[i]['palette_couverture'],man[i]['bandeau']
+ return [e['couverture_principale'],e['detail_1'],e['detail_2']],e['bandeau']
+def fromgit(f):return Image.open(io.BytesIO(git(f)))
+src=Path('deliverables/livres_miasma_progression')
+ref=np.array(Image.open(src/'reference_livre.png').convert('RGBA')); opaque=ref[:,:,3]>0
+cover=np.array(Image.open(src/'masque_couverture_complete.png').convert('L'))>127
+band=np.array(Image.open(src/'masque_bandeau_complet.png').convert('L'))>127
+clasp=np.array(Image.open(src/'masque_boucle.png').convert('L'))>127
+pages=np.array(Image.open(src/'masque_pages_protegees_maskeditor.png').getchannel('A'))<128
+c=cover&~band&~clasp&~pages&opaque;b=band&~clasp&~pages&opaque;k=clasp&~pages&opaque;p=pages&~clasp&opaque
+aura=np.array(fromgit('deliverables/livres_miasma_progression/masque_effets_exterieurs_maskeditor.png').getchannel('A'))<128
+aura &= ~opaque
+atlas=np.array(fromgit('deliverables/livres_ombres_finales/atlas_guides_thematiques.png').convert('RGB'))[:64,:,2].astype(float)
+oldshade=np.array(fromgit('deliverables/miasme_avec_ombres/masque_ombres_couverture.png').convert('L')).astype(float)
+shade=np.clip(atlas+oldshade*c*.1,0,255).astype('uint8');shade[~opaque|pages|clasp]=0
+A=np.zeros((64,64,3),np.uint8);A[:,:,0]=c*255;A[:,:,1]=b*255;A[:,:,2]=k*255
+B=np.zeros((64,64,3),np.uint8);B[:,:,0]=p*255;B[:,:,1]=shade;B[:,:,2]=aura*255
+Image.fromarray(A).save(P/'masques_livre_couverture_bande_boucle.png')
+Image.fromarray(B).save(P/'masques_pages_ombres_aura.png')
+Image.fromarray(ref).save(P/'reference_livre_64.png')
+Image.open('deliverables/couverture_reference_aplatie/couverture_aplatie_approximation_complete.png').save(P/'couverture_aplatie_64_estimee.png')
+assert not np.any((c|b|k)&p) and not np.any(aura&opaque) and not np.any((shade>0)&(pages|clasp))
+
+motifs={1:'A tapered diagonal sharpened leather facet, not a sword, with a stepped cutting edge and glint.',2:'A dark red viscous channel with a hooked inward curl and coherent folds, not a bottle.',3:'A connected bifurcating branch, splitting from one stem into two, then four smaller teal-violet paths.',4:'An unstable stepped slab crest with a clear connected avalanche along a diagonal slope.',5:'Thick jointed stone fingers, curled inward around an opening, rendered as a connected fragment of rocky relief.',6:'A single irregular swollen organic wart with joined unequal lobes, dark creases and sickly highlights, not a skull.',7:'A cracked olive eruption with a broken outward arc of spore plates, distinct from a clinging veil.',8:'A dark eclipsed depression with a broken lavender crescent and attached shadow folds, not a portal.',9:'A jagged near-black fissure between displaced violet-edged lips, not a round portal.',10:'A folded violet frame around a dark horizon passage, with a strip entering and emerging offset.'}
+auradesc={1:'A short directional silvery cutting glint with sparse stepped rays moving diagonally, never a sword.',2:'One or two heavy short dark-crimson droplets with a viscous inward curl, no bottle.',6:'A compact asymmetrical clinging olive-green and muted violet miasma veil with a few broad swollen lobes, not a radial explosion.',7:'An incomplete outward plague front of irregular sickly olive spore clusters, no shroud.',8:'A broken violet and pale corona around an eclipsed edge, not a star field or portal.',9:'A few pale angular violet slivers pulled inward toward a fissure, not an outward explosion.',10:'A short pale violet trace bending into a passage and emerging offset, with restrained horizon glow.'}
+acol={1:['#83D4DD','#879AA0','#DCEFF1'],2:['#CB4B55','#6C1B30','#F0BFC4'],6:['#B7E978','#CAB5E8','#F1F4B8']}
+for i in (7,8,9,10):acol[i]=[man[i]['effet_pale'],man[i]['palette_couverture'][1],man[i]['palette_couverture'][2]]
+def text(e,cols,kind):
+ desc=motifs[e['index']] if kind=='motif' else auradesc[e['index']]
+ s=(f'One single detailed pixel art game sprite on a transparent background. {desc} '
+ f'Use a restricted palette including {cols[0]}, {cols[1]} and {cols[2]}. '
+ 'The subject has a connected, asymmetric silhouette made from purposeful square pixel clusters, with clear overlapping parts and a deliberate direction. '
+ 'Its visual detail is coherent, legible and specific, with smaller stepped notches and a few one-pixel highlights that describe the structure instead of random noise. '
+ 'Draw directly on a crisp 64 by 64 pixel grid, without antialiasing, blur, smooth gradients, photographic texture or stray dots. '
+ 'Use restrained light from the upper left and clear dark recesses. Keep a modest transparent border without making the figure tiny; it must remain recognizable if reduced. '
+ 'The image is exactly one self-contained sprite with no background, no letters, no logo, no frame, no floor and no separate book. '
+ 'Do not add unrelated symbols or tiny disconnected marks. The entire visible sprite should form a meaningful, well-designed silhouette.')
+ assert 120<=len(s.split())<=220;return s
+
+def boxes(lv,m):
+ t=lv/m;s=round(15+15*t);v=[(30-s/2,16-s/2,s)]
+ if t>=.3:v.append((21-(8+5*t)/2,49-(8+5*t)/2,round(8+5*t)))
+ if t>=.55:v.append((48-(8+5*t)/2,18-(8+5*t)/2,round(8+5*t)))
+ if t>=.8:v.append((11-(7+5*t)/2,40-(7+5*t)/2,round(7+5*t)))
+ return v
+def active(e,lv):
+ if e['effets']=='aucun':return False
+ if e['effets']=='dernier':return lv==e['maximum_normal']
+ if e['effets']=='positions_3_4_5':return e['niveaux'][lv-1]['source_visuelle_ancienne']>=3
+ raise ValueError(e['effets'])
+
+header='''#version 300 es
+precision highp float;
+precision highp int;
+uniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;
+layout(location=0) out vec4 fragColor0;
+layout(location=1) out vec4 fragColor1;
+layout(location=2) out vec4 fragColor2;
+vec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}
+vec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}
+vec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}
+'''
+def bookshader(e,lv):
+ t=lv/e['maximum_normal']; v='\n'.join(' {vec4 v=sampleBox(u_image1,p,vec3(%.2f,%.2f,%.2f));if(v.a>0.5)o=v;}'%box for box in boxes(lv,e['maximum_normal']))
+ return header+'''uniform int u_int0;uniform int u_int1;uniform int u_int2;uniform int u_int3;
+vec4 placed(vec2 p){vec4 o=vec4(0.0);
+'''+v+'''\nreturn o;}
+vec2 mapflat(vec2 xy){vec2 p=xy-vec2(36.0,4.0);return vec2((20.0*p.x+40.0*p.y)/1440.0,(-20.0*p.x+32.0*p.y)/1440.0)*64.0;}
+void main(){
+ ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));
+ vec4 orig=top(u_image0,xy);vec4 f=top(u_image2,xy);vec4 mask=top(u_image3,xy);vec4 more=top(u_image4,xy);
+ vec4 flatSprite=placed(vec2(xy)+vec2(0.5));
+ vec3 flatColor=u_int0==16777216?f.rgb:colorInt(u_int0);
+ fragColor1=vec4(mix(flatColor,flatSprite.rgb,flatSprite.a),f.a);
+ vec4 motif=placed(mapflat(vec2(xy)+vec2(0.5)));
+ vec4 shadow=placed(mapflat(vec2(xy)+vec2(-0.5,-0.5)));
+ if(orig.a>0.5){
+  if(mask.r>0.5){if(u_int0!=16777216)orig.rgb=colorInt(u_int0);orig.rgb=mix(orig.rgb,motif.rgb,motif.a);}
+  if(mask.g>0.5&&u_int1!=16777216)orig.rgb=colorInt(u_int1);
+  if(mask.b>0.5&&u_int2!=16777216)orig.rgb=colorInt(u_int2)*max(max(orig.r,orig.g),orig.b);
+  if(more.r>0.5&&u_int3!=16777216)orig.rgb=colorInt(u_int3)*max(max(orig.r,orig.g),orig.b);
+ }
+ float castShadow=(mask.r>0.5&&motif.a<0.5&&shadow.a>0.5)?%.5f:0.0;
+ fragColor0=orig;fragColor2=vec4(castShadow,0.0,0.0,1.0);
+}
+'''%(.09+.13*t)
+def aurashader(e,lv):
+ enabled=1 if active(e,lv) else 0;t=lv/e['maximum_normal']
+ return header+'''uniform int u_int0;
+void main(){
+ ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));
+ vec4 result=top(u_image0,xy);vec4 masks=top(u_image2,xy);vec4 castShadow=top(u_image3,xy);
+ float bookAlpha=result.a;
+ if(%d==1 && masks.b>0.5 && bookAlpha<0.5){
+  vec2 p=vec2(xy)+vec2(0.5);vec4 v=vec4(0.0);vec4 q;
+  q=sampleBox(u_image1,p,vec3(2.0,-2.0,25.0));if(q.a>0.5)v=q;
+  q=sampleBox(u_image1,p,vec3(37.0,-2.0,25.0));if(q.a>0.5)v=q;
+  q=sampleBox(u_image1,p,vec3(-3.0,26.0,25.0));if(q.a>0.5)v=q;
+  q=sampleBox(u_image1,p,vec3(41.0,26.0,25.0));if(q.a>0.5)v=q;
+  if(v.a>0.5){result=vec4(u_int0==16777216?v.rgb:colorInt(u_int0),1.0);}
+ }
+ // Final shadow after all objects and effects; mask excludes original pages/clasp.
+ if(bookAlpha>0.5){result.rgb*=1.0-masks.g*%.5f;result.rgb*=1.0-castShadow.r;}
+ fragColor0=result;fragColor1=result;fragColor2=result;
+}
+'''%(enabled,.4+.6*t)
+
+nodes={};links=[];groups=[]
+def node(t,title,pos):
+ n=copy.deepcopy(T[t]);i=len(nodes)+1;n.update(id=i,title=title,pos=list(pos),order=i-1,mode=0)
+ for v in n.get('inputs',[]):v['link']=None
+ for v in n.get('outputs',[]):v['links']=[]
+ nodes[i]=n;return i
+def connect(a,ss,b,ds):
+ x=nodes[a]['outputs'][ss];y=nodes[b]['inputs'][ds];assert y.get('link') is None and x['type']==y['type'];i=len(links)+1;x['links'].append(i);y['link']=i;links.append([i,a,ss,b,ds,x['type']])
+def save(src,slot,title,prefix,pos):
+ i=node(9,title,pos);nodes[i]['widgets_values']=[prefix];nodes[i]['widgets_values_named']={'filename_prefix':prefix};connect(src,slot,i,0);return i
+def load(t,title,name,pos):
+ i=node(t,title,pos);nodes[i]['widgets_values']=[name,'image'];nodes[i]['widgets_values_named']={'image':name,'upload':'image'};return i
+def integer(title,val,pos):
+ i=len(nodes)+1;nodes[i]={'id':i,'type':'PrimitiveInt','title':title,'pos':list(pos),'size':[290,90],'flags':{},'order':i-1,'mode':0,'properties':{'Node name for S&R':'PrimitiveInt'},'inputs':[{'name':'value','type':'INT','widget':{'name':'value'},'link':None}],'outputs':[{'name':'INT','type':'INT','links':[]}],'widgets_values':[val,'fixed']};return i
+def glsl(title,fragment,pos,images,ints):
+ i=node(8,title,pos);n=nodes[i];n['size']=[480,300];n['widgets_values']=[fragment,'from_input'];n['widgets_values_named']={'fragment_shader':fragment,'size_mode':'from_input'}
+ n['inputs']=[{'name':'images','type':'COMFY_AUTOGROW_V3','link':None}]+[{'name':f'images.image{j}','label':f'image{j}','type':'IMAGE','link':None,**({'shape':7} if j else {})} for j in range(5)]
+ n['inputs'] += [{'name':'floats','type':'COMFY_AUTOGROW_V3','link':None},{'name':'floats.u_float0','type':'FLOAT','shape':7,'link':None},{'name':'ints','type':'COMFY_AUTOGROW_V3','link':None}]+[{'name':f'ints.u_int{j}','type':'INT','shape':7,'link':None} for j in range(len(ints)+1)]+[{'name':'bools','type':'COMFY_AUTOGROW_V3','link':None},{'name':'bools.u_bool0','type':'BOOLEAN','shape':7,'link':None},{'name':'curves','type':'COMFY_AUTOGROW_V3','link':None},{'name':'curves.u_curve0','type':'CURVE','shape':7,'link':None}]
+ ports={v['name']:j for j,v in enumerate(n['inputs'])}
+ for j,(src,slot) in enumerate(images):connect(src,slot,i,ports[f'images.image{j}'])
+ for j,src in enumerate(ints):connect(src,0,i,ports[f'ints.u_int{j}'])
+ return i
+def generator(e,typ,cols,loader,y):
+ i=node(7,f"{e['index']:03d} {e['enchantment']} — sprite {typ}, seed 1002",[-30,y]);cap=text(e,cols,typ);ps=', '.join(cols)
+ nodes[i]['widgets_values']=[cap,1002,'fixed',1,'transparent',16,4.,1,ps]
+ nodes[i]['widgets_values_named']={'caption':cap,'seed':1002,'control_after_generate':'fixed','batch_size':1,'background':'transparent','steps':16,'guidance':4.,'scale':1,'palette':ps};connect(loader,0,i,0);return i
+note=node(1,'À LIRE — workflow unique RD Flow, coût avant lancement',[-1200,-700]);msg=('10 enchantements, 39 niveaux. 17 générations RD Flow si tout est exécuté : 10 sprites de couverture et 7 sprites d’aura. Seed 1002, batch 1. Changer les couleurs par enchantement dans les nœuds INT ; 16777216 conserve l’original. Palette de chaque sprite éditable dans son générateur RD Flow. Charger les 4 PNG du ZIP. Vérifier le coût, les nœuds et les masques avant lancement. Projection approximative ; aucun rendu Cloud testé.')
+nodes[note]['widgets_values']=[msg];nodes[note]['widgets_values_named']={'text':msg}
+refnode=load(2,'01 — Livre original','reference_livre_64.png',[-1200,-300]);flatnode=load(3,'02 — Couverture 2D réelle, parties cachées estimées','couverture_aplatie_64_estimee.png',[-1200,40]);amask=load(4,'03 — Masques couverture, bande, boucle RGB','masques_livre_couverture_bande_boucle.png',[-1200,380]);bmask=load(4,'04 — Masques pages, ombres, aura RGB','masques_pages_ombres_aura.png',[-1200,720]);r=node(5,'Rétablir transparence du livre',[-700,-200]);connect(refnode,0,r,0);connect(refnode,1,r,1);loader=node(6,'RD Flow 64 Loader commun',[-700,480])
+y=1350;records=[]
+for e in entries:
+ ix=e['index'];name=e['enchantment'];maximum=e['maximum_normal'];cols,bandcolor=pal(e);start=y
+ g=generator(e,'motif',cols,loader,y);ga=generator(e,'aura',acol[ix],loader,y+310) if ix in auradesc else g
+ save(g,3,f'{ix:03d} sprite couverture 64',f'rdflow_10_corrige/{ix:03d}_{name}/00_motif_64',[500,y]);
+ if ga!=g:save(ga,3,f'{ix:03d} sprite aura 64',f'rdflow_10_corrige/{ix:03d}_{name}/00_aura_64',[500,y+310])
+ # RGB integer: 0..16777215, 16777216 means leave existing color.
+ settings=[]
+ for j,(label,val) in enumerate([('couverture',int(cols[0][1:],16)),('bandeau',int(bandcolor[1:],16)),('boucle',16777216),('pages',16777216),('aura',16777216)]):
+  settings.append(integer(f'{ix:03d} — couleur {label} (16777216 = original)',val,[860+j*320,y]))
+ for lv in range(1,maximum+1):
+  yy=y+740+(lv-1)*370;title=f'{ix:03d} {name} — niveau {lv:02d}/{maximum:02d}'
+  bs=glsl(title+' — composition 2D et livre',bookshader(e,lv),[0,yy],[(r,0),(g,3),(flatnode,0),(amask,0),(bmask,0)],settings[:4])
+  out=glsl(title+' — aura et ombres finales',aurashader(e,lv),[540,yy],[(bs,0),(ga,3),(bmask,0),(bs,2)],[settings[4]])
+  save(bs,1,title+' — couverture 2D 64',f'rdflow_10_corrige/{ix:03d}_{name}/niveau_{lv:02d}_a_plat_64',[1080,yy+145])
+  save(out,0,title+' — texture 64',f'rdflow_10_corrige/{ix:03d}_{name}/niveau_{lv:02d}_64',[1080,yy])
+  sc=node(12,title+' — aperçu ×4',[1410,yy]);connect(out,0,sc,0)
+  save(sc,0,title+' — aperçu 256',f'rdflow_10_corrige/{ix:03d}_{name}/niveau_{lv:02d}_x4',[1770,yy])
+ height=1050+maximum*370;groups.append({'id':ix,'title':f'{ix:03d} — {name} — niveaux 1 à {maximum}','bounding':[-100,start-80,2300,height],'color':'#44606B','font_size':36,'flags':{}});y+=height+100
+ records.append({'index':ix,'enchantment':name,'levels':maximum,'cover_palette':cols,'band':bandcolor,'aura_palette':acol.get(ix),'aura_levels':[l for l in range(1,maximum+1) if active(e,l)],'placements':[boxes(l,maximum) for l in range(1,maximum+1)]})
+for lid,origin,ss,dest,ds,t in links:assert origin<dest and nodes[origin]['outputs'][ss]['type']==t==nodes[dest]['inputs'][ds]['type'] and nodes[dest]['inputs'][ds]['link']==lid
+w={'id':str(uuid.uuid5(uuid.NAMESPACE_URL,'rd-flow-ten-corrected-aura-colors-v1')),'revision':0,'last_node_id':max(nodes),'last_link_id':len(links),'nodes':list(nodes.values()),'links':links,'groups':groups,'config':{},'extra':{'ds':{'scale':.4,'offset':[1250,500]}},'version':0.4}
+(P/'workflow_unique_10_enchantements_corrige.json').write_text(json.dumps(w,ensure_ascii=False,indent=2)+'\n');Path('scratch/rdflow_10_corrige/manifest.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n')
+counts=collections.Counter(v['type'] for v in nodes.values());print('BUILT',len(nodes),'nodes',len(links),'links',counts);print('mask pixels',int(c.sum()),int(b.sum()),int(k.sum()),int(p.sum()),int((shade>0).sum()),int(aura.sum()))
+for record in records:print(record['index'],record['enchantment'],'aura:',record['aura_levels'])
