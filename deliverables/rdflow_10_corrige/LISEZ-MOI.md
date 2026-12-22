@@ -4,11 +4,13 @@ Ce paquet contient **un seul workflow JSON**, plus quatre images à charger. Il 
 
 ## Avant de lancer : coût et vérification
 
-Le workflow complet comporte **17 générateurs RD Flow 64** : dix sprites de couverture et sept sprites d'aura. Chaque générateur utilise la **seed 1002 fixe**, un batch de 1, 16 étapes et une image native 64 × 64. Une exécution complète peut enregistrer **134 images** : 17 sprites et, pour chacun des 39 niveaux, une couverture à plat, un livre 64 × 64 et son aperçu ×4.
+Le workflow complet comporte **17 générateurs RD Flow 64** : dix sprites de couverture et sept sprites d'aura. Chaque générateur utilise la **seed 1002 fixe**, un batch de 1, 16 étapes et une image native 64 × 64. Une exécution complète enregistre **39 PNG de textures finales 64 × 64**, soit un par niveau. Les sprites, les couvertures à plat et les aperçus ×4 ne sont pas enregistrés en sortie.
 
-Vérifie l'estimation de ton déploiement Comfy Cloud avant de lancer. Le temps GPU comprend aussi le démarrage, le chargement et le téléchargement éventuel des poids ; le tarif et la durée réelle de cet essai ne sont pas connus ici. Le workflow comporte **325 nœuds** et peut être lent à afficher sur certaines configurations.
+Vérifie l'estimation de ton déploiement Comfy Cloud avant de lancer. Le temps GPU comprend aussi le démarrage, le chargement et le téléchargement éventuel des poids ; le tarif et la durée réelle de cet essai ne sont pas connus ici. Le workflow comporte **191 nœuds** et peut être lent à afficher sur certaines configurations.
 
 **Aucun rendu ni exécution de ce JSON dans Comfy Cloud n'a été réalisé ici.** Les branchements, masques locaux, règles d'activation et shaders ont été contrôlés hors Cloud, mais la compatibilité effective du nœud expérimental GLSL Shader, des nœuds RD Flow et du déploiement n'est pas garantie. Si tu observes un message de nœud manquant ou une erreur, ne relance pas plusieurs fois : conserve le message.
+
+Les PNG déjà enregistrés par un ancien workflow ne sont ni supprimés ni modifiés. Le nœud GLSL peut créer ses propres images temporaires internes pour l'interface, distinctes des textures sauvegardées en sortie.
 
 ## Charger le workflow
 
@@ -47,4 +49,4 @@ Le même sprite de couverture est réutilisé pour les niveaux du même enchante
 
 ## Vérifications effectuées
 
-Graphe de 325 nœuds / 738 liens, types des ports, seed fixe et règles d'aura contrôlés statiquement. Les protections des masques et les changements entre niveaux ont été testés avec des formes synthétiques, pas des images IA. La syntaxe des 78 shaders a été compilée après adaptation pour un compilateur GLSL ES 3.10 ; cela ne remplace pas une exécution réelle en GLSL ES 3.00 dans ton Cloud. Aucun appel payant ni test GPU n'a été effectué.
+Graphe de 191 nœuds / 604 liens, types des ports, seed fixe et règles d'aura contrôlés statiquement. Les protections des masques et les changements entre niveaux ont été testés avec des formes synthétiques, pas des images IA. La syntaxe des 78 shaders a été compilée après adaptation pour un compilateur GLSL ES 3.10 ; cela ne remplace pas une exécution réelle en GLSL ES 3.00 dans ton Cloud. Aucun appel payant ni test GPU n'a été effectué.

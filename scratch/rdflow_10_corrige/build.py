@@ -147,15 +147,13 @@ def generator(e,typ,cols,loader,y):
  i=node(7,f"{e['index']:03d} {e['enchantment']} — sprite {typ}, seed 1002",[-30,y]);cap=text(e,cols,typ);ps=', '.join(cols)
  nodes[i]['widgets_values']=[cap,1002,'fixed',1,'transparent',16,4.,1,ps]
  nodes[i]['widgets_values_named']={'caption':cap,'seed':1002,'control_after_generate':'fixed','batch_size':1,'background':'transparent','steps':16,'guidance':4.,'scale':1,'palette':ps};connect(loader,0,i,0);return i
-note=node(1,'À LIRE — workflow unique RD Flow, coût avant lancement',[-1200,-700]);msg=('10 enchantements, 39 niveaux. 17 générations RD Flow si tout est exécuté : 10 sprites de couverture et 7 sprites d’aura. Seed 1002, batch 1. Changer les couleurs par enchantement dans les nœuds INT ; 16777216 conserve l’original. Palette de chaque sprite éditable dans son générateur RD Flow. Charger les 4 PNG du ZIP. Vérifier le coût, les nœuds et les masques avant lancement. Projection approximative ; aucun rendu Cloud testé.')
+note=node(1,'À LIRE — workflow unique RD Flow, coût avant lancement',[-1200,-700]);msg=('10 enchantements, 39 niveaux. 17 générations RD Flow si tout est exécuté : 10 sprites de couverture et 7 sprites d’aura. Seed 1002, batch 1. Changer les couleurs par enchantement dans les nœuds INT ; 16777216 conserve l’original. Palette de chaque sprite éditable dans son générateur RD Flow. Seules les textures finales 64 × 64 sont enregistrées. Charger les 4 PNG du ZIP. Vérifier le coût, les nœuds et les masques avant lancement. Projection approximative ; aucun rendu Cloud testé.')
 nodes[note]['widgets_values']=[msg];nodes[note]['widgets_values_named']={'text':msg}
 refnode=load(2,'01 — Livre original','reference_livre_64.png',[-1200,-300]);flatnode=load(3,'02 — Couverture 2D réelle, parties cachées estimées','couverture_aplatie_64_estimee.png',[-1200,40]);amask=load(4,'03 — Masques couverture, bande, boucle RGB','masques_livre_couverture_bande_boucle.png',[-1200,380]);bmask=load(4,'04 — Masques pages, ombres, aura RGB','masques_pages_ombres_aura.png',[-1200,720]);r=node(5,'Rétablir transparence du livre',[-700,-200]);connect(refnode,0,r,0);connect(refnode,1,r,1);loader=node(6,'RD Flow 64 Loader commun',[-700,480])
 y=1350;records=[]
 for e in entries:
  ix=e['index'];name=e['enchantment'];maximum=e['maximum_normal'];cols,bandcolor=pal(e);start=y
  g=generator(e,'motif',cols,loader,y);ga=generator(e,'aura',acol[ix],loader,y+310) if ix in auradesc else g
- save(g,3,f'{ix:03d} sprite couverture 64',f'rdflow_10_corrige/{ix:03d}_{name}/00_motif_64',[500,y]);
- if ga!=g:save(ga,3,f'{ix:03d} sprite aura 64',f'rdflow_10_corrige/{ix:03d}_{name}/00_aura_64',[500,y+310])
  # RGB integer: 0..16777215, 16777216 means leave existing color.
  settings=[]
  for j,(label,val) in enumerate([('couverture',int(cols[0][1:],16)),('bandeau',int(bandcolor[1:],16)),('boucle',16777216),('pages',16777216),('aura',16777216)]):
@@ -164,10 +162,7 @@ for e in entries:
   yy=y+740+(lv-1)*370;title=f'{ix:03d} {name} — niveau {lv:02d}/{maximum:02d}'
   bs=glsl(title+' — composition 2D et livre',bookshader(e,lv),[0,yy],[(r,0),(g,3),(flatnode,0),(amask,0),(bmask,0)],settings[:4])
   out=glsl(title+' — aura et ombres finales',aurashader(e,lv),[540,yy],[(bs,0),(ga,3),(bmask,0),(bs,2)],[settings[4]])
-  save(bs,1,title+' — couverture 2D 64',f'rdflow_10_corrige/{ix:03d}_{name}/niveau_{lv:02d}_a_plat_64',[1080,yy+145])
   save(out,0,title+' — texture 64',f'rdflow_10_corrige/{ix:03d}_{name}/niveau_{lv:02d}_64',[1080,yy])
-  sc=node(12,title+' — aperçu ×4',[1410,yy]);connect(out,0,sc,0)
-  save(sc,0,title+' — aperçu 256',f'rdflow_10_corrige/{ix:03d}_{name}/niveau_{lv:02d}_x4',[1770,yy])
  height=1050+maximum*370;groups.append({'id':ix,'title':f'{ix:03d} — {name} — niveaux 1 à {maximum}','bounding':[-100,start-80,2300,height],'color':'#44606B','font_size':36,'flags':{}});y+=height+100
  records.append({'index':ix,'enchantment':name,'levels':maximum,'cover_palette':cols,'band':bandcolor,'aura_palette':acol.get(ix),'aura_levels':[l for l in range(1,maximum+1) if active(e,l)],'placements':[boxes(l,maximum) for l in range(1,maximum+1)]})
 for lid,origin,ss,dest,ds,t in links:assert origin<dest and nodes[origin]['outputs'][ss]['type']==t==nodes[dest]['inputs'][ds]['type'] and nodes[dest]['inputs'][ds]['link']==lid

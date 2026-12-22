@@ -8,7 +8,7 @@ n={v['id']:v for v in w['nodes']};links={v[0]:v for v in w['links']};counts=coll
 assert len(n)==len(w['nodes']) and len(links)==len(w['links'])
 for lid,s,ss,d,ds,t in links.values():
  assert n[s]['order']<n[d]['order'] and n[s]['outputs'][ss]['type']==t==n[d]['inputs'][ds]['type'] and lid in n[s]['outputs'][ss]['links'] and n[d]['inputs'][ds]['link']==lid
-assert counts==collections.Counter({'SaveImage':134,'GLSLShader':78,'PrimitiveInt':50,'ImageScale':39,'RDFlow64Generate':17,'LoadImage':4,'Note':1,'JoinImageWithAlpha':1,'RDFlow64Loader':1})
+assert counts==collections.Counter({'SaveImage':39,'GLSLShader':78,'PrimitiveInt':50,'RDFlow64Generate':17,'LoadImage':4,'Note':1,'JoinImageWithAlpha':1,'RDFlow64Loader':1})
 assert [v['levels'] for v in m]==[10,5,3,3,3,3,3,3,3,3]
 assert [v['aura_levels'] for v in m]==[[5,6,7,8,9,10],[3,4,5],[],[],[],[3],[3],[3],[3],[3]]
 for v in n.values():
@@ -16,7 +16,20 @@ for v in n.values():
  if v['type']=='PrimitiveInt':
   assert v['widgets_values'][1]=='fixed' and v['inputs'][0]['name']=='value'
   if any(x in v['title'] for x in ('couleur boucle','couleur pages','couleur aura')):assert v['widgets_values'][0]==16777216
- if v['type']=='ImageScale':assert v['widgets_values']==['nearest-exact',256,256,'disabled']
+ if v['type']=='SaveImage':
+  link=links[v['inputs'][0]['link']];origin=n[link[1]]
+  assert origin['type']=='GLSLShader' and 'aura et ombres' in origin['title'] and link[2]==0
+  # Both shaders infer their output size from their first input: final shader
+  # -> composition -> JoinImageWithAlpha -> 64x64 reference image.
+  def source(node, port):
+   input_=next(i for i in node['inputs'] if i['name']==port)
+   return n[links[input_['link']][1]]
+  comp=source(origin,'images.image0');joined=source(comp,'images.image0')
+  assert comp['type']=='GLSLShader' and comp['widgets_values'][1]=='from_input'
+  assert origin['widgets_values'][1]=='from_input' and joined['type']=='JoinImageWithAlpha'
+  image=source(joined,'image');assert image['type']=='LoadImage'
+  assert image['widgets_values'][0]=='reference_livre_64.png'
+  assert re.search(r'/niveau_\d{2}_64$',v['widgets_values'][0])
  if v['type']=='GLSLShader':
   ins={x['name']:x for x in v['inputs']};compo='composition 2D' in v['title'];ni=5 if compo else 4;nc=4 if compo else 1
   assert all(ins[f'images.image{i}']['link'] is not None for i in range(ni))

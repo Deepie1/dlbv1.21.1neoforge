@@ -1,14 +1,16 @@
 # Workflow unique RD Flow — enchantements 11 à 20
 
-Ce paquet contient **un seul JSON**, les quatre PNG requis et cette notice. Il est distinct du workflow des enchantements 1 à 10, qui n'a pas été modifié.
+Ce paquet contient **un seul JSON**, les quatre PNG requis et cette notice. Il est distinct du workflow des enchantements 1 à 10, qui est fourni séparément.
 
 ## Avant de lancer
 
-L'exécution complète peut déclencher **16 générations RD Flow 64** : 10 sprites de couverture et 6 sprites d'aura. Chaque générateur utilise la **seed fixe 1002**, un batch de 1, 16 étapes et une image native 64 × 64. Les aperçus restent en **256 × 256 par agrandissement nearest ×4**. Le graphe contient 437 nœuds et peut enregistrer jusqu'à 190 fichiers : 16 sprites, puis 3 images pour chacun des 58 niveaux (couverture 2D, livre 64 et aperçu ×4).
+L'exécution complète peut déclencher **16 générations RD Flow 64** : 10 sprites de couverture et 6 sprites d'aura. Chaque générateur utilise la **seed fixe 1002**, un batch de 1, 16 étapes et une image native 64 × 64. Le graphe contient **247 nœuds** et enregistre **58 PNG de textures finales 64 × 64**, soit un par niveau. Il ne sauvegarde plus les sprites, les couvertures à plat ni les aperçus ×4.
 
 Vérifie le coût avant toute exécution Cloud. À titre indicatif seulement, au tarif précédemment affiché de **1,75 $/heure pour un worker**, 10 minutes facturées représenteraient environ **0,29 $ de GPU**, hors stockage et autres frais ; le tarif, la durée et le coût réels ne sont pas vérifiés ici. Le démarrage, le téléchargement éventuel des poids et le maintien allumé du worker peuvent compter. Évite les relances répétées en cas d'erreur.
 
 **Ce workflow n'a pas été exécuté dans ComfyUI ou Comfy Cloud.** Les résultats visuels, la visibilité réelle des auras, la qualité des sprites, la compatibilité du nœud GLSL expérimental et la performance du grand graphe restent à vérifier. Aucune génération payante n'a été lancée.
+
+Les PNG déjà enregistrés par un ancien workflow ne sont ni supprimés ni modifiés. Le nœud GLSL peut créer ses propres images temporaires internes pour l'interface, distinctes des textures sauvegardées en sortie.
 
 ## Chargement
 
