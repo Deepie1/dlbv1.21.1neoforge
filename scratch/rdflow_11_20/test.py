@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Offline graph, geometry and adapted GLSL checks, not ComfyUI inference."""
+from pathlib import Path
+from PIL import Image
+import numpy as np,collections,json,subprocess,tempfile,random
+p=Path('deliverables/rdflow_11_20')
+w=json.loads((p/'workflow_unique_enchantements_11_20.json').read_text())
+m=json.loads(Path('scratch/rdflow_11_20/manifest.json').read_text())
+n={v['id']:v for v in w['nodes']};links={v[0]:v for v in w['links']}
+counts=collections.Counter(v['type'] for v in n.values())
+assert len(n)==len(w['nodes'])==437 and len(links)==len(w['links'])==1078
+assert counts==collections.Counter({'SaveImage':190,'GLSLShader':116,'ImageScale':58,'PrimitiveInt':50,'RDFlow64Generate':16,'LoadImage':4,'Note':1,'JoinImageWithAlpha':1,'RDFlow64Loader':1})
+assert [v['index'] for v in m]==list(range(11,21))
+assert [v['levels'] for v in m]==[3]*6+[10]*4
+r=random.Random(1002);assert set(r.sample([17,18,19,20],2))=={17,20};assert r.sample([12,13,15,16],1)==[13]
+assert [v['aura_levels'] for v in m]==[[],[3],[2,3],[],[3],[3],list(range(3,11)),[],[],list(range(3,11))]
+for lid,s,ss,d,ds,t in links.values():
+ assert n[s]['order']<n[d]['order'] and n[s]['outputs'][ss]['type']==t==n[d]['inputs'][ds]['type']
+ assert lid in n[s]['outputs'][ss]['links'] and n[d]['inputs'][ds]['link']==lid
+for v in n.values():
+ if v['type']=='RDFlow64Generate':assert v['widgets_values'][1:8]==[1002,'fixed',1,'transparent',16,4.,1] and len(v['widgets_values'][8].split(','))==3
+ if v['type']=='PrimitiveInt':
+  assert v['widgets_values'][1]=='fixed' and v['inputs'][0]['name']=='value'
+  if any(x in v['title'] for x in ('couleur boucle','couleur pages','couleur aura')):assert v['widgets_values'][0]==16777216
+ if v['type']=='ImageScale':assert v['widgets_values']==['nearest-exact',256,256,'disabled']
+ if v['type']=='GLSLShader':
+  ins={x['name']:x for x in v['inputs']};compo='composition 2D' in v['title'];ni=5 if compo else 4;nc=4 if compo else 1
+  assert all(ins[f'images.image{i}']['link'] is not None for i in range(ni))
+  assert all(ins[f'ints.u_int{i}']['link'] is not None for i in range(nc))
+  assert all(n[links[ins[f'ints.u_int{i}']['link']][1]]['type']=='PrimitiveInt' for i in range(nc))
+  assert v['widgets_values'][0]==v['widgets_values_named']['fragment_shader'] and v['widgets_values'][1]=='from_input'
+ref=np.array(Image.open(p/'reference_livre_64.png').convert('RGBA'))
+A=np.array(Image.open(p/'masques_livre_couverture_bande_boucle.png').convert('RGB'))>127
+B=np.array(Image.open(p/'masques_pages_ombres_aura.png').convert('RGB'))
+cover,band,clasp=A[:,:,0],A[:,:,1],A[:,:,2];pages=B[:,:,0]>127;shade=B[:,:,1]>0;aura=B[:,:,2]>127;opaque=ref[:,:,3]>0
+assert ref.shape==(64,64,4) and all(np.count_nonzero(x)>0 for x in (cover,band,clasp,pages,shade,aura))
+assert not np.any(cover&band) and not np.any((cover|band|clasp)&pages) and not np.any((cover|band)&clasp)
+assert not np.any((shade&pages)|(shade&clasp)) and not np.any(aura&opaque)
+y,x=np.indices((64,64));dx=x+.5-36;dy=y+.5-4;u=(20*dx+40*dy)/1440*64;v=(-20*dx+32*dy)/1440*64
+spr=np.fromfunction(lambda y,x:(x-32)**2+(y-32)**2<22**2,(64,64))
+def placed(boxes,u,v,clip):
+ out=np.zeros((64,64),bool)
+ for left,top,size in boxes:
+  xx=np.floor((u-left)*64/size).astype(int);yy=np.floor((v-top)*64/size).astype(int)
+  inside=(xx>=0)&(xx<64)&(yy>=0)&(yy<64)
+  out|=inside&spr[np.clip(yy,0,63),np.clip(xx,0,63)]
+ return out&clip
+for e in m:
+ covers=[];auras=[]
+ for i,(bs,aa) in enumerate(zip(e['placements'],e['aura_placements'])):
+  lv=i+1;main=bs[-1][2];old=round(15+15*lv/e['levels'])
+  assert 0<main<=64 and main<=3*old and main>old
+  covers.append(placed(bs,u,v,cover));auras.append(placed(aa,x+.5,y+.5,aura))
+  assert covers[-1].any() and bool(auras[-1].any())==(lv in e['aura_levels'])
+ assert all(np.any(a^b) for a,b in zip(covers,covers[1:]))
+ if e['index'] in (13,17,20):
+  active=[auras[k-1] for k in e['aura_levels']]
+  assert all(np.any(a^b) for a,b in zip(active,active[1:]))
+  assert all(a.sum()<b.sum() for a,b in zip(active,active[1:])), (e['index'],[a.sum() for a in active])
+  assert len(e['aura_placements'][e['aura_levels'][-1]-1])>len(e['aura_placements'][e['aura_levels'][0]-1])
+print('PASS: 437 nodes, 1078 links, 58 levels, 16 fixed-seed generators, 50 colour controls.')
+print('PASS: protected masks, 64px main box and 3x limit, changed synthetic covers and growing synthetic auras for 13, 17, 20.')
+if Path('/tmp/glsl-npm/node_modules/@webgpu/glslang').exists():
+ validator=Path('scratch/rdflow_10_corrige/check_glsl.cjs')
+ for node in n.values():
+  if node['type']=='GLSLShader':
+   with tempfile.NamedTemporaryFile('w',suffix='.frag') as f:
+    f.write(node['widgets_values'][0]);f.flush();subprocess.run(['node',str(validator),f.name],stdout=subprocess.DEVNULL,check=True)
+ print('PASS: syntax of 116 shaders after adaptation to GLSL ES 3.10; not an ES 3.00 runtime test.')
+else:print('SKIP adapted GLSL compiler: not installed')
+print('NOT TESTED: ComfyUI/Cloud, RD Flow inference, sprite quality and real aura visibility.')
