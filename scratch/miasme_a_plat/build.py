@@ -18,10 +18,8 @@ def wire(a,b,inp,ss=0):
 
 def widgets(i,values,named):nodes[i]['widgets_values']=values;nodes[i]['widgets_values_named']=named
 
-note=add(1,'À LIRE — pilote à plat uniquement',(-750,-300))
-text=('PILOTE À PLAT : un seul sampler SDXL, aucun Canny ni LoRA. Génère une texture vue de face sur fond vert. '
-'Ce fichier ne projette pas la couverture et ne produit pas de sprite final. '
-'Vérifier le modèle sélectionné et le coût Cloud avant lancement. Aucun rendu GPU vérifié.')
+note=add(1,'RETIRÉ — NE PAS LANCER : référence incorrecte',(-750,-300))
+text=('RETIRÉ — NE PAS LANCER : fond vert synthétique incorrect et ControlNet absent. Le rendu a été rejeté ; voir couverture_reference_aplatie. Modèles pixel art encore à confirmer.')
 widgets(note,[text],{'text':text})
 model=add(42,'SDXL existant — sélection du fichier 666',(0,0))
 pos=add(1057,'Consigne : texture à plat, motif détaillé',(650,0))

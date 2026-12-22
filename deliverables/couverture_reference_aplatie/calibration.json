@@ -1,0 +1,63 @@
+{
+  "source_files_sha256": {
+    "reference_livre.png": "75035319b33b8ef8ea2b4c7f9a98bdbcb89cb08360c35439b8eb4dc457bd2dc3",
+    "masque_couverture_complete.png": "5b5ec955b05e4b3b07dc4f5b2dc980d729f8c6d80d4f94170ccd1b79e5f90203",
+    "masque_bandeau_complet.png": "cc7ab7b6161f34ef4db24019ac25b7d2bfda4811ffb2aec8295e89496e58f533",
+    "masque_boucle.png": "b433d16b747da8b66789fdebbe7b325bd140b438d0d92849f9ad5b362c43df19",
+    "masque_pages_protegees_maskeditor.png": "8fd7f7151ebe7a7418c63ee5b01523880282d74ee2d367cca19bd98dfa5c8d87"
+  },
+  "sampled_cells": 195,
+  "reconstructed_cells": 61,
+  "total_cells": 256,
+  "sampled_palette_rgb": [
+    [
+      49,
+      33,
+      4
+    ],
+    [
+      68,
+      37,
+      10
+    ],
+    [
+      68,
+      51,
+      16
+    ],
+    [
+      82,
+      46,
+      16
+    ],
+    [
+      84,
+      62,
+      19
+    ],
+    [
+      101,
+      75,
+      23
+    ]
+  ],
+  "corners_approximate": [
+    [
+      36,
+      4
+    ],
+    [
+      68,
+      24
+    ],
+    [
+      28,
+      44
+    ],
+    [
+      -4,
+      24
+    ]
+  ],
+  "not_rendered_by_ai": true
+}

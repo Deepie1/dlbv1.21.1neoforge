@@ -23,12 +23,12 @@
       },
       "inputs": [],
       "outputs": [],
-      "title": "À LIRE — pilote à plat uniquement",
+      "title": "RETIRÉ — NE PAS LANCER : référence incorrecte",
       "widgets_values": [
-        "PILOTE À PLAT : un seul sampler SDXL, aucun Canny ni LoRA. Génère une texture vue de face sur fond vert. Ce fichier ne projette pas la couverture et ne produit pas de sprite final. Vérifier le modèle sélectionné et le coût Cloud avant lancement. Aucun rendu GPU vérifié."
+        "RETIRÉ — NE PAS LANCER : fond vert synthétique incorrect et ControlNet absent. Le rendu a été rejeté ; voir couverture_reference_aplatie. Modèles pixel art encore à confirmer."
       ],
       "widgets_values_named": {
-        "text": "PILOTE À PLAT : un seul sampler SDXL, aucun Canny ni LoRA. Génère une texture vue de face sur fond vert. Ce fichier ne projette pas la couverture et ne produit pas de sprite final. Vérifier le modèle sélectionné et le coût Cloud avant lancement. Aucun rendu GPU vérifié."
+        "text": "RETIRÉ — NE PAS LANCER : fond vert synthétique incorrect et ControlNet absent. Le rendu a été rejeté ; voir couverture_reference_aplatie. Modèles pixel art encore à confirmer."
       },
       "color": "#432",
       "bgcolor": "#653"

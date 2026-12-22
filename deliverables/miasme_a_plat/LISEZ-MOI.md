@@ -1,5 +1,7 @@
 # Pilote Miasme — génération à plat avant projection
 
+> **Retiré : ne pas lancer ce pilote.** Il utilisait un fond vert synthétique au lieu de la vraie couverture et ne chargeait pas le ControlNet du fichier `666`. L'utilisateur a rejeté son rendu. La nouvelle référence documentée dans `deliverables/couverture_reference_aplatie` est extraite du livre d'origine ; elle est encore approximative et les modèles spécialisés restent à confirmer.
+
 ## Ce qui est prêt
 
 `pilote_miasme_a_plat.json` teste **uniquement la génération de la couverture à plat**. Il reprend le checkpoint sélectionné dans ton fichier précédent (`sd_xl_base_1.0.safetensors`), sans changer d'IA ni ajouter de LoRA. Le ControlNet Canny isométrique n'est pas utilisé pour cette expérience ; il reste dans ton workflow précédent, qui n'est pas modifié.
