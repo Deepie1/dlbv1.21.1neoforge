@@ -4,7 +4,7 @@ Ce paquet contient **un seul JSON**, les quatre PNG requis et cette notice. Il e
 
 ## Avant de lancer
 
-L'exécution complète peut déclencher **16 générations RD Flow 64** : 10 sprites de couverture et 6 sprites d'aura. Chaque générateur utilise la **seed fixe 1002**, un batch de 1, 16 étapes et une image native 64 × 64. Le graphe contient **247 nœuds** et enregistre **58 PNG de textures finales 64 × 64**, soit un par niveau. Il ne sauvegarde plus les sprites, les couvertures à plat ni les aperçus ×4.
+L'exécution complète peut déclencher **16 générations RD Flow 64** : 10 sprites de couverture et 6 sprites d'aura. Chaque générateur utilise la **seed fixe 1002**, un batch de 1, 16 étapes et une image native 64 × 64. Le graphe contient **267 nœuds** et enregistre **58 PNG de textures finales 64 × 64**, soit un par niveau. Il ne sauvegarde plus les sprites, les couvertures à plat ni les aperçus ×4.
 
 Vérifie le coût avant toute exécution Cloud. À titre indicatif seulement, au tarif précédemment affiché de **1,75 $/heure pour un worker**, 10 minutes facturées représenteraient environ **0,29 $ de GPU**, hors stockage et autres frais ; le tarif, la durée et le coût réels ne sont pas vérifiés ici. Le démarrage, le téléchargement éventuel des poids et le maintien allumé du worker peuvent compter. Évite les relances répétées en cas d'erreur.
 
@@ -28,7 +28,7 @@ Les PNG 03 et 04 sont des atlas de masques RGB : chaque canal représente une pa
 
 Les 58 niveaux couvrent : 011 Chain Collapse, 012 Sandstorm Dune, 013 Tempest, 014 Thorn Maw, 015 Verdant Sap Bloom, 016 Wildwood Awakening, 017 Advanced Sharpness, 018 Extreme Sharpness, 019 Ultra Sharpness et 020 Titan Slayer. Les six premiers ont 3 niveaux, les quatre derniers 10.
 
-Le sujet principal a été agrandi par rapport au workflow précédent : sa boîte sur la couverture 2D varie selon le thème et le niveau, avec un plafond de **3 fois la boîte correspondante de l'ancienne version**, et de 64 pixels, soit la taille du canevas. Par exemple, le slash d'Extreme Sharpness reçoit une grande place ; de plus petits fragments accompagnent certains thèmes et niveaux. Il s'agit d'une limite de boîte, non d'une garantie que le sprite généré remplira toute cette boîte. La projection isométrique et les masques protègent les parties du livre mais peuvent couper ou réduire des détails.
+Le sujet principal a été agrandi par rapport au workflow précédent : sa boîte sur la couverture 2D varie selon le thème et le niveau, avec un plafond de **3 fois la boîte correspondante de l'ancienne version**, et de 64 pixels, soit la taille du canevas. Par exemple, le slash d'Extreme Sharpness reçoit une grande place ; de plus petits fragments accompagnent certains thèmes et niveaux. Il s'agit d'une limite de boîte, non d'une garantie que le sprite généré remplira toute cette boîte. Les motifs de couverture sont maintenant recentrés sur leur zone opaque, avec une petite marge et sans lissage, comme dans le workflow 1 à 10. Un pixel parasite opaque isolé peut rendre ce recadrage moins efficace. La projection isométrique et les masques protègent les parties du livre mais peuvent couper ou réduire des détails.
 
 Pour chaque enchantement, un même sprite est réutilisé et composé à différentes tailles et positions. La progression ne génère pas un dessin neuf à chaque niveau ; la lisibilité et la cohérence du motif dépendront de RD Flow. La couverture à plat utilise la référence extraite du livre, avec 61 cases estimées sur 256 car cachées ou hors cadre.
 
@@ -53,4 +53,4 @@ Les couleurs des **sprites** se règlent aussi dans le champ `palette` des gén�
 
 ## Tests effectués
 
-Les liaisons, les 16 seeds, les protections de masques, les 58 niveaux, le plafond des tailles et les règles d'aura ont été contrôlés hors Cloud. Les changements de couverture et la croissance des auras 013, 017 et 020 ont été vérifiés sur une forme synthétique. Les 116 shaders ont passé un contrôle syntaxique après adaptation GLSL ES 3.10 ; cela ne constitue pas un test réel de GLSL ES 3.00, de ComfyUI ou du modèle.
+Les liaisons, le recadrage sur une forme synthétique, les 16 seeds, les protections de masques, les 58 niveaux, le plafond des tailles et les règles d'aura ont été contrôlés hors Cloud. Les changements de couverture et la croissance des auras 013, 017 et 020 ont été vérifiés sur une forme synthétique. Les 136 shaders ont passé un contrôle syntaxique après adaptation GLSL ES 3.10 ; cela ne constitue pas un test réel de GLSL ES 3.00, de ComfyUI ou du modèle.

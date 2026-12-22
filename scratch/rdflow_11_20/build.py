@@ -127,6 +127,35 @@ vec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>
 vec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}
 vec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}
 '''
+# Compute the alpha bounding box in two inexpensive passes, once per sprite.
+# Each pass preserves nearest-neighbour pixels and transparency; the subject is
+# centred into a 64x64 square with a small margin, without changing aspect ratio.
+# A stray opaque pixel can still make the crop larger than the intended subject.
+row_bounds_shader=header+'''void main(){
+ int y=63-int(floor(gl_FragCoord.y));
+ int lo=64;int hi=-1;
+ for(int x=0;x<64;x++){if(top(u_image0,ivec2(x,y)).a>0.5){lo=min(lo,x);hi=max(hi,x);}}
+ fragColor0=hi<0?vec4(0.0):vec4(float(lo)/64.0,float(hi+1)/64.0,1.0,1.0);
+ fragColor1=vec4(0.0);fragColor2=vec4(0.0);
+}
+'''
+normalize_shader=header+'''void main(){
+ int loX=64;int hiX=0;int loY=64;int hiY=0;
+ for(int y=0;y<64;y++){
+  vec4 row=top(u_image1,ivec2(0,y));
+  if(row.b>0.5){loX=min(loX,int(floor(row.r*64.0+0.5)));hiX=max(hiX,int(floor(row.g*64.0+0.5)));loY=min(loY,y);hiY=max(hiY,y+1);}
+ }
+ if(hiX<=loX||hiY<=loY){fragColor0=vec4(0.0);}
+ else{
+  float side=min(64.0,max(8.0,float(max(hiX-loX,hiY-loY))+2.0));
+  vec2 center=vec2(float(loX+hiX),float(loY+hiY))*0.5;
+  vec2 xy=vec2(floor(gl_FragCoord.x),63.0-floor(gl_FragCoord.y));
+  ivec2 source=ivec2(floor(center-vec2(side*0.5)+(xy+vec2(0.5))*side/64.0));
+  fragColor0=top(u_image0,source);
+ }
+ fragColor1=vec4(0.0);fragColor2=vec4(0.0);
+}
+'''
 def bookshader(e,lv):
  t=lv/e['maximum_normal']; v='\n'.join(' {vec4 v=sampleBox(u_image1,p,vec3(%.2f,%.2f,%.2f));if(v.a>0.5)o=v;}'%box for box in boxes(lv,e['maximum_normal'],e['index']))
  return header+'''uniform int u_int0;uniform int u_int1;uniform int u_int2;uniform int u_int3;
@@ -202,13 +231,16 @@ y=1350;records=[]
 for e in entries:
  ix=e['index'];name=e['enchantment'];maximum=e['maximum_normal'];cols,bandcolor=pal(e);start=y
  g=generator(e,'motif',cols,loader,y);ga=generator(e,'aura',acol[ix],loader,y+310) if ix in auradesc else g
+ # Normalize only the cover motif; aura composition and colour controls stay independent.
+ bounds=glsl(f'{ix:03d} — détecter la zone opaque du motif',row_bounds_shader,[480,y-80],[(g,3)],[])
+ fixed=glsl(f'{ix:03d} — recentrer le motif sans marge excessive',normalize_shader,[480,y+200],[(g,3),(bounds,0)],[])
  # RGB integer: 0..16777215, 16777216 means leave existing color.
  settings=[]
  for j,(label,val) in enumerate([('couverture',int(cols[0][1:],16)),('bandeau',int(bandcolor[1:],16)),('boucle',16777216),('pages',16777216),('aura',16777216)]):
   settings.append(integer(f'{ix:03d} — couleur {label} (16777216 = original)',val,[860+j*320,y]))
  for lv in range(1,maximum+1):
   yy=y+740+(lv-1)*370;title=f'{ix:03d} {name} — niveau {lv:02d}/{maximum:02d}'
-  bs=glsl(title+' — composition 2D et livre',bookshader(e,lv),[0,yy],[(r,0),(g,3),(flatnode,0),(amask,0),(bmask,0)],settings[:4])
+  bs=glsl(title+' — composition 2D et livre',bookshader(e,lv),[0,yy],[(r,0),(fixed,0),(flatnode,0),(amask,0),(bmask,0)],settings[:4])
   out=glsl(title+' — aura et ombres finales',aurashader(e,lv),[540,yy],[(bs,0),(ga,3),(bmask,0),(bs,2)],[settings[4]])
   save(out,0,title+' — texture 64',f'rdflow_11_20/{ix:03d}_{name}/niveau_{lv:02d}_64',[1080,yy])
  height=1050+maximum*370;groups.append({'id':ix,'title':f'{ix:03d} — {name} — niveaux 1 à {maximum}','bounding':[-100,start-80,2300,height],'color':'#44606B','font_size':36,'flags':{}});y+=height+100

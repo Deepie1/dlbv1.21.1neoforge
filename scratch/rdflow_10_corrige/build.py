@@ -53,11 +53,21 @@ def text(e,cols,kind):
  'Do not add unrelated symbols or tiny disconnected marks. The entire visible sprite should form a meaningful, well-designed silhouette.')
  assert 120<=len(s.split())<=220;return s
 
-def boxes(lv,m):
- t=lv/m;s=round(15+15*t);v=[(30-s/2,16-s/2,s)]
- if t>=.3:v.append((21-(8+5*t)/2,49-(8+5*t)/2,round(8+5*t)))
- if t>=.55:v.append((48-(8+5*t)/2,18-(8+5*t)/2,round(8+5*t)))
- if t>=.8:v.append((11-(7+5*t)/2,40-(7+5*t)/2,round(7+5*t)))
+def boxes(lv,m,ix):
+ t=lv/m
+ # Main subject size and anchor vary with the theme; cap at three times
+ # the former level's box and at the 64-pixel cover size.
+ ranges={1:(40,59),2:(37,55),3:(37,54),4:(39,56),5:(40,57),6:(36,52),7:(38,56),8:(35,54),9:(40,58),10:(39,57)}
+ anchors={1:(30,28),2:(29,28),3:(30,27),4:(30,30),5:(30,28),6:(30,28),7:(30,28),8:(30,27),9:(30,28),10:(30,28)}
+ lo,hi=ranges[ix];size=min(64,round(lo+(hi-lo)*t),3*round(15+15*t))
+ cx,cy=anchors[ix];v=[]
+ if t>=0.34 and ix in (2,3,4,5,6,7):
+  z=round(8+5*t);v.append((5,42-z/2,z))
+ if t>=0.70 and ix in (3,4,6,7,9,10):
+  z=round(8+4*t);v.append((47-z/2,9,z))
+ if t>=0.60 and ix in (1,5,8):
+  z=round(9+4*t);v.append((4,6,z))
+ v.append((cx-size/2,cy-size/2,size))
  return v
 def active(e,lv):
  if e['effets']=='aucun':return False
@@ -76,8 +86,37 @@ vec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>
 vec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}
 vec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}
 '''
+# Compute the alpha bounding box in two inexpensive passes, once per sprite.
+# Each pass preserves nearest-neighbour pixels and transparency; the subject is
+# centred into a 64x64 square with a small margin, without changing aspect ratio.
+# A stray opaque pixel can still make the crop larger than the intended subject.
+row_bounds_shader=header+'''void main(){
+ int y=63-int(floor(gl_FragCoord.y));
+ int lo=64;int hi=-1;
+ for(int x=0;x<64;x++){if(top(u_image0,ivec2(x,y)).a>0.5){lo=min(lo,x);hi=max(hi,x);}}
+ fragColor0=hi<0?vec4(0.0):vec4(float(lo)/64.0,float(hi+1)/64.0,1.0,1.0);
+ fragColor1=vec4(0.0);fragColor2=vec4(0.0);
+}
+'''
+normalize_shader=header+'''void main(){
+ int loX=64;int hiX=0;int loY=64;int hiY=0;
+ for(int y=0;y<64;y++){
+  vec4 row=top(u_image1,ivec2(0,y));
+  if(row.b>0.5){loX=min(loX,int(floor(row.r*64.0+0.5)));hiX=max(hiX,int(floor(row.g*64.0+0.5)));loY=min(loY,y);hiY=max(hiY,y+1);}
+ }
+ if(hiX<=loX||hiY<=loY){fragColor0=vec4(0.0);}
+ else{
+  float side=min(64.0,max(8.0,float(max(hiX-loX,hiY-loY))+2.0));
+  vec2 center=vec2(float(loX+hiX),float(loY+hiY))*0.5;
+  vec2 xy=vec2(floor(gl_FragCoord.x),63.0-floor(gl_FragCoord.y));
+  ivec2 source=ivec2(floor(center-vec2(side*0.5)+(xy+vec2(0.5))*side/64.0));
+  fragColor0=top(u_image0,source);
+ }
+ fragColor1=vec4(0.0);fragColor2=vec4(0.0);
+}
+'''
 def bookshader(e,lv):
- t=lv/e['maximum_normal']; v='\n'.join(' {vec4 v=sampleBox(u_image1,p,vec3(%.2f,%.2f,%.2f));if(v.a>0.5)o=v;}'%box for box in boxes(lv,e['maximum_normal']))
+ t=lv/e['maximum_normal']; v='\n'.join(' {vec4 v=sampleBox(u_image1,p,vec3(%.2f,%.2f,%.2f));if(v.a>0.5)o=v;}'%box for box in boxes(lv,e['maximum_normal'],e['index']))
  return header+'''uniform int u_int0;uniform int u_int1;uniform int u_int2;uniform int u_int3;
 vec4 placed(vec2 p){vec4 o=vec4(0.0);
 '''+v+'''\nreturn o;}
@@ -100,26 +139,40 @@ void main(){
  fragColor0=orig;fragColor2=vec4(castShadow,0.0,0.0,1.0);
 }
 '''%(.09+.13*t)
+def aura_boxes(e,lv):
+ if not active(e,lv):return []
+ enabled=[n for n in range(1,e['maximum_normal']+1) if active(e,n)]
+ start=enabled[0]; t=(lv-start+1)/(e['maximum_normal']-start+1)
+ # A directional effect that changes its footprint and gains branches.
+ # Last-only auras retain their former strong, maximum-level appearance.
+ ix=e['index']; dx={1:1,2:0,6:-1,7:1,8:0,9:-1,10:1}[ix];dy={1:-1,2:1,6:-1,7:0,8:-1,9:1,10:0}[ix]
+ size=round(13+12*t);shift=round(3*t)
+ out=[(5+dx*shift-size/2,16+dy*shift-size/2,size)]
+ if t>=.25:
+  z=round(11+9*t);out.append((54+dx*shift-z/2,16+dy*shift-z/2,z))
+ if t>=.5:
+  z=round(9+8*t);out.append((7+dx*shift-z/2,43+dy*shift-z/2,z))
+ if t>=.75:
+  z=round(9+7*t);out.append((56+dx*shift-z/2,43+dy*shift-z/2,z))
+ return out
+
 def aurashader(e,lv):
- enabled=1 if active(e,lv) else 0;t=lv/e['maximum_normal']
+ t=lv/e['maximum_normal']
+ draws='\n'.join('  q=sampleBox(u_image1,p,vec3(%.2f,%.2f,%.2f));if(q.a>0.5)v=q;'%box for box in aura_boxes(e,lv))
  return header+'''uniform int u_int0;
 void main(){
  ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));
  vec4 result=top(u_image0,xy);vec4 masks=top(u_image2,xy);vec4 castShadow=top(u_image3,xy);
  float bookAlpha=result.a;
- if(%d==1 && masks.b>0.5 && bookAlpha<0.5){
+ if(masks.b>0.5 && bookAlpha<0.5){
   vec2 p=vec2(xy)+vec2(0.5);vec4 v=vec4(0.0);vec4 q;
-  q=sampleBox(u_image1,p,vec3(2.0,-2.0,25.0));if(q.a>0.5)v=q;
-  q=sampleBox(u_image1,p,vec3(37.0,-2.0,25.0));if(q.a>0.5)v=q;
-  q=sampleBox(u_image1,p,vec3(-3.0,26.0,25.0));if(q.a>0.5)v=q;
-  q=sampleBox(u_image1,p,vec3(41.0,26.0,25.0));if(q.a>0.5)v=q;
+'''+draws+'''
   if(v.a>0.5){result=vec4(u_int0==16777216?v.rgb:colorInt(u_int0),1.0);}
  }
- // Final shadow after all objects and effects; mask excludes original pages/clasp.
  if(bookAlpha>0.5){result.rgb*=1.0-masks.g*%.5f;result.rgb*=1.0-castShadow.r;}
  fragColor0=result;fragColor1=result;fragColor2=result;
 }
-'''%(enabled,.4+.6*t)
+'''%(.4+.6*t)
 
 nodes={};links=[];groups=[]
 def node(t,title,pos):
@@ -154,17 +207,20 @@ y=1350;records=[]
 for e in entries:
  ix=e['index'];name=e['enchantment'];maximum=e['maximum_normal'];cols,bandcolor=pal(e);start=y
  g=generator(e,'motif',cols,loader,y);ga=generator(e,'aura',acol[ix],loader,y+310) if ix in auradesc else g
+ # Normalize only the cover motif; aura composition and colour controls stay independent.
+ bounds=glsl(f'{ix:03d} — détecter la zone opaque du motif',row_bounds_shader,[480,y-80],[(g,3)],[])
+ fixed=glsl(f'{ix:03d} — recentrer le motif sans marge excessive',normalize_shader,[480,y+200],[(g,3),(bounds,0)],[])
  # RGB integer: 0..16777215, 16777216 means leave existing color.
  settings=[]
  for j,(label,val) in enumerate([('couverture',int(cols[0][1:],16)),('bandeau',int(bandcolor[1:],16)),('boucle',16777216),('pages',16777216),('aura',16777216)]):
   settings.append(integer(f'{ix:03d} — couleur {label} (16777216 = original)',val,[860+j*320,y]))
  for lv in range(1,maximum+1):
   yy=y+740+(lv-1)*370;title=f'{ix:03d} {name} — niveau {lv:02d}/{maximum:02d}'
-  bs=glsl(title+' — composition 2D et livre',bookshader(e,lv),[0,yy],[(r,0),(g,3),(flatnode,0),(amask,0),(bmask,0)],settings[:4])
+  bs=glsl(title+' — composition 2D et livre',bookshader(e,lv),[0,yy],[(r,0),(fixed,0),(flatnode,0),(amask,0),(bmask,0)],settings[:4])
   out=glsl(title+' — aura et ombres finales',aurashader(e,lv),[540,yy],[(bs,0),(ga,3),(bmask,0),(bs,2)],[settings[4]])
   save(out,0,title+' — texture 64',f'rdflow_10_corrige/{ix:03d}_{name}/niveau_{lv:02d}_64',[1080,yy])
  height=1050+maximum*370;groups.append({'id':ix,'title':f'{ix:03d} — {name} — niveaux 1 à {maximum}','bounding':[-100,start-80,2300,height],'color':'#44606B','font_size':36,'flags':{}});y+=height+100
- records.append({'index':ix,'enchantment':name,'levels':maximum,'cover_palette':cols,'band':bandcolor,'aura_palette':acol.get(ix),'aura_levels':[l for l in range(1,maximum+1) if active(e,l)],'placements':[boxes(l,maximum) for l in range(1,maximum+1)]})
+ records.append({'index':ix,'enchantment':name,'levels':maximum,'cover_palette':cols,'band':bandcolor,'aura_palette':acol.get(ix),'aura_levels':[l for l in range(1,maximum+1) if active(e,l)],'placements':[boxes(l,maximum,ix) for l in range(1,maximum+1)],'aura_placements':[aura_boxes(e,l) for l in range(1,maximum+1)]})
 for lid,origin,ss,dest,ds,t in links:assert origin<dest and nodes[origin]['outputs'][ss]['type']==t==nodes[dest]['inputs'][ds]['type'] and nodes[dest]['inputs'][ds]['link']==lid
 w={'id':str(uuid.uuid5(uuid.NAMESPACE_URL,'rd-flow-ten-corrected-aura-colors-v1')),'revision':0,'last_node_id':max(nodes),'last_link_id':len(links),'nodes':list(nodes.values()),'links':links,'groups':groups,'config':{},'extra':{'ds':{'scale':.4,'offset':[1250,500]}},'version':0.4}
 (P/'workflow_unique_10_enchantements_corrige.json').write_text(json.dumps(w,ensure_ascii=False,indent=2)+'\n');Path('scratch/rdflow_10_corrige/manifest.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n')
