@@ -1,0 +1,42 @@
+[
+  {
+    "lot": 1,
+    "workflows": 3,
+    "boucles_modifiees": 4,
+    "composition_shaders": 179,
+    "archive": "deliverables/rdflow_lot_01_boucles_precieuses.zip",
+    "bytes": 151394
+  },
+  {
+    "lot": 2,
+    "workflows": 3,
+    "boucles_modifiees": 4,
+    "composition_shaders": 142,
+    "archive": "deliverables/rdflow_lot_02_boucles_precieuses.zip",
+    "bytes": 131770
+  },
+  {
+    "lot": 3,
+    "workflows": 3,
+    "boucles_modifiees": 5,
+    "composition_shaders": 121,
+    "archive": "deliverables/rdflow_lot_03_boucles_precieuses.zip",
+    "bytes": 180260
+  },
+  {
+    "lot": 4,
+    "workflows": 2,
+    "boucles_modifiees": 4,
+    "composition_shaders": 84,
+    "archive": "deliverables/rdflow_lot_04_boucles_precieuses.zip",
+    "bytes": 167758
+  },
+  {
+    "lot": 5,
+    "workflows": 2,
+    "boucles_modifiees": 5,
+    "composition_shaders": 72,
+    "archive": "deliverables/rdflow_lot_05_boucles_precieuses.zip",
+    "bytes": 164278
+  }
+]
