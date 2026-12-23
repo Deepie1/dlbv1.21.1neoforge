@@ -1,0 +1,32 @@
+"""Small targeted pixel-art silhouette refinements, keyed by family owner."""
+MAIN={
+'sharp_edge':'Give the long upright blade a modestly wider flat face with chunky square-stepped sides, a blocky crossguard and a sturdy grip, like a Minecraft pixel-art sword; keep it straight, centered and complete.',
+'swift_strike':'Make the sword blade slightly wider, with a blocky stepped tip, chunky square-edged guard and sturdy pixel-art grip in a Minecraft-like style; preserve the separate cyan speed streak.',
+'extension':'Give the spear a slightly thicker blocky shaft and a broad stepped triangular steel point in a Minecraft-like pixel-art style, without shortening its long silhouette.',
+'cursed_blade':'Make the blade slightly broader and blockier with a squared stepped outline and thick crossguard in a Minecraft-like pixel-art style; keep the red crack and complete silhouette.',
+'new_edge':'Use a modestly wider blocky blade face, a stepped point and a chunky square-edged guard and grip, like a Minecraft pixel-art sword; keep the bright cutting edge clear.',
+'wither_edge':'Keep the upright blade slightly wider with blocky stepped sides, a thick angular guard and a sturdy grip in a Minecraft-like pixel-art style; preserve its violet withered fracture.',
+'beheading':'Make the visible axe head a little thicker with blocky stepped steel planes and a sturdy squared edge in a Minecraft-like pixel-art style; keep the skull distinct.',
+'decapitation':'Make the crossing axe edge modestly thicker with squared stepped metal pixels in a Minecraft-like pixel-art style; preserve the skull and its large dark sockets.',
+'brutal':'Use a slightly thicker blocky iron head and a short sturdy square-edged handle, with stepped blunt spikes like a Minecraft pixel-art weapon.',
+'sighing_strike':'Make the sword slightly wider with a sturdy square-stepped blade, blocky guard and grip in a Minecraft-like pixel-art style; keep the ghost face legible inside.',
+'heavy_slow_hit':'Use a slightly thicker square-stepped hammer head and sturdy blocky handle in a Minecraft-like pixel-art style, preserving its heavy downward orientation.',
+'duelists_mastery':'Give both swords modestly wider flat blades with chunky stepped pixel edges, blocky guards and sturdy grips in a Minecraft-like style; retain their clear X-shaped crossing.',
+'sweeping_strike':'Make the complete sword a little wider and blockier, with a stepped blade, stout guard and grip in a Minecraft-like pixel-art style; preserve the separate strike arc.',
+'peerless':'Make the golden sword blade slightly wider with chunky stepped pixel edges, a sturdy grip and a blocky crown-shaped guard in a Minecraft-like style.',
+'vein_miner':'Give the pickaxe head and wooden handle a modestly thicker square-stepped silhouette in a Minecraft-like pixel-art style; keep the ore crystal large and clearly separate.',
+'shovel_halberd':'Make the steel spade head and wooden shaft a little thicker with broad square-stepped pixels in a Minecraft-like tool style; keep the point and side flanges distinct.',
+'heavy_hit':'Use a slightly thicker square-edged steel shovel head and sturdy blocky handle, in a Minecraft-like pixel-art tool style; preserve the downward impact.',
+'shovel_blade':'Make the spade head and wooden handle modestly thicker with blocky stepped sides in a Minecraft-like tool style; retain the sharpened edge and center ridge.',
+'scooping':'Give the scoop rim and short handle a slightly thicker square-stepped shape in a Minecraft-like pixel-art tool style, leaving the golden nugget prominent.',
+'snow_remover':'Make the visible shovel blade slightly thicker with chunky stepped steel edges in a Minecraft-like pixel-art tool style; preserve the distinct six-arm snowflake.',
+'disarm':'Make the tilted sword modestly broader with a blocky stepped blade, thick guard and sturdy grip in a Minecraft-like pixel-art style; keep the open hand separate.',
+}
+MINOR={
+'extension':'Use a slightly wider square-stepped spear head and a sturdy blocky base in a Minecraft-like pixel-art style.',
+'cursed_blade':'Make the cracked sword fragment a little thicker, with chunky square-stepped edges in a Minecraft-like pixel-art style.',
+'beheading':'Make the axe tip slightly thicker with blocky stepped metal edges in a Minecraft-like pixel-art style.',
+ 'tree_felling':'Give the woodcutter axe a modestly thicker square-stepped head and sturdy blocky wooden handle in a Minecraft-like pixel-art style.',
+'shovel_halberd':'Make the blade tip slightly wider, with chunky square-stepped steel edges in a Minecraft-like pixel-art style.',
+'disarm':'Give the hilt a slightly thicker blocky crossguard and sturdy square-edged grip in a Minecraft-like pixel-art style.',
+}
