@@ -1,0 +1,143 @@
+[
+  {
+    "lot": 3,
+    "part": 1,
+    "parts_in_lot": 3,
+    "file": "lot_03_partie_01.json",
+    "names": [
+      "brutal",
+      "mighty_strike",
+      "sighing_strike",
+      "flint_strike",
+      "poison_scar",
+      "predators_scent",
+      "sense",
+      "desperate_kill",
+      "food_power_strike",
+      "devour",
+      "experience_harvest",
+      "blaze_sanctuary",
+      "straight_punch_gauntlet",
+      "lone_wolf"
+    ],
+    "indexes": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74
+    ],
+    "families": [
+      "brutal",
+      "mighty_strike",
+      "sighing_strike",
+      "flint_strike",
+      "poison_scar",
+      "predators_scent",
+      "sense",
+      "desperate_kill",
+      "food_power_strike",
+      "devour",
+      "experience_harvest",
+      "blaze_sanctuary",
+      "straight_punch_gauntlet",
+      "lone_wolf"
+    ],
+    "levels": 44,
+    "generators": 30,
+    "estimated_ui_links": 800,
+    "nodes": 339,
+    "links": 864
+  },
+  {
+    "lot": 3,
+    "part": 2,
+    "parts_in_lot": 3,
+    "file": "lot_03_partie_02.json",
+    "names": [
+      "mass_slaughter",
+      "sluggish_weakness",
+      "heavy_slow_hit",
+      "duelists_mastery",
+      "blazing_trauma",
+      "blazing_soul_sweep",
+      "sweeping_strike",
+      "sweeping_slash",
+      "agony_breaker",
+      "focused_ambush"
+    ],
+    "indexes": [
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84
+    ],
+    "families": [
+      "mass_slaughter",
+      "sluggish_weakness",
+      "heavy_slow_hit",
+      "duelists_mastery",
+      "blazing_trauma",
+      "blazing_soul_sweep",
+      "sweeping_strike",
+      "sweeping_slash",
+      "agony_breaker",
+      "focused_ambush"
+    ],
+    "levels": 48,
+    "generators": 23,
+    "estimated_ui_links": 820,
+    "nodes": 312,
+    "links": 901
+  },
+  {
+    "lot": 3,
+    "part": 3,
+    "parts_in_lot": 3,
+    "file": "lot_03_partie_03.json",
+    "names": [
+      "cavalier",
+      "leader",
+      "peerless",
+      "poison_fang",
+      "tree_felling",
+      "lumberjack"
+    ],
+    "indexes": [
+      85,
+      86,
+      87,
+      88,
+      89,
+      90
+    ],
+    "families": [
+      "cavalier",
+      "leader",
+      "peerless",
+      "poison_fang",
+      "tree_felling",
+      "tree_felling"
+    ],
+    "levels": 29,
+    "generators": 11,
+    "estimated_ui_links": 485,
+    "nodes": 186,
+    "links": 544
+  }
+]

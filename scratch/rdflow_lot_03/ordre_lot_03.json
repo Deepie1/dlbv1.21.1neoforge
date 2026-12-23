@@ -1,0 +1,3931 @@
+[
+  {
+    "index": 61,
+    "enchantment": "brutal",
+    "levels": 3,
+    "family": "brutal",
+    "theme": "a massive notched iron war hammer driving forward into a cracked plate, with a bold rearward shock wedge, representing a heavy charged blow and knockback",
+    "palette": [
+      "#62473D",
+      "#29252B",
+      "#D6A181"
+    ],
+    "band": "#29252B",
+    "motif_tint": "#D6A181",
+    "old_index": null,
+    "registry_index": 51,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eBrutal: §fAdds §b+2.5§f damage per level (with §c-8 %§f attack speed) and violently knocks the target back on a charged hit.",
+    "placements": [
+      [
+        [
+          10,
+          4,
+          48
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          2,
+          53
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          5,
+          -1,
+          58
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a massive notched iron war hammer driving forward into a cracked plate, with a bold rearward shock wedge, representing a heavy charged blow and knockback. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a short jagged shockwave wedge. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 62,
+    "enchantment": "mighty_strike",
+    "levels": 3,
+    "family": "mighty_strike",
+    "theme": "a heavy steel fist striking forward into a faceted impact burst with a strong outward force arrow formed by the burst",
+    "palette": [
+      "#455A6A",
+      "#202D38",
+      "#B5D7EA"
+    ],
+    "band": "#202D38",
+    "motif_tint": "#B5D7EA",
+    "old_index": null,
+    "registry_index": 52,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eMighty Strike: §f+1.5 melee damage and +0.35 attack knockback per level.",
+    "placements": [
+      [
+        [
+          11,
+          8,
+          48
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          6,
+          53
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          6,
+          3,
+          58
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a heavy steel fist striking forward into a faceted impact burst with a strong outward force arrow formed by the burst. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a stepped impact spark. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 63,
+    "enchantment": "sighing_strike",
+    "levels": 3,
+    "family": "sighing_strike",
+    "theme": "a spectral sword tip emerging from a curling ghostly breath, with a downward drooping trail suggesting slowed prey",
+    "palette": [
+      "#57516D",
+      "#2A273B",
+      "#C4BCE8"
+    ],
+    "band": "#2A273B",
+    "motif_tint": "#C4BCE8",
+    "old_index": null,
+    "registry_index": 53,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eSighing Strike: §fAdds §c+0.5§f base damage and §d+1.5§f spectral magic damage per level while briefly slowing the target.",
+    "placements": [
+      [
+        [
+          6,
+          9,
+          48
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          6,
+          53
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          58
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a spectral sword tip emerging from a curling ghostly breath, with a downward drooping trail suggesting slowed prey. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a translucent curled breath wisp. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 64,
+    "enchantment": "flint_strike",
+    "levels": 3,
+    "family": "flint_strike",
+    "theme": "a dark sharp flint stone striking an iron edge, producing one large bright ignition spark and a small connected flame",
+    "palette": [
+      "#6B4739",
+      "#29262C",
+      "#F0A349"
+    ],
+    "band": "#29262C",
+    "motif_tint": "#F0A349",
+    "old_index": null,
+    "registry_index": 54,
+    "rarity": "UNCOMMON",
+    "category": "DIGGER",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eFlint Strike: §fStrikes ignite the target (3s per level).",
+    "placements": [
+      [
+        [
+          8,
+          7,
+          48
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          4,
+          53
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          58
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a dark sharp flint stone striking an iron edge, producing one large bright ignition spark and a small connected flame. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small orange ignition spark. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 65,
+    "enchantment": "poison_scar",
+    "levels": 3,
+    "family": "poison_scar",
+    "theme": "a deep diagonal claw wound split open by a luminous green toxic drop, with cracked edges suggesting a poisoned wound rupturing",
+    "palette": [
+      "#4E6541",
+      "#243A2D",
+      "#B8D96C"
+    ],
+    "band": "#243A2D",
+    "motif_tint": "#B8D96C",
+    "old_index": null,
+    "registry_index": 57,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "effect_description": "§7• §ePoison Scar: §fPoisons struck foes; hitting an already poisoned target triggers bonus toxic rupture damage.",
+    "placements": [
+      [
+        [
+          5,
+          5,
+          48
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          53
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          58
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "aura_style": "spores",
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a deep diagonal claw wound split open by a luminous green toxic drop, with cracked edges suggesting a poisoned wound rupturing. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small toxic droplet. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 66,
+    "enchantment": "predators_scent",
+    "levels": 3,
+    "family": "predators_scent",
+    "theme": "a sharp wolf nose and focused eye following a short winding scent trail toward a wounded red mark, a single compact predator tracking emblem",
+    "palette": [
+      "#65503D",
+      "#322827",
+      "#DDA873"
+    ],
+    "band": "#322827",
+    "motif_tint": "#DDA873",
+    "old_index": null,
+    "registry_index": 58,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §ePredator's Scent: §fHitting prey below 40% HP marks it Glowing (6s), inflicts bleed, and grants you Speed II.",
+    "placements": [
+      [
+        [
+          10,
+          4,
+          48
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          2,
+          53
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          5,
+          -1,
+          58
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a sharp wolf nose and focused eye following a short winding scent trail toward a wounded red mark, a single compact predator tracking emblem. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a red tracking claw mark. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 67,
+    "enchantment": "sense",
+    "levels": 3,
+    "family": "sense",
+    "theme": "a wide watchful eye enclosing the bright outline of a target, with two short luminous rays that reveal it",
+    "palette": [
+      "#57604C",
+      "#292F2D",
+      "#E1DF8A"
+    ],
+    "band": "#292F2D",
+    "motif_tint": "#E1DF8A",
+    "old_index": null,
+    "registry_index": 59,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eSense: §fMelee strikes deal §c+1§f bonus damage per level and highlight the target with §eGlowing§f.",
+    "placements": [
+      [
+        [
+          11,
+          8,
+          48
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          6,
+          53
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          6,
+          3,
+          58
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a wide watchful eye enclosing the bright outline of a target, with two short luminous rays that reveal it. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a tiny revealing glint. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 68,
+    "enchantment": "desperate_kill",
+    "levels": 3,
+    "family": "desperate_kill",
+    "theme": "a cracked nearly empty red heart with a fierce upward blade breaking through its center, expressing dangerous strength at low health",
+    "palette": [
+      "#713B42",
+      "#341E2A",
+      "#EB8A77"
+    ],
+    "band": "#341E2A",
+    "motif_tint": "#EB8A77",
+    "old_index": null,
+    "registry_index": 60,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eDesperate Kill: §f+0.5 damage/lvl per missing HP; below 30% HP, also boosts damage by +30%/lvl.",
+    "placements": [
+      [
+        [
+          6,
+          9,
+          48
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          6,
+          53
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          58
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "aura_style": "blood_in",
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a cracked nearly empty red heart with a fierce upward blade breaking through its center, expressing dangerous strength at low health. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small broken heart fragment. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 69,
+    "enchantment": "food_power_strike",
+    "levels": 3,
+    "family": "food_power_strike",
+    "theme": "a substantial roasted meat drumstick crossed with a short strong blade, the meat prominent to represent strength from a full hunger bar",
+    "palette": [
+      "#755039",
+      "#3C2923",
+      "#E8B26A"
+    ],
+    "band": "#3C2923",
+    "motif_tint": "#E8B26A",
+    "old_index": null,
+    "registry_index": 61,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eFood Power Strike: §fIncreases your melee damage in proportion to how full your hunger bar is.",
+    "placements": [
+      [
+        [
+          8,
+          7,
+          48
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          4,
+          53
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          58
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a substantial roasted meat drumstick crossed with a short strong blade, the meat prominent to represent strength from a full hunger bar. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small golden food crumb. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 70,
+    "enchantment": "devour",
+    "levels": 3,
+    "family": "devour",
+    "theme": "a fierce open jaw enclosing a red heart and a small food morsel, showing nourishment and healing from a defeated foe",
+    "palette": [
+      "#71403B",
+      "#352429",
+      "#E9A37E"
+    ],
+    "band": "#352429",
+    "motif_tint": "#E9A37E",
+    "old_index": null,
+    "registry_index": 62,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eDevour: §fEvery creature slain restores health, hunger, and saturation scaling with level.",
+    "placements": [
+      [
+        [
+          5,
+          5,
+          48
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          53
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          58
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a fierce open jaw enclosing a red heart and a small food morsel, showing nourishment and healing from a defeated foe. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a tiny restored red heart. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 71,
+    "enchantment": "experience_harvest",
+    "levels": 3,
+    "family": "experience_harvest",
+    "theme": "one luminous green experience orb cradled by a small harvesting blade and three short upward rays, unmistakably a collected experience sphere",
+    "palette": [
+      "#456A42",
+      "#213927",
+      "#B6F16C"
+    ],
+    "band": "#213927",
+    "motif_tint": "#B6F16C",
+    "old_index": null,
+    "registry_index": 63,
+    "rarity": "UNCOMMON",
+    "category": "DIGGER",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eExperience Harvest: §fKills create an additional experience orb worth 5 XP per level.",
+    "placements": [
+      [
+        [
+          10,
+          4,
+          48
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          2,
+          53
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          5,
+          -1,
+          58
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict one luminous green experience orb cradled by a small harvesting blade and three short upward rays, unmistakably a collected experience sphere. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a tiny green experience orb. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 72,
+    "enchantment": "blaze_sanctuary",
+    "levels": 1,
+    "family": "blaze_sanctuary",
+    "theme": "a solid protective shield enclosing a small flame while an outer flame bends safely around its edge, expressing protection from fire rather than an attack",
+    "palette": [
+      "#77513A",
+      "#3A2D2B",
+      "#F2BA63"
+    ],
+    "band": "#3A2D2B",
+    "motif_tint": "#F2BA63",
+    "old_index": null,
+    "registry_index": 64,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eBlaze Sanctuary: §fReduces direct fire and burning damage by 80%.",
+    "placements": [
+      [
+        [
+          6,
+          3,
+          58
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a solid protective shield enclosing a small flame while an outer flame bends safely around its edge, expressing protection from fire rather than an attack. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small sheltered orange ember. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 73,
+    "enchantment": "straight_punch_gauntlet",
+    "levels": 5,
+    "family": "straight_punch_gauntlet",
+    "theme": "one large armored gauntlet fist thrusting straight toward the viewer, thick knuckles foremost and a short impact edge",
+    "palette": [
+      "#59616A",
+      "#292F39",
+      "#D0D8DD"
+    ],
+    "band": "#292F39",
+    "motif_tint": "#D0D8DD",
+    "old_index": null,
+    "registry_index": 65,
+    "rarity": "COMMON",
+    "category": "ARMOR_CHEST",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eStraight Punch Gauntlet: §fUnarmed punches deal +3 damage per level.",
+    "placements": [
+      [
+        [
+          7,
+          10,
+          46
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          8,
+          49
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          7,
+          52
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          6,
+          55
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          58
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict one large armored gauntlet fist thrusting straight toward the viewer, thick knuckles foremost and a short impact edge. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small knuckle impact mark. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 74,
+    "enchantment": "lone_wolf",
+    "levels": 5,
+    "family": "lone_wolf",
+    "theme": "one solitary wolf head in profile against a simple crescent of night, alert ears and no other animals, expressing independent strength",
+    "palette": [
+      "#465463",
+      "#242B38",
+      "#B6C8DB"
+    ],
+    "band": "#242B38",
+    "motif_tint": "#B6C8DB",
+    "old_index": null,
+    "registry_index": 66,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eLone Wolf: §fWith no ally within §b16 blocks§f: §b+15 %/level§f damage (§b+12 %§f at night), increased speed and §b-12 %/level§f damage taken.",
+    "placements": [
+      [
+        [
+          9,
+          8,
+          46
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          6,
+          49
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          5,
+          52
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          55
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          58
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict one solitary wolf head in profile against a simple crescent of night, alert ears and no other animals, expressing independent strength. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small lone wolf pawprint. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 75,
+    "enchantment": "mass_slaughter",
+    "levels": 5,
+    "family": "mass_slaughter",
+    "theme": "one central heavy blade surrounded by three small angular monster faces, the blade cutting outward into the crowded group",
+    "palette": [
+      "#643F3C",
+      "#302429",
+      "#DC9D82"
+    ],
+    "band": "#302429",
+    "motif_tint": "#DC9D82",
+    "old_index": null,
+    "registry_index": 67,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eMassacre: §fFrom §b3 mobs§f within §b6 blocks§f: §b+10 %§f damage per nearby mob and per level.",
+    "placements": [
+      [
+        [
+          6,
+          6,
+          46
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          49
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          52
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          55
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          58
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ],
+    "aura_style": "impact",
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict one central heavy blade surrounded by three small angular monster faces, the blade cutting outward into the crowded group. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small angular monster eye. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 76,
+    "enchantment": "sluggish_weakness",
+    "levels": 5,
+    "family": "sluggish_weakness",
+    "theme": "a heavy chain wrapped around a downward bent blade, with three visible heavy links expressing stacked slowing weakness and a downward slam",
+    "palette": [
+      "#62604C",
+      "#303329",
+      "#C5C597"
+    ],
+    "band": "#303329",
+    "motif_tint": "#C5C597",
+    "old_index": null,
+    "registry_index": 68,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eSluggish Weakness: §fStacks Slowness and Weakness on each melee hit; at §e3 stacks§f, slams the target heavily downward.",
+    "placements": [
+      [
+        [
+          11,
+          5,
+          46
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          10,
+          4,
+          49
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          2,
+          52
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          6,
+          0,
+          55
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          5,
+          -1,
+          58
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a heavy chain wrapped around a downward bent blade, with three visible heavy links expressing stacked slowing weakness and a downward slam. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small broken chain link. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 77,
+    "enchantment": "heavy_slow_hit",
+    "levels": 3,
+    "family": "heavy_slow_hit",
+    "theme": "a massive blunt hammer pressing downward onto a thick down-pointing impact wedge, expressing a heavy hit that suppresses upward movement",
+    "palette": [
+      "#5C6067",
+      "#292D35",
+      "#C9C8B8"
+    ],
+    "band": "#292D35",
+    "motif_tint": "#C9C8B8",
+    "old_index": null,
+    "registry_index": 69,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eHeavy Slow Hit: §fYour hits inflict growing §bSlowness§f and cut the target's vertical momentum dead.",
+    "placements": [
+      [
+        [
+          11,
+          8,
+          48
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          6,
+          53
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          6,
+          3,
+          58
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a massive blunt hammer pressing downward onto a thick down-pointing impact wedge, expressing a heavy hit that suppresses upward movement. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a short downward impact wedge. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 78,
+    "enchantment": "duelists_mastery",
+    "levels": 5,
+    "family": "duelists_mastery",
+    "theme": "two elegant crossing duel swords over a compact defensive shield, precisely one weapon against one weapon, representing skilled one-on-one offense and defense",
+    "palette": [
+      "#455D6A",
+      "#222E38",
+      "#C8DEE5"
+    ],
+    "band": "#222E38",
+    "motif_tint": "#C8DEE5",
+    "old_index": null,
+    "registry_index": 70,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eDuelist's Mastery: §fIn a strict 1v1 duel (within 7 blocks): §c+22%§f damage dealt and §a-10%§f damage taken per level.",
+    "placements": [
+      [
+        [
+          7,
+          10,
+          46
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          8,
+          49
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          7,
+          52
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          6,
+          55
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          58
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ],
+    "aura_style": "edge",
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict two elegant crossing duel swords over a compact defensive shield, precisely one weapon against one weapon, representing skilled one-on-one offense and defense. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a tiny crossed dueling blade. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 79,
+    "enchantment": "blazing_trauma",
+    "levels": 5,
+    "family": "blazing_trauma",
+    "theme": "a jagged wound shape wrapped in one bright orange flame and a drooping broken edge, representing burning and weakened prey",
+    "palette": [
+      "#783F30",
+      "#3D2423",
+      "#F3A44D"
+    ],
+    "band": "#3D2423",
+    "motif_tint": "#F3A44D",
+    "old_index": null,
+    "registry_index": 74,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eBlazing Trauma: §fMelee hits set the target on fire and inflict brief §7Weakness§f.",
+    "placements": [
+      [
+        [
+          9,
+          8,
+          46
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          6,
+          49
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          5,
+          52
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          55
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          58
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a jagged wound shape wrapped in one bright orange flame and a drooping broken edge, representing burning and weakened prey. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a tiny burning wound spark. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 80,
+    "enchantment": "blazing_soul_sweep",
+    "levels": 5,
+    "family": "blazing_soul_sweep",
+    "theme": "a wide curved sweeping blade of cyan soul fire surrounding a dark withered core, with coherent blue tongues flowing along the arc",
+    "palette": [
+      "#345C62",
+      "#1D3039",
+      "#83E2DC"
+    ],
+    "band": "#1D3039",
+    "motif_tint": "#83E2DC",
+    "old_index": null,
+    "registry_index": 75,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eBlazing Soul Sweep: §fSweeping attacks unleash soul-flames dealing magic damage and §8Wither§f to nearby foes.",
+    "placements": [
+      [
+        [
+          6,
+          6,
+          46
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          49
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          52
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          55
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          58
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a wide curved sweeping blade of cyan soul fire surrounding a dark withered core, with coherent blue tongues flowing along the arc. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small cyan soul flame. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 81,
+    "enchantment": "sweeping_strike",
+    "levels": 5,
+    "family": "sweeping_strike",
+    "theme": "a broad steel sword making a strong circular outward swing, with a single thick curved force arc and a clear outward impact tip",
+    "palette": [
+      "#4F6170",
+      "#25323D",
+      "#C5DFE8"
+    ],
+    "band": "#25323D",
+    "motif_tint": "#C5DFE8",
+    "old_index": null,
+    "registry_index": 78,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eSweeping Strike: §fUnleashes a §e3-block§f circular strike dealing §c35% + 10%/lvl§f damage with knockback.",
+    "placements": [
+      [
+        [
+          11,
+          5,
+          46
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          10,
+          4,
+          49
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          2,
+          52
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          6,
+          0,
+          55
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          5,
+          -1,
+          58
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ],
+    "aura_style": "sweep",
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a broad steel sword making a strong circular outward swing, with a single thick curved force arc and a clear outward impact tip. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small curved impact stroke. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 82,
+    "enchantment": "sweeping_slash",
+    "levels": 5,
+    "family": "sweeping_slash",
+    "theme": "a sharp steel blade tracing a near-circular cutting crescent, the cut clearly curving around a dark center",
+    "palette": [
+      "#4A596D",
+      "#252B3B",
+      "#BACDED"
+    ],
+    "band": "#252B3B",
+    "motif_tint": "#BACDED",
+    "old_index": null,
+    "registry_index": 79,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eSweeping Slash: §fUnleashes a circular slash dealing §c25% + 8%/lvl§f of your damage within §e2.5 blocks§f.",
+    "placements": [
+      [
+        [
+          12,
+          9,
+          46
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          10,
+          8,
+          49
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          9,
+          6,
+          52
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          8,
+          4,
+          55
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          6,
+          3,
+          58
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a sharp steel blade tracing a near-circular cutting crescent, the cut clearly curving around a dark center. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a tiny curved cutting sliver. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 83,
+    "enchantment": "agony_breaker",
+    "levels": 5,
+    "family": "agony_breaker",
+    "theme": "a cracked absorption shield split by one determined blade, with a broken healing cross beneath the fracture, expressing broken protection and regeneration",
+    "palette": [
+      "#6A4F58",
+      "#332631",
+      "#E5B3A3"
+    ],
+    "band": "#332631",
+    "motif_tint": "#E5B3A3",
+    "old_index": null,
+    "registry_index": 80,
+    "rarity": "LEGENDARY",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eAgony Breaker: §fShatters Absorption, strips Regeneration, and deals +28%/lvl damage to shielded or <35% HP foes.",
+    "placements": [
+      [
+        [
+          7,
+          10,
+          46
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          8,
+          49
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          7,
+          52
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          6,
+          55
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          58
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a cracked absorption shield split by one determined blade, with a broken healing cross beneath the fracture, expressing broken protection and regeneration. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small shattered shield shard. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 84,
+    "enchantment": "focused_ambush",
+    "levels": 5,
+    "family": "focused_ambush",
+    "theme": "a pinpoint spear tip aimed into the center of a full unbroken red heart, with a narrow focused targeting bracket",
+    "palette": [
+      "#635747",
+      "#302B29",
+      "#E3CC8F"
+    ],
+    "band": "#302B29",
+    "motif_tint": "#E3CC8F",
+    "old_index": null,
+    "registry_index": 81,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eFocused Ambush: §f+20% damage per level against full-health targets.",
+    "placements": [
+      [
+        [
+          9,
+          8,
+          46
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          6,
+          49
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          5,
+          52
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          55
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          58
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a pinpoint spear tip aimed into the center of a full unbroken red heart, with a narrow focused targeting bracket. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small focused target spark. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 85,
+    "enchantment": "cavalier",
+    "levels": 5,
+    "family": "cavalier",
+    "theme": "a rider's long lance angled forward above a clearly recognizable horse head and mane, a compact mounted-charge crest",
+    "palette": [
+      "#605543",
+      "#302C2A",
+      "#E1C78D"
+    ],
+    "band": "#302C2A",
+    "motif_tint": "#E1C78D",
+    "old_index": null,
+    "registry_index": 82,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eCavalier: §fDeals +50% damage per level only while riding a living mount.",
+    "placements": [
+      [
+        [
+          6,
+          6,
+          46
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          49
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          52
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          55
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          58
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a rider's long lance angled forward above a clearly recognizable horse head and mane, a compact mounted-charge crest. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small horseshoe. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 86,
+    "enchantment": "leader",
+    "levels": 3,
+    "family": "leader",
+    "theme": "a raised banner with a protective shield and two small allied figures beneath it, a coherent crest of strength and shared protection",
+    "palette": [
+      "#525C74",
+      "#292E42",
+      "#E1C875"
+    ],
+    "band": "#292E42",
+    "motif_tint": "#E1C875",
+    "old_index": null,
+    "registry_index": 83,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eLeader: §fWhile held in the main hand, grants §6Strength§f and §bResistance§f to you and nearby allied players.",
+    "placements": [
+      [
+        [
+          10,
+          4,
+          48
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          2,
+          53
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          5,
+          -1,
+          58
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "aura_style": "holy",
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a raised banner with a protective shield and two small allied figures beneath it, a coherent crest of strength and shared protection. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a tiny allied shield. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 87,
+    "enchantment": "peerless",
+    "levels": 10,
+    "family": "peerless",
+    "theme": "a singular monumental crowned blade radiating a few strong asymmetric gold rays, an unmistakable emblem of overwhelming melee power",
+    "palette": [
+      "#6F592F",
+      "#352D24",
+      "#F6D16E"
+    ],
+    "band": "#352D24",
+    "motif_tint": "#F6D16E",
+    "old_index": null,
+    "registry_index": 84,
+    "rarity": "LEGENDARY",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §ePeerless: §fAdds §c+4§f flat damage per level, then increases your total melee damage by §c+50%§f per level.",
+    "placements": [
+      [
+        [
+          13,
+          10,
+          44
+        ],
+        [
+          54,
+          54,
+          9
+        ],
+        [
+          1,
+          1,
+          9
+        ]
+      ],
+      [
+        [
+          12,
+          9,
+          46
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          11,
+          8,
+          48
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          10,
+          8,
+          49
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          10,
+          7,
+          50
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          9,
+          6,
+          52
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          8,
+          5,
+          54
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          8,
+          4,
+          55
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          7,
+          4,
+          56
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ]
+      ],
+      [
+        [
+          6,
+          3,
+          58
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict a singular monumental crowned blade radiating a few strong asymmetric gold rays, an unmistakable emblem of overwhelming melee power. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small golden crown facet. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 88,
+    "enchantment": "poison_fang",
+    "levels": 3,
+    "family": "poison_fang",
+    "theme": "one large curved fang with a vivid green poison droplet hanging from its sharp tip, the fang and venom forming one readable emblem",
+    "palette": [
+      "#48613C",
+      "#223425",
+      "#B7E774"
+    ],
+    "band": "#223425",
+    "motif_tint": "#B7E774",
+    "old_index": null,
+    "registry_index": 85,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §ePoison Fang: §fEvery melee hit applies §aPoison§f; duration of §b3 seconds + 2 seconds§f per level, up to §aPoison II§f.",
+    "placements": [
+      [
+        [
+          6,
+          9,
+          48
+        ],
+        [
+          1,
+          1,
+          10
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          6,
+          53
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          58
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict one large curved fang with a vivid green poison droplet hanging from its sharp tip, the fang and venom forming one readable emblem. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small green venom droplet. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 89,
+    "enchantment": "tree_felling",
+    "levels": 3,
+    "family": "tree_felling",
+    "theme": "one broad woodcutter axe cutting into a tall tree trunk with stepped bark and a small leafy crown, the trunk visibly splitting at its base",
+    "palette": [
+      "#53623D",
+      "#2C3528",
+      "#C8AA71"
+    ],
+    "band": "#2C3528",
+    "motif_tint": "#C8AA71",
+    "old_index": null,
+    "registry_index": 88,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eTree Felling: §fFells a connected tree trunk of up to §a32 logs§f in a single chop.",
+    "placements": [
+      [
+        [
+          8,
+          7,
+          48
+        ],
+        [
+          53,
+          1,
+          10
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          4,
+          53
+        ],
+        [
+          52,
+          1,
+          11
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          58
+        ],
+        [
+          51,
+          1,
+          12
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict one broad woodcutter axe cutting into a tall tree trunk with stepped bark and a small leafy crown, the trunk visibly splitting at its base. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small cut log ring. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  },
+  {
+    "index": 90,
+    "enchantment": "lumberjack",
+    "levels": 5,
+    "family": "tree_felling",
+    "theme": "one broad woodcutter axe cutting into a tall tree trunk with stepped bark and a small leafy crown, the trunk visibly splitting at its base",
+    "palette": [
+      "#3E603F",
+      "#263729",
+      "#CDA45F"
+    ],
+    "band": "#263729",
+    "motif_tint": "#CDA45F",
+    "old_index": null,
+    "registry_index": 87,
+    "rarity": "LEGENDARY",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eLumberjack: §fFells up to §a128 connected logs§f of a tree in a single chop and rapidly clears its leaves.",
+    "placements": [
+      [
+        [
+          6,
+          6,
+          46
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          49
+        ],
+        [
+          1,
+          53,
+          10
+        ],
+        [
+          53,
+          53,
+          10
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          52
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          55
+        ],
+        [
+          1,
+          52,
+          11
+        ],
+        [
+          52,
+          52,
+          11
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          52,
+          1,
+          11
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          58
+        ],
+        [
+          1,
+          51,
+          12
+        ],
+        [
+          51,
+          51,
+          12
+        ],
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          51,
+          1,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Single one large, detailed, readable central enchanted-book emblem in native 64 by 64 pixel art, transparent background. Depict one broad woodcutter axe cutting into a tall tree trunk with stepped bark and a small leafy crown, the trunk visibly splitting at its base. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects.",
+    "minor_prompt": "Single one small companion sprite, not the central emblem in native 64 by 64 pixel art, transparent background. Depict a small cut log ring. Build a coherent recognizable silhouette with a strong outer contour, deliberate thick pixel clusters, convincing overlapping parts, dark recesses, light-facing facets, a few intentional one-pixel highlights and a restrained readable palette. Fill most of the square with the complete single subject, leaving a narrow transparent margin. No book, cover, lettering, logo text, frame, photorealism, blurry edges, gradients, anti-aliasing, random noise or unrelated objects."
+  }
+]
