@@ -11,8 +11,17 @@ git=lambda f:subprocess.check_output(['git','show','FETCH_HEAD:'+f])
 base=json.loads(git('miasme_I_rdflow64_complet.json'));T={n['id']:n for n in base['nodes']}
 entries=json.loads(Path('scratch/dix_livres_07_16/niveaux_source.json').read_text())[:10]
 man={e['index']:e for e in json.loads(git('scratch/dix_livres_07_16/manifest.json'))}
+
+# Family visuals follow the order in CustomEnchantment.UPGRADE_FAMILIES and
+# damage values. The same neutral generation settings are used in both files.
+SHARP={1,17,18,19}
+SWORD_PALETTE=['#CED4DA','#58616D','#F2F5F8']
+SWORD_COLORS={1:'#F5C84E',17:'#ABB7C0',19:'#ABB1DF',18:'#E4D0BE'}
+SWORD_CAPTION='One single complete upright sword pixel art icon on a fully transparent background, made for the cover of an enchanted book. The sword is exactly centered vertically and horizontally: its tip nearly touches the top and its pommel nearly touches the bottom of the square. The straight long blade, crossguard, grip and pommel are all visible and connected as a single unmistakable silhouette. Use a neutral silver and grey palette only, with deliberate dark outlines, a strong central blade facet and crisp stepped edges. It must be detailed and elegant but legible at a small size, with thick purposeful pixel clusters and a few intentional highlights. Leave only a narrow transparent margin and avoid a drop shadow, background, book, letters, symbols, frame, glow, extra weapons or floating pieces. Draw on a native 64 by 64 pixel grid with no anti-aliasing, blur or gradients. The result is a single centered complete sword, not a slash, dagger, sword in a hand, separate guard or close-up of a blade.'
+AURA_CAPTIONS={1: 'A regal radiant gold-white aura, concentric broken light bands with pointed rays flaring outward and stepped glints, a brilliant halo of noble power, not a weapon.', 2: 'A deep crimson energy aura with curved sharp red tongues and a few heavy attached blood-like droplets, as flowing radiance around the subject rather than a bottle.', 6: 'A clinging pale green and muted violet miasma aura, curling smoky vapor tongues with sickly luminous edges and a few spore fragments, not a solid wart or skull.', 7: 'An olive-green toxic aura of turbulent outward spore wisps with pale sickly rims and connected uneven vapor bands, not an object.', 8: 'A deep violet shadow aura with an incomplete luminous crescent, dark stepped flame tongues and a restrained lavender rim, an eclipse-like radiance rather than a portal.', 9: 'A near-black and violet void aura with inward-pulled jagged energy streaks, bent pale outlines and small angular fractures, not a solid fissure or weapon.', 10: 'A violet and pale blue dimensional aura with offset sweeping halo bands, bent light trails and restrained outward facets, not a doorway or a framed object.', 12: 'A sandy ochre wind aura of long horizontal stepped dust ribbons and a few broad windborne grains, moving together, not a sand dune object.', 13: 'A teal wind aura of curved rising cyclone tongues, broken luminous arcs and a few upward streaks, a hollow radiating flow not a solid tornado.', 15: 'A warm amber and green holy life aura, a golden radiant broken halo with luminous sap-colored filaments and a few leaf-like glints, not a tree object.', 16: 'A gentle pale green woodland aura, low luminous haze with leaf-shaped rising facets, branching trails and sparse spores, not a solid grove.', 17: 'A cold pale cyan sharpness aura of crisp radiant edge-light, small forked rays and controlled angular glints surrounding the subject, not a sword or slash object.', 20: 'A low ochre and ivory impact aura with stepped shock bands, short outward force rays and a few blocky fragments, not a rock or armor object.'}
 def pal(e):
  i=e['index']
+ if i==1:return ['#C69B36','#715318','#F5D672'],'#795918'
  if i==6:return ['#4D6945','#263B2C','#D6C74A'],'#90AB79'
  if i in man:return man[i]['palette_couverture'],man[i]['bandeau']
  return [e['couverture_principale'],e['detail_1'],e['detail_2']],e['bandeau']
@@ -39,10 +48,20 @@ assert not np.any((c|b|k)&p) and not np.any(aura&opaque) and not np.any((shade>0
 
 motifs={1:'A tapered diagonal sharpened leather facet, not a sword, with a stepped cutting edge and glint.',2:'A dark red viscous channel with a hooked inward curl and coherent folds, not a bottle.',3:'A connected bifurcating branch, splitting from one stem into two, then four smaller teal-violet paths.',4:'An unstable stepped slab crest with a clear connected avalanche along a diagonal slope.',5:'Thick jointed stone fingers, curled inward around an opening, rendered as a connected fragment of rocky relief.',6:'A single irregular swollen organic wart with joined unequal lobes, dark creases and sickly highlights, not a skull.',7:'A cracked olive eruption with a broken outward arc of spore plates, distinct from a clinging veil.',8:'A dark eclipsed depression with a broken lavender crescent and attached shadow folds, not a portal.',9:'A jagged near-black fissure between displaced violet-edged lips, not a round portal.',10:'A folded violet frame around a dark horizon passage, with a strip entering and emerging offset.'}
 auradesc={1:'A short directional silvery cutting glint with sparse stepped rays moving diagonally, never a sword.',2:'One or two heavy short dark-crimson droplets with a viscous inward curl, no bottle.',6:'A compact asymmetrical clinging olive-green and muted violet miasma veil with a few broad swollen lobes, not a radial explosion.',7:'An incomplete outward plague front of irregular sickly olive spore clusters, no shroud.',8:'A broken violet and pale corona around an eclipsed edge, not a star field or portal.',9:'A few pale angular violet slivers pulled inward toward a fissure, not an outward explosion.',10:'A short pale violet trace bending into a passage and emerging offset, with restrained horizon glow.'}
-acol={1:['#83D4DD','#879AA0','#DCEFF1'],2:['#CB4B55','#6C1B30','#F0BFC4'],6:['#B7E978','#CAB5E8','#F1F4B8']}
+acol={1:['#F5C84E','#FFF2B2','#B78019'],2:['#CB4B55','#6C1B30','#F0BFC4'],6:['#B7E978','#CAB5E8','#F1F4B8']}
 for i in (7,8,9,10):acol[i]=[man[i]['effet_pale'],man[i]['palette_couverture'][1],man[i]['palette_couverture'][2]]
 def text(e,cols,kind):
- desc=motifs[e['index']] if kind=='motif' else auradesc[e['index']]
+ if kind=='motif' and e['index'] in SHARP:return SWORD_CAPTION
+ if kind=='aura':
+  desc=AURA_CAPTIONS[e['index']]
+  return (f'A single complete pixel art magical aura effect on a transparent background, not an object. {desc} '
+   f'Use {cols[0]}, {cols[1]} and {cols[2]}. Design a wide asymmetric broken corona encircling an empty central space for an isometric closed book; the book itself is absent. '
+   'The aura has a recognizable flow, readable connected stepped ribbons close to the center, layered outward tongues, directional points and a few deliberate detached particles. '
+   'The energy wraps around the subject and extends outward along its outline, with uneven branches at different heights and a clear interior opening. '
+   'Use bold purposeful pixel clusters with controlled contrast and several shades of the palette, not tiny random noise. '
+   'Draw directly on a 64 by 64 grid with crisp square pixels and transparent gaps. '
+   'No opaque background, no flat frame, no letters, no blur, no smooth gradient, no human, no floating central icon, no repeated objects and no extra book.')
+ desc=motifs[e['index']]
  s=(f'One single detailed pixel art game sprite on a transparent background. {desc} '
  f'Use a restricted palette including {cols[0]}, {cols[1]} and {cols[2]}. '
  'The subject has a connected, asymmetric silhouette made from purposeful square pixel clusters, with clear overlapping parts and a deliberate direction. '
@@ -55,6 +74,8 @@ def text(e,cols,kind):
 
 def boxes(lv,m,ix):
  t=lv/m
+ # A centered full-height sword is a deliberate exception to the old 3x box cap.
+ if ix in SHARP:return [(0,0,64)]
  # Main subject size and anchor vary with the theme; cap at three times
  # the former level's box and at the 64-pixel cover size.
  ranges={1:(40,59),2:(37,55),3:(37,54),4:(39,56),5:(40,57),6:(36,52),7:(38,56),8:(35,54),9:(40,58),10:(39,57)}
@@ -117,7 +138,7 @@ normalize_shader=header+'''void main(){
 '''
 def bookshader(e,lv):
  t=lv/e['maximum_normal']; v='\n'.join(' {vec4 v=sampleBox(u_image1,p,vec3(%.2f,%.2f,%.2f));if(v.a>0.5)o=v;}'%box for box in boxes(lv,e['maximum_normal'],e['index']))
- return header+'''uniform int u_int0;uniform int u_int1;uniform int u_int2;uniform int u_int3;
+ return header+('uniform int u_int4;\n' if e['index'] in SHARP else '')+'''uniform int u_int0;uniform int u_int1;uniform int u_int2;uniform int u_int3;
 vec4 placed(vec2 p){vec4 o=vec4(0.0);
 '''+v+'''\nreturn o;}
 vec2 mapflat(vec2 xy){vec2 p=xy-vec2(36.0,4.0);return vec2((20.0*p.x+40.0*p.y)/1440.0,(-20.0*p.x+32.0*p.y)/1440.0)*64.0;}
@@ -125,9 +146,11 @@ void main(){
  ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));
  vec4 orig=top(u_image0,xy);vec4 f=top(u_image2,xy);vec4 mask=top(u_image3,xy);vec4 more=top(u_image4,xy);
  vec4 flatSprite=placed(vec2(xy)+vec2(0.5));
+'''+(" if(u_int4!=16777216){float l=dot(flatSprite.rgb,vec3(0.2126,0.7152,0.0722));flatSprite.rgb=clamp(colorInt(u_int4)*(0.32+0.95*l)*%.5f,0.0,1.0);}\n" %(.65+.35*t) if e['index'] in SHARP else '')+'''
  vec3 flatColor=u_int0==16777216?f.rgb:colorInt(u_int0);
  fragColor1=vec4(mix(flatColor,flatSprite.rgb,flatSprite.a),f.a);
  vec4 motif=placed(mapflat(vec2(xy)+vec2(0.5)));
+'''+(" if(u_int4!=16777216){float l=dot(motif.rgb,vec3(0.2126,0.7152,0.0722));motif.rgb=clamp(colorInt(u_int4)*(0.32+0.95*l)*%.5f,0.0,1.0);}\n" %(.65+.35*t) if e['index'] in SHARP else '')+'''
  vec4 shadow=placed(mapflat(vec2(xy)+vec2(-0.5,-0.5)));
  if(orig.a>0.5){
   if(mask.r>0.5){if(u_int0!=16777216)orig.rgb=colorInt(u_int0);orig.rgb=mix(orig.rgb,motif.rgb,motif.a);}
@@ -139,40 +162,34 @@ void main(){
  fragColor0=orig;fragColor2=vec4(castShadow,0.0,0.0,1.0);
 }
 '''%(.09+.13*t)
-def aura_boxes(e,lv):
- if not active(e,lv):return []
- enabled=[n for n in range(1,e['maximum_normal']+1) if active(e,n)]
- start=enabled[0]; t=(lv-start+1)/(e['maximum_normal']-start+1)
- # A directional effect that changes its footprint and gains branches.
- # Last-only auras retain their former strong, maximum-level appearance.
- ix=e['index']; dx={1:1,2:0,6:-1,7:1,8:0,9:-1,10:1}[ix];dy={1:-1,2:1,6:-1,7:0,8:-1,9:1,10:0}[ix]
- size=round(13+12*t);shift=round(3*t)
- out=[(5+dx*shift-size/2,16+dy*shift-size/2,size)]
- if t>=.25:
-  z=round(11+9*t);out.append((54+dx*shift-z/2,16+dy*shift-z/2,z))
- if t>=.5:
-  z=round(9+8*t);out.append((7+dx*shift-z/2,43+dy*shift-z/2,z))
- if t>=.75:
-  z=round(9+7*t);out.append((56+dx*shift-z/2,43+dy*shift-z/2,z))
- return out
+def aura_radius(e,lv):
+ if not active(e,lv):return 0
+ allowed=[n for n in range(1,e['maximum_normal']+1) if active(e,n)]
+ # Every active step reveals more of the generated energy around the book.
+ k=allowed.index(lv)+1
+ return max(1,min(8,round(8*k/len(allowed))))
 
 def aurashader(e,lv):
- t=lv/e['maximum_normal']
- draws='\n'.join('  q=sampleBox(u_image1,p,vec3(%.2f,%.2f,%.2f));if(q.a>0.5)v=q;'%box for box in aura_boxes(e,lv))
+ t=lv/e['maximum_normal'];radius=aura_radius(e,lv)
  return header+'''uniform int u_int0;
+bool nearBook(ivec2 p){
+ for(int y=-8;y<=8;y++)for(int x=-8;x<=8;x++){
+  if(max(abs(x),abs(y))<=%d && top(u_image0,p+ivec2(x,y)).a>0.5)return true;
+ }
+ return false;
+}
 void main(){
  ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));
  vec4 result=top(u_image0,xy);vec4 masks=top(u_image2,xy);vec4 castShadow=top(u_image3,xy);
  float bookAlpha=result.a;
- if(masks.b>0.5 && bookAlpha<0.5){
-  vec2 p=vec2(xy)+vec2(0.5);vec4 v=vec4(0.0);vec4 q;
-'''+draws+'''
-  if(v.a>0.5){result=vec4(u_int0==16777216?v.rgb:colorInt(u_int0),1.0);}
+ if(%d>0 && masks.b>0.5 && bookAlpha<0.5 && nearBook(xy)){
+  vec4 v=top(u_image1,xy);
+  if(v.a>0.5)result=vec4(u_int0==16777216?v.rgb:colorInt(u_int0),1.0);
  }
  if(bookAlpha>0.5){result.rgb*=1.0-masks.g*%.5f;result.rgb*=1.0-castShadow.r;}
  fragColor0=result;fragColor1=result;fragColor2=result;
 }
-'''%(.4+.6*t)
+'''%(radius,radius,.4+.6*t)
 
 nodes={};links=[];groups=[]
 def node(t,title,pos):
@@ -197,7 +214,7 @@ def glsl(title,fragment,pos,images,ints):
  for j,src in enumerate(ints):connect(src,0,i,ports[f'ints.u_int{j}'])
  return i
 def generator(e,typ,cols,loader,y):
- i=node(7,f"{e['index']:03d} {e['enchantment']} — sprite {typ}, seed 1002",[-30,y]);cap=text(e,cols,typ);ps=', '.join(cols)
+ i=node(7,f"{e['index']:03d} {e['enchantment']} — sprite {typ}, seed 1002",[-30,y]);cap=text(e,cols,typ);ps=', '.join(SWORD_PALETTE if typ=='motif' and e['index'] in SHARP else cols)
  nodes[i]['widgets_values']=[cap,1002,'fixed',1,'transparent',16,4.,1,ps]
  nodes[i]['widgets_values_named']={'caption':cap,'seed':1002,'control_after_generate':'fixed','batch_size':1,'background':'transparent','steps':16,'guidance':4.,'scale':1,'palette':ps};connect(loader,0,i,0);return i
 note=node(1,'À LIRE — workflow unique RD Flow, coût avant lancement',[-1200,-700]);msg=('10 enchantements, 39 niveaux. 17 générations RD Flow si tout est exécuté : 10 sprites de couverture et 7 sprites d’aura. Seed 1002, batch 1. Changer les couleurs par enchantement dans les nœuds INT ; 16777216 conserve l’original. Palette de chaque sprite éditable dans son générateur RD Flow. Seules les textures finales 64 × 64 sont enregistrées. Charger les 4 PNG du ZIP. Vérifier le coût, les nœuds et les masques avant lancement. Projection approximative ; aucun rendu Cloud testé.')
@@ -214,13 +231,14 @@ for e in entries:
  settings=[]
  for j,(label,val) in enumerate([('couverture',int(cols[0][1:],16)),('bandeau',int(bandcolor[1:],16)),('boucle',16777216),('pages',16777216),('aura',16777216)]):
   settings.append(integer(f'{ix:03d} — couleur {label} (16777216 = original)',val,[860+j*320,y]))
+ if ix in SHARP:settings.append(integer(f'{ix:03d} — couleur épée (16777216 = original)',int(SWORD_COLORS[ix][1:],16),[2460,y]))
  for lv in range(1,maximum+1):
   yy=y+740+(lv-1)*370;title=f'{ix:03d} {name} — niveau {lv:02d}/{maximum:02d}'
-  bs=glsl(title+' — composition 2D et livre',bookshader(e,lv),[0,yy],[(r,0),(fixed,0),(flatnode,0),(amask,0),(bmask,0)],settings[:4])
+  bs=glsl(title+' — composition 2D et livre',bookshader(e,lv),[0,yy],[(r,0),(fixed,0),(flatnode,0),(amask,0),(bmask,0)],settings[:4]+([settings[5]] if ix in SHARP else []))
   out=glsl(title+' — aura et ombres finales',aurashader(e,lv),[540,yy],[(bs,0),(ga,3),(bmask,0),(bs,2)],[settings[4]])
   save(out,0,title+' — texture 64',f'rdflow_10_corrige/{ix:03d}_{name}/niveau_{lv:02d}_64',[1080,yy])
  height=1050+maximum*370;groups.append({'id':ix,'title':f'{ix:03d} — {name} — niveaux 1 à {maximum}','bounding':[-100,start-80,2300,height],'color':'#44606B','font_size':36,'flags':{}});y+=height+100
- records.append({'index':ix,'enchantment':name,'levels':maximum,'cover_palette':cols,'band':bandcolor,'aura_palette':acol.get(ix),'aura_levels':[l for l in range(1,maximum+1) if active(e,l)],'placements':[boxes(l,maximum,ix) for l in range(1,maximum+1)],'aura_placements':[aura_boxes(e,l) for l in range(1,maximum+1)]})
+ records.append({'index':ix,'enchantment':name,'levels':maximum,'cover_palette':cols,'band':bandcolor,'aura_palette':acol.get(ix),'aura_levels':[l for l in range(1,maximum+1) if active(e,l)],'placements':[boxes(l,maximum,ix) for l in range(1,maximum+1)],'aura_radii':[aura_radius(e,l) for l in range(1,maximum+1)]})
 for lid,origin,ss,dest,ds,t in links:assert origin<dest and nodes[origin]['outputs'][ss]['type']==t==nodes[dest]['inputs'][ds]['type'] and nodes[dest]['inputs'][ds]['link']==lid
 w={'id':str(uuid.uuid5(uuid.NAMESPACE_URL,'rd-flow-ten-corrected-aura-colors-v1')),'revision':0,'last_node_id':max(nodes),'last_link_id':len(links),'nodes':list(nodes.values()),'links':links,'groups':groups,'config':{},'extra':{'ds':{'scale':.4,'offset':[1250,500]}},'version':0.4}
 (P/'workflow_unique_10_enchantements_corrige.json').write_text(json.dumps(w,ensure_ascii=False,indent=2)+'\n');Path('scratch/rdflow_10_corrige/manifest.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n')

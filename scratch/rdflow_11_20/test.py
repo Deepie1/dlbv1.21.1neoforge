@@ -8,8 +8,8 @@ w=json.loads((p/'workflow_unique_enchantements_11_20.json').read_text())
 m=json.loads(Path('scratch/rdflow_11_20/manifest.json').read_text())
 n={v['id']:v for v in w['nodes']};links={v[0]:v for v in w['links']}
 counts=collections.Counter(v['type'] for v in n.values())
-assert len(n)==len(w['nodes'])==267 and len(links)==len(w['links'])==918
-assert counts==collections.Counter({'SaveImage':58,'GLSLShader':136,'PrimitiveInt':50,'RDFlow64Generate':16,'LoadImage':4,'Note':1,'JoinImageWithAlpha':1,'RDFlow64Loader':1})
+assert len(n)==len(w['nodes'])==264 and len(links)==len(w['links'])==940
+assert counts==collections.Counter({'SaveImage':58,'GLSLShader':132,'PrimitiveInt':53,'RDFlow64Generate':14,'LoadImage':4,'Note':1,'JoinImageWithAlpha':1,'RDFlow64Loader':1})
 assert [v['index'] for v in m]==list(range(11,21))
 assert [v['levels'] for v in m]==[3]*6+[10]*4
 r=random.Random(1002);assert set(r.sample([17,18,19,20],2))=={17,20};assert r.sample([12,13,15,16],1)==[13]
@@ -38,7 +38,7 @@ for v in n.values():
   assert re.search(r'/niveau_\d{2}_64$',v['widgets_values'][0])
  if v['type']=='GLSLShader':
   ins={x['name']:x for x in v['inputs']};title=v['title']
-  if 'composition 2D' in title:ni,nc=5,4
+  if 'composition 2D' in title:ni,nc=5,(5 if int(title[:3]) in (1,17,18,19) else 4)
   elif 'aura et ombres' in title:ni,nc=4,1
   elif 'détecter la zone opaque' in title:ni,nc=1,0
   elif 'recentrer le motif' in title:ni,nc=2,0
@@ -63,27 +63,32 @@ def placed(boxes,u,v,clip):
   inside=(xx>=0)&(xx<64)&(yy>=0)&(yy<64)
   out|=inside&spr[np.clip(yy,0,63),np.clip(xx,0,63)]
  return out&clip
+def ring(radius):
+ padded=np.pad(opaque,8);near=np.zeros_like(opaque)
+ for dy in range(-radius,radius+1):
+  for dx in range(-radius,radius+1):near|=padded[8+dy:72+dy,8+dx:72+dx]
+ return near&aura&~opaque
 for e in m:
- covers=[];auras=[]
- for i,(bs,aa) in enumerate(zip(e['placements'],e['aura_placements'])):
+ covers=[]
+ for i,(bs,r) in enumerate(zip(e['placements'],e['aura_radii'])):
   lv=i+1;main=bs[-1][2];old=round(15+15*lv/e['levels'])
-  assert 0<main<=64 and main<=3*old and main>old
-  covers.append(placed(bs,u,v,cover));auras.append(placed(aa,x+.5,y+.5,aura))
-  assert covers[-1].any() and bool(auras[-1].any())==(lv in e['aura_levels'])
- assert all(np.any(a^b) for a,b in zip(covers,covers[1:]))
+  if e['index'] in (17,18,19):assert bs==[[0,0,64]]
+  else:assert 0<main<=64 and main<=3*old and main>old
+  covers.append(placed(bs,u,v,cover))
+  assert covers[-1].any() and bool(r)==(lv in e['aura_levels'])
+  if r:assert ring(r).any() and not (ring(r)&opaque).any()
+ if e['index'] not in (17,18,19):assert all(np.any(a^b) for a,b in zip(covers,covers[1:]))
  if e['index'] in (13,17,20):
-  active=[auras[k-1] for k in e['aura_levels']]
-  assert all(np.any(a^b) for a,b in zip(active,active[1:]))
-  assert all(a.sum()<b.sum() for a,b in zip(active,active[1:])), (e['index'],[a.sum() for a in active])
-  assert len(e['aura_placements'][e['aura_levels'][-1]-1])>len(e['aura_placements'][e['aura_levels'][0]-1])
-print('PASS: 267 nodes, 918 links, 58 levels, 16 fixed-seed generators, 50 colour controls.')
-print('PASS: protected masks, 64px main box and 3x limit, changed synthetic covers and growing synthetic auras for 13, 17, 20.')
+  rs=[e['aura_radii'][k-1] for k in e['aura_levels']]
+  assert all(a<b and np.all(~ring(a)|ring(b)) for a,b in zip(rs,rs[1:]))
+print('PASS: 264 nodes, 940 links, 58 levels, 14 fixed-seed generators, 53 colour controls.')
+print('PASS: protected masks, 64px main box and 3x limit, changed synthetic covers and widening contour masks for auras for 13, 17, 20.')
 if Path('/tmp/glsl-npm/node_modules/@webgpu/glslang').exists():
  validator=Path('scratch/rdflow_10_corrige/check_glsl.cjs')
  for node in n.values():
   if node['type']=='GLSLShader':
    with tempfile.NamedTemporaryFile('w',suffix='.frag') as f:
     f.write(node['widgets_values'][0]);f.flush();subprocess.run(['node',str(validator),f.name],stdout=subprocess.DEVNULL,check=True)
- print('PASS: syntax of 136 shaders after adaptation to GLSL ES 3.10; not an ES 3.00 runtime test.')
+ print('PASS: syntax of 132 shaders after adaptation to GLSL ES 3.10; not an ES 3.00 runtime test.')
 else:print('SKIP adapted GLSL compiler: not installed')
 print('NOT TESTED: ComfyUI/Cloud, RD Flow inference, sprite quality and real aura visibility.')

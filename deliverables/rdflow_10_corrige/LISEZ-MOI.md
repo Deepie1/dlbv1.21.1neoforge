@@ -6,7 +6,7 @@ Ce paquet contient **un seul workflow JSON**, plus quatre images à charger. Il 
 
 Le workflow complet comporte **17 générateurs RD Flow 64** : dix sprites de couverture et sept sprites d'aura. Chaque générateur utilise la **seed 1002 fixe**, un batch de 1, 16 étapes et une image native 64 × 64. Une exécution complète enregistre **39 PNG de textures finales 64 × 64**, soit un par niveau. Les sprites, les couvertures à plat et les aperçus ×4 ne sont pas enregistrés en sortie.
 
-Vérifie l'estimation de ton déploiement Comfy Cloud avant de lancer. Le temps GPU comprend aussi le démarrage, le chargement et le téléchargement éventuel des poids ; le tarif et la durée réelle de cet essai ne sont pas connus ici. Le workflow comporte **211 nœuds** et peut être lent à afficher sur certaines configurations.
+Vérifie l'estimation de ton déploiement Comfy Cloud avant de lancer. Le temps GPU comprend aussi le démarrage, le chargement et le téléchargement éventuel des poids ; le tarif et la durée réelle de cet essai ne sont pas connus ici. Le workflow comporte **212 nœuds** et peut être lent à afficher sur certaines configurations.
 
 **Aucun rendu ni exécution de ce JSON dans Comfy Cloud n'a été réalisé ici.** Les branchements, masques locaux, règles d'activation et shaders ont été contrôlés hors Cloud, mais la compatibilité effective du nœud expérimental GLSL Shader, des nœuds RD Flow et du déploiement n'est pas garantie. Si tu observes un message de nœud manquant ou une erreur, ne relance pas plusieurs fois : conserve le message.
 
@@ -26,7 +26,7 @@ Les PNG 03 et 04 sont des **atlas de masques RGB** : leurs canaux représentent 
 
 ## Couleurs par partie
 
-Chaque enchantement comporte cinq nœuds `INT` nommés **couleur couverture, bandeau, boucle, pages et aura**. Ils contrôlent tous les niveaux de cet enchantement. Les couleurs de couverture et bandeau reprennent les palettes des anciennes données. Par défaut, pages, boucle et couleur propre du sprite d'aura sont conservées ; une recoloration des pages ou de la boucle doit être choisie volontairement.
+Chaque enchantement comporte cinq nœuds `INT` nommés **couleur couverture, bandeau, boucle, pages et aura**. Ils contrôlent tous les niveaux de cet enchantement. Les couleurs de couverture et bandeau reprennent les palettes des anciennes données, sauf Supreme Sharpness dont la couverture est désormais dorée. Par défaut, pages, boucle et couleur propre du sprite d'aura sont conservées ; une recoloration des pages ou de la boucle doit être choisie volontairement.
 
 Dans ces nœuds, entre une couleur au format **entier RVB décimal** entre 0 et 16 777 215. La valeur spéciale **16 777 216** veut dire « conserver l'original » : elle peut aussi être utilisée pour préserver les couleurs d'origine de la couverture ou du bandeau. Exemples : noir = 0, bleu = 255, vert = 65280, rouge = 16711680, blanc = 16777215. La conversion d'un hexadécimal `#RRGGBB` est `R × 65536 + V × 256 + B`. Laisse le mode de ces nœuds sur `fixed`.
 
@@ -36,9 +36,17 @@ Quand une couleur de couverture est imposée, le fond est recoloré uniformémen
 
 ## Taille des motifs
 
-Le motif principal de chaque enchantement occupe une boîte plus grande et adaptée au thème ; des motifs secondaires plus petits apparaissent selon les niveaux. La taille reste plafonnée à trois fois celle de la boîte correspondante dans la version initiale et au canevas 64 × 64.
+Le motif principal de chaque enchantement occupe une boîte plus grande et adaptée au thème ; des motifs secondaires plus petits apparaissent selon les niveaux. Pour les autres motifs, la taille reste plafonnée à trois fois celle de la boîte correspondante dans la version initiale et au canevas 64 × 64. Exception voulue pour la famille Sharpness : la boîte de l’épée occupe tout le canevas afin de couvrir la couverture de haut en bas.
 
 Avant la composition, deux shaders détectent la zone opaque du sprite de couverture puis le recentrent avec une petite marge, par échantillonnage nearest : un sprite au centre d'une grande zone transparente ne reste plus automatiquement minuscule. Les proportions sont conservées et aucun PNG intermédiaire n'est enregistré. Cela ne corrige pas un mauvais dessin ; un pixel parasite opaque isolé peut empêcher le recadrage de bien serrer le sujet. La projection et les zones protégées peuvent encore couper une partie du motif. La visibilité réelle n'a pas été testée avec les sprites générés.
+
+## Famille Sharpness : même épée, matériaux différents
+
+Supreme Sharpness partage les mêmes prompt, seed **1002**, palette neutre et réglages RD Flow que l’épée de la famille dans le workflow 11–20. La forme demandée est une épée complète, verticale, centrée, couvrant la hauteur de la couverture. Comme il s’agit de deux générations séparées, ces réglages identiques ne garantissent pas un résultat strictement identique d’un workflow à l’autre.
+
+Par défaut, **Supreme Sharpness** a une couverture dorée `#C69B36` et une épée dorée `#F5C84E`. Un sixième contrôle `INT`, **couleur épée**, règle indépendamment la couleur du matériau. Les nuances originales servent à conserver les ombres de la lame ; la luminosité augmente avec le niveau sans changer la silhouette. La projection et le masque protègent bandeau, pages et boucle : ils peuvent cacher une partie de l’épée sur la texture finale.
+
+La famille est fondée sur les ensembles `UPGRADE_FAMILIES` du jeu : Avancé, Ultra, Extrême et Suprême sont ici traités comme des paliers liés. Les autres familles, dont Sang et Giant/Titan Slayer, sont à prolonger dans les futurs workflows lorsque leurs autres membres seront ajoutés ; ce paquet ne génère pas les enchantements 21 à 50.
 
 ## Masques et auras
 
@@ -51,8 +59,10 @@ Les règles reprises des anciennes données sont :
 - **003 à 005** : pas d'aura extérieure dans les règles d'origine ;
 - **006 à 010** : aura au dernier niveau.
 
-Le même sprite de couverture est réutilisé pour les niveaux du même enchantement, avec augmentation de taille, de nombre et d'ombres : c'est une progression de composition, pas une génération distincte à chaque niveau. Le sprite d'aura est lui aussi réutilisé là où les règles l'activent. Pour 001 et 002, sa composition s'agrandit, se déplace et gagne des branches entre ses niveaux actifs ; les auras de 006 à 010 restent limitées au dernier niveau. Les masques limitent le placement ; ils ne garantissent pas que le sprite généré soit reconnaissable ni que toutes les parties de l'aura restent visibles.
+Les prompts d’aura décrivent maintenant une **couronne d’énergie complète** en pixel art, avec une ouverture centrale, des rayons ou des volutes propres au thème (or radiant, sang, miasmes, éclipse, faille…). Le sprite est placé une fois à l’échelle du livre, puis découpé au voisinage de sa silhouette et dans le masque extérieur. Quand l’aura est active sur plusieurs niveaux, la zone autorisée s’élargit et révèle davantage de l’énergie générée ; les niveaux d’activation restent ceux ci-dessus. La taille et la visibilité des branches dépendent du dessin généré : si celui-ci ne chevauche pas la bordure, l’aura peut être faible ou absente.
+
+Références visuelles consultées pour les idées de composition, sans intégrer leurs images : [aura pixel art en flammes](https://particlefx.studio/effects/pixel-art-aura), [rayonnement lumineux](https://spritefusion.com/pixel-art-vfx/holy-light), [effets de feu](https://craftpix.net/product/fire-magic-effects-pixel-art/).
 
 ## Vérifications effectuées
 
-Graphe de 211 nœuds / 634 liens, types des ports, seed fixe et règles d'aura contrôlés statiquement. Les protections des masques, le recadrage et les changements entre niveaux ont été testés avec des formes synthétiques, pas des images IA. La syntaxe des 98 shaders a été compilée après adaptation pour un compilateur GLSL ES 3.10 ; cela ne remplace pas une exécution réelle en GLSL ES 3.00 dans ton Cloud. Aucun appel payant ni test GPU n'a été effectué.
+Graphe de 212 nœuds / 644 liens, types des ports, seed fixe et règles d'aura contrôlés statiquement. Les protections des masques, le recadrage et les changements entre niveaux ont été testés avec des formes synthétiques, pas des images IA. La syntaxe des 98 shaders a été compilée après adaptation pour un compilateur GLSL ES 3.10 ; cela ne remplace pas une exécution réelle en GLSL ES 3.00 dans ton Cloud. Aucun appel payant ni test GPU n'a été effectué.
