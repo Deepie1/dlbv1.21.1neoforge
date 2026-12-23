@@ -1,0 +1,41 @@
+# Bounds ignore isolated opaque specks when connected pixels exist; raw bounds
+# remain a fallback for a legitimate one-pixel subject. No model inference here.
+row_bounds_shader=header+'''void main(){
+ int y=63-int(floor(gl_FragCoord.y));
+ int rawLo=64,rawHi=-1,cleanLo=64,cleanHi=-1;
+ for(int x=0;x<64;x++){
+  ivec2 p=ivec2(x,y);
+  if(top(u_image0,p).a>0.5){
+   rawLo=min(rawLo,x);rawHi=max(rawHi,x);
+   bool connected=false;
+   for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){
+    if((dx!=0||dy!=0)&&top(u_image0,p+ivec2(dx,dy)).a>0.5)connected=true;
+   }
+   if(connected){cleanLo=min(cleanLo,x);cleanHi=max(cleanHi,x);}
+  }
+ }
+ fragColor0=vec4(rawHi<0?0.0:float(rawLo+1)/65.0,rawHi<0?0.0:float(rawHi+1)/65.0,
+                 cleanHi<0?0.0:float(cleanLo+1)/65.0,cleanHi<0?0.0:float(cleanHi+1)/65.0);
+ fragColor1=vec4(0.0);fragColor2=vec4(0.0);
+}
+'''
+normalize_shader=header+'''void main(){
+ int rlx=64,rhx=-1,rly=64,rhy=-1,clx=64,chx=-1,cly=64,chy=-1;
+ for(int y=0;y<64;y++){
+  vec4 row=top(u_image1,ivec2(0,y));
+  if(row.g>0.0){rlx=min(rlx,int(floor(row.r*65.0+0.5))-1);rhx=max(rhx,int(floor(row.g*65.0+0.5))-1);rly=min(rly,y);rhy=max(rhy,y);}
+  if(row.a>0.0){clx=min(clx,int(floor(row.b*65.0+0.5))-1);chx=max(chx,int(floor(row.a*65.0+0.5))-1);cly=min(cly,y);chy=max(chy,y);}
+ }
+ bool useClean=chx>=clx&&chy>=cly;
+ int lx=useClean?clx:rlx;int hx=useClean?chx:rhx;int ly=useClean?cly:rly;int hy=useClean?chy:rhy;
+ if(hx<lx||hy<ly){fragColor0=vec4(0.0);}
+ else{
+  float side=min(64.0,max(8.0,float(max(hx-lx+1,hy-ly+1))+2.0));
+  vec2 center=vec2(float(lx+hx+1),float(ly+hy+1))*0.5;
+  vec2 xy=vec2(floor(gl_FragCoord.x),63.0-floor(gl_FragCoord.y));
+  ivec2 source=ivec2(floor(center-vec2(side*0.5)+(xy+vec2(0.5))*side/64.0));
+  fragColor0=top(u_image0,source);
+ }
+ fragColor1=vec4(0.0);fragColor2=vec4(0.0);
+}
+'''
