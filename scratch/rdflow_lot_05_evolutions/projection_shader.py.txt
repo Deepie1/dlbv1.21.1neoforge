@@ -1,0 +1,38 @@
+def bookshader(e,lv):
+ # One nearest sample of each normalized sprite per destination pixel. The
+ # 2-D axes still use the original *approximate* affine calibration.
+ t=lv/e['levels'];family=e['enchantment'] in member and len(member[e['enchantment']])>1
+ size_slot=5 if family else 4;vertical_slot=size_slot+1
+ draws='\n'.join(' {vec4 v=sampleBox(u_image2,p,vec3(%.2f,%.2f,%.2f));if(v.a>0.5)o=v;}'%box for box in boxes(e,lv)[1:])
+ offset=[-1.5,-0.5,0.0,0.5,1.5][e['index']%5]
+ tint=(" if(u_int4!=16777216){float l=dot(motif.rgb,vec3(0.2126,0.7152,0.0722));motif.rgb=clamp(mix(motif.rgb,colorInt(u_int4)*(0.32+0.95*l),0.75)*%.5f,0.0,1.0);}\n"%(.65+.35*t)) if family else ''
+ if e['family']=='vein_miner':
+  tint=(" if(u_int4!=16777216){float l=dot(motif.rgb,vec3(0.2126,0.7152,0.0722));motif.rgb=clamp(mix(motif.rgb,colorInt(u_int4)*(0.32+0.95*l),0.18)*%.5f,0.0,1.0);}\n"%(.65+.35*t))
+ declarations='\n'.join(f'uniform int u_int{i};' for i in range(vertical_slot+1))
+ placed='''vec4 placed(vec2 p){
+ vec4 o=vec4(0.0);
+ '''+draws+'''
+ float logoSize=clamp(floor(clamp(float(u_int%d),40.0,90.0)*0.64+0.5),26.0,57.0);
+ float logoX=(64.0-logoSize)*0.5+%.2f;
+ float logoY=clamp((64.0-logoSize)*0.5+clamp(float(u_int%d),-12.0,12.0),0.0,64.0-logoSize);
+ {vec4 v=sampleBox(u_image1,p,vec3(logoX,logoY,logoSize));if(v.a>0.5)o=v;}
+ o.rgb=clamp(o.rgb*%.5f,0.0,1.0);
+ return o;
+}
+'''%(size_slot,offset,vertical_slot,0.72+0.4*t)
+ return header+declarations+'\n'+placed+'''vec2 mapflat(vec2 xy){vec2 p=xy-vec2(36.0,4.0);return vec2((20.0*p.x+40.0*p.y)/1440.0,(-20.0*p.x+32.0*p.y)/1440.0)*64.0;}
+void main(){
+ ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));
+ vec4 orig=top(u_image0,xy);vec4 mask=top(u_image3,xy);vec4 more=top(u_image4,xy);
+ vec4 motif=placed(mapflat(vec2(xy)+vec2(0.5)));
+'''+tint+''' vec4 shadow=placed(mapflat(vec2(xy)+vec2(-0.5,-0.5)));
+ if(orig.a>0.5){
+  if(mask.r>0.5){if(u_int0!=16777216)orig.rgb=colorInt(u_int0);orig.rgb=mix(orig.rgb,motif.rgb,motif.a);}
+  if(mask.g>0.5&&u_int1!=16777216)orig.rgb=colorInt(u_int1);
+  if(mask.b>0.5&&u_int2!=16777216)orig.rgb=colorInt(u_int2)*max(max(orig.r,orig.g),orig.b);
+  if(more.r>0.5&&u_int3!=16777216)orig.rgb=colorInt(u_int3)*max(max(orig.r,orig.g),orig.b);
+ }
+ float castShadow=(mask.r>0.5&&motif.a<0.5&&shadow.a>0.5)?%.5f:0.0;
+ fragColor0=orig;fragColor1=orig;fragColor2=vec4(castShadow,0.0,0.0,1.0);
+}
+'''%(.09+.13*t)
