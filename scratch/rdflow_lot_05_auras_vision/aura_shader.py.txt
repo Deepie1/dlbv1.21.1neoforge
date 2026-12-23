@@ -1,0 +1,55 @@
+def aurashader(e,lv):
+ radius=aura_radius(e,lv); t=lv/e['levels'];sty=aura_style(e);expr,direction,_=AURA_PROFILES[sty]
+ stage=e['aura_levels'].index(lv)+1 if active(e,lv) else 0
+ phase=e['index']*0.731+stage*0.83
+ shift=(stage-1)%3 if stage else 0;sx,sy=direction[0]*shift,direction[1]*shift
+ return header+'''uniform int u_int0;
+int distanceBook(ivec2 p){
+ int best=9;
+ for(int y=-8;y<=8;y++)for(int x=-8;x<=8;x++){
+  int d=max(abs(x),abs(y));
+  if(d<=%d && d<best && top(u_image0,p+ivec2(x,y)).a>0.5)best=d;
+ }
+ return best;
+}
+float auraProfile(ivec2 pixel){
+ vec2 p=vec2(pixel)-vec2(32.0,27.0);
+ float x=p.x;float y=p.y;float r=length(p);float a=atan(y,x+0.001);
+ float phase=%.6f;
+ return clamp(%s,0.0,1.0);
+}
+// Find the first actual generated energy pixel along the inward ray. This
+// allows an aura drawn nearer the centre to show beyond the book silhouette.
+// Empty source stays empty: this does not invent a replacement image.
+vec4 sampleEnergy(ivec2 p){
+ vec2 target=vec2(p+ivec2(%d,%d));vec2 center=vec2(32.0,27.0);
+ for(int k=0;k<=8;k++){
+  vec4 v=top(u_image1,ivec2(floor(mix(target,center,float(k)*0.10)+vec2(0.5))));
+  if(v.a>0.05)return v;
+ }
+ return vec4(0.0);
+}
+void main(){
+ ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));
+ vec4 result=top(u_image0,xy);vec4 masks=top(u_image2,xy);vec4 castShadow=top(u_image3,xy);
+ float bookAlpha=result.a;
+ if(%d>0 && bookAlpha<0.5){
+  int dist=distanceBook(xy);
+  if(dist>0 && dist<=%d && (masks.b>0.5 || dist==1)){
+   vec4 v=sampleEnergy(xy);
+   if(v.a>0.05){
+    float fade=float(%d+1-dist)/float(%d+1);
+    float fadeSteps=ceil(fade*8.0)/8.0;
+    float profile=auraProfile(xy);
+    if(profile>0.28){
+     float opacity=clamp(v.a*(0.46+0.54*profile)*(0.48+0.52*fadeSteps)*%.5f,0.0,1.0);
+     vec3 c=u_int0!=16777216?colorInt(u_int0):v.rgb;
+     result=vec4(c,opacity);
+    }
+   }
+  }
+ }
+ if(bookAlpha>0.5){result.rgb*=1.0-masks.g*%.5f;result.rgb*=1.0-castShadow.r;}
+ fragColor0=result;fragColor1=result;fragColor2=result;
+}
+'''%(radius,phase,expr,sx,sy,radius,radius,radius,radius,.68+.32*t,.4+.6*t)

@@ -1,0 +1,2362 @@
+[
+  {
+    "index": 121,
+    "enchantment": "null_shot",
+    "levels": 3,
+    "family": "null_shot",
+    "theme": "A dark purple arrowhead points into a large black-violet void ring. A thick curved violet pull trail leads from the ring back toward the arrow shaft, making the inward pull clear. The arrowhead and ring form one compact bold emblem.",
+    "palette": [
+      "#4C405E",
+      "#292335",
+      "#C3A0E9"
+    ],
+    "band": "#AD85C2",
+    "motif_tint": "#C3A0E9",
+    "old_index": null,
+    "registry_index": 119,
+    "rarity": "VERY_RARE",
+    "category": "BOW",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 72,
+    "logo_size": 46,
+    "show_minors": true,
+    "effect_description": "§7• §eNull Shot: §fvoid impact §dpulls§f the target toward the shooter.",
+    "placements": [
+      [
+        [
+          8.5,
+          5.0,
+          46
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          8.5,
+          5.0,
+          46
+        ],
+        [
+          48,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          8.5,
+          5.0,
+          46
+        ],
+        [
+          46,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A dark purple arrowhead points into a large black-violet void ring. A thick curved violet pull trail leads from the ring back toward the arrow shaft, making the inward pull clear. The arrowhead and ring form one compact bold emblem. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A short hooked violet pull-arrow with a broad bright point and dark edge. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 122,
+    "enchantment": "entropy_bolt",
+    "levels": 3,
+    "family": "entropy_bolt",
+    "theme": "A wide upright arrowhead contains three bold irregular colored facets, violet, turquoise and amber. A few stepped cracks split the central face while the outer arrowhead stays intact and clearly recognizable.",
+    "palette": [
+      "#594B65",
+      "#2D2939",
+      "#CFB8E0"
+    ],
+    "band": "#B6A2CF",
+    "motif_tint": "#CFB8E0",
+    "old_index": null,
+    "registry_index": 120,
+    "rarity": "EPIC",
+    "category": "BOW",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 68,
+    "logo_size": 44,
+    "show_minors": true,
+    "effect_description": "§7• §eEntropy Bolt: §fapplies a §drandom debuff§f, in shifting colours.",
+    "placements": [
+      [
+        [
+          10.0,
+          6.0,
+          44
+        ],
+        [
+          6,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          10.0,
+          6.0,
+          44
+        ],
+        [
+          8,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          10.0,
+          6.0,
+          44
+        ],
+        [
+          10,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A wide upright arrowhead contains three bold irregular colored facets, violet, turquoise and amber. A few stepped cracks split the central face while the outer arrowhead stays intact and clearly recognizable. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A single three-faceted colored shard with distinct turquoise, violet and amber planes. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 123,
+    "enchantment": "brimstone",
+    "levels": 5,
+    "family": "brimstone",
+    "theme": "A chunky upright arrowhead is wrapped along its lower edges by thick sulfur-yellow and orange flames. Its charcoal metal face shows a clear withered dark crack and one hot golden central highlight.",
+    "palette": [
+      "#604B37",
+      "#302823",
+      "#E5B85C"
+    ],
+    "band": "#C28B4B",
+    "motif_tint": "#E5B85C",
+    "old_index": null,
+    "registry_index": 121,
+    "rarity": "LEGENDARY",
+    "category": "CROSSBOW",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "logo_percent": 74,
+    "logo_size": 47,
+    "show_minors": true,
+    "effect_description": "§7• §eBrimstone: §fTriggers a sulfurous blast on impact that ignites nearby enemies and inflicts §8Wither§f.",
+    "placements": [
+      [
+        [
+          9.0,
+          4.5,
+          47
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          9.0,
+          4.5,
+          47
+        ],
+        [
+          49,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          9.0,
+          4.5,
+          47
+        ],
+        [
+          47,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          9.0,
+          4.5,
+          47
+        ],
+        [
+          51,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          9.0,
+          4.5,
+          47
+        ],
+        [
+          49,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ],
+    "aura_style": "fire",
+    "central_prompt": "A chunky upright arrowhead is wrapped along its lower edges by thick sulfur-yellow and orange flames. Its charcoal metal face shows a clear withered dark crack and one hot golden central highlight. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A sulfur-yellow flame with a thick orange base and dark inner notch. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 124,
+    "enchantment": "scatter",
+    "levels": 1,
+    "family": "scatter",
+    "theme": "Three thick complete arrows fan outward from a common base. The middle arrow points upward, the other two point diagonally outward, and each arrow has a clear triangular head and dark shaft.",
+    "palette": [
+      "#58646B",
+      "#2C353A",
+      "#C9D6DA"
+    ],
+    "band": "#9EA9A4",
+    "motif_tint": "#C9D6DA",
+    "old_index": null,
+    "registry_index": 122,
+    "rarity": "RARE",
+    "category": "CROSSBOW",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 84,
+    "logo_size": 54,
+    "show_minors": false,
+    "effect_description": "§7• §eScatter: §fFires a wide cone of scattered extra arrows devastating at close range.",
+    "placements": [
+      [
+        [
+          6.5,
+          1.0,
+          54
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Three thick complete arrows fan outward from a common base. The middle arrow points upward, the other two point diagonally outward, and each arrow has a clear triangular head and dark shaft. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A single silver arrowhead with a broad triangular tip and short dark shaft. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 125,
+    "enchantment": "torch",
+    "levels": 1,
+    "family": "torch",
+    "theme": "A single Minecraft-style wooden torch stands upright, with a thick dark-brown square handle and a broad stepped yellow-orange flame. The flame has a bright yellow core and darker orange outer pixels.",
+    "palette": [
+      "#69503A",
+      "#352820",
+      "#E5B95B"
+    ],
+    "band": "#C19859",
+    "motif_tint": "#E5B95B",
+    "old_index": null,
+    "registry_index": 123,
+    "rarity": "COMMON",
+    "category": "CROSSBOW",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 67,
+    "logo_size": 43,
+    "show_minors": false,
+    "effect_description": "§7• §eTorch: §fArrows plant a torch where they land.",
+    "placements": [
+      [
+        [
+          9.0,
+          6.5,
+          43
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single Minecraft-style wooden torch stands upright, with a thick dark-brown square handle and a broad stepped yellow-orange flame. The flame has a bright yellow core and darker orange outer pixels. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A compact orange ember with a yellow center and dark red lower edge. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 126,
+    "enchantment": "poison_arrow",
+    "levels": 3,
+    "family": "poison_arrow",
+    "theme": "A wide silver arrowhead pierces a single large bright green poison droplet. The rounded green drop has a pointed top, a dark green edge and a few bold bright facets. The arrowhead remains clear against the droplet.",
+    "palette": [
+      "#496247",
+      "#263729",
+      "#A9DA72"
+    ],
+    "band": "#99BC6A",
+    "motif_tint": "#A9DA72",
+    "old_index": null,
+    "registry_index": 124,
+    "rarity": "COMMON",
+    "category": "BOW",
+    "maximum_declare": 3,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "logo_percent": 73,
+    "logo_size": 47,
+    "show_minors": true,
+    "effect_description": "§7• §ePoison Arrow: §fSpawns an acidic poison cloud whose radius, duration, and potency scale with level.",
+    "placements": [
+      [
+        [
+          8.0,
+          4.5,
+          47
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          8.0,
+          4.5,
+          47
+        ],
+        [
+          48,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          8.0,
+          4.5,
+          47
+        ],
+        [
+          46,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "aura_style": "smoke",
+    "central_prompt": "A wide silver arrowhead pierces a single large bright green poison droplet. The rounded green drop has a pointed top, a dark green edge and a few bold bright facets. The arrowhead remains clear against the droplet. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A single vivid green poison droplet with one pale green highlight and dark rim. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 127,
+    "enchantment": "warp",
+    "levels": 1,
+    "family": "warp",
+    "theme": "A single thick purple arrow passes through a blocky oval teleport portal. The portal has a dark center and a broad luminous violet rim; the arrow head emerges clearly on the right. Both shapes are large and connected.",
+    "palette": [
+      "#55446D",
+      "#2B253B",
+      "#C9A8EE"
+    ],
+    "band": "#AD86D6",
+    "motif_tint": "#C9A8EE",
+    "old_index": null,
+    "registry_index": 125,
+    "rarity": "MYTHIC",
+    "category": "BOW",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 71,
+    "logo_size": 45,
+    "show_minors": false,
+    "effect_description": "§7• §eWarp: §fRandomly teleports the struck target.",
+    "placements": [
+      [
+        [
+          9.5,
+          5.5,
+          45
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single thick purple arrow passes through a blocky oval teleport portal. The portal has a dark center and a broad luminous violet rim; the arrow head emerges clearly on the right. Both shapes are large and connected. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A small violet portal crescent with squared ends and one bright inner edge. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 128,
+    "enchantment": "leech",
+    "levels": 3,
+    "family": "leech",
+    "theme": "A large ruby-red blood droplet overlaps a broad pale silver fang that curves inward toward its center. The droplet has a wide rounded bottom, pointed top and bright red facet; the fang has a thick dark outline.",
+    "palette": [
+      "#673F4B",
+      "#34232A",
+      "#DD858E"
+    ],
+    "band": "#B57B8A",
+    "motif_tint": "#DD858E",
+    "old_index": null,
+    "registry_index": 126,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 68,
+    "logo_size": 44,
+    "show_minors": true,
+    "effect_description": "§7• §eLeech: §fDrains §b8 %/level§f of melee damage as health, briefly slows the target and reduces your exhaustion.",
+    "placements": [
+      [
+        [
+          10.5,
+          6.0,
+          44
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          10.5,
+          6.0,
+          44
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          10.5,
+          6.0,
+          44
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A large ruby-red blood droplet overlaps a broad pale silver fang that curves inward toward its center. The droplet has a wide rounded bottom, pointed top and bright red facet; the fang has a thick dark outline. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A small red blood drop with a bright upper facet and a dark crimson base. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 129,
+    "enchantment": "thunderstruck",
+    "levels": 3,
+    "family": "thunderstruck",
+    "theme": "One broad upright steel arrowhead has a thick bright yellow zigzag lightning bolt crossing its blue-black face. Two solid triangular side edges keep the arrowhead shape clear.",
+    "palette": [
+      "#40586B",
+      "#23303C",
+      "#EEDD73"
+    ],
+    "band": "#C7AD58",
+    "motif_tint": "#EEDD73",
+    "old_index": null,
+    "registry_index": 127,
+    "rarity": "EPIC",
+    "category": "BOW",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 70,
+    "logo_size": 45,
+    "show_minors": true,
+    "effect_description": "§7• §eThunderstruck: §fElectrocuting arrow impact: deals +3 magic lightning damage/lvl and paralyzes the target with Slowness III.",
+    "placements": [
+      [
+        [
+          11.0,
+          5.5,
+          45
+        ],
+        [
+          7,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          11.0,
+          5.5,
+          45
+        ],
+        [
+          9,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          11.0,
+          5.5,
+          45
+        ],
+        [
+          11,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "One broad upright steel arrowhead has a thick bright yellow zigzag lightning bolt crossing its blue-black face. Two solid triangular side edges keep the arrowhead shape clear. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A short bright yellow lightning bolt with two blocky angular turns. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 130,
+    "enchantment": "meteor",
+    "levels": 1,
+    "family": "meteor",
+    "theme": "A large blocky meteor with a dark stony core falls diagonally downward. Broad orange and yellow flame streaks extend upward behind it; chunky charcoal facets and a glowing hot rim make the meteor unmistakable.",
+    "palette": [
+      "#694439",
+      "#352521",
+      "#F1A75C"
+    ],
+    "band": "#BD7A52",
+    "motif_tint": "#F1A75C",
+    "old_index": null,
+    "registry_index": 128,
+    "rarity": "LEGENDARY",
+    "category": "BOW",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 78,
+    "logo_size": 50,
+    "show_minors": true,
+    "effect_description": "§7• §eMeteor: §fSummons a blazing sky meteor that streaks down in flames onto the arrow's impact point.",
+    "placements": [
+      [
+        [
+          5.5,
+          3.0,
+          50
+        ],
+        [
+          5,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A large blocky meteor with a dark stony core falls diagonally downward. Broad orange and yellow flame streaks extend upward behind it; chunky charcoal facets and a glowing hot rim make the meteor unmistakable. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A compact orange falling ember with a bright yellow upper edge and dark red tail. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 131,
+    "enchantment": "disarm",
+    "levels": 3,
+    "family": "disarm",
+    "theme": "A single steel sword tilts away from a wide open armored hand. The sword has a clear bright blade, crossguard and dark grip; the hand is a compact grey gauntlet with three stepped fingers releasing the handle.",
+    "palette": [
+      "#5D6066",
+      "#303037",
+      "#D2D5DA"
+    ],
+    "band": "#AAA69C",
+    "motif_tint": "#D2D5DA",
+    "old_index": null,
+    "registry_index": 129,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "logo_percent": 72,
+    "logo_size": 46,
+    "show_minors": true,
+    "effect_description": "§7• §eDisarm: §fGrants a chance to force a struck monster to drop its held weapon.",
+    "placements": [
+      [
+        [
+          8.5,
+          5.0,
+          46
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          8.5,
+          5.0,
+          46
+        ],
+        [
+          48,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          8.5,
+          5.0,
+          46
+        ],
+        [
+          46,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "aura_style": "impact",
+    "central_prompt": "A single steel sword tilts away from a wide open armored hand. The sword has a clear bright blade, crossguard and dark grip; the hand is a compact grey gauntlet with three stepped fingers releasing the handle. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A small steel sword hilt with a broad crossguard and dark brown grip. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 132,
+    "enchantment": "grapple",
+    "levels": 1,
+    "family": "grapple",
+    "theme": "A single large dark steel grappling hook has two thick upward curved prongs and a central pointed barb. A coiled tan rope joins the sturdy stem at the bottom, creating one connected recognizable hook icon.",
+    "palette": [
+      "#5A5950",
+      "#302F29",
+      "#C7B88D"
+    ],
+    "band": "#B5A875",
+    "motif_tint": "#C7B88D",
+    "old_index": null,
+    "registry_index": 130,
+    "rarity": "UNCOMMON",
+    "category": "BOW",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 71,
+    "logo_size": 45,
+    "show_minors": true,
+    "effect_description": "§7• §eGrapple Arrow: §fLong, powerful pull toward the impact point (strength varies, x1.2–x2.2), or drags the hit target to you while sneaking.",
+    "placements": [
+      [
+        [
+          9.5,
+          5.5,
+          45
+        ],
+        [
+          6,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single large dark steel grappling hook has two thick upward curved prongs and a central pointed barb. A coiled tan rope joins the sturdy stem at the bottom, creating one connected recognizable hook icon. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A short golden-brown rope loop with a thick outline and open center. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 133,
+    "enchantment": "commander",
+    "levels": 1,
+    "family": "commander",
+    "theme": "A single broad iron golem head faces forward, with a rectangular pale iron face, long central nose and dark square eyes. A small blocky white wolf silhouette stands across its lower edge, linking both shapes.",
+    "palette": [
+      "#6C7066",
+      "#333D34",
+      "#DCE4D2"
+    ],
+    "band": "#B7AD81",
+    "motif_tint": "#DCE4D2",
+    "old_index": null,
+    "registry_index": 131,
+    "rarity": "EPIC",
+    "category": "ARMOR_HEAD",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 75,
+    "logo_size": 48,
+    "show_minors": false,
+    "effect_description": "§7• §eCommander: §fChanges Summon Army into a mixed force of wolves and Iron Golems.",
+    "placements": [
+      [
+        [
+          8.5,
+          4.0,
+          48
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single broad iron golem head faces forward, with a rectangular pale iron face, long central nose and dark square eyes. A small blocky white wolf silhouette stands across its lower edge, linking both shapes. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A small white wolf paw print with a broad central pad and three square toes. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 134,
+    "enchantment": "illager_commander",
+    "levels": 1,
+    "family": "illager_commander",
+    "theme": "A single Minecraft illager face looks forward with a large rectangular grey head, thick dark unibrow, long square nose and narrow green eyes. The broad face occupies the whole icon.",
+    "palette": [
+      "#5D665E",
+      "#303C33",
+      "#B5CB9C"
+    ],
+    "band": "#A7B081",
+    "motif_tint": "#B5CB9C",
+    "old_index": null,
+    "registry_index": 132,
+    "rarity": "EPIC",
+    "category": "ARMOR_HEAD",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 77,
+    "logo_size": 49,
+    "show_minors": false,
+    "effect_description": "§7• §eIllager Commander: §fPillager attacks deal 50% less damage; Summon Army creates Illager troops.",
+    "placements": [
+      [
+        [
+          9.0,
+          3.5,
+          49
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single Minecraft illager face looks forward with a large rectangular grey head, thick dark unibrow, long square nose and narrow green eyes. The broad face occupies the whole icon. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A small steel crossbow bolt head with a broad dark-edged triangular tip. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 135,
+    "enchantment": "undead_commander",
+    "levels": 1,
+    "family": "undead_commander",
+    "theme": "A single blocky skeleton skull faces forward with a broad off-white square cranium, two dark square eye sockets and a dark stepped jaw. A small moss-green zombie helmet caps the upper edge.",
+    "palette": [
+      "#566352",
+      "#29362D",
+      "#D7E0BB"
+    ],
+    "band": "#B4B99B",
+    "motif_tint": "#D7E0BB",
+    "old_index": null,
+    "registry_index": 133,
+    "rarity": "EPIC",
+    "category": "ARMOR_HEAD",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 75,
+    "logo_size": 48,
+    "show_minors": false,
+    "effect_description": "§7• §eUndead Commander: §fCuts Zombie and Skeleton damage by 50%; Summon Army calls undead soldiers.",
+    "placements": [
+      [
+        [
+          6.5,
+          4.0,
+          48
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single blocky skeleton skull faces forward with a broad off-white square cranium, two dark square eye sockets and a dark stepped jaw. A small moss-green zombie helmet caps the upper edge. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A small pale square bone with thick blocky knobs on both ends. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 136,
+    "enchantment": "echolocation",
+    "levels": 2,
+    "family": "echolocation",
+    "theme": "One single very large open human eye faces straight toward the viewer. Its thick pale eyelid forms a complete wide almond around a large bright cyan iris and one unmistakable round black central pupil. A small white square glint sits inside the pupil, contrasting strongly with the iris. The whole eye fills the icon and is the only dominant subject. Two short thick stepped sonar arcs join the upper sides of the eyelid.",
+    "palette": [
+      "#405A61",
+      "#24363E",
+      "#A0D0D7"
+    ],
+    "band": "#86B9C3",
+    "motif_tint": "#A0D0D7",
+    "old_index": null,
+    "registry_index": 364,
+    "rarity": "RARE",
+    "category": "ARMOR_HEAD",
+    "maximum_declare": 2,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 65,
+    "logo_size": 42,
+    "show_minors": false,
+    "effect_description": "§7• §eEcholocation: §fIn darkness (< 8), emits a sonar pulse highlighting nearby creatures.",
+    "placements": [
+      [
+        [
+          10.5,
+          3.0,
+          42
+        ]
+      ],
+      [
+        [
+          10.5,
+          3.0,
+          42
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "One single very large open human eye faces straight toward the viewer. Its thick pale eyelid forms a complete wide almond around a large bright cyan iris and one unmistakable round black central pupil. A small white square glint sits inside the pupil, contrasting strongly with the iris. The whole eye fills the icon and is the only dominant subject. Two short thick stepped sonar arcs join the upper sides of the eyelid. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A compact cyan stepped sound-wave arc with a broad bright inner edge and a dark blue outer edge. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 137,
+    "enchantment": "omniscient_perception",
+    "levels": 1,
+    "family": "echolocation",
+    "theme": "One single very large open human eye faces straight toward the viewer. Its thick pale eyelid forms a complete wide almond around a large bright cyan iris and one unmistakable round black central pupil. A small white square glint sits inside the pupil, contrasting strongly with the iris. The whole eye fills the icon and is the only dominant subject. Two short thick stepped sonar arcs join the upper sides of the eyelid.",
+    "palette": [
+      "#4C3A78",
+      "#293343",
+      "#F1CC72"
+    ],
+    "band": "#D2ACDF",
+    "motif_tint": "#F1CC72",
+    "old_index": null,
+    "registry_index": 134,
+    "rarity": "EPIC",
+    "category": "ARMOR_HEAD",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 82,
+    "logo_size": 52,
+    "show_minors": false,
+    "effect_description": "§7• §eOmniscient Perception: §fHighlights all creatures within §b24 blocks§f every §e2s§f, day or night.",
+    "placements": [
+      [
+        [
+          6.0,
+          0,
+          52
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "One single very large open human eye faces straight toward the viewer. Its thick pale eyelid forms a complete wide almond around a large bright cyan iris and one unmistakable round black central pupil. A small white square glint sits inside the pupil, contrasting strongly with the iris. The whole eye fills the icon and is the only dominant subject. Two short thick stepped sonar arcs join the upper sides of the eyelid. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A compact cyan stepped sound-wave arc with a broad bright inner edge and a dark blue outer edge. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 138,
+    "enchantment": "veil",
+    "levels": 1,
+    "family": "veil",
+    "theme": "A single large rounded kite shield faces forward, covered by one wide purple translucent-looking cloth fold. The shield has a thick silver rim and one bright central vertical ridge; both shield and protective veil are clearly recognizable.",
+    "palette": [
+      "#554D6B",
+      "#2E293C",
+      "#C9BBE0"
+    ],
+    "band": "#B4A3CA",
+    "motif_tint": "#C9BBE0",
+    "old_index": null,
+    "registry_index": 135,
+    "rarity": "MYTHIC",
+    "category": "ARMOR_HEAD",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 72,
+    "logo_size": 46,
+    "show_minors": false,
+    "effect_description": "§7• §eVeil: §fReduces projectile and magic damage taken by §a45%§f, and all other incoming damage by §a18%§f.",
+    "placements": [
+      [
+        [
+          9.5,
+          5.0,
+          46
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single large rounded kite shield faces forward, covered by one wide purple translucent-looking cloth fold. The shield has a thick silver rim and one bright central vertical ridge; both shield and protective veil are clearly recognizable. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A short violet cloth wisp with a broad folded curve and pale rim. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 139,
+    "enchantment": "mystic_mind",
+    "levels": 1,
+    "family": "mystic_mind",
+    "theme": "A single blocky human head in profile contains one large luminous green experience orb inside its dark open silhouette. A thick angular forehead and jaw surround the bright orb, which dominates the center.",
+    "palette": [
+      "#4C644C",
+      "#29372F",
+      "#B5E88A"
+    ],
+    "band": "#A8BC6F",
+    "motif_tint": "#B5E88A",
+    "old_index": null,
+    "registry_index": 136,
+    "rarity": "RARE",
+    "category": "ARMOR_HEAD",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 70,
+    "logo_size": 45,
+    "show_minors": false,
+    "effect_description": "§7• §eMystic Mind: §fGrants 2 experience points per level every 10 seconds.",
+    "placements": [
+      [
+        [
+          11.0,
+          5.5,
+          45
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single blocky human head in profile contains one large luminous green experience orb inside its dark open silhouette. A thick angular forehead and jaw surround the bright orb, which dominates the center. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A single lime-green experience orb with a dark green lower rim and bright square highlight. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 140,
+    "enchantment": "assimilation",
+    "levels": 1,
+    "family": "assimilation",
+    "theme": "A single large red Minecraft apple with a square-edged outline, a brown stem and one green leaf. One broad bite-shaped notch on the right reveals pale golden flesh; the recognizable apple fills the icon.",
+    "palette": [
+      "#65483C",
+      "#362A25",
+      "#D78D6B"
+    ],
+    "band": "#C69568",
+    "motif_tint": "#D78D6B",
+    "old_index": null,
+    "registry_index": 137,
+    "rarity": "UNCOMMON",
+    "category": "ARMOR_HEAD",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 71,
+    "logo_size": 45,
+    "show_minors": false,
+    "effect_description": "§7• §eAssimilation: §fAutomatically eats food from inventory when hungry.",
+    "placements": [
+      [
+        [
+          8.0,
+          5.5,
+          45
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single large red Minecraft apple with a square-edged outline, a brown stem and one green leaf. One broad bite-shaped notch on the right reveals pale golden flesh; the recognizable apple fills the icon. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A small golden food crumb with a broad ochre edge and one pale highlight. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 141,
+    "enchantment": "inner_fear",
+    "levels": 1,
+    "family": "inner_fear",
+    "theme": "A single dark shadowy face looks forward with two large pale cyan square eyes, a wide furrowed brow and a small downturned mouth. Thick charcoal contours form an ominous compact mask.",
+    "palette": [
+      "#3F4D58",
+      "#232E37",
+      "#ABD3D8"
+    ],
+    "band": "#86A9AF",
+    "motif_tint": "#ABD3D8",
+    "old_index": null,
+    "registry_index": 138,
+    "rarity": "VERY_RARE",
+    "category": "ARMOR_CHEST",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 70,
+    "logo_size": 45,
+    "show_minors": false,
+    "effect_description": "§7• §eInner Fear: §fMelee attackers receive Weakness and Slowness for 4 seconds; level increases both amplifiers.",
+    "placements": [
+      [
+        [
+          9.0,
+          5.5,
+          45
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single dark shadowy face looks forward with two large pale cyan square eyes, a wide furrowed brow and a small downturned mouth. Thick charcoal contours form an ominous compact mask. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A small pale cyan jagged fear spark with two broad angular points. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 142,
+    "enchantment": "wardenspine",
+    "levels": 3,
+    "family": "wardenspine",
+    "theme": "A single Minecraft Warden head faces forward with two thick turquoise horn-like antennae curving upward, a broad deep teal face, and a bright cyan rib-shaped sonic mark across its chest-like lower edge.",
+    "palette": [
+      "#385A5C",
+      "#1E3439",
+      "#8AD6CB"
+    ],
+    "band": "#7EB9AD",
+    "motif_tint": "#8AD6CB",
+    "old_index": null,
+    "registry_index": 139,
+    "rarity": "LEGENDARY",
+    "category": "ARMOR_CHEST",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 77,
+    "logo_size": 49,
+    "show_minors": true,
+    "effect_description": "§7• §eWardenspine: §fReflects §b2.5§f sonic thorns damage per level back at any attacker who strikes you.",
+    "placements": [
+      [
+        [
+          7.5,
+          3.5,
+          49
+        ],
+        [
+          6,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.5,
+          49
+        ],
+        [
+          8,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.5,
+          49
+        ],
+        [
+          10,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single Minecraft Warden head faces forward with two thick turquoise horn-like antennae curving upward, a broad deep teal face, and a bright cyan rib-shaped sonic mark across its chest-like lower edge. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A short cyan sonic ripple with a bright inner ridge and dark teal edge. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 143,
+    "enchantment": "punching_armor",
+    "levels": 10,
+    "family": "punching_armor",
+    "theme": "A single iron chestplate faces forward with broad square shoulders and a thick dark rim. A large blocky armored fist extends straight out from the center, with four squared knuckles clearly defined.",
+    "palette": [
+      "#60656A",
+      "#30353A",
+      "#CBD1D1"
+    ],
+    "band": "#B6AAA0",
+    "motif_tint": "#CBD1D1",
+    "old_index": null,
+    "registry_index": 140,
+    "rarity": "RARE",
+    "category": "ARMOR_CHEST",
+    "maximum_declare": 10,
+    "aura_levels": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "logo_percent": 75,
+    "logo_size": 48,
+    "show_minors": true,
+    "effect_description": "§7• §ePunching Armor: §fAttackers are knocked back when they hit you.",
+    "placements": [
+      [
+        [
+          8.5,
+          4.0,
+          48
+        ],
+        [
+          51,
+          25,
+          9
+        ],
+        [
+          34,
+          49,
+          9
+        ]
+      ],
+      [
+        [
+          8.5,
+          4.0,
+          48
+        ],
+        [
+          49,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          8.5,
+          4.0,
+          48
+        ],
+        [
+          47,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          8.5,
+          4.0,
+          48
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          8.5,
+          4.0,
+          48
+        ],
+        [
+          49,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          8.5,
+          4.0,
+          48
+        ],
+        [
+          47,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          8.5,
+          4.0,
+          48
+        ],
+        [
+          51,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          8.5,
+          4.0,
+          48
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          8.5,
+          4.0,
+          48
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ],
+      [
+        [
+          8.5,
+          4.0,
+          48
+        ],
+        [
+          51,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "aura_style": "impact",
+    "central_prompt": "A single iron chestplate faces forward with broad square shoulders and a thick dark rim. A large blocky armored fist extends straight out from the center, with four squared knuckles clearly defined. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A compact grey impact wedge has one pale edge and a broad dark base. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 144,
+    "enchantment": "adrenaline",
+    "levels": 3,
+    "family": "adrenaline",
+    "theme": "A single bright red heart with a broad stepped outline contains a thick golden lightning bolt. The heart has two square lobes and a pointed bottom; the lightning remains clearly visible against the red center.",
+    "palette": [
+      "#6B4247",
+      "#39272C",
+      "#E9A18A"
+    ],
+    "band": "#C68977",
+    "motif_tint": "#E9A18A",
+    "old_index": null,
+    "registry_index": 141,
+    "rarity": "RARE",
+    "category": "ARMOR_CHEST",
+    "maximum_declare": 3,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "logo_percent": 71,
+    "logo_size": 45,
+    "show_minors": true,
+    "effect_description": "§7• §eAdrenaline: §fBelow 40% health, grants emergency Speed and Resistance.",
+    "placements": [
+      [
+        [
+          11.0,
+          5.5,
+          45
+        ],
+        [
+          7,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          11.0,
+          5.5,
+          45
+        ],
+        [
+          9,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          11.0,
+          5.5,
+          45
+        ],
+        [
+          11,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "aura_style": "blood_down",
+    "central_prompt": "A single bright red heart with a broad stepped outline contains a thick golden lightning bolt. The heart has two square lobes and a pointed bottom; the lightning remains clearly visible against the red center. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A short warm gold lightning bolt with a thick dark red outline. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 145,
+    "enchantment": "strafe",
+    "levels": 3,
+    "family": "strafe",
+    "theme": "A pair of broad silver arrows point in opposite horizontal directions from a shared center. Two short cyan motion lines extend beside them, making sideways evasion clear with one compact readable silhouette.",
+    "palette": [
+      "#4B6472",
+      "#273840",
+      "#B8DFEB"
+    ],
+    "band": "#93B6C5",
+    "motif_tint": "#B8DFEB",
+    "old_index": null,
+    "registry_index": 142,
+    "rarity": "UNCOMMON",
+    "category": "ARMOR_CHEST",
+    "maximum_declare": 3,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "logo_percent": 72,
+    "logo_size": 46,
+    "show_minors": true,
+    "effect_description": "§7• §eStrafe: §fBoosts side-strafing speed by §b+8%§f per level and grants a chance to sidestep incoming projectiles.",
+    "placements": [
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          5,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          7,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          9,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "aura_style": "sweep",
+    "central_prompt": "A pair of broad silver arrows point in opposite horizontal directions from a shared center. Two short cyan motion lines extend beside them, making sideways evasion clear with one compact readable silhouette. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A small pale blue sideways arrow with a thick triangular head. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 146,
+    "enchantment": "amphibious",
+    "levels": 1,
+    "family": "amphibious",
+    "theme": "A single Minecraft-style blue fish faces right with a square head, one dark eye, broad angular tail and pale blue fins. A thick curled turquoise wave rises along its lower edge, connected to the fish.",
+    "palette": [
+      "#406578",
+      "#243B49",
+      "#A0DAE8"
+    ],
+    "band": "#78B3C8",
+    "motif_tint": "#A0DAE8",
+    "old_index": null,
+    "registry_index": 143,
+    "rarity": "UNCOMMON",
+    "category": "ARMOR_CHEST",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 73,
+    "logo_size": 47,
+    "show_minors": false,
+    "effect_description": "§7• §eAmphibious: §fGrants Water Breathing and Dolphin's Grace while swimming.",
+    "placements": [
+      [
+        [
+          8.0,
+          4.5,
+          47
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single Minecraft-style blue fish faces right with a square head, one dark eye, broad angular tail and pale blue fins. A thick curled turquoise wave rises along its lower edge, connected to the fish. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A single round cyan water bubble with a dark blue rim and bright corner. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 147,
+    "enchantment": "slide",
+    "levels": 3,
+    "family": "slide",
+    "theme": "A single sturdy steel boot points right and rests on a broad cyan sliding streak. The boot has a thick dark sole and angular cuff, while two short stepped speed lines trail to the left.",
+    "palette": [
+      "#526774",
+      "#2C3C45",
+      "#B5DAE3"
+    ],
+    "band": "#A2BDCB",
+    "motif_tint": "#B5DAE3",
+    "old_index": null,
+    "registry_index": 144,
+    "rarity": "RARE",
+    "category": "ARMOR_LEGS",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 74,
+    "logo_size": 47,
+    "show_minors": true,
+    "effect_description": "§7• §eSlide: §fSneaking during a sprint launches a fast power slide that sweeps and slows enemies in your path.",
+    "placements": [
+      [
+        [
+          8.5,
+          4.5,
+          47
+        ],
+        [
+          6,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          8.5,
+          4.5,
+          47
+        ],
+        [
+          8,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          8.5,
+          4.5,
+          47
+        ],
+        [
+          10,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single sturdy steel boot points right and rests on a broad cyan sliding streak. The boot has a thick dark sole and angular cuff, while two short stepped speed lines trail to the left. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A short cyan speed streak with a broad tapered right tip. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 148,
+    "enchantment": "dash",
+    "levels": 3,
+    "family": "dash",
+    "theme": "A single sturdy steel boot points diagonally upward and right. One large bright blue forward arrow extends from its toe, and a short stepped motion trail follows its dark sole.",
+    "palette": [
+      "#4C637A",
+      "#293846",
+      "#B9D9EE"
+    ],
+    "band": "#8FB4D6",
+    "motif_tint": "#B9D9EE",
+    "old_index": null,
+    "registry_index": 145,
+    "rarity": "RARE",
+    "category": "ARMOR_LEGS",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 74,
+    "logo_size": 47,
+    "show_minors": true,
+    "effect_description": "§7• §eDash: §fStarting a sprint launches a swift forward dash with brief incoming projectile evasion.",
+    "placements": [
+      [
+        [
+          9.0,
+          4.5,
+          47
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          9.0,
+          4.5,
+          47
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          9.0,
+          4.5,
+          47
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single sturdy steel boot points diagonally upward and right. One large bright blue forward arrow extends from its toe, and a short stepped motion trail follows its dark sole. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A compact bright blue forward arrow has a broad point and short thick shaft. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 149,
+    "enchantment": "basic_leap_power",
+    "levels": 3,
+    "family": "basic_leap_power",
+    "theme": "A single sturdy blocky boot points upward, with a wide sole and a thick outlined shaft. Two connected angular upward motion strokes rise from the heel. The boot remains the large central shape and its stepping sole is unmistakable.",
+    "palette": [
+      "#465D46",
+      "#2C3B31",
+      "#B9E6AD"
+    ],
+    "band": "#BBA469",
+    "motif_tint": "#B9E6AD",
+    "old_index": null,
+    "registry_index": 147,
+    "rarity": "COMMON",
+    "category": "ARMOR_LEGS",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 66,
+    "logo_size": 42,
+    "show_minors": true,
+    "effect_description": "§7• §eBasic Leap Power: §fContinuously grants §aJump Boost§f scaling with enchantment level.",
+    "placements": [
+      [
+        [
+          12.5,
+          7.0,
+          42
+        ],
+        [
+          7,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          12.5,
+          7.0,
+          42
+        ],
+        [
+          9,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          12.5,
+          7.0,
+          42
+        ],
+        [
+          11,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A single sturdy blocky boot points upward, with a wide sole and a thick outlined shaft. Two connected angular upward motion strokes rise from the heel. The boot remains the large central shape and its stepping sole is unmistakable. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A small upright mint-green angular upward arrow has a broad head and a short thick stem. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 150,
+    "enchantment": "leap_power",
+    "levels": 5,
+    "family": "basic_leap_power",
+    "theme": "A single sturdy blocky boot points upward, with a wide sole and a thick outlined shaft. Two connected angular upward motion strokes rise from the heel. The boot remains the large central shape and its stepping sole is unmistakable.",
+    "palette": [
+      "#354E7C",
+      "#2B3D39",
+      "#F5D172"
+    ],
+    "band": "#D6AD58",
+    "motif_tint": "#F5D172",
+    "old_index": null,
+    "registry_index": 146,
+    "rarity": "RARE",
+    "category": "ARMOR_LEGS",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "logo_percent": 84,
+    "logo_size": 54,
+    "show_minors": true,
+    "effect_description": "§7• §eLeap Power: §fGrants strong §aJump Boost§f and propels you forward when jumping out of a sprint.",
+    "placements": [
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          5,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          7,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          9,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          5,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          7,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ],
+    "aura_style": "vortex",
+    "central_prompt": "A single sturdy blocky boot points upward, with a wide sole and a thick outlined shaft. Two connected angular upward motion strokes rise from the heel. The boot remains the large central shape and its stepping sole is unmistakable. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A small upright mint-green angular upward arrow has a broad head and a short thick stem. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones show the material while keeping the dominant silhouette clear."
+  }
+]
