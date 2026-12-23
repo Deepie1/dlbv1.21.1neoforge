@@ -1,0 +1,1202 @@
+{
+  "feigenbaum_cascade": [
+    "A large turquoise crystal tree has one thick trunk dividing into two branches, then four square-stepped branches. Its clear repeated splitting is the dominant shape.",
+    "A short turquoise forked energy branch with a bright thick stem.",
+    [
+      "#545366",
+      "#59E4E6",
+      "#A561DF"
+    ],
+    "shadow"
+  ],
+  "sandpile_critical": [
+    "A broad golden sand pile has a clear triangular silhouette and one stepped avalanche tumbling down its right side. Individual large grains cluster along the slope.",
+    "A small ochre falling sand grain with a bright facet.",
+    [
+      "#65616B",
+      "#66D8D6",
+      "#A56BE0"
+    ],
+    "shadow"
+  ],
+  "titan_grasp": [
+    "A huge frontal stone hand has four wide blocky fingers curling inward and a heavy thumb. Deep dark joints separate its chunky stone fingers.",
+    "A small grey stone fragment with a pale top face.",
+    [
+      "#554E49",
+      "#483323",
+      "#D4B08A"
+    ],
+    "shadow"
+  ],
+  "miasma_shroud": [
+    "A single deep green hooded shroud surrounds a large toxic green vapor curl. The hood has a wide dark hollow opening and blocky frayed edges.",
+    "A small olive poison wisp with a pale green tip.",
+    [
+      "#4D6945",
+      "#263B2C",
+      "#D6C74A"
+    ],
+    "smoke"
+  ],
+  "plague_nova": [
+    "A large bright green poison droplet bursts outward in three thick jagged rays. Its round dark green center and luminous outline dominate the emblem.",
+    "A small yellow-green toxic droplet.",
+    [
+      "#3D5134",
+      "#362A3F",
+      "#82A34B"
+    ],
+    "spores"
+  ],
+  "eclipse_veil": [
+    "A single dark violet eclipsed sun faces forward, its broad black round disk framed by a narrow pale golden crescent. The disk has a clean thick stepped edge.",
+    "A small gold and violet eclipse crescent.",
+    [
+      "#2D224B",
+      "#161222",
+      "#A16ED3"
+    ],
+    "crescent"
+  ],
+  "null_rift": [
+    "A single large jagged violet fissure splits a dark circular stone disk from top to bottom. The bright torn gap is bold and connects the upper and lower edges.",
+    "A small purple angular rift fragment.",
+    [
+      "#38224B",
+      "#100E19",
+      "#9518E2"
+    ],
+    "rift"
+  ],
+  "horizon_gate": [
+    "A large upright dark violet portal has a thick angular rectangular frame and a bright inward-curving center. Its lower corners are broad and the open gate is unmistakable.",
+    "A small violet inward-pointing portal wisp.",
+    [
+      "#4B5295",
+      "#111323",
+      "#9518E2"
+    ],
+    "horizon"
+  ],
+  "chain_collapse": [
+    "Three oversized dark steel chain links form a vertical connected chain. The middle link has one wide glowing violet break, making the collapsing links clear.",
+    "A small broken silver chain link.",
+    [
+      "#383146",
+      "#171521",
+      "#716B83"
+    ],
+    "shadow"
+  ],
+  "sandstorm_dune": [
+    "A large ochre sand dune curls upward into a thick sweeping sandstorm crest. Its broad lower mound and rightward motion remain clearly visible.",
+    "A small ochre windblown sand wedge.",
+    [
+      "#A9784B",
+      "#513B2B",
+      "#C99A5B"
+    ],
+    "sand"
+  ],
+  "tempest": [
+    "A large teal cyclone tapers into a thick dark lower point and curls around one bright hollow eye. Its broad stepped spiral bands stay connected.",
+    "A small curved cyan wind streak.",
+    [
+      "#50B7BE",
+      "#253C4D",
+      "#A2DCE0"
+    ],
+    "vortex"
+  ],
+  "thorn_maw": [
+    "A single dark green plant maw faces forward with broad curling thorn-covered jaws and a deep hollow mouth. Two large inward-pointing ivory thorns are prominent.",
+    "A small curved green thorn with a dark base.",
+    [
+      "#31513A",
+      "#382719",
+      "#94B859"
+    ],
+    "shadow"
+  ],
+  "verdant_sap_bloom": [
+    "A single sacred green tree grows from a large amber sap droplet, with a wide trunk and three blocky leafy boughs. The droplet and tree form one icon.",
+    "A small amber sap drop with a green rim.",
+    [
+      "#3E7B45",
+      "#4B3526",
+      "#E2B84F"
+    ],
+    "holy"
+  ],
+  "wildwood_awakening": [
+    "A single ancient dark-brown tree has a wide twisted trunk, a blocky green crown and three large roots spreading below. Its recognizable tree silhouette fills the icon.",
+    "A single short green root sprout.",
+    [
+      "#586C42",
+      "#42372A",
+      "#A8B57C"
+    ],
+    "flora"
+  ],
+  "sharp_edge": [
+    "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "A short silver cutting glint with a dark rim.",
+    [
+      "#776D5D",
+      "#30343B",
+      "#948D80"
+    ],
+    "shadow"
+  ],
+  "reinforced_sharpness": [
+    "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "A short silver cutting glint with a dark rim.",
+    [
+      "#696C70",
+      "#30343B",
+      "#A7AEB2"
+    ],
+    "shadow"
+  ],
+  "sharpened_sharpness": [
+    "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "A short silver cutting glint with a dark rim.",
+    [
+      "#647588",
+      "#30343B",
+      "#B0C2D2"
+    ],
+    "edge"
+  ],
+  "advanced_sharpness": [
+    "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "A short silver cutting glint with a dark rim.",
+    [
+      "#607D91",
+      "#30343B",
+      "#ABB7C0"
+    ],
+    "shadow"
+  ],
+  "ultra_sharpness": [
+    "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "A short silver cutting glint with a dark rim.",
+    [
+      "#635C8A",
+      "#30343B",
+      "#ABB1DF"
+    ],
+    "prism"
+  ],
+  "extreme_sharpness": [
+    "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "A short silver cutting glint with a dark rim.",
+    [
+      "#525D68",
+      "#30343B",
+      "#E4D0BE"
+    ],
+    "shadow"
+  ],
+  "supreme_sharpness": [
+    "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "A short silver cutting glint with a dark rim.",
+    [
+      "#C69B36",
+      "#30343B",
+      "#F5C84E"
+    ],
+    "royal"
+  ],
+  "promising_blade": [
+    "A single huge frontal stone helmet has two wide armored cheek plates, a dark eye slit and one bright diagonal fracture across its center. Its massive silhouette is clear.",
+    "A small angular stone armor chip.",
+    [
+      "#6A7078",
+      "#252A31",
+      "#C4D0D9"
+    ],
+    "shadow"
+  ],
+  "giant_slayer": [
+    "A single huge frontal stone helmet has two wide armored cheek plates, a dark eye slit and one bright diagonal fracture across its center. Its massive silhouette is clear.",
+    "A small angular stone armor chip.",
+    [
+      "#887B6C",
+      "#44372F",
+      "#B9936B"
+    ],
+    "shadow"
+  ],
+  "titan_slayer": [
+    "A single huge frontal stone helmet has two wide armored cheek plates, a dark eye slit and one bright diagonal fracture across its center. Its massive silhouette is clear.",
+    "A small angular stone armor chip.",
+    [
+      "#55545A",
+      "#373434",
+      "#C8B499"
+    ],
+    "impact"
+  ],
+  "swift_strike": [
+    "A single upright steel sword is crossed by one broad cyan forward speed streak. The full sword has a long blade, crossguard and visible grip.",
+    "A short cyan speed wedge.",
+    [
+      "#4F7D9B",
+      "#25394B",
+      "#79DDE0"
+    ],
+    "shadow"
+  ],
+  "extension": [
+    "A single straight steel spear stretches diagonally upward, with a large triangular point and an unusually long visible shaft.",
+    "A small silver spear tip.",
+    [
+      "#565173",
+      "#272B45",
+      "#77AFC6"
+    ],
+    "shadow"
+  ],
+  "cursed_blade": [
+    "A single upright cracked dark violet sword has a clear blade, crossguard and grip. A large red fracture runs down its blade, conveying a dangerous curse.",
+    "A tiny red cracked sword fragment.",
+    [
+      "#51465F",
+      "#211D2A",
+      "#B4AAA1"
+    ],
+    "shadow"
+  ],
+  "battle_hardened": [
+    "A broad iron chestplate faces forward with square shoulders, a thick dark rim and one prominent repaired diagonal seam.",
+    "A small steel armor plate with a dark edge.",
+    [
+      "#654A37",
+      "#494B4D",
+      "#A27850"
+    ],
+    "shadow"
+  ],
+  "new_edge": [
+    "A single upright newly forged silver blade has a clear pointed tip, thick bright edge and dark central ridge. The complete blade and hilt are visible.",
+    "A small clean silver cutting glint.",
+    [
+      "#343E50",
+      "#86B6CA",
+      "#D5BC7C"
+    ],
+    "shadow"
+  ],
+  "combo_slash": [
+    "Three thick silver slash marks sweep diagonally upward in the same direction. They overlap at one broad base and progressively lengthen.",
+    "A short violet angular slash streak.",
+    [
+      "#624166",
+      "#262333",
+      "#C4A9D0"
+    ],
+    "shadow"
+  ],
+  "bloodthirst": [
+    "A single large crimson heart has two blocky upper lobes and a pointed lower tip. One thick silver fang curves toward its bright red center, forming a connected emblem.",
+    "A small crimson blood droplet.",
+    [
+      "#4F2533",
+      "#302830",
+      "#D86C67"
+    ],
+    "blood_in"
+  ],
+  "bloodthirsty": [
+    "A single large crimson heart has two blocky upper lobes and a pointed lower tip. One thick silver fang curves toward its bright red center, forming a connected emblem.",
+    "A small crimson blood droplet.",
+    [
+      "#7D2C3A",
+      "#3E1F2B",
+      "#CF4A50"
+    ],
+    "blood_out"
+  ],
+  "blood_drinkers_edge": [
+    "A single large crimson heart has two blocky upper lobes and a pointed lower tip. One thick silver fang curves toward its bright red center, forming a connected emblem.",
+    "A small crimson blood droplet.",
+    [
+      "#6C1B30",
+      "#34151E",
+      "#CB4B55"
+    ],
+    "blood_down"
+  ],
+  "blood_pact": [
+    "A single large crimson heart has two blocky upper lobes and a pointed lower tip. One thick silver fang curves toward its bright red center, forming a connected emblem.",
+    "A small crimson blood droplet.",
+    [
+      "#542435",
+      "#A93A4C",
+      "#69476F"
+    ],
+    "blood_in"
+  ],
+  "blood_transfusion": [
+    "A single large crimson heart has two blocky upper lobes and a pointed lower tip. One thick silver fang curves toward its bright red center, forming a connected emblem.",
+    "A small crimson blood droplet.",
+    [
+      "#A54250",
+      "#673043",
+      "#D9807B"
+    ],
+    "blood_out"
+  ],
+  "blood_edge": [
+    "A single large crimson heart has two blocky upper lobes and a pointed lower tip. One thick silver fang curves toward its bright red center, forming a connected emblem.",
+    "A small crimson blood droplet.",
+    [
+      "#642437",
+      "#BD4751",
+      "#80AC67"
+    ],
+    "edge"
+  ],
+  "wither_edge": [
+    "One complete dark charcoal sword stands upright, with a broad blade, clear crossguard and grip. A thick violet withered crack runs down its blade.",
+    "A small withered violet fragment.",
+    [
+      "#665F65",
+      "#242328",
+      "#B2A6A1"
+    ],
+    "wither"
+  ],
+  "wither_blade": [
+    "One complete dark charcoal sword stands upright, with a broad blade, clear crossguard and grip. A thick violet withered crack runs down its blade.",
+    "A small withered violet fragment.",
+    [
+      "#66616A",
+      "#25212C",
+      "#B8ACA0"
+    ],
+    "shadow"
+  ],
+  "minor_crit_rate": [
+    "A single thick four-point critical impact star surrounds a bright square center. Its long horizontal and vertical points are clearly different from short diagonal facets.",
+    "A small sharp silver impact spark.",
+    [
+      "#6A7078",
+      "#252A31",
+      "#C4D0D9"
+    ],
+    "impact"
+  ],
+  "crit_rate": [
+    "A single thick four-point critical impact star surrounds a bright square center. Its long horizontal and vertical points are clearly different from short diagonal facets.",
+    "A small sharp silver impact spark.",
+    [
+      "#506E8A",
+      "#1B2B47",
+      "#D9A93F"
+    ],
+    "shadow"
+  ],
+  "minor_dive_strike": [
+    "A broad steel arrowhead points straight down into one thick angular orange shockwave. The arrowhead and its low impact edge form a single connected shape.",
+    "A small downward orange impact wedge.",
+    [
+      "#6A7078",
+      "#252A31",
+      "#C4D0D9"
+    ],
+    "shadow"
+  ],
+  "dive_strike": [
+    "A broad steel arrowhead points straight down into one thick angular orange shockwave. The arrowhead and its low impact edge form a single connected shape.",
+    "A small downward orange impact wedge.",
+    [
+      "#315774",
+      "#293741",
+      "#536C7B"
+    ],
+    "shadow"
+  ],
+  "meteoric_slam": [
+    "A broad steel arrowhead points straight down into one thick angular orange shockwave. The arrowhead and its low impact edge form a single connected shape.",
+    "A small downward orange impact wedge.",
+    [
+      "#54362F",
+      "#28252B",
+      "#EE9D38"
+    ],
+    "impact"
+  ],
+  "sweeping_enhancement": [
+    "One broad silver crescent-shaped sword slash curves from lower left to upper right. Its thick dark-edged middle and two tapered tips form a clear single sweep.",
+    "A short silver curved slash fragment.",
+    [
+      "#6A7078",
+      "#252A31",
+      "#C4D0D9"
+    ],
+    "shadow"
+  ],
+  "reinforced_sweeping": [
+    "One broad silver crescent-shaped sword slash curves from lower left to upper right. Its thick dark-edged middle and two tapered tips form a clear single sweep.",
+    "A short silver curved slash fragment.",
+    [
+      "#6A7078",
+      "#252A31",
+      "#C4D0D9"
+    ],
+    "shadow"
+  ],
+  "annihilating_sweep": [
+    "One broad silver crescent-shaped sword slash curves from lower left to upper right. Its thick dark-edged middle and two tapered tips form a clear single sweep.",
+    "A short silver curved slash fragment.",
+    [
+      "#536978",
+      "#27313A",
+      "#A8BBC2"
+    ],
+    "sweep"
+  ],
+  "sweeping_fire": [
+    "One broad orange flaming sword slash curves from lower left to upper right. Two thick attached flame tongues rise from its dark red cutting edge.",
+    "A small yellow-orange flame.",
+    [
+      "#6A7078",
+      "#252A31",
+      "#C4D0D9"
+    ],
+    "shadow"
+  ],
+  "fiery_sweep": [
+    "One broad orange flaming sword slash curves from lower left to upper right. Two thick attached flame tongues rise from its dark red cutting edge.",
+    "A small yellow-orange flame.",
+    [
+      "#8F3327",
+      "#2D2425",
+      "#F6A83D"
+    ],
+    "fire"
+  ],
+  "sweeping_burn_slash": [
+    "A single broad red-orange curved flaming blade sweep rises from left to right, with a dark steel edge and two chunky flames.",
+    "A small orange flame with a red base.",
+    [
+      "#44282A",
+      "#302D32",
+      "#C47742"
+    ],
+    "fire"
+  ],
+  "unbreakable": [
+    "A single intact silver shield faces forward with a wide upper edge, pointed lower tip and thick dark rim. A bright continuous steel center ridge shows its strength.",
+    "A small silver shield fragment with a bright ridge.",
+    [
+      "#788E96",
+      "#252E34",
+      "#35444D"
+    ],
+    "shadow"
+  ],
+  "soul_bound": [
+    "A single luminous blue-green soul flame is wrapped by one thick silver chain link. The large flame and closed link form one connected emblem.",
+    "A small pale cyan soul flame.",
+    [
+      "#514C79",
+      "#29273F",
+      "#5DA9A5"
+    ],
+    "shadow"
+  ],
+  "beheading": [
+    "A broad upright iron axe blade rests beside a large dark skull silhouette. Its solid cutting edge and the skull face are distinct and connected at the base.",
+    "A short silver axe blade tip.",
+    [
+      "#66666B",
+      "#29272B",
+      "#DD9A60"
+    ],
+    "edge"
+  ],
+  "decapitation": [
+    "A single frontal pale skeleton skull has two square dark eye sockets and a heavy blocky jaw. A short silver axe edge crosses its lower rim.",
+    "A small pale blocky bone.",
+    [
+      "#463730",
+      "#292828",
+      "#C6B69A"
+    ],
+    "shadow"
+  ],
+  "guillotine": [
+    "A single heavy silver guillotine blade hangs point-down inside two short dark brown supports. The broad diagonal edge is clearly visible.",
+    "A small descending steel wedge.",
+    [
+      "#5D3439",
+      "#242327",
+      "#92979A"
+    ],
+    "shadow"
+  ],
+  "army_summon": [
+    "A single frontal steel helmet has a broad square faceplate, dark horizontal eye slit and two thick shoulders beneath. One upright banner rises behind the helmet.",
+    "A small grey upright soldier shield.",
+    [
+      "#6A7078",
+      "#252A31",
+      "#C4D0D9"
+    ],
+    "shadow"
+  ],
+  "summon_army": [
+    "A single frontal steel helmet has a broad square faceplate, dark horizontal eye slit and two thick shoulders beneath. One upright banner rises behind the helmet.",
+    "A small grey upright soldier shield.",
+    [
+      "#687A70",
+      "#273D39",
+      "#80BC91"
+    ],
+    "shadow"
+  ],
+  "shadow_hunt": [
+    "A single dark hooded wolf eye faces forward with a large luminous blue pupil under a heavy violet brow. The eye fills most of the emblem.",
+    "A small pale violet tracking spark.",
+    [
+      "#49445F",
+      "#222334",
+      "#A4B5BB"
+    ],
+    "shadow"
+  ],
+  "plunder_wealth": [
+    "A single large bright green emerald crystal has a broad hexagonal outline and three distinct angular facets, with a small brown loot sack behind its base.",
+    "A small green emerald shard.",
+    [
+      "#304039",
+      "#62493B",
+      "#63C789"
+    ],
+    "shadow"
+  ],
+  "weakness_wound": [
+    "Three large dark-red claw wounds cut across one broad grey armor plate. Their wide angular cuts and broken armor edges are easy to see.",
+    "A small dark red wound slash.",
+    [
+      "#70494B",
+      "#45464D",
+      "#BC9696"
+    ],
+    "shadow"
+  ],
+  "weakness_trauma": [
+    "A broad grey shield is split by one prominent violet impact crack with two heavy branching fractures.",
+    "A small violet impact shard.",
+    [
+      "#6B6475",
+      "#35383F",
+      "#A69DA7"
+    ],
+    "shadow"
+  ],
+  "brutal": [
+    "one massive brutal spiked iron mace head with a short thick handle, a broad solid silhouette and a few chunky blunt spikes; the head dominates the emblem",
+    "a single chunky shockwave shard",
+    [
+      "#62473D",
+      "#29252B",
+      "#D6A181"
+    ],
+    "impact"
+  ],
+  "mighty_strike": [
+    "one enormous clenched stone-and-steel fist seen straight from the front, four blocky knuckles and a thick thumb, conveying the force of one mighty strike",
+    "a short stepped impact spark",
+    [
+      "#455A6A",
+      "#202D38",
+      "#B5D7EA"
+    ],
+    "impact"
+  ],
+  "sighing_strike": [
+    "one broad upright spectral sword with a large pale ghost face embedded in its wide blade, two dark eyes and a wispy open mouth; sword outline clearly visible",
+    "a curled pale ghost-breath wisp",
+    [
+      "#57516D",
+      "#2A273B",
+      "#E2DCF4"
+    ],
+    "smoke"
+  ],
+  "flint_strike": [
+    "one large jagged dark gray flint stone with a prominent bright orange spark touching its edge, the stone is the one dominant shape",
+    "a small orange ignition spark",
+    [
+      "#51453F",
+      "#25252A",
+      "#F0A349"
+    ],
+    "fire"
+  ],
+  "poison_scar": [
+    "one large dark wound emblem made from three thick diagonal claw scars, with luminous poison green inside the cuts, no tiny details",
+    "a small toxic green droplet",
+    [
+      "#4E6541",
+      "#243A2D",
+      "#B8D96C"
+    ],
+    "spores"
+  ],
+  "predators_scent": [
+    "one large frontal predator muzzle and dark wolf nose, with two bold nostrils and one thick curling scent line above it; the nose is the dominant shape",
+    "a small red tracking claw mark",
+    [
+      "#65503D",
+      "#322827",
+      "#DDA873"
+    ],
+    "shadow"
+  ],
+  "sense": [
+    "one large forward-facing watchful eye, thick eyelids and a bright high-contrast pupil, shaped like a clear magical detection symbol",
+    "a small revealing eye glint",
+    [
+      "#57604C",
+      "#292F2D",
+      "#E1DF8A"
+    ],
+    "prism"
+  ],
+  "desperate_kill": [
+    "one large cracked red heart with one wide dark cleft through it and a sharp upward shard in its center, expressing desperate power at low health",
+    "a small broken red heart fragment",
+    [
+      "#713B42",
+      "#341E2A",
+      "#EB8A77"
+    ],
+    "blood_in"
+  ],
+  "food_power_strike": [
+    "one large recognizable roasted meat drumstick, chunky brown meat and a clearly visible pale bone handle, with a bold bright power streak on the meat",
+    "a small golden food crumb",
+    [
+      "#755039",
+      "#3C2923",
+      "#E8B26A"
+    ],
+    "impact"
+  ],
+  "devour": [
+    "one large frontal open monster mouth with a dark interior and two rows of large pale blocky teeth, unmistakably a hungry biting jaw",
+    "a small restored red heart",
+    [
+      "#71403B",
+      "#352429",
+      "#F4D8BE"
+    ],
+    "blood_in"
+  ],
+  "experience_harvest": [
+    "one large luminous Minecraft-style green experience orb, a round stepped silhouette with a bright central faceted glow and dark green rim",
+    "a tiny green experience orb",
+    [
+      "#456A42",
+      "#213927",
+      "#B6F16C"
+    ],
+    "flora"
+  ],
+  "blaze_sanctuary": [
+    "one large front-facing head of the Minecraft Blaze mob, a square golden yellow blocky face with the recognizable dark horizontal eyes and dark mouth, bright yellow and orange pixel facets; only the head, no body and no floating rods",
+    "a small golden shield with an orange flame mark",
+    [
+      "#735037",
+      "#292021",
+      "#FFD64D"
+    ],
+    "fire"
+  ],
+  "straight_punch_gauntlet": [
+    "one large frontal armored gauntlet fist punching straight toward the viewer, a squared dark steel glove with four thick bright knuckles and an angular thumb",
+    "a small knuckle impact mark",
+    [
+      "#59616A",
+      "#292F39",
+      "#D0D8DD"
+    ],
+    "impact"
+  ],
+  "lone_wolf": [
+    "one large white wolf head seen perfectly from the front, just the face and head, with two tall pointed ears, thick white and silver pixel fur, clear dark eyes and a broad dark nose and muzzle; strongly recognizable even at small size, no body and no landscape",
+    "a small white wolf pawprint",
+    [
+      "#465463",
+      "#242B38",
+      "#F3F7F7"
+    ],
+    "crescent"
+  ],
+  "mass_slaughter": [
+    "one large menacing skull viewed from the front, with broad dark eye sockets and a thick diagonal red battle slash across its forehead, a striking emblem of slaughter",
+    "a small dark monster skull",
+    [
+      "#643F3C",
+      "#302429",
+      "#E8B6A0"
+    ],
+    "impact"
+  ],
+  "sluggish_weakness": [
+    "one large heavy round clock face with a broad downward-pointing arrow replacing its hand, a cracked lower rim suggesting weakness and slowness",
+    "a small broken chain link",
+    [
+      "#62604C",
+      "#303329",
+      "#D4D4A3"
+    ],
+    "wither"
+  ],
+  "heavy_slow_hit": [
+    "one very large square-headed iron hammer angled downward, its broad head lower than the short thick handle, with a single chunky downward impact notch",
+    "a small downward impact wedge",
+    [
+      "#5C6067",
+      "#292D35",
+      "#C9C8B8"
+    ],
+    "impact"
+  ],
+  "duelists_mastery": [
+    "two large thick-bladed dueling swords crossing in an X, with distinct guards and handles and a clear readable double-sword silhouette",
+    "a small defensive shield",
+    [
+      "#455D6A",
+      "#222E38",
+      "#C8DEE5"
+    ],
+    "edge"
+  ],
+  "blazing_trauma": [
+    "one large jagged red wound shaped like a bold diagonal claw cut, its thick outer edge burning with bright orange flame, readable as a burning injury",
+    "a small orange flame spark",
+    [
+      "#783F30",
+      "#3D2423",
+      "#F3A44D"
+    ],
+    "fire"
+  ],
+  "blazing_soul_sweep": [
+    "one large thick crescent of blue cyan soul fire, shaped as a sweeping blade with a dark inner edge and three broad flame tips, one connected emblem",
+    "a small cyan soul flame",
+    [
+      "#345C62",
+      "#1D3039",
+      "#83E2DC"
+    ],
+    "fire"
+  ],
+  "sweeping_strike": [
+    "one large broad steel sword crossing a thick circular strike arc, with a clear blade, guard and handle and one bold outward-curving stroke",
+    "a small stepped impact spark",
+    [
+      "#4F6170",
+      "#25323D",
+      "#C5DFE8"
+    ],
+    "sweep"
+  ],
+  "sweeping_slash": [
+    "one large thick silver cutting crescent, like the visible trail of a circular slash, pointed at both ends with a dark inner edge",
+    "a tiny curved cutting sliver",
+    [
+      "#4A596D",
+      "#252B3B",
+      "#BACDED"
+    ],
+    "sweep"
+  ],
+  "agony_breaker": [
+    "one large front-facing protective shield split by a single thick jagged crack from top to bottom, its broken halves still forming a recognizable shield",
+    "a small shattered shield shard",
+    [
+      "#6A4F58",
+      "#332631",
+      "#E5B3A3"
+    ],
+    "rift"
+  ],
+  "focused_ambush": [
+    "one large intact red heart with a thick bright arrowhead striking its exact center, a clear target for an attack against full health",
+    "a small focused target spark",
+    [
+      "#705044",
+      "#302B29",
+      "#F09680"
+    ],
+    "edge"
+  ],
+  "cavalier": [
+    "one large front-facing horse head with long ears and a broad muzzle, wearing a simple bold mounted-knight helmet, no rider and no background",
+    "a small horseshoe",
+    [
+      "#605543",
+      "#302C2A",
+      "#E1C78D"
+    ],
+    "edge"
+  ],
+  "leader": [
+    "one large upright command banner, a broad rectangular flag with a simple bold gold crown mark in its center and a thick flagpole",
+    "a small allied shield",
+    [
+      "#525C74",
+      "#292E42",
+      "#E1C875"
+    ],
+    "holy"
+  ],
+  "peerless": [
+    "one monumental upright golden sword with a broad blade and a crown-shaped crossguard, one complete dominant weapon symbol of exceptional strength",
+    "a small golden crown facet",
+    [
+      "#6F592F",
+      "#352D24",
+      "#F6D16E"
+    ],
+    "royal"
+  ],
+  "poison_fang": [
+    "one large curved pale fang with a thick dark outline and a vivid green poison drop at its pointed tip, with the fang filling most of the emblem",
+    "a small green venom droplet",
+    [
+      "#48613C",
+      "#DDEBC8",
+      "#83D94F"
+    ],
+    "spores"
+  ],
+  "tree_felling": [
+    "one large upright pixel-art tree with a broad green leafy crown and thick brown trunk, a visible pale chopping notch at the trunk base, no forest or landscape",
+    "a small woodcutter axe with a broad head",
+    [
+      "#53623D",
+      "#2C3528",
+      "#C8AA71"
+    ],
+    "flora"
+  ],
+  "lumberjack": [
+    "one large upright pixel-art tree with a broad green leafy crown and thick brown trunk, a visible pale chopping notch at the trunk base, no forest or landscape",
+    "a small woodcutter axe with a broad head",
+    [
+      "#3E603F",
+      "#263729",
+      "#CDA45F"
+    ],
+    "flora"
+  ],
+  "vein_miner": [
+    "A single broad-headed pickaxe rests diagonally across a compact chunk of dark stone containing a large exposed turquoise ore crystal. The metal head is thick and angular, with one curved point and one short flat end. The wooden handle is wide enough to be clearly seen. The crystal occupies a large part of the stone, and its bright facets contrast against the darker rock.",
+    "A single turquoise ore crystal has a broad pointed top and a dark blue lower edge. Its large faces are separated by a few clear angular planes.",
+    [
+      "#435451",
+      "#263635",
+      "#8BCAC3"
+    ],
+    "prism"
+  ],
+  "extracting": [
+    "A single broad-headed pickaxe rests diagonally across a compact chunk of dark stone containing a large exposed turquoise ore crystal. The metal head is thick and angular, with one curved point and one short flat end. The wooden handle is wide enough to be clearly seen. The crystal occupies a large part of the stone, and its bright facets contrast against the darker rock.",
+    "A single turquoise ore crystal has a broad pointed top and a dark blue lower edge. Its large faces are separated by a few clear angular planes.",
+    [
+      "#465B4E",
+      "#243830",
+      "#A8D693"
+    ],
+    "prism"
+  ],
+  "core_harvesting": [
+    "A single dark bedrock block has a thick square outline and a large violet core embedded in its front face. The core is framed by chunky charcoal stone plates, with a few deep cracks connecting it to the outer edges. The front of the block is clearly visible and the large core is the dominant feature.",
+    "A single violet crystal shard has a broad pointed tip and a deep purple base.",
+    [
+      "#47434C",
+      "#211F29",
+      "#BD9ED5"
+    ],
+    "rift"
+  ],
+  "molten": [
+    "A single bright gold ingot sits with its wide front face toward the viewer. A broad orange molten rim follows its upper edge, while the lower face has dark golden shadows and a few large warm highlights. The solid trapezoid shape of the ingot remains unmistakable.",
+    "A single orange molten droplet has a broad round body and a pointed top.",
+    [
+      "#70452F",
+      "#392820",
+      "#F3B258"
+    ],
+    "fire"
+  ],
+  "burrowing": [
+    "A large dark rounded tunnel entrance faces the viewer. Inside the opening, a luminous green eye with a wide pale iris and dark square pupil is clearly visible. The thick brown stone frame and eye together fill the emblem.",
+    "A small angular brown stone fragment has one lighter broad surface and a dark edge.",
+    [
+      "#66523F",
+      "#302A27",
+      "#CEB387"
+    ],
+    "sand"
+  ],
+  "shovel_halberd": [
+    "A single long-handled shovel has a broad steel spade shaped like a halberd head. The spade has a prominent central point, two short side flanges and a visible dark central ridge. A thick straight wooden shaft extends below it. The whole tool stands upright and the metal head dominates the upper part.",
+    "A short silver pointed blade tip has a thick dark outline and a bright central facet.",
+    [
+      "#5C6263",
+      "#30302D",
+      "#D2D5CB"
+    ],
+    "edge"
+  ],
+  "heavy_hit": [
+    "A single massive iron shovel head points downward. Its wide steel surface is blunt and heavy, with a thick dark rim and a short sturdy handle extending upward. A bold flattened impact edge sits immediately under the head and makes the downward strike easy to recognize.",
+    "A small stepped impact wedge points downward and has one pale upper edge.",
+    [
+      "#5B5E64",
+      "#292D33",
+      "#C8CED4"
+    ],
+    "impact"
+  ],
+  "armor_pry": [
+    "A single broad steel chestplate faces forward. A thick dark diagonal fracture cuts across its center, exposing a bright inner edge. Two wide shoulder plates and a tapered lower edge make the armor shape recognizable, while the prominent break conveys armor being forced apart.",
+    "A small angular silver armor shard has a dark broken edge and one bright surface.",
+    [
+      "#565D65",
+      "#282D35",
+      "#D5DCE2"
+    ],
+    "rift"
+  ],
+  "shovel_blade": [
+    "A single upright steel shovel has a broad sharpened spade, a pointed lower tip and a thick wooden handle. A bright continuous cutting edge follows the outer sides of the spade. Dark metal facets separate the center ridge from the sides, making the tool and its sharpened blade clear.",
+    "A small silver cutting crescent is broad in the middle and tapered at both ends.",
+    [
+      "#4C5A65",
+      "#252D35",
+      "#C5DEE5"
+    ],
+    "edge"
+  ],
+  "scooping": [
+    "A single broad shovel scoop holds one large golden nugget. The dark steel scoop has a raised rim and a short visible handle, while the rounded yellow nugget sits prominently inside it. The two shapes are large and connected, with simple clear facets.",
+    "A small irregular gold nugget has a bright yellow face and a darker ochre edge.",
+    [
+      "#6B583D",
+      "#332C27",
+      "#EDC16A"
+    ],
+    "sand"
+  ],
+  "snow_remover": [
+    "A single large white snowflake is crossed by a broad dark steel shovel blade. The snowflake has six thick branching arms with short squared tips. The shovel edge is prominent and removes a visible section of the lower arm, giving the emblem a clear silhouette.",
+    "A small white snow crystal has six short thick arms and a pale blue center.",
+    [
+      "#55717C",
+      "#293943",
+      "#EFF8FA"
+    ],
+    "prism"
+  ],
+  "phasing_bolts": [
+    "A single broad steel arrow points to the right through a compact purple translucent slab. The arrow has a clear triangular tip, a thick straight shaft and blocky fletching. The middle of the shaft remains visible within the slab, showing that the bolt passes through it.",
+    "A small pale violet phase wisp has one broad curved shape and a darker inner edge.",
+    [
+      "#554E6D",
+      "#2D293D",
+      "#CDC2F3"
+    ],
+    "rift"
+  ],
+  "storm_strike": [
+    "A single upright silver arrowhead contains a broad yellow lightning shape running down its center. The arrowhead has two thick angular sides and a sharp upper point. The bright lightning mark stands out strongly against a dark blue steel face.",
+    "A small yellow lightning bolt has two broad angular turns.",
+    [
+      "#42596C",
+      "#23303F",
+      "#F0D85F"
+    ],
+    "vortex"
+  ],
+  "delay": [
+    "A single large round clock has a broad blue steel rim and a pale face. A short arrowhead is embedded in its lower edge, and two thick hands form a clear angular position near the center. The solid clock silhouette conveys a delayed timed strike.",
+    "A small blue clock hand has a broad pointed end and a dark base.",
+    [
+      "#4B5971",
+      "#292D42",
+      "#C9D6F2"
+    ],
+    "horizon"
+  ],
+  "sniper": [
+    "A single round aiming scope faces the viewer. Its thick dark outer ring surrounds one large clear crosshair, and a small red central point marks the target. The four broad crosshair arms and circular rim are easy to distinguish against the open center.",
+    "A small red aiming point has a dark rim and one bright central highlight.",
+    [
+      "#566247",
+      "#2A3028",
+      "#DAB287"
+    ],
+    "edge"
+  ],
+  "fan_volley": [
+    "Three broad silver arrowheads spread upward in a single fan, with one central arrowhead and two angled outward. Each has a short thick shaft. Their bases meet at the bottom, forming one compact recognizable volley shape.",
+    "A small silver arrowhead has a wide triangular tip and a short dark shaft.",
+    [
+      "#4F6270",
+      "#25343B",
+      "#C6E0E2"
+    ],
+    "sweep"
+  ],
+  "chaos": [
+    "A single large violet spiral has a jagged, irregular outline and a dark central eye. Thick curved sections twist around the center in uneven directions, with saturated purple and magenta facets. The complete spiral is the only dominant shape.",
+    "A small violet angular shard has one bright magenta face and a dark edge.",
+    [
+      "#5D426C",
+      "#30233C",
+      "#D9A2EF"
+    ],
+    "rift"
+  ],
+  "chaos_entropy": [
+    "A single broken violet spiral surrounds a dark central hollow. Its broad curling arms are split by deep black fractures, and the ends are uneven and chipped. Contrasting purple and magenta surfaces emphasize the unstable, decaying spiral.",
+    "A small cracked purple fragment has a light violet face and a dark split.",
+    [
+      "#56436C",
+      "#29243C",
+      "#C69BEC"
+    ],
+    "wither"
+  ],
+  "chaos_nexus": [
+    "A single dark violet orb has a bright purple center and three thick branching energy arms extending outward from its rim. The branches remain connected to the round center, forming a compact star-like nexus. Strong light and dark facets distinguish the center from the arms.",
+    "A small purple branching spark has three broad connected arms.",
+    [
+      "#51406A",
+      "#28243A",
+      "#C4A0EF"
+    ],
+    "prism"
+  ],
+  "chaos_rupture": [
+    "A single jagged tear splits a dark violet disc from top to bottom. The crack is wide, bright magenta and sharply stepped, while the two dark halves retain a clear circular outline. A few large purple facets surround the central rupture.",
+    "A small magenta fracture shard has a sharply pointed end and a dark purple base.",
+    [
+      "#5E405F",
+      "#2F2335",
+      "#F0A5E8"
+    ],
+    "rift"
+  ],
+  "prismatic_brand": [
+    "A single large diamond-shaped prism has four broad colored faces in red, blue, violet and gold. A thick dark outline frames the gem, while a bright white central facet joins the colored planes. The clear diamond silhouette remains dominant.",
+    "A small triangular rainbow crystal shard has bright colored faces and a dark edge.",
+    [
+      "#5F5169",
+      "#292838",
+      "#E9CDEB"
+    ],
+    "prism"
+  ],
+  "timber_arrow": [
+    "A single broad brown arrowhead points upward. Two thick green roots curl from its lower edges and remain connected to the wooden shaft. The central arrowhead has a visible wood grain and a dark outline, so the arrow and the binding roots both read clearly.",
+    "A small green curling root has a thick base and one tapered branching tip.",
+    [
+      "#52643E",
+      "#2C3528",
+      "#C6B17A"
+    ],
+    "flora"
+  ],
+  "miasma_arrow": [
+    "A single dark steel arrowhead points upward through a thick green poisonous wisp. The arrowhead is broad and sharply outlined, with one vivid green central facet. The attached wisp curls along one side and has a darker olive outer edge.",
+    "A small dark green miasma curl has a luminous green inner edge.",
+    [
+      "#465F3C",
+      "#243729",
+      "#A9D46F"
+    ],
+    "smoke"
+  ],
+  "cinder_volley": [
+    "A single broad iron arrowhead points upward inside one connected orange flame. The dark steel face and bright flame edges remain distinct. Two large orange tongues rise along the sides, with a golden highlight at the center of the arrowhead.",
+    "A small glowing orange ember has a dark red rim and a bright golden center.",
+    [
+      "#704535",
+      "#362525",
+      "#F0A45C"
+    ],
+    "fire"
+  ],
+  "sandburst_shot": [
+    "A single broad arrowhead points upward above a compact burst of ochre and pale green sand. The central arrowhead is dark brown with a pale edge. Thick angular sand wedges spread from its lower sides and remain connected to the main shape.",
+    "A small ochre sand fragment has one pale green facet and a dark brown edge.",
+    [
+      "#6A6241",
+      "#373629",
+      "#D6C98A"
+    ],
+    "sand"
+  ],
+  "piercing_barb": [
+    "A single large silver barbed arrowhead points straight upward. Two thick backward-facing barbs project from its lower sides, and a bright central ridge divides its dark steel faces. The broad tip and paired barbs make the piercing shape unmistakable.",
+    "A small sharp steel barb has one bright edge and a dark triangular base.",
+    [
+      "#53616C",
+      "#29343C",
+      "#D4E1E5"
+    ],
+    "edge"
+  ],
+  "riptide_barb": [
+    "A single broad cyan barbed arrowhead points upward. A thick pale blue wave curls around one lower edge, and the steel face has a cold white central ridge. The two dark side barbs and pointed upper tip remain clearly visible.",
+    "A small pale blue water curl has one thick wave crest and a darker turquoise base.",
+    [
+      "#406671",
+      "#223C47",
+      "#A9E9EA"
+    ],
+    "vortex"
+  ],
+  "voltaic_shot": [
+    "A single dark blue arrowhead points upward. A large bright yellow lightning mark runs through the middle, with one thick branching arm extending from its side. The arrowhead has a broad triangular steel face and a crisp dark outline.",
+    "A small yellow branching lightning spark has two thick angular arms.",
+    [
+      "#445B70",
+      "#222F3D",
+      "#F2E275"
+    ],
+    "prism"
+  ],
+  "radiant_bolt": [
+    "A single broad golden arrowhead points upward and contains a large pale healing cross on its face. A short warm halo follows the upper outline of the arrowhead. The cross has thick arms and contrasts clearly with the darker gold metal.",
+    "A small pale gold healing cross has four thick square-ended arms.",
+    [
+      "#6B5A36",
+      "#342F25",
+      "#F5DC88"
+    ],
+    "holy"
+  ],
+  "bloodletting_bolt": [
+    "A single dark steel arrowhead points upward with one large crimson drop attached beneath its point. The arrowhead has broad silver side facets and a deep red central channel. The drop has a dark red lower edge and a bright red upper facet.",
+    "A small crimson blood drop has a pointed top and a broad dark red lower edge.",
+    [
+      "#70414A",
+      "#36252F",
+      "#E99995"
+    ],
+    "blood_down"
+  ]
+}

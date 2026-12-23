@@ -1,0 +1,2843 @@
+{
+  "id": "664c23da-f2d7-5952-b6e8-4b6006d7e930",
+  "revision": 0,
+  "last_node_id": 909,
+  "last_link_id": 3327,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        -1200,
+        -700
+      ],
+      "size": [
+        1120,
+        420
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "À LIRE — 30 enchantements, coût avant lancement",
+      "widgets_values": [
+        "Lot 01, partie 4/4 : 1 enchantements, 3 textures PNG 64×64, jusqu’à 2 générations RD Flow 64. Estimation prudente des liens de sortie, aperçus internes inclus : 46/1000. Seed fixe 1002, batch 1. Familles gardées ensemble. Grand emblème central et petits sprites séparés. Vérifier les trois images requises et le coût Cloud ; test réel Cloud non effectué."
+      ],
+      "widgets_values_named": {
+        "text": "Lot 01, partie 4/4 : 1 enchantements, 3 textures PNG 64×64, jusqu’à 2 générations RD Flow 64. Estimation prudente des liens de sortie, aperçus internes inclus : 46/1000. Seed fixe 1002, batch 1. Familles gardées ensemble. Grand emblème central et petits sprites séparés. Vérifier les trois images requises et le coût Cloud ; test réel Cloud non effectué."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        -1200,
+        -300
+      ],
+      "size": [
+        300,
+        310
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "01 — Livre original",
+      "widgets_values": [
+        "54d180a23690c8759e965093bf20e17d1ae614fbd85d33075d8d50883c85cd91.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "54d180a23690c8759e965093bf20e17d1ae614fbd85d33075d8d50883c85cd91.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        -1200,
+        360
+      ],
+      "size": [
+        300,
+        310
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3280,
+            3297,
+            3314
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "03 — Masques couverture, bande, boucle RGB",
+      "widgets_values": [
+        "f81f52e77840e668718c64bb1032af3dace6d55d7b952bb69a412a5d7296218c.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "f81f52e77840e668718c64bb1032af3dace6d55d7b952bb69a412a5d7296218c.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "pos": [
+        -1200,
+        690
+      ],
+      "size": [
+        300,
+        310
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3281,
+            3290,
+            3298,
+            3307,
+            3315,
+            3324
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "04 — Masques pages, ombres, aura RGB",
+      "widgets_values": [
+        "1c5cb0d8dd227bf89f32b99511099d9fbf658a2dee4f50a325ae05a3da001bbb.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "1c5cb0d8dd227bf89f32b99511099d9fbf658a2dee4f50a325ae05a3da001bbb.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 6,
+      "type": "JoinImageWithAlpha",
+      "pos": [
+        -700,
+        -200
+      ],
+      "size": [
+        486.4849609375,
+        110
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "JoinImageWithAlpha"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "alpha",
+          "type": "MASK",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3277,
+            3294,
+            3311
+          ]
+        }
+      ],
+      "title": "Rétablir transparence du livre"
+    },
+    {
+      "id": 7,
+      "type": "RDFlow64Loader",
+      "pos": [
+        -700,
+        480
+      ],
+      "size": [
+        340,
+        140
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RDFlow64Loader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "rd_flow_64",
+          "type": "RDFLOW64",
+          "slot_index": 0,
+          "links": [
+            3269,
+            3273
+          ]
+        }
+      ],
+      "title": "RD Flow 64 Loader commun",
+      "widgets_values": [
+        "auto",
+        "auto",
+        "auto",
+        ""
+      ],
+      "widgets_values_named": {
+        "text_device": "auto",
+        "model_device": "auto",
+        "precision": "auto",
+        "weights_path": ""
+      }
+    },
+    {
+      "id": 888,
+      "type": "RDFlow64Generate",
+      "pos": [
+        -30,
+        99670
+      ],
+      "size": [
+        400,
+        420
+      ],
+      "flags": {},
+      "order": 887,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RDFlow64Generate"
+      },
+      "inputs": [
+        {
+          "name": "rd_flow_64",
+          "type": "RDFLOW64",
+          "link": 3269
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "name": "palette",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "rgba",
+          "type": "IMAGE",
+          "links": [
+            3270,
+            3271,
+            3289,
+            3306,
+            3323
+          ]
+        }
+      ],
+      "title": "030 combo_slash — sprite motif — seed 1002",
+      "widgets_values": [
+        "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. Three thick silver slash marks sweep diagonally upward in the same direction. They overlap at one broad base and progressively lengthen. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+        1002,
+        "fixed",
+        1,
+        "transparent",
+        16,
+        4.0,
+        1,
+        ""
+      ],
+      "widgets_values_named": {
+        "caption": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. Three thick silver slash marks sweep diagonally upward in the same direction. They overlap at one broad base and progressively lengthen. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+        "seed": 1002,
+        "control_after_generate": "fixed",
+        "batch_size": 1,
+        "background": "transparent",
+        "steps": 16,
+        "guidance": 4.0,
+        "scale": 1,
+        "palette": ""
+      }
+    },
+    {
+      "id": 889,
+      "type": "GLSLShader",
+      "pos": [
+        480,
+        99590
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "flags": {},
+      "order": 888,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GLSLShader"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "label": "image0",
+          "type": "IMAGE",
+          "link": 3270
+        },
+        {
+          "name": "images.image1",
+          "label": "image1",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "images.image2",
+          "label": "image2",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "images.image3",
+          "label": "image3",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "images.image4",
+          "label": "image4",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "floats",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "floats.u_float0",
+          "type": "FLOAT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ints",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "ints.u_int0",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "bools",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "bools.u_bool0",
+          "type": "BOOLEAN",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "curves",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "curves.u_curve0",
+          "type": "CURVE",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE0",
+          "type": "IMAGE",
+          "links": [
+            3272
+          ]
+        },
+        {
+          "name": "IMAGE1",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE2",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE3",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "030 — détecter la zone opaque du motif",
+      "widgets_values": [
+        "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nvoid main(){\n int y=63-int(floor(gl_FragCoord.y));\n int rawLo=64,rawHi=-1,cleanLo=64,cleanHi=-1;\n for(int x=0;x<64;x++){\n  ivec2 p=ivec2(x,y);\n  if(top(u_image0,p).a>0.5){\n   rawLo=min(rawLo,x);rawHi=max(rawHi,x);\n   bool connected=false;\n   for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){\n    if((dx!=0||dy!=0)&&top(u_image0,p+ivec2(dx,dy)).a>0.5)connected=true;\n   }\n   if(connected){cleanLo=min(cleanLo,x);cleanHi=max(cleanHi,x);}\n  }\n }\n fragColor0=vec4(rawHi<0?0.0:float(rawLo+1)/65.0,rawHi<0?0.0:float(rawHi+1)/65.0,\n                 cleanHi<0?0.0:float(cleanLo+1)/65.0,cleanHi<0?0.0:float(cleanHi+1)/65.0);\n fragColor1=vec4(0.0);fragColor2=vec4(0.0);\n}\n",
+        "from_input"
+      ],
+      "widgets_values_named": {
+        "fragment_shader": "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nvoid main(){\n int y=63-int(floor(gl_FragCoord.y));\n int rawLo=64,rawHi=-1,cleanLo=64,cleanHi=-1;\n for(int x=0;x<64;x++){\n  ivec2 p=ivec2(x,y);\n  if(top(u_image0,p).a>0.5){\n   rawLo=min(rawLo,x);rawHi=max(rawHi,x);\n   bool connected=false;\n   for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){\n    if((dx!=0||dy!=0)&&top(u_image0,p+ivec2(dx,dy)).a>0.5)connected=true;\n   }\n   if(connected){cleanLo=min(cleanLo,x);cleanHi=max(cleanHi,x);}\n  }\n }\n fragColor0=vec4(rawHi<0?0.0:float(rawLo+1)/65.0,rawHi<0?0.0:float(rawHi+1)/65.0,\n                 cleanHi<0?0.0:float(cleanLo+1)/65.0,cleanHi<0?0.0:float(cleanHi+1)/65.0);\n fragColor1=vec4(0.0);fragColor2=vec4(0.0);\n}\n",
+        "size_mode": "from_input"
+      }
+    },
+    {
+      "id": 890,
+      "type": "GLSLShader",
+      "pos": [
+        480,
+        99870
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "flags": {},
+      "order": 889,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GLSLShader"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "label": "image0",
+          "type": "IMAGE",
+          "link": 3271
+        },
+        {
+          "name": "images.image1",
+          "label": "image1",
+          "type": "IMAGE",
+          "link": 3272,
+          "shape": 7
+        },
+        {
+          "name": "images.image2",
+          "label": "image2",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "images.image3",
+          "label": "image3",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "images.image4",
+          "label": "image4",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "floats",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "floats.u_float0",
+          "type": "FLOAT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ints",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "ints.u_int0",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "bools",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "bools.u_bool0",
+          "type": "BOOLEAN",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "curves",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "curves.u_curve0",
+          "type": "CURVE",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE0",
+          "type": "IMAGE",
+          "links": [
+            3278,
+            3295,
+            3312
+          ]
+        },
+        {
+          "name": "IMAGE1",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE2",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE3",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "030 — recentrer le motif sans marge excessive",
+      "widgets_values": [
+        "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nvoid main(){\n int rlx=64,rhx=-1,rly=64,rhy=-1,clx=64,chx=-1,cly=64,chy=-1;\n for(int y=0;y<64;y++){\n  vec4 row=top(u_image1,ivec2(0,y));\n  if(row.g>0.0){rlx=min(rlx,int(floor(row.r*65.0+0.5))-1);rhx=max(rhx,int(floor(row.g*65.0+0.5))-1);rly=min(rly,y);rhy=max(rhy,y);}\n  if(row.a>0.0){clx=min(clx,int(floor(row.b*65.0+0.5))-1);chx=max(chx,int(floor(row.a*65.0+0.5))-1);cly=min(cly,y);chy=max(chy,y);}\n }\n bool useClean=chx>=clx&&chy>=cly;\n int lx=useClean?clx:rlx;int hx=useClean?chx:rhx;int ly=useClean?cly:rly;int hy=useClean?chy:rhy;\n if(hx<lx||hy<ly){fragColor0=vec4(0.0);}\n else{\n  float side=min(64.0,max(8.0,float(max(hx-lx+1,hy-ly+1))+2.0));\n  vec2 center=vec2(float(lx+hx+1),float(ly+hy+1))*0.5;\n  vec2 xy=vec2(floor(gl_FragCoord.x),63.0-floor(gl_FragCoord.y));\n  ivec2 source=ivec2(floor(center-vec2(side*0.5)+(xy+vec2(0.5))*side/64.0));\n  fragColor0=top(u_image0,source);\n }\n fragColor1=vec4(0.0);fragColor2=vec4(0.0);\n}\n",
+        "from_input"
+      ],
+      "widgets_values_named": {
+        "fragment_shader": "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nvoid main(){\n int rlx=64,rhx=-1,rly=64,rhy=-1,clx=64,chx=-1,cly=64,chy=-1;\n for(int y=0;y<64;y++){\n  vec4 row=top(u_image1,ivec2(0,y));\n  if(row.g>0.0){rlx=min(rlx,int(floor(row.r*65.0+0.5))-1);rhx=max(rhx,int(floor(row.g*65.0+0.5))-1);rly=min(rly,y);rhy=max(rhy,y);}\n  if(row.a>0.0){clx=min(clx,int(floor(row.b*65.0+0.5))-1);chx=max(chx,int(floor(row.a*65.0+0.5))-1);cly=min(cly,y);chy=max(chy,y);}\n }\n bool useClean=chx>=clx&&chy>=cly;\n int lx=useClean?clx:rlx;int hx=useClean?chx:rhx;int ly=useClean?cly:rly;int hy=useClean?chy:rhy;\n if(hx<lx||hy<ly){fragColor0=vec4(0.0);}\n else{\n  float side=min(64.0,max(8.0,float(max(hx-lx+1,hy-ly+1))+2.0));\n  vec2 center=vec2(float(lx+hx+1),float(ly+hy+1))*0.5;\n  vec2 xy=vec2(floor(gl_FragCoord.x),63.0-floor(gl_FragCoord.y));\n  ivec2 source=ivec2(floor(center-vec2(side*0.5)+(xy+vec2(0.5))*side/64.0));\n  fragColor0=top(u_image0,source);\n }\n fragColor1=vec4(0.0);fragColor2=vec4(0.0);\n}\n",
+        "size_mode": "from_input"
+      }
+    },
+    {
+      "id": 891,
+      "type": "RDFlow64Generate",
+      "pos": [
+        -30,
+        100120
+      ],
+      "size": [
+        400,
+        420
+      ],
+      "flags": {},
+      "order": 890,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RDFlow64Generate"
+      },
+      "inputs": [
+        {
+          "name": "rd_flow_64",
+          "type": "RDFLOW64",
+          "link": 3273
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "name": "palette",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "rgba",
+          "type": "IMAGE",
+          "links": [
+            3274,
+            3275
+          ]
+        }
+      ],
+      "title": "030 combo_slash — sprite minor — seed 1002",
+      "widgets_values": [
+        "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short violet angular slash streak. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+        1002,
+        "fixed",
+        1,
+        "transparent",
+        16,
+        4.0,
+        1,
+        ""
+      ],
+      "widgets_values_named": {
+        "caption": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short violet angular slash streak. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+        "seed": 1002,
+        "control_after_generate": "fixed",
+        "batch_size": 1,
+        "background": "transparent",
+        "steps": 16,
+        "guidance": 4.0,
+        "scale": 1,
+        "palette": ""
+      }
+    },
+    {
+      "id": 892,
+      "type": "GLSLShader",
+      "pos": [
+        480,
+        100070
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "flags": {},
+      "order": 891,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GLSLShader"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "label": "image0",
+          "type": "IMAGE",
+          "link": 3274
+        },
+        {
+          "name": "images.image1",
+          "label": "image1",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "images.image2",
+          "label": "image2",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "images.image3",
+          "label": "image3",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "images.image4",
+          "label": "image4",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "floats",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "floats.u_float0",
+          "type": "FLOAT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ints",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "ints.u_int0",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "bools",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "bools.u_bool0",
+          "type": "BOOLEAN",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "curves",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "curves.u_curve0",
+          "type": "CURVE",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE0",
+          "type": "IMAGE",
+          "links": [
+            3276
+          ]
+        },
+        {
+          "name": "IMAGE1",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE2",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE3",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "030 — détecter la zone opaque du petit sprite",
+      "widgets_values": [
+        "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nvoid main(){\n int y=63-int(floor(gl_FragCoord.y));\n int rawLo=64,rawHi=-1,cleanLo=64,cleanHi=-1;\n for(int x=0;x<64;x++){\n  ivec2 p=ivec2(x,y);\n  if(top(u_image0,p).a>0.5){\n   rawLo=min(rawLo,x);rawHi=max(rawHi,x);\n   bool connected=false;\n   for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){\n    if((dx!=0||dy!=0)&&top(u_image0,p+ivec2(dx,dy)).a>0.5)connected=true;\n   }\n   if(connected){cleanLo=min(cleanLo,x);cleanHi=max(cleanHi,x);}\n  }\n }\n fragColor0=vec4(rawHi<0?0.0:float(rawLo+1)/65.0,rawHi<0?0.0:float(rawHi+1)/65.0,\n                 cleanHi<0?0.0:float(cleanLo+1)/65.0,cleanHi<0?0.0:float(cleanHi+1)/65.0);\n fragColor1=vec4(0.0);fragColor2=vec4(0.0);\n}\n",
+        "from_input"
+      ],
+      "widgets_values_named": {
+        "fragment_shader": "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nvoid main(){\n int y=63-int(floor(gl_FragCoord.y));\n int rawLo=64,rawHi=-1,cleanLo=64,cleanHi=-1;\n for(int x=0;x<64;x++){\n  ivec2 p=ivec2(x,y);\n  if(top(u_image0,p).a>0.5){\n   rawLo=min(rawLo,x);rawHi=max(rawHi,x);\n   bool connected=false;\n   for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){\n    if((dx!=0||dy!=0)&&top(u_image0,p+ivec2(dx,dy)).a>0.5)connected=true;\n   }\n   if(connected){cleanLo=min(cleanLo,x);cleanHi=max(cleanHi,x);}\n  }\n }\n fragColor0=vec4(rawHi<0?0.0:float(rawLo+1)/65.0,rawHi<0?0.0:float(rawHi+1)/65.0,\n                 cleanHi<0?0.0:float(cleanLo+1)/65.0,cleanHi<0?0.0:float(cleanHi+1)/65.0);\n fragColor1=vec4(0.0);fragColor2=vec4(0.0);\n}\n",
+        "size_mode": "from_input"
+      }
+    },
+    {
+      "id": 893,
+      "type": "GLSLShader",
+      "pos": [
+        480,
+        100270
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "flags": {},
+      "order": 892,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GLSLShader"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "label": "image0",
+          "type": "IMAGE",
+          "link": 3275
+        },
+        {
+          "name": "images.image1",
+          "label": "image1",
+          "type": "IMAGE",
+          "link": 3276,
+          "shape": 7
+        },
+        {
+          "name": "images.image2",
+          "label": "image2",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "images.image3",
+          "label": "image3",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "images.image4",
+          "label": "image4",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "floats",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "floats.u_float0",
+          "type": "FLOAT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ints",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "ints.u_int0",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "bools",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "bools.u_bool0",
+          "type": "BOOLEAN",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "curves",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "curves.u_curve0",
+          "type": "CURVE",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE0",
+          "type": "IMAGE",
+          "links": [
+            3279,
+            3296,
+            3313
+          ]
+        },
+        {
+          "name": "IMAGE1",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE2",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE3",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "030 — recentrer le petit sprite",
+      "widgets_values": [
+        "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nvoid main(){\n int rlx=64,rhx=-1,rly=64,rhy=-1,clx=64,chx=-1,cly=64,chy=-1;\n for(int y=0;y<64;y++){\n  vec4 row=top(u_image1,ivec2(0,y));\n  if(row.g>0.0){rlx=min(rlx,int(floor(row.r*65.0+0.5))-1);rhx=max(rhx,int(floor(row.g*65.0+0.5))-1);rly=min(rly,y);rhy=max(rhy,y);}\n  if(row.a>0.0){clx=min(clx,int(floor(row.b*65.0+0.5))-1);chx=max(chx,int(floor(row.a*65.0+0.5))-1);cly=min(cly,y);chy=max(chy,y);}\n }\n bool useClean=chx>=clx&&chy>=cly;\n int lx=useClean?clx:rlx;int hx=useClean?chx:rhx;int ly=useClean?cly:rly;int hy=useClean?chy:rhy;\n if(hx<lx||hy<ly){fragColor0=vec4(0.0);}\n else{\n  float side=min(64.0,max(8.0,float(max(hx-lx+1,hy-ly+1))+2.0));\n  vec2 center=vec2(float(lx+hx+1),float(ly+hy+1))*0.5;\n  vec2 xy=vec2(floor(gl_FragCoord.x),63.0-floor(gl_FragCoord.y));\n  ivec2 source=ivec2(floor(center-vec2(side*0.5)+(xy+vec2(0.5))*side/64.0));\n  fragColor0=top(u_image0,source);\n }\n fragColor1=vec4(0.0);fragColor2=vec4(0.0);\n}\n",
+        "from_input"
+      ],
+      "widgets_values_named": {
+        "fragment_shader": "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nvoid main(){\n int rlx=64,rhx=-1,rly=64,rhy=-1,clx=64,chx=-1,cly=64,chy=-1;\n for(int y=0;y<64;y++){\n  vec4 row=top(u_image1,ivec2(0,y));\n  if(row.g>0.0){rlx=min(rlx,int(floor(row.r*65.0+0.5))-1);rhx=max(rhx,int(floor(row.g*65.0+0.5))-1);rly=min(rly,y);rhy=max(rhy,y);}\n  if(row.a>0.0){clx=min(clx,int(floor(row.b*65.0+0.5))-1);chx=max(chx,int(floor(row.a*65.0+0.5))-1);cly=min(cly,y);chy=max(chy,y);}\n }\n bool useClean=chx>=clx&&chy>=cly;\n int lx=useClean?clx:rlx;int hx=useClean?chx:rhx;int ly=useClean?cly:rly;int hy=useClean?chy:rhy;\n if(hx<lx||hy<ly){fragColor0=vec4(0.0);}\n else{\n  float side=min(64.0,max(8.0,float(max(hx-lx+1,hy-ly+1))+2.0));\n  vec2 center=vec2(float(lx+hx+1),float(ly+hy+1))*0.5;\n  vec2 xy=vec2(floor(gl_FragCoord.x),63.0-floor(gl_FragCoord.y));\n  ivec2 source=ivec2(floor(center-vec2(side*0.5)+(xy+vec2(0.5))*side/64.0));\n  fragColor0=top(u_image0,source);\n }\n fragColor1=vec4(0.0);fragColor2=vec4(0.0);\n}\n",
+        "size_mode": "from_input"
+      }
+    },
+    {
+      "id": 894,
+      "type": "PrimitiveInt",
+      "title": "030 — couleur couverture (16777216 = original)",
+      "pos": [
+        860,
+        99670
+      ],
+      "size": [
+        290,
+        90
+      ],
+      "flags": {},
+      "order": 893,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            3282,
+            3299,
+            3316
+          ]
+        }
+      ],
+      "widgets_values": [
+        6439270,
+        "fixed"
+      ]
+    },
+    {
+      "id": 895,
+      "type": "PrimitiveInt",
+      "title": "030 — couleur bandeau (16777216 = original)",
+      "pos": [
+        1180,
+        99670
+      ],
+      "size": [
+        290,
+        90
+      ],
+      "flags": {},
+      "order": 894,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            3283,
+            3300,
+            3317
+          ]
+        }
+      ],
+      "widgets_values": [
+        10579629,
+        "fixed"
+      ]
+    },
+    {
+      "id": 896,
+      "type": "PrimitiveInt",
+      "title": "030 — couleur boucle (16777216 = original)",
+      "pos": [
+        1500,
+        99670
+      ],
+      "size": [
+        290,
+        90
+      ],
+      "flags": {},
+      "order": 895,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            3284,
+            3301,
+            3318
+          ]
+        }
+      ],
+      "widgets_values": [
+        16777216,
+        "fixed"
+      ]
+    },
+    {
+      "id": 897,
+      "type": "PrimitiveInt",
+      "title": "030 — couleur pages (16777216 = original)",
+      "pos": [
+        1820,
+        99670
+      ],
+      "size": [
+        290,
+        90
+      ],
+      "flags": {},
+      "order": 896,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            3285,
+            3302,
+            3319
+          ]
+        }
+      ],
+      "widgets_values": [
+        16777216,
+        "fixed"
+      ]
+    },
+    {
+      "id": 898,
+      "type": "PrimitiveInt",
+      "title": "030 — couleur aura (16777216 = original)",
+      "pos": [
+        2140,
+        99670
+      ],
+      "size": [
+        290,
+        90
+      ],
+      "flags": {},
+      "order": 897,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            3292,
+            3309,
+            3326
+          ]
+        }
+      ],
+      "widgets_values": [
+        16777216,
+        "fixed"
+      ]
+    },
+    {
+      "id": 899,
+      "type": "PrimitiveInt",
+      "title": "030 — taille du logo (% de chaque côté, 40 à 90)",
+      "pos": [
+        2780,
+        99670
+      ],
+      "size": [
+        290,
+        90
+      ],
+      "flags": {},
+      "order": 898,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            3286,
+            3303,
+            3320
+          ]
+        }
+      ],
+      "widgets_values": [
+        78,
+        "fixed"
+      ]
+    },
+    {
+      "id": 900,
+      "type": "PrimitiveInt",
+      "title": "030 — décalage vertical du logo (-12 à +12 cases)",
+      "pos": [
+        3100,
+        99670
+      ],
+      "size": [
+        290,
+        90
+      ],
+      "flags": {},
+      "order": 899,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "inputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            3287,
+            3304,
+            3321
+          ]
+        }
+      ],
+      "widgets_values": [
+        -4,
+        "fixed"
+      ]
+    },
+    {
+      "id": 901,
+      "type": "GLSLShader",
+      "pos": [
+        0,
+        100410
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "flags": {},
+      "order": 900,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GLSLShader"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "label": "image0",
+          "type": "IMAGE",
+          "link": 3277
+        },
+        {
+          "name": "images.image1",
+          "label": "image1",
+          "type": "IMAGE",
+          "link": 3278,
+          "shape": 7
+        },
+        {
+          "name": "images.image2",
+          "label": "image2",
+          "type": "IMAGE",
+          "link": 3279,
+          "shape": 7
+        },
+        {
+          "name": "images.image3",
+          "label": "image3",
+          "type": "IMAGE",
+          "link": 3280,
+          "shape": 7
+        },
+        {
+          "name": "images.image4",
+          "label": "image4",
+          "type": "IMAGE",
+          "link": 3281,
+          "shape": 7
+        },
+        {
+          "name": "floats",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "floats.u_float0",
+          "type": "FLOAT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ints",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "ints.u_int0",
+          "type": "INT",
+          "shape": 7,
+          "link": 3282
+        },
+        {
+          "name": "ints.u_int1",
+          "type": "INT",
+          "shape": 7,
+          "link": 3283
+        },
+        {
+          "name": "ints.u_int2",
+          "type": "INT",
+          "shape": 7,
+          "link": 3284
+        },
+        {
+          "name": "ints.u_int3",
+          "type": "INT",
+          "shape": 7,
+          "link": 3285
+        },
+        {
+          "name": "ints.u_int4",
+          "type": "INT",
+          "shape": 7,
+          "link": 3286
+        },
+        {
+          "name": "ints.u_int5",
+          "type": "INT",
+          "shape": 7,
+          "link": 3287
+        },
+        {
+          "name": "ints.u_int6",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "bools",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "bools.u_bool0",
+          "type": "BOOLEAN",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "curves",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "curves.u_curve0",
+          "type": "CURVE",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE0",
+          "type": "IMAGE",
+          "links": [
+            3288
+          ]
+        },
+        {
+          "name": "IMAGE1",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE2",
+          "type": "IMAGE",
+          "links": [
+            3291
+          ]
+        },
+        {
+          "name": "IMAGE3",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "030 combo_slash — niveau 01/03 — composition couverture et livre",
+      "widgets_values": [
+        "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nuniform int u_int0;\nuniform int u_int1;\nuniform int u_int2;\nuniform int u_int3;\nuniform int u_int4;\nuniform int u_int5;\nvec4 placed(vec2 p){\n vec4 o=vec4(0.0);\n  {vec4 v=sampleBox(u_image2,p,vec3(5.00,40.00,10.00));if(v.a>0.5)o=v;}\n {vec4 v=sampleBox(u_image2,p,vec3(26.00,49.00,10.00));if(v.a>0.5)o=v;}\n float logoSize=clamp(floor(clamp(float(u_int4),40.0,90.0)*0.64+0.5),26.0,57.0);\n float logoX=(64.0-logoSize)*0.5+-1.50;\n float logoY=clamp((64.0-logoSize)*0.5+clamp(float(u_int5),-12.0,12.0),0.0,64.0-logoSize);\n {vec4 v=sampleBox(u_image1,p,vec3(logoX,logoY,logoSize));if(v.a>0.5)o=v;}\n o.rgb=clamp(o.rgb*0.85333,0.0,1.0);\n return o;\n}\nvec2 mapflat(vec2 xy){vec2 p=xy-vec2(36.0,4.0);return vec2((20.0*p.x+40.0*p.y)/1440.0,(-20.0*p.x+32.0*p.y)/1440.0)*64.0;}\nvoid main(){\n ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));\n vec4 orig=top(u_image0,xy);vec4 mask=top(u_image3,xy);vec4 more=top(u_image4,xy);\n vec4 motif=placed(mapflat(vec2(xy)+vec2(0.5)));\n vec4 shadow=placed(mapflat(vec2(xy)+vec2(-0.5,-0.5)));\n if(orig.a>0.5){\n  if(mask.r>0.5){if(u_int0!=16777216)orig.rgb=colorInt(u_int0);orig.rgb=mix(orig.rgb,motif.rgb,motif.a);}\n  if(mask.g>0.5&&u_int1!=16777216)orig.rgb=colorInt(u_int1);\n  if(mask.b>0.5&&u_int2!=16777216)orig.rgb=colorInt(u_int2)*clamp(2.0*dot(orig.rgb,vec3(0.2126,0.7152,0.0722))-0.4,0.3,1.0);\n  if(more.r>0.5&&u_int3!=16777216)orig.rgb=colorInt(u_int3)*max(max(orig.r,orig.g),orig.b);\n }\n float castShadow=(mask.r>0.5&&motif.a<0.5&&shadow.a>0.5)?0.13333:0.0;\n fragColor0=orig;fragColor1=orig;fragColor2=vec4(castShadow,max(mask.g,mask.b),0.0,1.0);\n}\n",
+        "from_input"
+      ],
+      "widgets_values_named": {
+        "fragment_shader": "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nuniform int u_int0;\nuniform int u_int1;\nuniform int u_int2;\nuniform int u_int3;\nuniform int u_int4;\nuniform int u_int5;\nvec4 placed(vec2 p){\n vec4 o=vec4(0.0);\n  {vec4 v=sampleBox(u_image2,p,vec3(5.00,40.00,10.00));if(v.a>0.5)o=v;}\n {vec4 v=sampleBox(u_image2,p,vec3(26.00,49.00,10.00));if(v.a>0.5)o=v;}\n float logoSize=clamp(floor(clamp(float(u_int4),40.0,90.0)*0.64+0.5),26.0,57.0);\n float logoX=(64.0-logoSize)*0.5+-1.50;\n float logoY=clamp((64.0-logoSize)*0.5+clamp(float(u_int5),-12.0,12.0),0.0,64.0-logoSize);\n {vec4 v=sampleBox(u_image1,p,vec3(logoX,logoY,logoSize));if(v.a>0.5)o=v;}\n o.rgb=clamp(o.rgb*0.85333,0.0,1.0);\n return o;\n}\nvec2 mapflat(vec2 xy){vec2 p=xy-vec2(36.0,4.0);return vec2((20.0*p.x+40.0*p.y)/1440.0,(-20.0*p.x+32.0*p.y)/1440.0)*64.0;}\nvoid main(){\n ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));\n vec4 orig=top(u_image0,xy);vec4 mask=top(u_image3,xy);vec4 more=top(u_image4,xy);\n vec4 motif=placed(mapflat(vec2(xy)+vec2(0.5)));\n vec4 shadow=placed(mapflat(vec2(xy)+vec2(-0.5,-0.5)));\n if(orig.a>0.5){\n  if(mask.r>0.5){if(u_int0!=16777216)orig.rgb=colorInt(u_int0);orig.rgb=mix(orig.rgb,motif.rgb,motif.a);}\n  if(mask.g>0.5&&u_int1!=16777216)orig.rgb=colorInt(u_int1);\n  if(mask.b>0.5&&u_int2!=16777216)orig.rgb=colorInt(u_int2)*clamp(2.0*dot(orig.rgb,vec3(0.2126,0.7152,0.0722))-0.4,0.3,1.0);\n  if(more.r>0.5&&u_int3!=16777216)orig.rgb=colorInt(u_int3)*max(max(orig.r,orig.g),orig.b);\n }\n float castShadow=(mask.r>0.5&&motif.a<0.5&&shadow.a>0.5)?0.13333:0.0;\n fragColor0=orig;fragColor1=orig;fragColor2=vec4(castShadow,max(mask.g,mask.b),0.0,1.0);\n}\n",
+        "size_mode": "from_input"
+      }
+    },
+    {
+      "id": 902,
+      "type": "GLSLShader",
+      "pos": [
+        540,
+        100410
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "flags": {},
+      "order": 901,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GLSLShader"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "label": "image0",
+          "type": "IMAGE",
+          "link": 3288
+        },
+        {
+          "name": "images.image1",
+          "label": "image1",
+          "type": "IMAGE",
+          "link": 3289,
+          "shape": 7
+        },
+        {
+          "name": "images.image2",
+          "label": "image2",
+          "type": "IMAGE",
+          "link": 3290,
+          "shape": 7
+        },
+        {
+          "name": "images.image3",
+          "label": "image3",
+          "type": "IMAGE",
+          "link": 3291,
+          "shape": 7
+        },
+        {
+          "name": "images.image4",
+          "label": "image4",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "floats",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "floats.u_float0",
+          "type": "FLOAT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ints",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "ints.u_int0",
+          "type": "INT",
+          "shape": 7,
+          "link": 3292
+        },
+        {
+          "name": "ints.u_int1",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "bools",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "bools.u_bool0",
+          "type": "BOOLEAN",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "curves",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "curves.u_curve0",
+          "type": "CURVE",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE0",
+          "type": "IMAGE",
+          "links": [
+            3293
+          ]
+        },
+        {
+          "name": "IMAGE1",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE2",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE3",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "030 combo_slash — niveau 01/03 — aura derrière et ombres finales",
+      "widgets_values": [
+        "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nuniform int u_int0;\nint distanceBook(ivec2 p){\n int best=9;\n for(int y=-8;y<=8;y++)for(int x=-8;x<=8;x++){\n  int d=max(abs(x),abs(y));\n  if(d<=0 && d<best && top(u_image0,p+ivec2(x,y)).a>0.5)best=d;\n }\n return best;\n}\nfloat auraProfile(ivec2 pixel){\n vec2 p=vec2(pixel)-vec2(32.0,27.0);\n float x=p.x;float y=p.y;float r=length(p);float a=atan(y,x+0.001);\n float phase=21.930000;\n return clamp(smoothstep(-0.25,0.65,cos(x*0.21-y*0.25+phase))*(0.60+0.40*smoothstep(-24.0,24.0,x)),0.0,1.0);\n}\n// Find the first actual generated energy pixel along the inward ray. This\n// allows an aura drawn nearer the centre to show beyond the book silhouette.\n// Empty source stays empty: this does not invent a replacement image.\nvec4 sampleEnergy(ivec2 p){\n vec2 target=vec2(p+ivec2(0,0));vec2 center=vec2(32.0,27.0);\n for(int k=0;k<=8;k++){\n  vec4 v=top(u_image1,ivec2(floor(mix(target,center,float(k)*0.10)+vec2(0.5))));\n  if(v.a>0.05)return v;\n }\n return vec4(0.0);\n}\nvoid main(){\n ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));\n vec4 result=top(u_image0,xy);vec4 masks=top(u_image2,xy);vec4 castShadow=top(u_image3,xy);\n float bookAlpha=result.a;\n if(0>0 && bookAlpha<0.5){\n  int dist=distanceBook(xy);\n  if(dist>0 && dist<=0 && (masks.b>0.5 || dist==1)){\n   vec4 v=sampleEnergy(xy);\n   if(v.a>0.05){\n    float fade=float(0+1-dist)/float(0+1);\n    float fadeSteps=ceil(fade*8.0)/8.0;\n    float profile=auraProfile(xy);\n    if(profile>0.28){\n     float opacity=clamp(v.a*(0.46+0.54*profile)*(0.48+0.52*fadeSteps)*0.78667,0.0,1.0);\n     vec3 c=u_int0!=16777216?colorInt(u_int0):v.rgb;\n     result=vec4(c,opacity);\n    }\n   }\n  }\n }\n if(bookAlpha>0.5){if(castShadow.g<0.5 && masks.r<0.5)result.rgb*=1.0-masks.g*0.60000;result.rgb*=1.0-castShadow.r;}\n fragColor0=result;fragColor1=result;fragColor2=result;\n}\n",
+        "from_input"
+      ],
+      "widgets_values_named": {
+        "fragment_shader": "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nuniform int u_int0;\nint distanceBook(ivec2 p){\n int best=9;\n for(int y=-8;y<=8;y++)for(int x=-8;x<=8;x++){\n  int d=max(abs(x),abs(y));\n  if(d<=0 && d<best && top(u_image0,p+ivec2(x,y)).a>0.5)best=d;\n }\n return best;\n}\nfloat auraProfile(ivec2 pixel){\n vec2 p=vec2(pixel)-vec2(32.0,27.0);\n float x=p.x;float y=p.y;float r=length(p);float a=atan(y,x+0.001);\n float phase=21.930000;\n return clamp(smoothstep(-0.25,0.65,cos(x*0.21-y*0.25+phase))*(0.60+0.40*smoothstep(-24.0,24.0,x)),0.0,1.0);\n}\n// Find the first actual generated energy pixel along the inward ray. This\n// allows an aura drawn nearer the centre to show beyond the book silhouette.\n// Empty source stays empty: this does not invent a replacement image.\nvec4 sampleEnergy(ivec2 p){\n vec2 target=vec2(p+ivec2(0,0));vec2 center=vec2(32.0,27.0);\n for(int k=0;k<=8;k++){\n  vec4 v=top(u_image1,ivec2(floor(mix(target,center,float(k)*0.10)+vec2(0.5))));\n  if(v.a>0.05)return v;\n }\n return vec4(0.0);\n}\nvoid main(){\n ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));\n vec4 result=top(u_image0,xy);vec4 masks=top(u_image2,xy);vec4 castShadow=top(u_image3,xy);\n float bookAlpha=result.a;\n if(0>0 && bookAlpha<0.5){\n  int dist=distanceBook(xy);\n  if(dist>0 && dist<=0 && (masks.b>0.5 || dist==1)){\n   vec4 v=sampleEnergy(xy);\n   if(v.a>0.05){\n    float fade=float(0+1-dist)/float(0+1);\n    float fadeSteps=ceil(fade*8.0)/8.0;\n    float profile=auraProfile(xy);\n    if(profile>0.28){\n     float opacity=clamp(v.a*(0.46+0.54*profile)*(0.48+0.52*fadeSteps)*0.78667,0.0,1.0);\n     vec3 c=u_int0!=16777216?colorInt(u_int0):v.rgb;\n     result=vec4(c,opacity);\n    }\n   }\n  }\n }\n if(bookAlpha>0.5){if(castShadow.g<0.5 && masks.r<0.5)result.rgb*=1.0-masks.g*0.60000;result.rgb*=1.0-castShadow.r;}\n fragColor0=result;fragColor1=result;fragColor2=result;\n}\n",
+        "size_mode": "from_input"
+      }
+    },
+    {
+      "id": 903,
+      "type": "SaveImage",
+      "pos": [
+        1080,
+        100410
+      ],
+      "size": [
+        388.3345703125,
+        115
+      ],
+      "flags": {},
+      "order": 902,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3293
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "030 combo_slash — niveau 01/03 — texture 64",
+      "widgets_values": [
+        "rdflow_lot_01_harmonise/030_combo_slash/niveau_01_64"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "rdflow_lot_01_harmonise/030_combo_slash/niveau_01_64"
+      }
+    },
+    {
+      "id": 904,
+      "type": "GLSLShader",
+      "pos": [
+        0,
+        100780
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "flags": {},
+      "order": 903,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GLSLShader"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "label": "image0",
+          "type": "IMAGE",
+          "link": 3294
+        },
+        {
+          "name": "images.image1",
+          "label": "image1",
+          "type": "IMAGE",
+          "link": 3295,
+          "shape": 7
+        },
+        {
+          "name": "images.image2",
+          "label": "image2",
+          "type": "IMAGE",
+          "link": 3296,
+          "shape": 7
+        },
+        {
+          "name": "images.image3",
+          "label": "image3",
+          "type": "IMAGE",
+          "link": 3297,
+          "shape": 7
+        },
+        {
+          "name": "images.image4",
+          "label": "image4",
+          "type": "IMAGE",
+          "link": 3298,
+          "shape": 7
+        },
+        {
+          "name": "floats",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "floats.u_float0",
+          "type": "FLOAT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ints",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "ints.u_int0",
+          "type": "INT",
+          "shape": 7,
+          "link": 3299
+        },
+        {
+          "name": "ints.u_int1",
+          "type": "INT",
+          "shape": 7,
+          "link": 3300
+        },
+        {
+          "name": "ints.u_int2",
+          "type": "INT",
+          "shape": 7,
+          "link": 3301
+        },
+        {
+          "name": "ints.u_int3",
+          "type": "INT",
+          "shape": 7,
+          "link": 3302
+        },
+        {
+          "name": "ints.u_int4",
+          "type": "INT",
+          "shape": 7,
+          "link": 3303
+        },
+        {
+          "name": "ints.u_int5",
+          "type": "INT",
+          "shape": 7,
+          "link": 3304
+        },
+        {
+          "name": "ints.u_int6",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "bools",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "bools.u_bool0",
+          "type": "BOOLEAN",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "curves",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "curves.u_curve0",
+          "type": "CURVE",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE0",
+          "type": "IMAGE",
+          "links": [
+            3305
+          ]
+        },
+        {
+          "name": "IMAGE1",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE2",
+          "type": "IMAGE",
+          "links": [
+            3308
+          ]
+        },
+        {
+          "name": "IMAGE3",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "030 combo_slash — niveau 02/03 — composition couverture et livre",
+      "widgets_values": [
+        "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nuniform int u_int0;\nuniform int u_int1;\nuniform int u_int2;\nuniform int u_int3;\nuniform int u_int4;\nuniform int u_int5;\nvec4 placed(vec2 p){\n vec4 o=vec4(0.0);\n  {vec4 v=sampleBox(u_image2,p,vec3(7.00,40.00,11.00));if(v.a>0.5)o=v;}\n {vec4 v=sampleBox(u_image2,p,vec3(26.00,49.00,11.00));if(v.a>0.5)o=v;}\n {vec4 v=sampleBox(u_image2,p,vec3(51.00,25.00,11.00));if(v.a>0.5)o=v;}\n float logoSize=clamp(floor(clamp(float(u_int4),40.0,90.0)*0.64+0.5),26.0,57.0);\n float logoX=(64.0-logoSize)*0.5+-1.50;\n float logoY=clamp((64.0-logoSize)*0.5+clamp(float(u_int5),-12.0,12.0),0.0,64.0-logoSize);\n {vec4 v=sampleBox(u_image1,p,vec3(logoX,logoY,logoSize));if(v.a>0.5)o=v;}\n o.rgb=clamp(o.rgb*0.98667,0.0,1.0);\n return o;\n}\nvec2 mapflat(vec2 xy){vec2 p=xy-vec2(36.0,4.0);return vec2((20.0*p.x+40.0*p.y)/1440.0,(-20.0*p.x+32.0*p.y)/1440.0)*64.0;}\nvoid main(){\n ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));\n vec4 orig=top(u_image0,xy);vec4 mask=top(u_image3,xy);vec4 more=top(u_image4,xy);\n vec4 motif=placed(mapflat(vec2(xy)+vec2(0.5)));\n vec4 shadow=placed(mapflat(vec2(xy)+vec2(-0.5,-0.5)));\n if(orig.a>0.5){\n  if(mask.r>0.5){if(u_int0!=16777216)orig.rgb=colorInt(u_int0);orig.rgb=mix(orig.rgb,motif.rgb,motif.a);}\n  if(mask.g>0.5&&u_int1!=16777216)orig.rgb=colorInt(u_int1);\n  if(mask.b>0.5&&u_int2!=16777216)orig.rgb=colorInt(u_int2)*clamp(2.0*dot(orig.rgb,vec3(0.2126,0.7152,0.0722))-0.4,0.3,1.0);\n  if(more.r>0.5&&u_int3!=16777216)orig.rgb=colorInt(u_int3)*max(max(orig.r,orig.g),orig.b);\n }\n float castShadow=(mask.r>0.5&&motif.a<0.5&&shadow.a>0.5)?0.17667:0.0;\n fragColor0=orig;fragColor1=orig;fragColor2=vec4(castShadow,max(mask.g,mask.b),0.0,1.0);\n}\n",
+        "from_input"
+      ],
+      "widgets_values_named": {
+        "fragment_shader": "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nuniform int u_int0;\nuniform int u_int1;\nuniform int u_int2;\nuniform int u_int3;\nuniform int u_int4;\nuniform int u_int5;\nvec4 placed(vec2 p){\n vec4 o=vec4(0.0);\n  {vec4 v=sampleBox(u_image2,p,vec3(7.00,40.00,11.00));if(v.a>0.5)o=v;}\n {vec4 v=sampleBox(u_image2,p,vec3(26.00,49.00,11.00));if(v.a>0.5)o=v;}\n {vec4 v=sampleBox(u_image2,p,vec3(51.00,25.00,11.00));if(v.a>0.5)o=v;}\n float logoSize=clamp(floor(clamp(float(u_int4),40.0,90.0)*0.64+0.5),26.0,57.0);\n float logoX=(64.0-logoSize)*0.5+-1.50;\n float logoY=clamp((64.0-logoSize)*0.5+clamp(float(u_int5),-12.0,12.0),0.0,64.0-logoSize);\n {vec4 v=sampleBox(u_image1,p,vec3(logoX,logoY,logoSize));if(v.a>0.5)o=v;}\n o.rgb=clamp(o.rgb*0.98667,0.0,1.0);\n return o;\n}\nvec2 mapflat(vec2 xy){vec2 p=xy-vec2(36.0,4.0);return vec2((20.0*p.x+40.0*p.y)/1440.0,(-20.0*p.x+32.0*p.y)/1440.0)*64.0;}\nvoid main(){\n ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));\n vec4 orig=top(u_image0,xy);vec4 mask=top(u_image3,xy);vec4 more=top(u_image4,xy);\n vec4 motif=placed(mapflat(vec2(xy)+vec2(0.5)));\n vec4 shadow=placed(mapflat(vec2(xy)+vec2(-0.5,-0.5)));\n if(orig.a>0.5){\n  if(mask.r>0.5){if(u_int0!=16777216)orig.rgb=colorInt(u_int0);orig.rgb=mix(orig.rgb,motif.rgb,motif.a);}\n  if(mask.g>0.5&&u_int1!=16777216)orig.rgb=colorInt(u_int1);\n  if(mask.b>0.5&&u_int2!=16777216)orig.rgb=colorInt(u_int2)*clamp(2.0*dot(orig.rgb,vec3(0.2126,0.7152,0.0722))-0.4,0.3,1.0);\n  if(more.r>0.5&&u_int3!=16777216)orig.rgb=colorInt(u_int3)*max(max(orig.r,orig.g),orig.b);\n }\n float castShadow=(mask.r>0.5&&motif.a<0.5&&shadow.a>0.5)?0.17667:0.0;\n fragColor0=orig;fragColor1=orig;fragColor2=vec4(castShadow,max(mask.g,mask.b),0.0,1.0);\n}\n",
+        "size_mode": "from_input"
+      }
+    },
+    {
+      "id": 905,
+      "type": "GLSLShader",
+      "pos": [
+        540,
+        100780
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "flags": {},
+      "order": 904,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GLSLShader"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "label": "image0",
+          "type": "IMAGE",
+          "link": 3305
+        },
+        {
+          "name": "images.image1",
+          "label": "image1",
+          "type": "IMAGE",
+          "link": 3306,
+          "shape": 7
+        },
+        {
+          "name": "images.image2",
+          "label": "image2",
+          "type": "IMAGE",
+          "link": 3307,
+          "shape": 7
+        },
+        {
+          "name": "images.image3",
+          "label": "image3",
+          "type": "IMAGE",
+          "link": 3308,
+          "shape": 7
+        },
+        {
+          "name": "images.image4",
+          "label": "image4",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "floats",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "floats.u_float0",
+          "type": "FLOAT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ints",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "ints.u_int0",
+          "type": "INT",
+          "shape": 7,
+          "link": 3309
+        },
+        {
+          "name": "ints.u_int1",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "bools",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "bools.u_bool0",
+          "type": "BOOLEAN",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "curves",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "curves.u_curve0",
+          "type": "CURVE",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE0",
+          "type": "IMAGE",
+          "links": [
+            3310
+          ]
+        },
+        {
+          "name": "IMAGE1",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE2",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE3",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "030 combo_slash — niveau 02/03 — aura derrière et ombres finales",
+      "widgets_values": [
+        "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nuniform int u_int0;\nint distanceBook(ivec2 p){\n int best=9;\n for(int y=-8;y<=8;y++)for(int x=-8;x<=8;x++){\n  int d=max(abs(x),abs(y));\n  if(d<=0 && d<best && top(u_image0,p+ivec2(x,y)).a>0.5)best=d;\n }\n return best;\n}\nfloat auraProfile(ivec2 pixel){\n vec2 p=vec2(pixel)-vec2(32.0,27.0);\n float x=p.x;float y=p.y;float r=length(p);float a=atan(y,x+0.001);\n float phase=21.930000;\n return clamp(smoothstep(-0.25,0.65,cos(x*0.21-y*0.25+phase))*(0.60+0.40*smoothstep(-24.0,24.0,x)),0.0,1.0);\n}\n// Find the first actual generated energy pixel along the inward ray. This\n// allows an aura drawn nearer the centre to show beyond the book silhouette.\n// Empty source stays empty: this does not invent a replacement image.\nvec4 sampleEnergy(ivec2 p){\n vec2 target=vec2(p+ivec2(0,0));vec2 center=vec2(32.0,27.0);\n for(int k=0;k<=8;k++){\n  vec4 v=top(u_image1,ivec2(floor(mix(target,center,float(k)*0.10)+vec2(0.5))));\n  if(v.a>0.05)return v;\n }\n return vec4(0.0);\n}\nvoid main(){\n ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));\n vec4 result=top(u_image0,xy);vec4 masks=top(u_image2,xy);vec4 castShadow=top(u_image3,xy);\n float bookAlpha=result.a;\n if(0>0 && bookAlpha<0.5){\n  int dist=distanceBook(xy);\n  if(dist>0 && dist<=0 && (masks.b>0.5 || dist==1)){\n   vec4 v=sampleEnergy(xy);\n   if(v.a>0.05){\n    float fade=float(0+1-dist)/float(0+1);\n    float fadeSteps=ceil(fade*8.0)/8.0;\n    float profile=auraProfile(xy);\n    if(profile>0.28){\n     float opacity=clamp(v.a*(0.46+0.54*profile)*(0.48+0.52*fadeSteps)*0.89333,0.0,1.0);\n     vec3 c=u_int0!=16777216?colorInt(u_int0):v.rgb;\n     result=vec4(c,opacity);\n    }\n   }\n  }\n }\n if(bookAlpha>0.5){if(castShadow.g<0.5 && masks.r<0.5)result.rgb*=1.0-masks.g*0.80000;result.rgb*=1.0-castShadow.r;}\n fragColor0=result;fragColor1=result;fragColor2=result;\n}\n",
+        "from_input"
+      ],
+      "widgets_values_named": {
+        "fragment_shader": "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nuniform int u_int0;\nint distanceBook(ivec2 p){\n int best=9;\n for(int y=-8;y<=8;y++)for(int x=-8;x<=8;x++){\n  int d=max(abs(x),abs(y));\n  if(d<=0 && d<best && top(u_image0,p+ivec2(x,y)).a>0.5)best=d;\n }\n return best;\n}\nfloat auraProfile(ivec2 pixel){\n vec2 p=vec2(pixel)-vec2(32.0,27.0);\n float x=p.x;float y=p.y;float r=length(p);float a=atan(y,x+0.001);\n float phase=21.930000;\n return clamp(smoothstep(-0.25,0.65,cos(x*0.21-y*0.25+phase))*(0.60+0.40*smoothstep(-24.0,24.0,x)),0.0,1.0);\n}\n// Find the first actual generated energy pixel along the inward ray. This\n// allows an aura drawn nearer the centre to show beyond the book silhouette.\n// Empty source stays empty: this does not invent a replacement image.\nvec4 sampleEnergy(ivec2 p){\n vec2 target=vec2(p+ivec2(0,0));vec2 center=vec2(32.0,27.0);\n for(int k=0;k<=8;k++){\n  vec4 v=top(u_image1,ivec2(floor(mix(target,center,float(k)*0.10)+vec2(0.5))));\n  if(v.a>0.05)return v;\n }\n return vec4(0.0);\n}\nvoid main(){\n ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));\n vec4 result=top(u_image0,xy);vec4 masks=top(u_image2,xy);vec4 castShadow=top(u_image3,xy);\n float bookAlpha=result.a;\n if(0>0 && bookAlpha<0.5){\n  int dist=distanceBook(xy);\n  if(dist>0 && dist<=0 && (masks.b>0.5 || dist==1)){\n   vec4 v=sampleEnergy(xy);\n   if(v.a>0.05){\n    float fade=float(0+1-dist)/float(0+1);\n    float fadeSteps=ceil(fade*8.0)/8.0;\n    float profile=auraProfile(xy);\n    if(profile>0.28){\n     float opacity=clamp(v.a*(0.46+0.54*profile)*(0.48+0.52*fadeSteps)*0.89333,0.0,1.0);\n     vec3 c=u_int0!=16777216?colorInt(u_int0):v.rgb;\n     result=vec4(c,opacity);\n    }\n   }\n  }\n }\n if(bookAlpha>0.5){if(castShadow.g<0.5 && masks.r<0.5)result.rgb*=1.0-masks.g*0.80000;result.rgb*=1.0-castShadow.r;}\n fragColor0=result;fragColor1=result;fragColor2=result;\n}\n",
+        "size_mode": "from_input"
+      }
+    },
+    {
+      "id": 906,
+      "type": "SaveImage",
+      "pos": [
+        1080,
+        100780
+      ],
+      "size": [
+        388.3345703125,
+        115
+      ],
+      "flags": {},
+      "order": 905,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3310
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "030 combo_slash — niveau 02/03 — texture 64",
+      "widgets_values": [
+        "rdflow_lot_01_harmonise/030_combo_slash/niveau_02_64"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "rdflow_lot_01_harmonise/030_combo_slash/niveau_02_64"
+      }
+    },
+    {
+      "id": 907,
+      "type": "GLSLShader",
+      "pos": [
+        0,
+        101150
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "flags": {},
+      "order": 906,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GLSLShader"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "label": "image0",
+          "type": "IMAGE",
+          "link": 3311
+        },
+        {
+          "name": "images.image1",
+          "label": "image1",
+          "type": "IMAGE",
+          "link": 3312,
+          "shape": 7
+        },
+        {
+          "name": "images.image2",
+          "label": "image2",
+          "type": "IMAGE",
+          "link": 3313,
+          "shape": 7
+        },
+        {
+          "name": "images.image3",
+          "label": "image3",
+          "type": "IMAGE",
+          "link": 3314,
+          "shape": 7
+        },
+        {
+          "name": "images.image4",
+          "label": "image4",
+          "type": "IMAGE",
+          "link": 3315,
+          "shape": 7
+        },
+        {
+          "name": "floats",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "floats.u_float0",
+          "type": "FLOAT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ints",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "ints.u_int0",
+          "type": "INT",
+          "shape": 7,
+          "link": 3316
+        },
+        {
+          "name": "ints.u_int1",
+          "type": "INT",
+          "shape": 7,
+          "link": 3317
+        },
+        {
+          "name": "ints.u_int2",
+          "type": "INT",
+          "shape": 7,
+          "link": 3318
+        },
+        {
+          "name": "ints.u_int3",
+          "type": "INT",
+          "shape": 7,
+          "link": 3319
+        },
+        {
+          "name": "ints.u_int4",
+          "type": "INT",
+          "shape": 7,
+          "link": 3320
+        },
+        {
+          "name": "ints.u_int5",
+          "type": "INT",
+          "shape": 7,
+          "link": 3321
+        },
+        {
+          "name": "ints.u_int6",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "bools",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "bools.u_bool0",
+          "type": "BOOLEAN",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "curves",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "curves.u_curve0",
+          "type": "CURVE",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE0",
+          "type": "IMAGE",
+          "links": [
+            3322
+          ]
+        },
+        {
+          "name": "IMAGE1",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE2",
+          "type": "IMAGE",
+          "links": [
+            3325
+          ]
+        },
+        {
+          "name": "IMAGE3",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "030 combo_slash — niveau 03/03 — composition couverture et livre",
+      "widgets_values": [
+        "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nuniform int u_int0;\nuniform int u_int1;\nuniform int u_int2;\nuniform int u_int3;\nuniform int u_int4;\nuniform int u_int5;\nvec4 placed(vec2 p){\n vec4 o=vec4(0.0);\n  {vec4 v=sampleBox(u_image2,p,vec3(9.00,40.00,12.00));if(v.a>0.5)o=v;}\n {vec4 v=sampleBox(u_image2,p,vec3(26.00,49.00,12.00));if(v.a>0.5)o=v;}\n {vec4 v=sampleBox(u_image2,p,vec3(51.00,25.00,12.00));if(v.a>0.5)o=v;}\n float logoSize=clamp(floor(clamp(float(u_int4),40.0,90.0)*0.64+0.5),26.0,57.0);\n float logoX=(64.0-logoSize)*0.5+-1.50;\n float logoY=clamp((64.0-logoSize)*0.5+clamp(float(u_int5),-12.0,12.0),0.0,64.0-logoSize);\n {vec4 v=sampleBox(u_image1,p,vec3(logoX,logoY,logoSize));if(v.a>0.5)o=v;}\n o.rgb=clamp(o.rgb*1.12000,0.0,1.0);\n return o;\n}\nvec2 mapflat(vec2 xy){vec2 p=xy-vec2(36.0,4.0);return vec2((20.0*p.x+40.0*p.y)/1440.0,(-20.0*p.x+32.0*p.y)/1440.0)*64.0;}\nvoid main(){\n ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));\n vec4 orig=top(u_image0,xy);vec4 mask=top(u_image3,xy);vec4 more=top(u_image4,xy);\n vec4 motif=placed(mapflat(vec2(xy)+vec2(0.5)));\n vec4 shadow=placed(mapflat(vec2(xy)+vec2(-0.5,-0.5)));\n if(orig.a>0.5){\n  if(mask.r>0.5){if(u_int0!=16777216)orig.rgb=colorInt(u_int0);orig.rgb=mix(orig.rgb,motif.rgb,motif.a);}\n  if(mask.g>0.5&&u_int1!=16777216)orig.rgb=colorInt(u_int1);\n  if(mask.b>0.5&&u_int2!=16777216)orig.rgb=colorInt(u_int2)*clamp(2.0*dot(orig.rgb,vec3(0.2126,0.7152,0.0722))-0.4,0.3,1.0);\n  if(more.r>0.5&&u_int3!=16777216)orig.rgb=colorInt(u_int3)*max(max(orig.r,orig.g),orig.b);\n }\n float castShadow=(mask.r>0.5&&motif.a<0.5&&shadow.a>0.5)?0.22000:0.0;\n fragColor0=orig;fragColor1=orig;fragColor2=vec4(castShadow,max(mask.g,mask.b),0.0,1.0);\n}\n",
+        "from_input"
+      ],
+      "widgets_values_named": {
+        "fragment_shader": "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nuniform int u_int0;\nuniform int u_int1;\nuniform int u_int2;\nuniform int u_int3;\nuniform int u_int4;\nuniform int u_int5;\nvec4 placed(vec2 p){\n vec4 o=vec4(0.0);\n  {vec4 v=sampleBox(u_image2,p,vec3(9.00,40.00,12.00));if(v.a>0.5)o=v;}\n {vec4 v=sampleBox(u_image2,p,vec3(26.00,49.00,12.00));if(v.a>0.5)o=v;}\n {vec4 v=sampleBox(u_image2,p,vec3(51.00,25.00,12.00));if(v.a>0.5)o=v;}\n float logoSize=clamp(floor(clamp(float(u_int4),40.0,90.0)*0.64+0.5),26.0,57.0);\n float logoX=(64.0-logoSize)*0.5+-1.50;\n float logoY=clamp((64.0-logoSize)*0.5+clamp(float(u_int5),-12.0,12.0),0.0,64.0-logoSize);\n {vec4 v=sampleBox(u_image1,p,vec3(logoX,logoY,logoSize));if(v.a>0.5)o=v;}\n o.rgb=clamp(o.rgb*1.12000,0.0,1.0);\n return o;\n}\nvec2 mapflat(vec2 xy){vec2 p=xy-vec2(36.0,4.0);return vec2((20.0*p.x+40.0*p.y)/1440.0,(-20.0*p.x+32.0*p.y)/1440.0)*64.0;}\nvoid main(){\n ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));\n vec4 orig=top(u_image0,xy);vec4 mask=top(u_image3,xy);vec4 more=top(u_image4,xy);\n vec4 motif=placed(mapflat(vec2(xy)+vec2(0.5)));\n vec4 shadow=placed(mapflat(vec2(xy)+vec2(-0.5,-0.5)));\n if(orig.a>0.5){\n  if(mask.r>0.5){if(u_int0!=16777216)orig.rgb=colorInt(u_int0);orig.rgb=mix(orig.rgb,motif.rgb,motif.a);}\n  if(mask.g>0.5&&u_int1!=16777216)orig.rgb=colorInt(u_int1);\n  if(mask.b>0.5&&u_int2!=16777216)orig.rgb=colorInt(u_int2)*clamp(2.0*dot(orig.rgb,vec3(0.2126,0.7152,0.0722))-0.4,0.3,1.0);\n  if(more.r>0.5&&u_int3!=16777216)orig.rgb=colorInt(u_int3)*max(max(orig.r,orig.g),orig.b);\n }\n float castShadow=(mask.r>0.5&&motif.a<0.5&&shadow.a>0.5)?0.22000:0.0;\n fragColor0=orig;fragColor1=orig;fragColor2=vec4(castShadow,max(mask.g,mask.b),0.0,1.0);\n}\n",
+        "size_mode": "from_input"
+      }
+    },
+    {
+      "id": 908,
+      "type": "GLSLShader",
+      "pos": [
+        540,
+        101150
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "flags": {},
+      "order": 907,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GLSLShader"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image0",
+          "label": "image0",
+          "type": "IMAGE",
+          "link": 3322
+        },
+        {
+          "name": "images.image1",
+          "label": "image1",
+          "type": "IMAGE",
+          "link": 3323,
+          "shape": 7
+        },
+        {
+          "name": "images.image2",
+          "label": "image2",
+          "type": "IMAGE",
+          "link": 3324,
+          "shape": 7
+        },
+        {
+          "name": "images.image3",
+          "label": "image3",
+          "type": "IMAGE",
+          "link": 3325,
+          "shape": 7
+        },
+        {
+          "name": "images.image4",
+          "label": "image4",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "floats",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "floats.u_float0",
+          "type": "FLOAT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ints",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "ints.u_int0",
+          "type": "INT",
+          "shape": 7,
+          "link": 3326
+        },
+        {
+          "name": "ints.u_int1",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "bools",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "bools.u_bool0",
+          "type": "BOOLEAN",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "curves",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "curves.u_curve0",
+          "type": "CURVE",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE0",
+          "type": "IMAGE",
+          "links": [
+            3327
+          ]
+        },
+        {
+          "name": "IMAGE1",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE2",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "IMAGE3",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "030 combo_slash — niveau 03/03 — aura derrière et ombres finales",
+      "widgets_values": [
+        "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nuniform int u_int0;\nint distanceBook(ivec2 p){\n int best=9;\n for(int y=-8;y<=8;y++)for(int x=-8;x<=8;x++){\n  int d=max(abs(x),abs(y));\n  if(d<=0 && d<best && top(u_image0,p+ivec2(x,y)).a>0.5)best=d;\n }\n return best;\n}\nfloat auraProfile(ivec2 pixel){\n vec2 p=vec2(pixel)-vec2(32.0,27.0);\n float x=p.x;float y=p.y;float r=length(p);float a=atan(y,x+0.001);\n float phase=21.930000;\n return clamp(smoothstep(-0.25,0.65,cos(x*0.21-y*0.25+phase))*(0.60+0.40*smoothstep(-24.0,24.0,x)),0.0,1.0);\n}\n// Find the first actual generated energy pixel along the inward ray. This\n// allows an aura drawn nearer the centre to show beyond the book silhouette.\n// Empty source stays empty: this does not invent a replacement image.\nvec4 sampleEnergy(ivec2 p){\n vec2 target=vec2(p+ivec2(0,0));vec2 center=vec2(32.0,27.0);\n for(int k=0;k<=8;k++){\n  vec4 v=top(u_image1,ivec2(floor(mix(target,center,float(k)*0.10)+vec2(0.5))));\n  if(v.a>0.05)return v;\n }\n return vec4(0.0);\n}\nvoid main(){\n ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));\n vec4 result=top(u_image0,xy);vec4 masks=top(u_image2,xy);vec4 castShadow=top(u_image3,xy);\n float bookAlpha=result.a;\n if(0>0 && bookAlpha<0.5){\n  int dist=distanceBook(xy);\n  if(dist>0 && dist<=0 && (masks.b>0.5 || dist==1)){\n   vec4 v=sampleEnergy(xy);\n   if(v.a>0.05){\n    float fade=float(0+1-dist)/float(0+1);\n    float fadeSteps=ceil(fade*8.0)/8.0;\n    float profile=auraProfile(xy);\n    if(profile>0.28){\n     float opacity=clamp(v.a*(0.46+0.54*profile)*(0.48+0.52*fadeSteps)*1.00000,0.0,1.0);\n     vec3 c=u_int0!=16777216?colorInt(u_int0):v.rgb;\n     result=vec4(c,opacity);\n    }\n   }\n  }\n }\n if(bookAlpha>0.5){if(castShadow.g<0.5 && masks.r<0.5)result.rgb*=1.0-masks.g*1.00000;result.rgb*=1.0-castShadow.r;}\n fragColor0=result;fragColor1=result;fragColor2=result;\n}\n",
+        "from_input"
+      ],
+      "widgets_values_named": {
+        "fragment_shader": "#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;\nlayout(location=0) out vec4 fragColor0;\nlayout(location=1) out vec4 fragColor1;\nlayout(location=2) out vec4 fragColor2;\nvec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}\nvec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}\nvec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}\nuniform int u_int0;\nint distanceBook(ivec2 p){\n int best=9;\n for(int y=-8;y<=8;y++)for(int x=-8;x<=8;x++){\n  int d=max(abs(x),abs(y));\n  if(d<=0 && d<best && top(u_image0,p+ivec2(x,y)).a>0.5)best=d;\n }\n return best;\n}\nfloat auraProfile(ivec2 pixel){\n vec2 p=vec2(pixel)-vec2(32.0,27.0);\n float x=p.x;float y=p.y;float r=length(p);float a=atan(y,x+0.001);\n float phase=21.930000;\n return clamp(smoothstep(-0.25,0.65,cos(x*0.21-y*0.25+phase))*(0.60+0.40*smoothstep(-24.0,24.0,x)),0.0,1.0);\n}\n// Find the first actual generated energy pixel along the inward ray. This\n// allows an aura drawn nearer the centre to show beyond the book silhouette.\n// Empty source stays empty: this does not invent a replacement image.\nvec4 sampleEnergy(ivec2 p){\n vec2 target=vec2(p+ivec2(0,0));vec2 center=vec2(32.0,27.0);\n for(int k=0;k<=8;k++){\n  vec4 v=top(u_image1,ivec2(floor(mix(target,center,float(k)*0.10)+vec2(0.5))));\n  if(v.a>0.05)return v;\n }\n return vec4(0.0);\n}\nvoid main(){\n ivec2 xy=ivec2(int(floor(gl_FragCoord.x)),63-int(floor(gl_FragCoord.y)));\n vec4 result=top(u_image0,xy);vec4 masks=top(u_image2,xy);vec4 castShadow=top(u_image3,xy);\n float bookAlpha=result.a;\n if(0>0 && bookAlpha<0.5){\n  int dist=distanceBook(xy);\n  if(dist>0 && dist<=0 && (masks.b>0.5 || dist==1)){\n   vec4 v=sampleEnergy(xy);\n   if(v.a>0.05){\n    float fade=float(0+1-dist)/float(0+1);\n    float fadeSteps=ceil(fade*8.0)/8.0;\n    float profile=auraProfile(xy);\n    if(profile>0.28){\n     float opacity=clamp(v.a*(0.46+0.54*profile)*(0.48+0.52*fadeSteps)*1.00000,0.0,1.0);\n     vec3 c=u_int0!=16777216?colorInt(u_int0):v.rgb;\n     result=vec4(c,opacity);\n    }\n   }\n  }\n }\n if(bookAlpha>0.5){if(castShadow.g<0.5 && masks.r<0.5)result.rgb*=1.0-masks.g*1.00000;result.rgb*=1.0-castShadow.r;}\n fragColor0=result;fragColor1=result;fragColor2=result;\n}\n",
+        "size_mode": "from_input"
+      }
+    },
+    {
+      "id": 909,
+      "type": "SaveImage",
+      "pos": [
+        1080,
+        101150
+      ],
+      "size": [
+        388.3345703125,
+        115
+      ],
+      "flags": {},
+      "order": 908,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3327
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "030 combo_slash — niveau 03/03 — texture 64",
+      "widgets_values": [
+        "rdflow_lot_01_harmonise/030_combo_slash/niveau_03_64"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "rdflow_lot_01_harmonise/030_combo_slash/niveau_03_64"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      1,
+      6,
+      1,
+      "MASK"
+    ],
+    [
+      3269,
+      7,
+      0,
+      888,
+      0,
+      "RDFLOW64"
+    ],
+    [
+      3270,
+      888,
+      3,
+      889,
+      1,
+      "IMAGE"
+    ],
+    [
+      3271,
+      888,
+      3,
+      890,
+      1,
+      "IMAGE"
+    ],
+    [
+      3272,
+      889,
+      0,
+      890,
+      2,
+      "IMAGE"
+    ],
+    [
+      3273,
+      7,
+      0,
+      891,
+      0,
+      "RDFLOW64"
+    ],
+    [
+      3274,
+      891,
+      3,
+      892,
+      1,
+      "IMAGE"
+    ],
+    [
+      3275,
+      891,
+      3,
+      893,
+      1,
+      "IMAGE"
+    ],
+    [
+      3276,
+      892,
+      0,
+      893,
+      2,
+      "IMAGE"
+    ],
+    [
+      3277,
+      6,
+      0,
+      901,
+      1,
+      "IMAGE"
+    ],
+    [
+      3278,
+      890,
+      0,
+      901,
+      2,
+      "IMAGE"
+    ],
+    [
+      3279,
+      893,
+      0,
+      901,
+      3,
+      "IMAGE"
+    ],
+    [
+      3280,
+      4,
+      0,
+      901,
+      4,
+      "IMAGE"
+    ],
+    [
+      3281,
+      5,
+      0,
+      901,
+      5,
+      "IMAGE"
+    ],
+    [
+      3282,
+      894,
+      0,
+      901,
+      9,
+      "INT"
+    ],
+    [
+      3283,
+      895,
+      0,
+      901,
+      10,
+      "INT"
+    ],
+    [
+      3284,
+      896,
+      0,
+      901,
+      11,
+      "INT"
+    ],
+    [
+      3285,
+      897,
+      0,
+      901,
+      12,
+      "INT"
+    ],
+    [
+      3286,
+      899,
+      0,
+      901,
+      13,
+      "INT"
+    ],
+    [
+      3287,
+      900,
+      0,
+      901,
+      14,
+      "INT"
+    ],
+    [
+      3288,
+      901,
+      0,
+      902,
+      1,
+      "IMAGE"
+    ],
+    [
+      3289,
+      888,
+      3,
+      902,
+      2,
+      "IMAGE"
+    ],
+    [
+      3290,
+      5,
+      0,
+      902,
+      3,
+      "IMAGE"
+    ],
+    [
+      3291,
+      901,
+      2,
+      902,
+      4,
+      "IMAGE"
+    ],
+    [
+      3292,
+      898,
+      0,
+      902,
+      9,
+      "INT"
+    ],
+    [
+      3293,
+      902,
+      0,
+      903,
+      0,
+      "IMAGE"
+    ],
+    [
+      3294,
+      6,
+      0,
+      904,
+      1,
+      "IMAGE"
+    ],
+    [
+      3295,
+      890,
+      0,
+      904,
+      2,
+      "IMAGE"
+    ],
+    [
+      3296,
+      893,
+      0,
+      904,
+      3,
+      "IMAGE"
+    ],
+    [
+      3297,
+      4,
+      0,
+      904,
+      4,
+      "IMAGE"
+    ],
+    [
+      3298,
+      5,
+      0,
+      904,
+      5,
+      "IMAGE"
+    ],
+    [
+      3299,
+      894,
+      0,
+      904,
+      9,
+      "INT"
+    ],
+    [
+      3300,
+      895,
+      0,
+      904,
+      10,
+      "INT"
+    ],
+    [
+      3301,
+      896,
+      0,
+      904,
+      11,
+      "INT"
+    ],
+    [
+      3302,
+      897,
+      0,
+      904,
+      12,
+      "INT"
+    ],
+    [
+      3303,
+      899,
+      0,
+      904,
+      13,
+      "INT"
+    ],
+    [
+      3304,
+      900,
+      0,
+      904,
+      14,
+      "INT"
+    ],
+    [
+      3305,
+      904,
+      0,
+      905,
+      1,
+      "IMAGE"
+    ],
+    [
+      3306,
+      888,
+      3,
+      905,
+      2,
+      "IMAGE"
+    ],
+    [
+      3307,
+      5,
+      0,
+      905,
+      3,
+      "IMAGE"
+    ],
+    [
+      3308,
+      904,
+      2,
+      905,
+      4,
+      "IMAGE"
+    ],
+    [
+      3309,
+      898,
+      0,
+      905,
+      9,
+      "INT"
+    ],
+    [
+      3310,
+      905,
+      0,
+      906,
+      0,
+      "IMAGE"
+    ],
+    [
+      3311,
+      6,
+      0,
+      907,
+      1,
+      "IMAGE"
+    ],
+    [
+      3312,
+      890,
+      0,
+      907,
+      2,
+      "IMAGE"
+    ],
+    [
+      3313,
+      893,
+      0,
+      907,
+      3,
+      "IMAGE"
+    ],
+    [
+      3314,
+      4,
+      0,
+      907,
+      4,
+      "IMAGE"
+    ],
+    [
+      3315,
+      5,
+      0,
+      907,
+      5,
+      "IMAGE"
+    ],
+    [
+      3316,
+      894,
+      0,
+      907,
+      9,
+      "INT"
+    ],
+    [
+      3317,
+      895,
+      0,
+      907,
+      10,
+      "INT"
+    ],
+    [
+      3318,
+      896,
+      0,
+      907,
+      11,
+      "INT"
+    ],
+    [
+      3319,
+      897,
+      0,
+      907,
+      12,
+      "INT"
+    ],
+    [
+      3320,
+      899,
+      0,
+      907,
+      13,
+      "INT"
+    ],
+    [
+      3321,
+      900,
+      0,
+      907,
+      14,
+      "INT"
+    ],
+    [
+      3322,
+      907,
+      0,
+      908,
+      1,
+      "IMAGE"
+    ],
+    [
+      3323,
+      888,
+      3,
+      908,
+      2,
+      "IMAGE"
+    ],
+    [
+      3324,
+      5,
+      0,
+      908,
+      3,
+      "IMAGE"
+    ],
+    [
+      3325,
+      907,
+      2,
+      908,
+      4,
+      "IMAGE"
+    ],
+    [
+      3326,
+      898,
+      0,
+      908,
+      9,
+      "INT"
+    ],
+    [
+      3327,
+      908,
+      0,
+      909,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 30,
+      "title": "030 — combo_slash — niveaux 1 à 3",
+      "bounding": [
+        -100,
+        99590,
+        2900,
+        2160
+      ],
+      "color": "#44606B",
+      "font_size": 36,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.25,
+      "offset": [
+        1250,
+        500
+      ]
+    }
+  },
+  "version": 0.4
+}

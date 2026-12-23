@@ -1,0 +1,64 @@
+# Retain the original level counts, family order and aura schedules exactly.
+legacy=[]
+for lot in (1,2):legacy+=json.loads(Path(f'scratch/rdflow_aura_variee/ordre_lot_{lot:02d}.json').read_text())
+legacy+=json.loads(Path('scratch/rdflow_lot_03_sans_clous/ordre_lot_03.json').read_text())
+legacy+=json.loads(Path('scratch/rdflow_lot_04_projection_corrigee/ordre_lot_04.json').read_text())
+assert [e['enchantment'] for e in legacy]==sum(batches[:4],[])
+plan=json.loads(Path('scratch/rdflow_boucles_precieuses/plan_global_449.json').read_text())
+buckles={e['enchantment']:e for e in plan['records']}
+assert len(buckles)==449
+sizes={
+ 'feigenbaum_cascade':80,'sandpile_critical':75,'titan_grasp':82,'miasma_shroud':75,'plague_nova':78,'eclipse_veil':74,'null_rift':78,'horizon_gate':78,'chain_collapse':74,'sandstorm_dune':80,'tempest':82,'thorn_maw':82,'verdant_sap_bloom':78,'wildwood_awakening':80,
+ 'promising_blade':70,'giant_slayer':78,'titan_slayer':86,'swift_strike':72,'extension':78,'cursed_blade':78,'battle_hardened':72,'new_edge':74,'combo_slash':78,
+ 'bloodthirst':67,'bloodthirsty':71,'blood_drinkers_edge':82,'blood_pact':74,'blood_transfusion':76,'blood_edge':80,'wither_edge':72,'wither_blade':84,'minor_crit_rate':66,'crit_rate':82,'minor_dive_strike':65,'dive_strike':74,'meteoric_slam':84,'sweeping_enhancement':68,'reinforced_sweeping':77,'annihilating_sweep':86,'sweeping_fire':72,'fiery_sweep':84,'sweeping_burn_slash':80,'unbreakable':76,'soul_bound':76,'beheading':78,'decapitation':76,'guillotine':80,'army_summon':70,'summon_army':84,'shadow_hunt':78,'plunder_wealth':72,'weakness_wound':76,'weakness_trauma':78,
+ 'brutal':76,'mighty_strike':80,'sighing_strike':80,'flint_strike':72,'poison_scar':76,'predators_scent':78,'sense':76,'desperate_kill':74,'food_power_strike':70,'devour':76,'experience_harvest':70,'blaze_sanctuary':86,'straight_punch_gauntlet':76,'lone_wolf':86,'mass_slaughter':80,'sluggish_weakness':76,'heavy_slow_hit':74,'duelists_mastery':80,'blazing_trauma':76,'blazing_soul_sweep':82,'sweeping_strike':76,'sweeping_slash':74,'agony_breaker':80,'focused_ambush':76,'cavalier':80,'leader':76,'peerless':84,'poison_fang':74,'tree_felling':72,'lumberjack':84}
+for n in sharp:sizes[n]=86
+sizes.update(json.loads(Path('scratch/rdflow_lot_04_projection_corrigee/pourcentages_logos.json').read_text()))
+assert set(sizes)==set(sum(batches[:4],[])) and all(40<=n<=90 for n in sizes.values())
+# Intentionally sparse decorations on images that already have a strong central icon.
+no_minors={'eclipse_veil','null_rift','horizon_gate','chain_collapse','tempest','sharp_edge','reinforced_sharpness','sharpened_sharpness','advanced_sharpness','ultra_sharpness','extreme_sharpness','supreme_sharpness','unbreakable','soul_bound','sense','blaze_sanctuary','lone_wolf','decapitation','burrowing','core_harvesting','molten','snow_remover','sniper','fan_volley','chaos','chaos_entropy','chaos_nexus'}
+# Explicitly separate the stronger family variants instead of copying palettes.
+palette_overrides={
+ 'sharp_edge':['#6C5548','#393029','#CCD1D5'],'reinforced_sharpness':['#465462','#26323C','#A6C7D1'],
+ 'sharpened_sharpness':['#385D65','#22383D','#7BE4D7'],'advanced_sharpness':['#334E7C','#202F49','#8CBDF2'],
+ 'ultra_sharpness':['#533B77','#302343','#CCA5F3'],'extreme_sharpness':['#683943','#39232B','#F19E99'],
+ 'supreme_sharpness':['#C69B36','#795918','#F5C84E'],
+ 'bloodthirst':['#4F2533','#302830','#D86C67'],'bloodthirsty':['#7D2C3A','#3E1F2B','#F47978'],
+ 'blood_drinkers_edge':['#502A52','#321E34','#E796B7'],'blood_pact':['#542E39','#332129','#D69A67'],
+ 'blood_transfusion':['#A54250','#673043','#EFB1AE'],'blood_edge':['#3E5C43','#273A2A','#94D97D'],
+ 'wither_edge':['#5A5A4E','#302F2B','#B4C39E'],'wither_blade':['#463758','#292231','#C5A7D8'],
+ 'promising_blade':['#69717A','#343B43','#C9D5DB'],'giant_slayer':['#78604D','#433329','#E3BA78'],'titan_slayer':['#52446B','#2D253A','#E1A45D'],
+ 'minor_crit_rate':['#58646F','#303A44','#B6D0DD'],'crit_rate':['#684F40','#392B2A','#FFB85D'],
+ 'minor_dive_strike':['#526A72','#2B3B40','#A7CDD1'],'dive_strike':['#416779','#253B49','#80C8DF'],'meteoric_slam':['#724939','#3B2926','#F6AA5C'],
+ 'sweeping_enhancement':['#56636F','#303740','#B6CAD4'],'reinforced_sweeping':['#436B72','#253E44','#7ED4D1'],'annihilating_sweep':['#5A4973','#30263F','#D3A6ED'],
+ 'sweeping_fire':['#775942','#3E3028','#F3B06C'],'fiery_sweep':['#8F3327','#2D2425','#F6A83D'],
+ 'tree_felling':['#486A4A','#293A2B','#A0D486'],'lumberjack':['#765039','#402D26','#E1BD82'],
+ 'vein_miner':['#3D6060','#253B3B','#86D8D1'],'extracting':['#6F5B3D','#403425','#E3C078'],
+ 'army_summon':['#566660','#2C3B36','#B5CDC0'],'summon_army':['#514976','#2F2944','#D0BEF1'],
+}
+import colorsys,hashlib
+
+def ribbon_for(base,accent,name):
+ # Lighten a cloth hue related to the cover and accent; deterministic per book.
+ b=[int(base[i:i+2],16)/255 for i in (1,3,5)];c=[int(accent[i:i+2],16)/255 for i in (1,3,5)]
+ h,s,v=colorsys.rgb_to_hsv(*b);ha,_,_=colorsys.rgb_to_hsv(*c)
+ h=(h+(((ha-h+0.5)%1)-0.5)*0.24+(int(hashlib.sha256(name.encode()).hexdigest()[:2],16)/255-.5)*.035)%1
+ s=max(.20,min(.55,s*.78+.08));v=max(.68,min(.89,v*.40+.48))
+ rgb=colorsys.hsv_to_rgb(h,s,v)
+ # Select a harmonious lighter or darker cloth that remains distinguishable
+ # from the cover rather than choosing a fallback closer to the base.
+ candidates=[rgb,colorsys.hsv_to_rgb(h,s*.65,.94),colorsys.hsv_to_rgb(h,s*.75,.20)]
+ distances=[sum((v[i]-b[i])**2 for i in range(3))**.5 for v in candidates]
+ if distances[0]<.38:
+  rgb=max(zip(distances,candidates),key=lambda x:x[0])[1]
+ return '#'+''.join(f'{round(z*255):02X}' for z in rgb)
+for old_item in legacy:
+ name=old_item['enchantment'];r=records[name];r['levels']=old_item['levels'];r['family']=old_item['family']
+ r['palette']=list(palette_overrides.get(name,concepts[name][2]));r['motif_tint']=r['palette'][2]
+ r['band']=ribbon_for(r['palette'][0],r['palette'][2],name)
+ if name=='supreme_sharpness':r['band']='#8A5E1E'
+ r['logo_percent']=sizes[name];r['logo_size']=max(26,min(57,(sizes[name]*64+50)//100))
+ r['aura_levels']=old_item['aura_levels'];r['progressive_selected']=old_item.get('progressive_selected',False);r['advanced_last_only']=old_item.get('advanced_last_only',False)
+ r['show_minors']=name not in no_minors
+ r['buckle_int']=int(buckles[name]['rgb'][1:],16) if buckles[name]['rgb'] else 16777216
+ r['effect_description']=lang.get('enchantment.deep_lucky_block.'+name+'.desc') or lang.get('skill.deep_lucky_block.'+name+'.2') or 'Declared effect: '+old_item['theme']

@@ -1,0 +1,3713 @@
+[
+  {
+    "index": 1,
+    "enchantment": "feigenbaum_cascade",
+    "levels": 3,
+    "family": "feigenbaum_cascade",
+    "theme": "A large turquoise crystal tree has one thick trunk dividing into two branches, then four square-stepped branches. Its clear repeated splitting is the dominant shape.",
+    "palette": [
+      "#545366",
+      "#59E4E6",
+      "#A561DF"
+    ],
+    "band": "#8D86AD",
+    "motif_tint": "#A561DF",
+    "old_index": 3,
+    "registry_index": 1,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 80,
+    "logo_size": 51,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "A doubling cascade that splits again and again until it breaks.",
+    "placements": [
+      [
+        [
+          6.0,
+          2.5,
+          51
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          2.5,
+          51
+        ],
+        [
+          48,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          6.0,
+          2.5,
+          51
+        ],
+        [
+          46,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A large turquoise crystal tree has one thick trunk dividing into two branches, then four square-stepped branches. Its clear repeated splitting is the dominant shape. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short turquoise forked energy branch with a bright thick stem. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 2,
+    "enchantment": "sandpile_critical",
+    "levels": 3,
+    "family": "sandpile_critical",
+    "theme": "A broad golden sand pile has a clear triangular silhouette and one stepped avalanche tumbling down its right side. Individual large grains cluster along the slope.",
+    "palette": [
+      "#65616B",
+      "#66D8D6",
+      "#A56BE0"
+    ],
+    "band": "#DCD1F0",
+    "motif_tint": "#A56BE0",
+    "old_index": 4,
+    "registry_index": 2,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 75,
+    "logo_size": 48,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "Grains pile up until the whole heap avalanches — up to x0.95 damage.",
+    "placements": [
+      [
+        [
+          8.0,
+          4.0,
+          48
+        ],
+        [
+          6,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          8.0,
+          4.0,
+          48
+        ],
+        [
+          8,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          8.0,
+          4.0,
+          48
+        ],
+        [
+          10,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A broad golden sand pile has a clear triangular silhouette and one stepped avalanche tumbling down its right side. Individual large grains cluster along the slope. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small ochre falling sand grain with a bright facet. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 3,
+    "enchantment": "titan_grasp",
+    "levels": 3,
+    "family": "titan_grasp",
+    "theme": "A huge frontal stone hand has four wide blocky fingers curling inward and a heavy thumb. Deep dark joints separate its chunky stone fingers.",
+    "palette": [
+      "#554E49",
+      "#483323",
+      "#D4B08A"
+    ],
+    "band": "#AD9D8B",
+    "motif_tint": "#D4B08A",
+    "old_index": 5,
+    "registry_index": 3,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 82,
+    "logo_size": 52,
+    "show_minors": true,
+    "buckle_int": 13138254,
+    "effect_description": "A stone hand closes on the target and pins it down.",
+    "placements": [
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A huge frontal stone hand has four wide blocky fingers curling inward and a heavy thumb. Deep dark joints separate its chunky stone fingers. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small grey stone fragment with a pale top face. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 4,
+    "enchantment": "miasma_shroud",
+    "levels": 3,
+    "family": "miasma_shroud",
+    "theme": "A single deep green hooded shroud surrounds a large toxic green vapor curl. The hood has a wide dark hollow opening and blocky frayed edges.",
+    "palette": [
+      "#4D6945",
+      "#263B2C",
+      "#D6C74A"
+    ],
+    "band": "#88AD71",
+    "motif_tint": "#D6C74A",
+    "old_index": 6,
+    "registry_index": 4,
+    "rarity": "MYTHIC",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": true,
+    "logo_percent": 75,
+    "logo_size": 48,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "A 30 s cloud of poison clings to the target and anything that touches it.",
+    "placements": [
+      [
+        [
+          9.5,
+          4.0,
+          48
+        ],
+        [
+          7,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          9.5,
+          4.0,
+          48
+        ],
+        [
+          9,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          9.5,
+          4.0,
+          48
+        ],
+        [
+          11,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "aura_style": "smoke",
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single deep green hooded shroud surrounds a large toxic green vapor curl. The hood has a wide dark hollow opening and blocky frayed edges. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small olive poison wisp with a pale green tip. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 5,
+    "enchantment": "plague_nova",
+    "levels": 3,
+    "family": "plague_nova",
+    "theme": "A large bright green poison droplet bursts outward in three thick jagged rays. Its round dark green center and luminous outline dominate the emblem.",
+    "palette": [
+      "#3D5134",
+      "#362A3F",
+      "#82A34B"
+    ],
+    "band": "#86AD6F",
+    "motif_tint": "#82A34B",
+    "old_index": 7,
+    "registry_index": 5,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      3
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 78,
+    "logo_size": 50,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "A bursting ring of plague that spreads to nearby enemies.",
+    "placements": [
+      [
+        [
+          5.5,
+          3.0,
+          50
+        ],
+        [
+          5,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          5.5,
+          3.0,
+          50
+        ],
+        [
+          7,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          5.5,
+          3.0,
+          50
+        ],
+        [
+          9,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      8
+    ],
+    "aura_style": "spores",
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A large bright green poison droplet bursts outward in three thick jagged rays. Its round dark green center and luminous outline dominate the emblem. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small yellow-green toxic droplet. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 6,
+    "enchantment": "eclipse_veil",
+    "levels": 3,
+    "family": "eclipse_veil",
+    "theme": "A single dark violet eclipsed sun faces forward, its broad black round disk framed by a narrow pale golden crescent. The disk has a clean thick stepped edge.",
+    "palette": [
+      "#2D224B",
+      "#161222",
+      "#A16ED3"
+    ],
+    "band": "#7656AD",
+    "motif_tint": "#A16ED3",
+    "old_index": 8,
+    "registry_index": 6,
+    "rarity": "MYTHIC",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      3
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 74,
+    "logo_size": 47,
+    "show_minors": false,
+    "buckle_int": 16777216,
+    "effect_description": "Steals the daylight for 8.9 s: the target is blinded and burns in the dark.",
+    "placements": [
+      [
+        [
+          8.0,
+          4.5,
+          47
+        ]
+      ],
+      [
+        [
+          8.0,
+          4.5,
+          47
+        ]
+      ],
+      [
+        [
+          8.0,
+          4.5,
+          47
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      8
+    ],
+    "aura_style": "crescent",
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single dark violet eclipsed sun faces forward, its broad black round disk framed by a narrow pale golden crescent. The disk has a clean thick stepped edge. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small gold and violet eclipse crescent. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 7,
+    "enchantment": "null_rift",
+    "levels": 3,
+    "family": "null_rift",
+    "theme": "A single large jagged violet fissure splits a dark circular stone disk from top to bottom. The bright torn gap is bold and connects the upper and lower edges.",
+    "palette": [
+      "#38224B",
+      "#100E19",
+      "#9518E2"
+    ],
+    "band": "#8056AD",
+    "motif_tint": "#9518E2",
+    "old_index": 9,
+    "registry_index": 7,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      3
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 78,
+    "logo_size": 50,
+    "show_minors": false,
+    "buckle_int": 16777216,
+    "effect_description": "Cracks reality open under the target.",
+    "placements": [
+      [
+        [
+          7.0,
+          3.0,
+          50
+        ]
+      ],
+      [
+        [
+          7.0,
+          3.0,
+          50
+        ]
+      ],
+      [
+        [
+          7.0,
+          3.0,
+          50
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      8
+    ],
+    "aura_style": "rift",
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single large jagged violet fissure splits a dark circular stone disk from top to bottom. The bright torn gap is bold and connects the upper and lower edges. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small purple angular rift fragment. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 8,
+    "enchantment": "horizon_gate",
+    "levels": 3,
+    "family": "horizon_gate",
+    "theme": "A large upright dark violet portal has a thick angular rectangular frame and a bright inward-curving center. Its lower corners are broad and the open gate is unmistakable.",
+    "palette": [
+      "#4B5295",
+      "#111323",
+      "#9518E2"
+    ],
+    "band": "#ACA7F0",
+    "motif_tint": "#9518E2",
+    "old_index": 10,
+    "registry_index": 8,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      3
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 78,
+    "logo_size": 50,
+    "show_minors": false,
+    "buckle_int": 16777216,
+    "effect_description": "A gate opens, swallows the target and spits it back out.",
+    "placements": [
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      8
+    ],
+    "aura_style": "horizon",
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A large upright dark violet portal has a thick angular rectangular frame and a bright inward-curving center. Its lower corners are broad and the open gate is unmistakable. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small violet inward-pointing portal wisp. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 9,
+    "enchantment": "chain_collapse",
+    "levels": 3,
+    "family": "chain_collapse",
+    "theme": "Three oversized dark steel chain links form a vertical connected chain. The middle link has one wide glowing violet break, making the collapsing links clear.",
+    "palette": [
+      "#383146",
+      "#171521",
+      "#716B83"
+    ],
+    "band": "#8B77AD",
+    "motif_tint": "#716B83",
+    "old_index": 11,
+    "registry_index": 9,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 74,
+    "logo_size": 47,
+    "show_minors": false,
+    "buckle_int": 16777216,
+    "effect_description": "Void links cascade and detonate — up to x0.88 damage per link.",
+    "placements": [
+      [
+        [
+          10.0,
+          4.5,
+          47
+        ]
+      ],
+      [
+        [
+          10.0,
+          4.5,
+          47
+        ]
+      ],
+      [
+        [
+          10.0,
+          4.5,
+          47
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. Three oversized dark steel chain links form a vertical connected chain. The middle link has one wide glowing violet break, making the collapsing links clear. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small broken silver chain link. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 10,
+    "enchantment": "sandstorm_dune",
+    "levels": 3,
+    "family": "sandstorm_dune",
+    "theme": "A large ochre sand dune curls upward into a thick sweeping sandstorm crest. Its broad lower mound and rightward motion remain clearly visible.",
+    "palette": [
+      "#A9784B",
+      "#513B2B",
+      "#C99A5B"
+    ],
+    "band": "#33281F",
+    "motif_tint": "#C99A5B",
+    "old_index": 12,
+    "registry_index": 10,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      3
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 80,
+    "logo_size": 51,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "A sand wall scours the target and blinds it.",
+    "placements": [
+      [
+        [
+          5.0,
+          2.5,
+          51
+        ],
+        [
+          5,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          5.0,
+          2.5,
+          51
+        ],
+        [
+          7,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          5.0,
+          2.5,
+          51
+        ],
+        [
+          9,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      8
+    ],
+    "aura_style": "sand",
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A large ochre sand dune curls upward into a thick sweeping sandstorm crest. Its broad lower mound and rightward motion remain clearly visible. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small ochre windblown sand wedge. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 11,
+    "enchantment": "tempest",
+    "levels": 3,
+    "family": "tempest",
+    "theme": "A large teal cyclone tapers into a thick dark lower point and curls around one bright hollow eye. Its broad stepped spiral bands stay connected.",
+    "palette": [
+      "#50B7BE",
+      "#253C4D",
+      "#A2DCE0"
+    ],
+    "band": "#1F3233",
+    "motif_tint": "#A2DCE0",
+    "old_index": 13,
+    "registry_index": 11,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": true,
+    "logo_percent": 82,
+    "logo_size": 52,
+    "show_minors": false,
+    "buckle_int": 16777216,
+    "effect_description": "Opens a cyclone that drags the target in, slowed and confused.",
+    "placements": [
+      [
+        [
+          5.5,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5.5,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5.5,
+          2.0,
+          52
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "aura_style": "vortex",
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A large teal cyclone tapers into a thick dark lower point and curls around one bright hollow eye. Its broad stepped spiral bands stay connected. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small curved cyan wind streak. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 12,
+    "enchantment": "thorn_maw",
+    "levels": 3,
+    "family": "thorn_maw",
+    "theme": "A single dark green plant maw faces forward with broad curling thorn-covered jaws and a deep hollow mouth. Two large inward-pointing ivory thorns are prominent.",
+    "palette": [
+      "#31513A",
+      "#382719",
+      "#94B859"
+    ],
+    "band": "#6CAD6A",
+    "motif_tint": "#94B859",
+    "old_index": 14,
+    "registry_index": 12,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 82,
+    "logo_size": 52,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "Roots burst out and hold the target for 3 s, biting it eight times.",
+    "placements": [
+      [
+        [
+          6.0,
+          2.0,
+          52
+        ],
+        [
+          6,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          2.0,
+          52
+        ],
+        [
+          8,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          6.0,
+          2.0,
+          52
+        ],
+        [
+          10,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single dark green plant maw faces forward with broad curling thorn-covered jaws and a deep hollow mouth. Two large inward-pointing ivory thorns are prominent. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small curved green thorn with a dark base. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 13,
+    "enchantment": "verdant_sap_bloom",
+    "levels": 3,
+    "family": "verdant_sap_bloom",
+    "theme": "A single sacred green tree grows from a large amber sap droplet, with a wide trunk and three blocky leafy boughs. The droplet and tree form one icon.",
+    "palette": [
+      "#3E7B45",
+      "#4B3526",
+      "#E2B84F"
+    ],
+    "band": "#BCF0A7",
+    "motif_tint": "#E2B84F",
+    "old_index": 15,
+    "registry_index": 13,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      3
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 78,
+    "logo_size": 50,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "A sacred tree grows through the target: held 4.8 s, then x2 damage burst.",
+    "placements": [
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      8
+    ],
+    "aura_style": "holy",
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single sacred green tree grows from a large amber sap droplet, with a wide trunk and three blocky leafy boughs. The droplet and tree form one icon. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small amber sap drop with a green rim. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 14,
+    "enchantment": "wildwood_awakening",
+    "levels": 3,
+    "family": "wildwood_awakening",
+    "theme": "A single ancient dark-brown tree has a wide twisted trunk, a blocky green crown and three large roots spreading below. Its recognizable tree silhouette fills the icon.",
+    "palette": [
+      "#586C42",
+      "#42372A",
+      "#A8B57C"
+    ],
+    "band": "#D1F0B4",
+    "motif_tint": "#A8B57C",
+    "old_index": 16,
+    "registry_index": 14,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      3
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 80,
+    "logo_size": 51,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "Nine roots and a banyan rise around the target — pure intimidation, no damage.",
+    "placements": [
+      [
+        [
+          8.0,
+          2.5,
+          51
+        ],
+        [
+          7,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          8.0,
+          2.5,
+          51
+        ],
+        [
+          9,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          8.0,
+          2.5,
+          51
+        ],
+        [
+          11,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      8
+    ],
+    "aura_style": "flora",
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single ancient dark-brown tree has a wide twisted trunk, a blocky green crown and three large roots spreading below. Its recognizable tree silhouette fills the icon. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single short green root sprout. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 15,
+    "enchantment": "sharp_edge",
+    "levels": 10,
+    "family": "supreme_sharpness",
+    "theme": "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "palette": [
+      "#6C5548",
+      "#393029",
+      "#CCD1D5"
+    ],
+    "band": "#AD728C",
+    "motif_tint": "#CCD1D5",
+    "old_index": null,
+    "registry_index": 71,
+    "rarity": "COMMON",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 86,
+    "logo_size": 55,
+    "show_minors": false,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eSharp Edge: §fAdds §c+1§f melee damage per level and pierces a fraction of armor on charged swings.",
+    "placements": [
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short silver cutting glint with a dark rim. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 16,
+    "enchantment": "reinforced_sharpness",
+    "levels": 10,
+    "family": "supreme_sharpness",
+    "theme": "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "palette": [
+      "#465462",
+      "#26323C",
+      "#A6C7D1"
+    ],
+    "band": "#7999AD",
+    "motif_tint": "#A6C7D1",
+    "old_index": null,
+    "registry_index": 72,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 86,
+    "logo_size": 55,
+    "show_minors": false,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eReinforced Sharpness: §fAdds §c+2§f flat melee damage per level.",
+    "placements": [
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short silver cutting glint with a dark rim. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 17,
+    "enchantment": "sharpened_sharpness",
+    "levels": 10,
+    "family": "supreme_sharpness",
+    "theme": "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "palette": [
+      "#385D65",
+      "#22383D",
+      "#7BE4D7"
+    ],
+    "band": "#63A3AD",
+    "motif_tint": "#7BE4D7",
+    "old_index": null,
+    "registry_index": 73,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "logo_percent": 86,
+    "logo_size": 55,
+    "show_minors": false,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eSharpened Sharpness: §fAdds damage per level, with an extra bonus against armored targets.",
+    "placements": [
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "aura_style": "edge",
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short silver cutting glint with a dark rim. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 18,
+    "enchantment": "advanced_sharpness",
+    "levels": 10,
+    "family": "supreme_sharpness",
+    "theme": "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "palette": [
+      "#334E7C",
+      "#202F49",
+      "#8CBDF2"
+    ],
+    "band": "#9CB5F0",
+    "motif_tint": "#8CBDF2",
+    "old_index": 17,
+    "registry_index": 16,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 25,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 86,
+    "logo_size": 55,
+    "show_minors": false,
+    "buckle_int": 13424094,
+    "effect_description": "§7• §eAdvanced Sharpness: §fAdds §c+3§f flat damage and §c+8%§f bonus melee damage per level.",
+    "placements": [
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short silver cutting glint with a dark rim. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 19,
+    "enchantment": "ultra_sharpness",
+    "levels": 10,
+    "family": "supreme_sharpness",
+    "theme": "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "palette": [
+      "#533B77",
+      "#302343",
+      "#CCA5F3"
+    ],
+    "band": "#CDA6F0",
+    "motif_tint": "#CCA5F3",
+    "old_index": 19,
+    "registry_index": 18,
+    "rarity": "EPIC",
+    "category": "WEAPON",
+    "maximum_declare": 15,
+    "aura_levels": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "logo_percent": 86,
+    "logo_size": 55,
+    "show_minors": false,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eUltra Sharpness: §fAdds §c+4§f flat damage and §c+10%§f bonus melee damage per level.",
+    "placements": [
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "aura_style": "prism",
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short silver cutting glint with a dark rim. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 20,
+    "enchantment": "extreme_sharpness",
+    "levels": 10,
+    "family": "supreme_sharpness",
+    "theme": "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "palette": [
+      "#683943",
+      "#39232B",
+      "#F19E99"
+    ],
+    "band": "#F0ACBD",
+    "motif_tint": "#F19E99",
+    "old_index": 18,
+    "registry_index": 17,
+    "rarity": "MYTHIC",
+    "category": "WEAPON",
+    "maximum_declare": 20,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 86,
+    "logo_size": 55,
+    "show_minors": false,
+    "buckle_int": 15158105,
+    "effect_description": "§7• §eExtreme Sharpness: §fAdds §c+5§f flat damage and §c+12%§f bonus melee damage per level.",
+    "placements": [
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short silver cutting glint with a dark rim. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 21,
+    "enchantment": "supreme_sharpness",
+    "levels": 10,
+    "family": "supreme_sharpness",
+    "theme": "A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable.",
+    "palette": [
+      "#C69B36",
+      "#795918",
+      "#F5C84E"
+    ],
+    "band": "#8A5E1E",
+    "motif_tint": "#F5C84E",
+    "old_index": 1,
+    "registry_index": 15,
+    "rarity": "LEGENDARY",
+    "category": "WEAPON",
+    "maximum_declare": 100,
+    "aura_levels": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 86,
+    "logo_size": 55,
+    "show_minors": false,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eSupreme Sharpness: §fAdds §c+8§f flat and §c+18%/lvl§f melee damage (instant annihilation at Lvl 100).",
+    "placements": [
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ],
+      [
+        [
+          4.5,
+          0.5,
+          55
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "aura_style": "royal",
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single complete straight upright sword is perfectly centered, with its tip near the top and pommel near the bottom. Its long silver blade, symmetrical crossguard, dark grip and pommel are all connected and unmistakable. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short silver cutting glint with a dark rim. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 22,
+    "enchantment": "promising_blade",
+    "levels": 3,
+    "family": "titan_slayer",
+    "theme": "A single huge frontal stone helmet has two wide armored cheek plates, a dark eye slit and one bright diagonal fracture across its center. Its massive silhouette is clear.",
+    "palette": [
+      "#69717A",
+      "#343B43",
+      "#C9D5DB"
+    ],
+    "band": "#D1E0F0",
+    "motif_tint": "#C9D5DB",
+    "old_index": null,
+    "registry_index": 55,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 70,
+    "logo_size": 45,
+    "show_minors": true,
+    "buckle_int": 13138254,
+    "effect_description": "§7• §ePromising Blade: §fDeals §c+15%§f bonus damage per level against sturdy creatures with at least §e20 max HP§f.",
+    "placements": [
+      [
+        [
+          9.5,
+          5.5,
+          45
+        ],
+        [
+          6,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          9.5,
+          5.5,
+          45
+        ],
+        [
+          8,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          9.5,
+          5.5,
+          45
+        ],
+        [
+          10,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single huge frontal stone helmet has two wide armored cheek plates, a dark eye slit and one bright diagonal fracture across its center. Its massive silhouette is clear. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small angular stone armor chip. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 23,
+    "enchantment": "giant_slayer",
+    "levels": 10,
+    "family": "titan_slayer",
+    "theme": "A single huge frontal stone helmet has two wide armored cheek plates, a dark eye slit and one bright diagonal fracture across its center. Its massive silhouette is clear.",
+    "palette": [
+      "#78604D",
+      "#433329",
+      "#E3BA78"
+    ],
+    "band": "#F0D8B8",
+    "motif_tint": "#E3BA78",
+    "old_index": 21,
+    "registry_index": 20,
+    "rarity": "EPIC",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 78,
+    "logo_size": 50,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eGiant Slayer: §fDeals §c+25%§f bonus damage per level against large creatures or foes with at least §e40 max HP§f.",
+    "placements": [
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ],
+        [
+          51,
+          25,
+          9
+        ],
+        [
+          34,
+          49,
+          9
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ],
+        [
+          49,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ],
+        [
+          47,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ],
+        [
+          49,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ],
+        [
+          47,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ],
+        [
+          51,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ],
+      [
+        [
+          7.5,
+          3.0,
+          50
+        ],
+        [
+          51,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single huge frontal stone helmet has two wide armored cheek plates, a dark eye slit and one bright diagonal fracture across its center. Its massive silhouette is clear. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small angular stone armor chip. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 24,
+    "enchantment": "titan_slayer",
+    "levels": 10,
+    "family": "titan_slayer",
+    "theme": "A single huge frontal stone helmet has two wide armored cheek plates, a dark eye slit and one bright diagonal fracture across its center. Its massive silhouette is clear.",
+    "palette": [
+      "#52446B",
+      "#2D253A",
+      "#E1A45D"
+    ],
+    "band": "#A06EAD",
+    "motif_tint": "#E1A45D",
+    "old_index": 20,
+    "registry_index": 19,
+    "rarity": "LEGENDARY",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "logo_percent": 86,
+    "logo_size": 55,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eTitan Slayer: §fDeals heavy bonus damage to bosses and titans (≥ §e50 HP§f) scaling with their HP.",
+    "placements": [
+      [
+        [
+          6.0,
+          0.5,
+          55
+        ],
+        [
+          7,
+          42,
+          9
+        ],
+        [
+          38,
+          48,
+          9
+        ]
+      ],
+      [
+        [
+          6.0,
+          0.5,
+          55
+        ],
+        [
+          9,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          0.5,
+          55
+        ],
+        [
+          11,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          0.5,
+          55
+        ],
+        [
+          7,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          0.5,
+          55
+        ],
+        [
+          9,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          0.5,
+          55
+        ],
+        [
+          11,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          6.0,
+          0.5,
+          55
+        ],
+        [
+          7,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          6.0,
+          0.5,
+          55
+        ],
+        [
+          9,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          6.0,
+          0.5,
+          55
+        ],
+        [
+          11,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ],
+      [
+        [
+          6.0,
+          0.5,
+          55
+        ],
+        [
+          7,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "aura_style": "impact",
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single huge frontal stone helmet has two wide armored cheek plates, a dark eye slit and one bright diagonal fracture across its center. Its massive silhouette is clear. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small angular stone armor chip. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 25,
+    "enchantment": "swift_strike",
+    "levels": 10,
+    "family": "swift_strike",
+    "theme": "A single upright steel sword is crossed by one broad cyan forward speed streak. The full sword has a long blade, crossguard and visible grip.",
+    "palette": [
+      "#4F7D9B",
+      "#25394B",
+      "#79DDE0"
+    ],
+    "band": "#A8DDF0",
+    "motif_tint": "#79DDE0",
+    "old_index": 22,
+    "registry_index": 21,
+    "rarity": "EPIC",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 72,
+    "logo_size": 46,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eSwift Strike: §f+0.8 damage and +12% attack speed per level, paired with controlled Haste.",
+    "placements": [
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          5,
+          40,
+          9
+        ],
+        [
+          26,
+          49,
+          9
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          7,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          9,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          5,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          7,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          9,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          5,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          7,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          9,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          5,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single upright steel sword is crossed by one broad cyan forward speed streak. The full sword has a long blade, crossguard and visible grip. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short cyan speed wedge. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 26,
+    "enchantment": "extension",
+    "levels": 10,
+    "family": "extension",
+    "theme": "A single straight steel spear stretches diagonally upward, with a large triangular point and an unusually long visible shaft.",
+    "palette": [
+      "#565173",
+      "#272B45",
+      "#77AFC6"
+    ],
+    "band": "#BFC6F0",
+    "motif_tint": "#77AFC6",
+    "old_index": 23,
+    "registry_index": 22,
+    "rarity": "MYTHIC",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 78,
+    "logo_size": 50,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eDivinatory Reach: §fAdds §b+1§f attack reach and §b+1.5 blocks§f of block reach per level. Grants no additional damage.",
+    "placements": [
+      [
+        [
+          6.5,
+          3.0,
+          50
+        ],
+        [
+          50,
+          15,
+          9
+        ],
+        [
+          30,
+          50,
+          9
+        ]
+      ],
+      [
+        [
+          6.5,
+          3.0,
+          50
+        ],
+        [
+          48,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          6.5,
+          3.0,
+          50
+        ],
+        [
+          46,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          6.5,
+          3.0,
+          50
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          6.5,
+          3.0,
+          50
+        ],
+        [
+          48,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          6.5,
+          3.0,
+          50
+        ],
+        [
+          46,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          6.5,
+          3.0,
+          50
+        ],
+        [
+          50,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          6.5,
+          3.0,
+          50
+        ],
+        [
+          48,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          6.5,
+          3.0,
+          50
+        ],
+        [
+          46,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ],
+      [
+        [
+          6.5,
+          3.0,
+          50
+        ],
+        [
+          50,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single straight steel spear stretches diagonally upward, with a large triangular point and an unusually long visible shaft. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small silver spear tip. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 27,
+    "enchantment": "cursed_blade",
+    "levels": 1,
+    "family": "cursed_blade",
+    "theme": "A single upright cracked dark violet sword has a clear blade, crossguard and grip. A large red fracture runs down its blade, conveying a dangerous curse.",
+    "palette": [
+      "#51465F",
+      "#211D2A",
+      "#B4AAA1"
+    ],
+    "band": "#A87CAD",
+    "motif_tint": "#B4AAA1",
+    "old_index": 24,
+    "registry_index": 23,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 78,
+    "logo_size": 50,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §cCursed Blade: §fMultiplies your weapon damage by §c10x§f, but taking even §c1§f point of damage instantly drops you to 0 HP.",
+    "placements": [
+      [
+        [
+          7.0,
+          3.0,
+          50
+        ],
+        [
+          6,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single upright cracked dark violet sword has a clear blade, crossguard and grip. A large red fracture runs down its blade, conveying a dangerous curse. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A tiny red cracked sword fragment. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 28,
+    "enchantment": "battle_hardened",
+    "levels": 10,
+    "family": "battle_hardened",
+    "theme": "A broad iron chestplate faces forward with square shoulders, a thick dark rim and one prominent repaired diagonal seam.",
+    "palette": [
+      "#654A37",
+      "#494B4D",
+      "#A27850"
+    ],
+    "band": "#AD7C62",
+    "motif_tint": "#A27850",
+    "old_index": 25,
+    "registry_index": 24,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 72,
+    "logo_size": 46,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eBattle Hardened: §fIncreases weapon damage by §c+1%§f for every §e1%§f of durability missing on the item.",
+    "placements": [
+      [
+        [
+          9.5,
+          5.0,
+          46
+        ],
+        [
+          51,
+          25,
+          9
+        ],
+        [
+          34,
+          49,
+          9
+        ]
+      ],
+      [
+        [
+          9.5,
+          5.0,
+          46
+        ],
+        [
+          49,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          9.5,
+          5.0,
+          46
+        ],
+        [
+          47,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          9.5,
+          5.0,
+          46
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          9.5,
+          5.0,
+          46
+        ],
+        [
+          49,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          9.5,
+          5.0,
+          46
+        ],
+        [
+          47,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          9.5,
+          5.0,
+          46
+        ],
+        [
+          51,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          9.5,
+          5.0,
+          46
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          9.5,
+          5.0,
+          46
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ],
+      [
+        [
+          9.5,
+          5.0,
+          46
+        ],
+        [
+          51,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A broad iron chestplate faces forward with square shoulders, a thick dark rim and one prominent repaired diagonal seam. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small steel armor plate with a dark edge. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 29,
+    "enchantment": "new_edge",
+    "levels": 10,
+    "family": "new_edge",
+    "theme": "A single upright newly forged silver blade has a clear pointed tip, thick bright edge and dark central ridge. The complete blade and hilt are visible.",
+    "palette": [
+      "#343E50",
+      "#86B6CA",
+      "#D5BC7C"
+    ],
+    "band": "#70ADAB",
+    "motif_tint": "#D5BC7C",
+    "old_index": 26,
+    "registry_index": 25,
+    "rarity": "EPIC",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 74,
+    "logo_size": 47,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eKeen Edge: §fIncreases your damage by §b+1 %§f for every §b1 %§f of remaining durability per level (up to §b+100 %§f per level at full durability).",
+    "placements": [
+      [
+        [
+          10.0,
+          4.5,
+          47
+        ],
+        [
+          7,
+          42,
+          9
+        ],
+        [
+          38,
+          48,
+          9
+        ]
+      ],
+      [
+        [
+          10.0,
+          4.5,
+          47
+        ],
+        [
+          9,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          10.0,
+          4.5,
+          47
+        ],
+        [
+          11,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          10.0,
+          4.5,
+          47
+        ],
+        [
+          7,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          10.0,
+          4.5,
+          47
+        ],
+        [
+          9,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          10.0,
+          4.5,
+          47
+        ],
+        [
+          11,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          10.0,
+          4.5,
+          47
+        ],
+        [
+          7,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          10.0,
+          4.5,
+          47
+        ],
+        [
+          9,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          10.0,
+          4.5,
+          47
+        ],
+        [
+          11,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ],
+      [
+        [
+          10.0,
+          4.5,
+          47
+        ],
+        [
+          7,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A single upright newly forged silver blade has a clear pointed tip, thick bright edge and dark central ridge. The complete blade and hilt are visible. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small clean silver cutting glint. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  },
+  {
+    "index": 30,
+    "enchantment": "combo_slash",
+    "levels": 3,
+    "family": "combo_slash",
+    "theme": "Three thick silver slash marks sweep diagonally upward in the same direction. They overlap at one broad base and progressively lengthen.",
+    "palette": [
+      "#624166",
+      "#262333",
+      "#C4A9D0"
+    ],
+    "band": "#A16EAD",
+    "motif_tint": "#C4A9D0",
+    "old_index": 37,
+    "registry_index": 37,
+    "rarity": "MYTHIC",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "logo_percent": 78,
+    "logo_size": 50,
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eCombo Slash: §fLanding consecutive hits within §e0.5s§f stacks §c+20%§f bonus damage per strike (up to §c+600%§f).",
+    "placements": [
+      [
+        [
+          5.5,
+          3.0,
+          50
+        ],
+        [
+          5,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          5.5,
+          3.0,
+          50
+        ],
+        [
+          7,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          5.5,
+          3.0,
+          50
+        ],
+        [
+          9,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. Three thick silver slash marks sweep diagonally upward in the same direction. They overlap at one broad base and progressively lengthen. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short violet angular slash streak. The complete subject is centered and fills most of the frame, with its main form broad and clearly separated from its edges. Its silhouette has a thick continuous outline and a few unmistakable features. The major surfaces are distinct and easy to read. The whole subject is visible with a clear margin on every side and nothing cut off. The background is transparent. Dark colored edges define the outer shape. Broad clusters of adjacent colors describe solid planes and hard stepped contours. The lighting comes from the upper left, with deeper shadow on the lower right. Small intentional highlights brighten the most prominent surfaces. Several related tones clearly show the material while keeping the dominant silhouette clear."
+  }
+]
