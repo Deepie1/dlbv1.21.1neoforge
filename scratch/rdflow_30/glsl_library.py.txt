@@ -1,0 +1,40 @@
+header='''#version 300 es
+precision highp float;
+precision highp int;
+uniform sampler2D u_image0;uniform sampler2D u_image1;uniform sampler2D u_image2;uniform sampler2D u_image3;uniform sampler2D u_image4;
+layout(location=0) out vec4 fragColor0;
+layout(location=1) out vec4 fragColor1;
+layout(location=2) out vec4 fragColor2;
+vec4 top(sampler2D tex,ivec2 p){ivec2 s=textureSize(tex,0);if(p.x<0||p.y<0||p.x>=s.x||p.y>=s.y)return vec4(0.0);return texelFetch(tex,ivec2(p.x,s.y-1-p.y),0);}
+vec4 sampleBox(sampler2D tex,vec2 p,vec3 box){vec2 q=(p-box.xy)/box.z;if(q.x<0.0||q.y<0.0||q.x>=1.0||q.y>=1.0)return vec4(0.0);vec4 a=top(tex,ivec2(floor(q*64.0)));a.a=step(0.5,a.a);return a;}
+vec3 colorInt(int c){return vec3(float((c>>16)&255),float((c>>8)&255),float(c&255))/255.0;}
+'''
+# Compute the alpha bounding box in two inexpensive passes, once per sprite.
+# Each pass preserves nearest-neighbour pixels and transparency; the subject is
+# centred into a 64x64 square with a small margin, without changing aspect ratio.
+# A stray opaque pixel can still make the crop larger than the intended subject.
+row_bounds_shader=header+'''void main(){
+ int y=63-int(floor(gl_FragCoord.y));
+ int lo=64;int hi=-1;
+ for(int x=0;x<64;x++){if(top(u_image0,ivec2(x,y)).a>0.5){lo=min(lo,x);hi=max(hi,x);}}
+ fragColor0=hi<0?vec4(0.0):vec4(float(lo)/64.0,float(hi+1)/64.0,1.0,1.0);
+ fragColor1=vec4(0.0);fragColor2=vec4(0.0);
+}
+'''
+normalize_shader=header+'''void main(){
+ int loX=64;int hiX=0;int loY=64;int hiY=0;
+ for(int y=0;y<64;y++){
+  vec4 row=top(u_image1,ivec2(0,y));
+  if(row.b>0.5){loX=min(loX,int(floor(row.r*64.0+0.5)));hiX=max(hiX,int(floor(row.g*64.0+0.5)));loY=min(loY,y);hiY=max(hiY,y+1);}
+ }
+ if(hiX<=loX||hiY<=loY){fragColor0=vec4(0.0);}
+ else{
+  float side=min(64.0,max(8.0,float(max(hiX-loX,hiY-loY))+2.0));
+  vec2 center=vec2(float(loX+hiX),float(loY+hiY))*0.5;
+  vec2 xy=vec2(floor(gl_FragCoord.x),63.0-floor(gl_FragCoord.y));
+  ivec2 source=ivec2(floor(center-vec2(side*0.5)+(xy+vec2(0.5))*side/64.0));
+  fragColor0=top(u_image0,source);
+ }
+ fragColor1=vec4(0.0);fragColor2=vec4(0.0);
+}
+'''

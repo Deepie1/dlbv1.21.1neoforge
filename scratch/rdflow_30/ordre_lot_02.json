@@ -1,0 +1,2695 @@
+[
+  {
+    "index": 31,
+    "enchantment": "bloodthirst",
+    "levels": 10,
+    "family": "blood_drinkers_edge",
+    "theme": "one slow crimson return channel toward the binding",
+    "palette": [
+      "#4F2533",
+      "#302830",
+      "#D86C67"
+    ],
+    "band": "#302830",
+    "motif_tint": "#D86C67",
+    "old_index": 27,
+    "registry_index": 27,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          11.0,
+          9.0,
+          38
+        ]
+      ],
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          9.0,
+          7.0,
+          42
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          37.0,
+          10
+        ],
+        [
+          7.0,
+          5.0,
+          46
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          5.0,
+          3.0,
+          50
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          3.0,
+          1.0,
+          54
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      4,
+      5,
+      7,
+      8
+    ]
+  },
+  {
+    "index": 32,
+    "enchantment": "bloodthirsty",
+    "levels": 5,
+    "family": "blood_drinkers_edge",
+    "theme": "fast crimson inward channel plus one short aligned motion step",
+    "palette": [
+      "#7D2C3A",
+      "#3E1F2B",
+      "#CF4A50"
+    ],
+    "band": "#3E1F2B",
+    "motif_tint": "#CF4A50",
+    "old_index": 28,
+    "registry_index": 28,
+    "rarity": "EPIC",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "index": 33,
+    "enchantment": "blood_drinkers_edge",
+    "levels": 5,
+    "family": "blood_drinkers_edge",
+    "theme": "inward dark-crimson channels",
+    "palette": [
+      "#6C1B30",
+      "#34151E",
+      "#CB4B55"
+    ],
+    "band": "#34151E",
+    "motif_tint": "#CB4B55",
+    "old_index": 2,
+    "registry_index": 26,
+    "rarity": "LEGENDARY",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "index": 34,
+    "enchantment": "blood_pact",
+    "levels": 5,
+    "family": "blood_drinkers_edge",
+    "theme": "small crimson source channel feeding a brighter strike",
+    "palette": [
+      "#542435",
+      "#A93A4C",
+      "#69476F"
+    ],
+    "band": "#69476F",
+    "motif_tint": "#69476F",
+    "old_index": 29,
+    "registry_index": 29,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "index": 35,
+    "enchantment": "blood_transfusion",
+    "levels": 10,
+    "family": "blood_drinkers_edge",
+    "theme": "gentle rose-red outward transfer along intact binding",
+    "palette": [
+      "#A54250",
+      "#673043",
+      "#D9807B"
+    ],
+    "band": "#673043",
+    "motif_tint": "#D9807B",
+    "old_index": 30,
+    "registry_index": 30,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          11.0,
+          9.0,
+          38
+        ]
+      ],
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          9.0,
+          7.0,
+          42
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          37.0,
+          10
+        ],
+        [
+          7.0,
+          5.0,
+          46
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          5.0,
+          3.0,
+          50
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          3.0,
+          1.0,
+          54
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      4,
+      5,
+      7,
+      8
+    ]
+  },
+  {
+    "index": 36,
+    "enchantment": "blood_edge",
+    "levels": 5,
+    "family": "blood_drinkers_edge",
+    "theme": "one inward crimson line and one separate olive-green seep",
+    "palette": [
+      "#642437",
+      "#BD4751",
+      "#80AC67"
+    ],
+    "band": "#41634D",
+    "motif_tint": "#80AC67",
+    "old_index": 31,
+    "registry_index": 31,
+    "rarity": "MYTHIC",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "index": 37,
+    "enchantment": "wither_edge",
+    "levels": 5,
+    "family": "wither_blade",
+    "theme": "dry charcoal-violet withering along a sharpened edge",
+    "palette": [
+      "#665F65",
+      "#242328",
+      "#B2A6A1"
+    ],
+    "band": "#242328",
+    "motif_tint": "#B2A6A1",
+    "old_index": 32,
+    "registry_index": 32,
+    "rarity": "MYTHIC",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "index": 38,
+    "enchantment": "wither_blade",
+    "levels": 1,
+    "family": "wither_blade",
+    "theme": "a dark cut entering an already withered seam",
+    "palette": [
+      "#66616A",
+      "#25212C",
+      "#B8ACA0"
+    ],
+    "band": "#25212C",
+    "motif_tint": "#B8ACA0",
+    "old_index": 33,
+    "registry_index": 33,
+    "rarity": "LEGENDARY",
+    "category": "WEAPON",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ]
+  },
+  {
+    "index": 39,
+    "enchantment": "minor_crit_rate",
+    "levels": 5,
+    "family": "crit_rate",
+    "theme": "one compact concentrated critical impact star at a precise dark center",
+    "palette": [
+      "#6A7078",
+      "#252A31",
+      "#C4D0D9"
+    ],
+    "band": "#423932",
+    "motif_tint": "#C4D0D9",
+    "old_index": null,
+    "registry_index": 321,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "index": 40,
+    "enchantment": "crit_rate",
+    "levels": 10,
+    "family": "crit_rate",
+    "theme": "one compact bright critical impact at a precise seam",
+    "palette": [
+      "#506E8A",
+      "#1B2B47",
+      "#D9A93F"
+    ],
+    "band": "#1B2B47",
+    "motif_tint": "#D9A93F",
+    "old_index": 34,
+    "registry_index": 34,
+    "rarity": "EPIC",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          11.0,
+          9.0,
+          38
+        ]
+      ],
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          9.0,
+          7.0,
+          42
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          37.0,
+          10
+        ],
+        [
+          7.0,
+          5.0,
+          46
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          5.0,
+          3.0,
+          50
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          3.0,
+          1.0,
+          54
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "index": 41,
+    "enchantment": "minor_dive_strike",
+    "levels": 3,
+    "family": "meteoric_slam",
+    "theme": "one descending steel energy plane driving into a low impact point",
+    "palette": [
+      "#6A7078",
+      "#252A31",
+      "#C4D0D9"
+    ],
+    "band": "#423932",
+    "motif_tint": "#C4D0D9",
+    "old_index": null,
+    "registry_index": 56,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          8.5,
+          6.5,
+          43
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          5.5,
+          3.5,
+          49
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "index": 42,
+    "enchantment": "dive_strike",
+    "levels": 5,
+    "family": "meteoric_slam",
+    "theme": "one descending steel impact direction into a low contact point",
+    "palette": [
+      "#315774",
+      "#293741",
+      "#536C7B"
+    ],
+    "band": "#293741",
+    "motif_tint": "#536C7B",
+    "old_index": 35,
+    "registry_index": 35,
+    "rarity": "EPIC",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "index": 43,
+    "enchantment": "meteoric_slam",
+    "levels": 5,
+    "family": "meteoric_slam",
+    "theme": "descending dark-metal mass with a localized warm impact",
+    "palette": [
+      "#54362F",
+      "#28252B",
+      "#EE9D38"
+    ],
+    "band": "#28252B",
+    "motif_tint": "#EE9D38",
+    "old_index": 36,
+    "registry_index": 36,
+    "rarity": "LEGENDARY",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "index": 44,
+    "enchantment": "sweeping_enhancement",
+    "levels": 5,
+    "family": "annihilating_sweep",
+    "theme": "one broad connected curved steel sweep with a direction of force",
+    "palette": [
+      "#6A7078",
+      "#252A31",
+      "#C4D0D9"
+    ],
+    "band": "#423932",
+    "motif_tint": "#C4D0D9",
+    "old_index": null,
+    "registry_index": 77,
+    "rarity": "COMMON",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "index": 45,
+    "enchantment": "reinforced_sweeping",
+    "levels": 5,
+    "family": "annihilating_sweep",
+    "theme": "one broad connected reinforced curved steel sweep with a direction of force",
+    "palette": [
+      "#6A7078",
+      "#252A31",
+      "#C4D0D9"
+    ],
+    "band": "#423932",
+    "motif_tint": "#C4D0D9",
+    "old_index": null,
+    "registry_index": 86,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "index": 46,
+    "enchantment": "annihilating_sweep",
+    "levels": 5,
+    "family": "annihilating_sweep",
+    "theme": "a broad compressed steel-gray sweep releasing outward pressure",
+    "palette": [
+      "#536978",
+      "#27313A",
+      "#A8BBC2"
+    ],
+    "band": "#27313A",
+    "motif_tint": "#A8BBC2",
+    "old_index": 38,
+    "registry_index": 38,
+    "rarity": "LEGENDARY",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "index": 47,
+    "enchantment": "sweeping_fire",
+    "levels": 5,
+    "family": "fiery_sweep",
+    "theme": "one broad curved orange flame sweep with embedded glowing embers",
+    "palette": [
+      "#6A7078",
+      "#252A31",
+      "#C4D0D9"
+    ],
+    "band": "#423932",
+    "motif_tint": "#C4D0D9",
+    "old_index": null,
+    "registry_index": 76,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "index": 48,
+    "enchantment": "fiery_sweep",
+    "levels": 5,
+    "family": "fiery_sweep",
+    "theme": "one orange-gold sweeping edge with sparse embedded embers",
+    "palette": [
+      "#8F3327",
+      "#2D2425",
+      "#F6A83D"
+    ],
+    "band": "#2D2425",
+    "motif_tint": "#F6A83D",
+    "old_index": 39,
+    "registry_index": 39,
+    "rarity": "EPIC",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "index": 49,
+    "enchantment": "sweeping_burn_slash",
+    "levels": 5,
+    "family": "sweeping_burn_slash",
+    "theme": "a low red-orange broken arc with a heavier dragging tail",
+    "palette": [
+      "#44282A",
+      "#302D32",
+      "#C47742"
+    ],
+    "band": "#302D32",
+    "motif_tint": "#C47742",
+    "old_index": 40,
+    "registry_index": 40,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "index": 50,
+    "enchantment": "unbreakable",
+    "levels": 1,
+    "family": "unbreakable",
+    "theme": "continuous intact reinforced material without fracture",
+    "palette": [
+      "#788E96",
+      "#252E34",
+      "#35444D"
+    ],
+    "band": "#252E34",
+    "motif_tint": "#35444D",
+    "old_index": 41,
+    "registry_index": 41,
+    "rarity": "LEGENDARY",
+    "category": "BREAKABLE",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ]
+  },
+  {
+    "index": 51,
+    "enchantment": "soul_bound",
+    "levels": 1,
+    "family": "soul_bound",
+    "theme": "one continuous ethereal return bond woven into the ribbon",
+    "palette": [
+      "#514C79",
+      "#29273F",
+      "#5DA9A5"
+    ],
+    "band": "#29273F",
+    "motif_tint": "#5DA9A5",
+    "old_index": 42,
+    "registry_index": 42,
+    "rarity": "MYTHIC",
+    "category": "BREAKABLE",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ]
+  },
+  {
+    "index": 52,
+    "enchantment": "beheading",
+    "levels": 5,
+    "family": "beheading",
+    "theme": "a focused finishing impact with a short post-strike surge",
+    "palette": [
+      "#66666B",
+      "#29272B",
+      "#DD9A60"
+    ],
+    "band": "#29272B",
+    "motif_tint": "#DD9A60",
+    "old_index": 43,
+    "registry_index": 43,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "index": 53,
+    "enchantment": "decapitation",
+    "levels": 5,
+    "family": "decapitation",
+    "theme": "contained trophy-like facets integrated into the binding",
+    "palette": [
+      "#463730",
+      "#292828",
+      "#C6B69A"
+    ],
+    "band": "#292828",
+    "motif_tint": "#C6B69A",
+    "old_index": 44,
+    "registry_index": 44,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "index": 54,
+    "enchantment": "guillotine",
+    "levels": 10,
+    "family": "guillotine",
+    "theme": "a heavy descending finishing edge with an ominous stopping point",
+    "palette": [
+      "#5D3439",
+      "#242327",
+      "#92979A"
+    ],
+    "band": "#242327",
+    "motif_tint": "#92979A",
+    "old_index": 45,
+    "registry_index": 45,
+    "rarity": "EPIC",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          11.0,
+          9.0,
+          38
+        ]
+      ],
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          9.0,
+          7.0,
+          42
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          37.0,
+          10
+        ],
+        [
+          7.0,
+          5.0,
+          46
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          5.0,
+          3.0,
+          50
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          3.0,
+          1.0,
+          54
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "index": 55,
+    "enchantment": "army_summon",
+    "levels": 1,
+    "family": "summon_army",
+    "theme": "a small orderly legion of linked silhouettes emerging from a single origin",
+    "palette": [
+      "#6A7078",
+      "#252A31",
+      "#C4D0D9"
+    ],
+    "band": "#423932",
+    "motif_tint": "#C4D0D9",
+    "old_index": null,
+    "registry_index": 347,
+    "rarity": "EPIC",
+    "category": "WEAPON",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ]
+  },
+  {
+    "index": 56,
+    "enchantment": "summon_army",
+    "levels": 1,
+    "family": "summon_army",
+    "theme": "linked orderly legion-like facets emerging from one binding",
+    "palette": [
+      "#687A70",
+      "#273D39",
+      "#80BC91"
+    ],
+    "band": "#273D39",
+    "motif_tint": "#80BC91",
+    "old_index": 46,
+    "registry_index": 46,
+    "rarity": "LEGENDARY",
+    "category": "WEAPON",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ]
+  },
+  {
+    "index": 57,
+    "enchantment": "shadow_hunt",
+    "levels": 5,
+    "family": "shadow_hunt",
+    "theme": "deep shadow concealing one purposeful cutting direction",
+    "palette": [
+      "#49445F",
+      "#222334",
+      "#A4B5BB"
+    ],
+    "band": "#222334",
+    "motif_tint": "#A4B5BB",
+    "old_index": 47,
+    "registry_index": 47,
+    "rarity": "EPIC",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          10.0,
+          8.0,
+          40
+        ]
+      ],
+      [
+        [
+          8.0,
+          6.0,
+          44
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          6.0,
+          4.0,
+          48
+        ]
+      ],
+      [
+        [
+          5,
+          36.0,
+          12
+        ],
+        [
+          41.5,
+          9,
+          11
+        ],
+        [
+          4.0,
+          2.0,
+          52
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "index": 58,
+    "enchantment": "plunder_wealth",
+    "levels": 3,
+    "family": "plunder_wealth",
+    "theme": "contained emerald facets embedded in worn material",
+    "palette": [
+      "#304039",
+      "#62493B",
+      "#63C789"
+    ],
+    "band": "#62493B",
+    "motif_tint": "#63C789",
+    "old_index": 48,
+    "registry_index": 48,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          8.5,
+          6.5,
+          43
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          5.5,
+          3.5,
+          49
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "index": 59,
+    "enchantment": "weakness_wound",
+    "levels": 3,
+    "family": "weakness_wound",
+    "theme": "muted weakened seam and interrupted healing layer",
+    "palette": [
+      "#70494B",
+      "#45464D",
+      "#BC9696"
+    ],
+    "band": "#45464D",
+    "motif_tint": "#BC9696",
+    "old_index": 49,
+    "registry_index": 49,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          8.5,
+          6.5,
+          43
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          5.5,
+          3.5,
+          49
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "index": 60,
+    "enchantment": "weakness_trauma",
+    "levels": 3,
+    "family": "weakness_trauma",
+    "theme": "one heavy impact followed by a subdued trailing plane",
+    "palette": [
+      "#6B6475",
+      "#35383F",
+      "#A69DA7"
+    ],
+    "band": "#35383F",
+    "motif_tint": "#A69DA7",
+    "old_index": 50,
+    "registry_index": 50,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "placements": [
+      [
+        [
+          8.5,
+          6.5,
+          43
+        ]
+      ],
+      [
+        [
+          5,
+          36.5,
+          11
+        ],
+        [
+          5.5,
+          3.5,
+          49
+        ]
+      ],
+      [
+        [
+          5,
+          35.5,
+          13
+        ],
+        [
+          41.0,
+          9,
+          12
+        ],
+        [
+          2.0,
+          0.0,
+          56
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ]
+  }
+]

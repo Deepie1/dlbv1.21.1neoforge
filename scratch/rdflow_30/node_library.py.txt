@@ -1,0 +1,22 @@
+nodes={};links=[];groups=[]
+def node(t,title,pos):
+ n=copy.deepcopy(T[t]);i=len(nodes)+1;n.update(id=i,title=title,pos=list(pos),order=i-1,mode=0)
+ for v in n.get('inputs',[]):v['link']=None
+ for v in n.get('outputs',[]):v['links']=[]
+ nodes[i]=n;return i
+def connect(a,ss,b,ds):
+ x=nodes[a]['outputs'][ss];y=nodes[b]['inputs'][ds];assert y.get('link') is None and x['type']==y['type'];i=len(links)+1;x['links'].append(i);y['link']=i;links.append([i,a,ss,b,ds,x['type']])
+def save(src,slot,title,prefix,pos):
+ i=node(9,title,pos);nodes[i]['widgets_values']=[prefix];nodes[i]['widgets_values_named']={'filename_prefix':prefix};connect(src,slot,i,0);return i
+def load(t,title,name,pos):
+ i=node(t,title,pos);nodes[i]['widgets_values']=[name,'image'];nodes[i]['widgets_values_named']={'image':name,'upload':'image'};return i
+def integer(title,val,pos):
+ i=len(nodes)+1;nodes[i]={'id':i,'type':'PrimitiveInt','title':title,'pos':list(pos),'size':[290,90],'flags':{},'order':i-1,'mode':0,'properties':{'Node name for S&R':'PrimitiveInt'},'inputs':[{'name':'value','type':'INT','widget':{'name':'value'},'link':None}],'outputs':[{'name':'INT','type':'INT','links':[]}],'widgets_values':[val,'fixed']};return i
+def glsl(title,fragment,pos,images,ints):
+ i=node(8,title,pos);n=nodes[i];n['size']=[480,300];n['widgets_values']=[fragment,'from_input'];n['widgets_values_named']={'fragment_shader':fragment,'size_mode':'from_input'}
+ n['inputs']=[{'name':'images','type':'COMFY_AUTOGROW_V3','link':None}]+[{'name':f'images.image{j}','label':f'image{j}','type':'IMAGE','link':None,**({'shape':7} if j else {})} for j in range(5)]
+ n['inputs'] += [{'name':'floats','type':'COMFY_AUTOGROW_V3','link':None},{'name':'floats.u_float0','type':'FLOAT','shape':7,'link':None},{'name':'ints','type':'COMFY_AUTOGROW_V3','link':None}]+[{'name':f'ints.u_int{j}','type':'INT','shape':7,'link':None} for j in range(len(ints)+1)]+[{'name':'bools','type':'COMFY_AUTOGROW_V3','link':None},{'name':'bools.u_bool0','type':'BOOLEAN','shape':7,'link':None},{'name':'curves','type':'COMFY_AUTOGROW_V3','link':None},{'name':'curves.u_curve0','type':'CURVE','shape':7,'link':None}]
+ ports={v['name']:j for j,v in enumerate(n['inputs'])}
+ for j,(src,slot) in enumerate(images):connect(src,slot,i,ports[f'images.image{j}'])
+ for j,src in enumerate(ints):connect(src,0,i,ports[f'ints.u_int{j}'])
+ return i
