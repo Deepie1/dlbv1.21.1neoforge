@@ -1,0 +1,3476 @@
+[
+  {
+    "index": 61,
+    "enchantment": "brutal",
+    "levels": 3,
+    "family": "brutal",
+    "theme": "one massive brutal spiked iron mace head with a short thick handle, a broad solid silhouette and a few chunky blunt spikes; the head dominates the emblem",
+    "palette": [
+      "#62473D",
+      "#29252B",
+      "#D6A181"
+    ],
+    "band": "#29252B",
+    "motif_tint": "#D6A181",
+    "old_index": null,
+    "registry_index": 51,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eBrutal: §fAdds §b+2.5§f damage per level (with §c-8 %§f attack speed) and violently knocks the target back on a charged hit.",
+    "placements": [
+      [
+        [
+          10,
+          4,
+          48
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          2,
+          53
+        ],
+        [
+          50,
+          15,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          5,
+          -1,
+          58
+        ],
+        [
+          50,
+          15,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          5,
+          39,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one massive brutal spiked iron mace head with a short thick handle, a broad solid silhouette and a few chunky blunt spikes; the head dominates the emblem. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a single chunky shockwave shard. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 62,
+    "enchantment": "mighty_strike",
+    "levels": 3,
+    "family": "mighty_strike",
+    "theme": "one enormous clenched stone-and-steel fist seen straight from the front, four blocky knuckles and a thick thumb, conveying the force of one mighty strike",
+    "palette": [
+      "#455A6A",
+      "#202D38",
+      "#B5D7EA"
+    ],
+    "band": "#202D38",
+    "motif_tint": "#B5D7EA",
+    "old_index": null,
+    "registry_index": 52,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eMighty Strike: §f+1.5 melee damage and +0.35 attack knockback per level.",
+    "placements": [
+      [
+        [
+          11,
+          8,
+          48
+        ],
+        [
+          15,
+          3,
+          10
+        ],
+        [
+          39,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          6,
+          53
+        ],
+        [
+          15,
+          3,
+          11
+        ],
+        [
+          39,
+          6,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          6,
+          3,
+          58
+        ],
+        [
+          15,
+          3,
+          12
+        ],
+        [
+          39,
+          6,
+          12
+        ],
+        [
+          5,
+          39,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one enormous clenched stone-and-steel fist seen straight from the front, four blocky knuckles and a thick thumb, conveying the force of one mighty strike. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a short stepped impact spark. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 63,
+    "enchantment": "sighing_strike",
+    "levels": 3,
+    "family": "sighing_strike",
+    "theme": "one broad upright spectral sword with a large pale ghost face embedded in its wide blade, two dark eyes and a wispy open mouth; sword outline clearly visible",
+    "palette": [
+      "#57516D",
+      "#2A273B",
+      "#E2DCF4"
+    ],
+    "band": "#2A273B",
+    "motif_tint": "#E2DCF4",
+    "old_index": null,
+    "registry_index": 53,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eSighing Strike: §fAdds §c+0.5§f base damage and §d+1.5§f spectral magic damage per level while briefly slowing the target.",
+    "placements": [
+      [
+        [
+          6,
+          9,
+          48
+        ],
+        [
+          13,
+          49,
+          10
+        ],
+        [
+          38,
+          46,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          6,
+          53
+        ],
+        [
+          13,
+          49,
+          11
+        ],
+        [
+          38,
+          46,
+          11
+        ],
+        [
+          4,
+          14,
+          11
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          58
+        ],
+        [
+          13,
+          49,
+          12
+        ],
+        [
+          38,
+          46,
+          12
+        ],
+        [
+          4,
+          14,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one broad upright spectral sword with a large pale ghost face embedded in its wide blade, two dark eyes and a wispy open mouth; sword outline clearly visible. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a curled pale ghost-breath wisp. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 64,
+    "enchantment": "flint_strike",
+    "levels": 3,
+    "family": "flint_strike",
+    "theme": "one large jagged dark gray flint stone with a prominent bright orange spark touching its edge, the stone is the one dominant shape",
+    "palette": [
+      "#51453F",
+      "#25252A",
+      "#F0A349"
+    ],
+    "band": "#25252A",
+    "motif_tint": "#F0A349",
+    "old_index": null,
+    "registry_index": 54,
+    "rarity": "UNCOMMON",
+    "category": "DIGGER",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eFlint Strike: §fStrikes ignite the target (3s per level).",
+    "placements": [
+      [
+        [
+          8,
+          7,
+          48
+        ],
+        [
+          5,
+          16,
+          10
+        ],
+        [
+          38,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          4,
+          53
+        ],
+        [
+          5,
+          16,
+          11
+        ],
+        [
+          38,
+          6,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          58
+        ],
+        [
+          5,
+          16,
+          12
+        ],
+        [
+          38,
+          6,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large jagged dark gray flint stone with a prominent bright orange spark touching its edge, the stone is the one dominant shape. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small orange ignition spark. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 65,
+    "enchantment": "poison_scar",
+    "levels": 3,
+    "family": "poison_scar",
+    "theme": "one large dark wound emblem made from three thick diagonal claw scars, with luminous poison green inside the cuts, no tiny details",
+    "palette": [
+      "#4E6541",
+      "#243A2D",
+      "#B8D96C"
+    ],
+    "band": "#243A2D",
+    "motif_tint": "#B8D96C",
+    "old_index": null,
+    "registry_index": 57,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "effect_description": "§7• §ePoison Scar: §fPoisons struck foes; hitting an already poisoned target triggers bonus toxic rupture damage.",
+    "placements": [
+      [
+        [
+          5,
+          5,
+          48
+        ],
+        [
+          3,
+          14,
+          10
+        ],
+        [
+          6,
+          39,
+          10
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          53
+        ],
+        [
+          3,
+          14,
+          11
+        ],
+        [
+          6,
+          39,
+          11
+        ],
+        [
+          17,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          58
+        ],
+        [
+          3,
+          14,
+          12
+        ],
+        [
+          6,
+          39,
+          12
+        ],
+        [
+          17,
+          49,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "aura_style": "spores",
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large dark wound emblem made from three thick diagonal claw scars, with luminous poison green inside the cuts, no tiny details. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small toxic green droplet. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 66,
+    "enchantment": "predators_scent",
+    "levels": 3,
+    "family": "predators_scent",
+    "theme": "one large frontal predator muzzle and dark wolf nose, with two bold nostrils and one thick curling scent line above it; the nose is the dominant shape",
+    "palette": [
+      "#65503D",
+      "#322827",
+      "#DDA873"
+    ],
+    "band": "#322827",
+    "motif_tint": "#DDA873",
+    "old_index": null,
+    "registry_index": 58,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §ePredator's Scent: §fHitting prey below 40% HP marks it Glowing (6s), inflicts bleed, and grants you Speed II.",
+    "placements": [
+      [
+        [
+          10,
+          4,
+          48
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          2,
+          53
+        ],
+        [
+          50,
+          15,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          5,
+          -1,
+          58
+        ],
+        [
+          50,
+          15,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          5,
+          39,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large frontal predator muzzle and dark wolf nose, with two bold nostrils and one thick curling scent line above it; the nose is the dominant shape. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small red tracking claw mark. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 67,
+    "enchantment": "sense",
+    "levels": 3,
+    "family": "sense",
+    "theme": "one large forward-facing watchful eye, thick eyelids and a bright high-contrast pupil, shaped like a clear magical detection symbol",
+    "palette": [
+      "#57604C",
+      "#292F2D",
+      "#E1DF8A"
+    ],
+    "band": "#292F2D",
+    "motif_tint": "#E1DF8A",
+    "old_index": null,
+    "registry_index": 59,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eSense: §fMelee strikes deal §c+1§f bonus damage per level and highlight the target with §eGlowing§f.",
+    "placements": [
+      [
+        [
+          11,
+          8,
+          48
+        ],
+        [
+          15,
+          3,
+          10
+        ],
+        [
+          39,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          6,
+          53
+        ],
+        [
+          15,
+          3,
+          11
+        ],
+        [
+          39,
+          6,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          6,
+          3,
+          58
+        ],
+        [
+          15,
+          3,
+          12
+        ],
+        [
+          39,
+          6,
+          12
+        ],
+        [
+          5,
+          39,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large forward-facing watchful eye, thick eyelids and a bright high-contrast pupil, shaped like a clear magical detection symbol. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small revealing eye glint. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 68,
+    "enchantment": "desperate_kill",
+    "levels": 3,
+    "family": "desperate_kill",
+    "theme": "one large cracked red heart with one wide dark cleft through it and a sharp upward shard in its center, expressing desperate power at low health",
+    "palette": [
+      "#713B42",
+      "#341E2A",
+      "#EB8A77"
+    ],
+    "band": "#341E2A",
+    "motif_tint": "#EB8A77",
+    "old_index": null,
+    "registry_index": 60,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eDesperate Kill: §f+0.5 damage/lvl per missing HP; below 30% HP, also boosts damage by +30%/lvl.",
+    "placements": [
+      [
+        [
+          6,
+          9,
+          48
+        ],
+        [
+          13,
+          49,
+          10
+        ],
+        [
+          38,
+          46,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          6,
+          53
+        ],
+        [
+          13,
+          49,
+          11
+        ],
+        [
+          38,
+          46,
+          11
+        ],
+        [
+          4,
+          14,
+          11
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          58
+        ],
+        [
+          13,
+          49,
+          12
+        ],
+        [
+          38,
+          46,
+          12
+        ],
+        [
+          4,
+          14,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "aura_style": "blood_in",
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large cracked red heart with one wide dark cleft through it and a sharp upward shard in its center, expressing desperate power at low health. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small broken red heart fragment. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 69,
+    "enchantment": "food_power_strike",
+    "levels": 3,
+    "family": "food_power_strike",
+    "theme": "one large recognizable roasted meat drumstick, chunky brown meat and a clearly visible pale bone handle, with a bold bright power streak on the meat",
+    "palette": [
+      "#755039",
+      "#3C2923",
+      "#E8B26A"
+    ],
+    "band": "#3C2923",
+    "motif_tint": "#E8B26A",
+    "old_index": null,
+    "registry_index": 61,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eFood Power Strike: §fIncreases your melee damage in proportion to how full your hunger bar is.",
+    "placements": [
+      [
+        [
+          8,
+          7,
+          48
+        ],
+        [
+          5,
+          16,
+          10
+        ],
+        [
+          38,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          4,
+          53
+        ],
+        [
+          5,
+          16,
+          11
+        ],
+        [
+          38,
+          6,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          58
+        ],
+        [
+          5,
+          16,
+          12
+        ],
+        [
+          38,
+          6,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large recognizable roasted meat drumstick, chunky brown meat and a clearly visible pale bone handle, with a bold bright power streak on the meat. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small golden food crumb. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 70,
+    "enchantment": "devour",
+    "levels": 3,
+    "family": "devour",
+    "theme": "one large frontal open monster mouth with a dark interior and two rows of large pale blocky teeth, unmistakably a hungry biting jaw",
+    "palette": [
+      "#71403B",
+      "#352429",
+      "#F4D8BE"
+    ],
+    "band": "#352429",
+    "motif_tint": "#F4D8BE",
+    "old_index": null,
+    "registry_index": 62,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eDevour: §fEvery creature slain restores health, hunger, and saturation scaling with level.",
+    "placements": [
+      [
+        [
+          5,
+          5,
+          48
+        ],
+        [
+          3,
+          14,
+          10
+        ],
+        [
+          6,
+          39,
+          10
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          53
+        ],
+        [
+          3,
+          14,
+          11
+        ],
+        [
+          6,
+          39,
+          11
+        ],
+        [
+          17,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          58
+        ],
+        [
+          3,
+          14,
+          12
+        ],
+        [
+          6,
+          39,
+          12
+        ],
+        [
+          17,
+          49,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large frontal open monster mouth with a dark interior and two rows of large pale blocky teeth, unmistakably a hungry biting jaw. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small restored red heart. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 71,
+    "enchantment": "experience_harvest",
+    "levels": 3,
+    "family": "experience_harvest",
+    "theme": "one large luminous Minecraft-style green experience orb, a round stepped silhouette with a bright central faceted glow and dark green rim",
+    "palette": [
+      "#456A42",
+      "#213927",
+      "#B6F16C"
+    ],
+    "band": "#213927",
+    "motif_tint": "#B6F16C",
+    "old_index": null,
+    "registry_index": 63,
+    "rarity": "UNCOMMON",
+    "category": "DIGGER",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eExperience Harvest: §fKills create an additional experience orb worth 5 XP per level.",
+    "placements": [
+      [
+        [
+          10,
+          4,
+          48
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          2,
+          53
+        ],
+        [
+          50,
+          15,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          5,
+          -1,
+          58
+        ],
+        [
+          50,
+          15,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          5,
+          39,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large luminous Minecraft-style green experience orb, a round stepped silhouette with a bright central faceted glow and dark green rim. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a tiny green experience orb. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 72,
+    "enchantment": "blaze_sanctuary",
+    "levels": 1,
+    "family": "blaze_sanctuary",
+    "theme": "one large front-facing head of the Minecraft Blaze mob, a square golden yellow blocky face with the recognizable dark horizontal eyes and dark mouth, bright yellow and orange pixel facets; only the head, no body and no floating rods",
+    "palette": [
+      "#735037",
+      "#292021",
+      "#FFD64D"
+    ],
+    "band": "#292021",
+    "motif_tint": "#FFD64D",
+    "old_index": null,
+    "registry_index": 64,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 1,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eBlaze Sanctuary: §fReduces direct fire and burning damage by 80%.",
+    "placements": [
+      [
+        [
+          6,
+          3,
+          58
+        ],
+        [
+          15,
+          3,
+          12
+        ],
+        [
+          39,
+          6,
+          12
+        ],
+        [
+          5,
+          39,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large front-facing head of the Minecraft Blaze mob, a square golden yellow blocky face with the recognizable dark horizontal eyes and dark mouth, bright yellow and orange pixel facets; only the head, no body and no floating rods. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small golden shield with an orange flame mark. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 73,
+    "enchantment": "straight_punch_gauntlet",
+    "levels": 5,
+    "family": "straight_punch_gauntlet",
+    "theme": "one large frontal armored gauntlet fist punching straight toward the viewer, a squared dark steel glove with four thick bright knuckles and an angular thumb",
+    "palette": [
+      "#59616A",
+      "#292F39",
+      "#D0D8DD"
+    ],
+    "band": "#292F39",
+    "motif_tint": "#D0D8DD",
+    "old_index": null,
+    "registry_index": 65,
+    "rarity": "COMMON",
+    "category": "ARMOR_CHEST",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eStraight Punch Gauntlet: §fUnarmed punches deal +3 damage per level.",
+    "placements": [
+      [
+        [
+          7,
+          10,
+          46
+        ],
+        [
+          13,
+          49,
+          10
+        ],
+        [
+          38,
+          46,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          8,
+          49
+        ],
+        [
+          13,
+          49,
+          10
+        ],
+        [
+          38,
+          46,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          7,
+          52
+        ],
+        [
+          13,
+          49,
+          11
+        ],
+        [
+          38,
+          46,
+          11
+        ],
+        [
+          4,
+          14,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          6,
+          55
+        ],
+        [
+          13,
+          49,
+          11
+        ],
+        [
+          38,
+          46,
+          11
+        ],
+        [
+          4,
+          14,
+          11
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          58
+        ],
+        [
+          13,
+          49,
+          12
+        ],
+        [
+          38,
+          46,
+          12
+        ],
+        [
+          4,
+          14,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large frontal armored gauntlet fist punching straight toward the viewer, a squared dark steel glove with four thick bright knuckles and an angular thumb. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small knuckle impact mark. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 74,
+    "enchantment": "lone_wolf",
+    "levels": 5,
+    "family": "lone_wolf",
+    "theme": "one large white wolf head seen perfectly from the front, just the face and head, with two tall pointed ears, thick white and silver pixel fur, clear dark eyes and a broad dark nose and muzzle; strongly recognizable even at small size, no body and no landscape",
+    "palette": [
+      "#465463",
+      "#242B38",
+      "#F3F7F7"
+    ],
+    "band": "#242B38",
+    "motif_tint": "#F3F7F7",
+    "old_index": null,
+    "registry_index": 66,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eLone Wolf: §fWith no ally within §b16 blocks§f: §b+15 %/level§f damage (§b+12 %§f at night), increased speed and §b-12 %/level§f damage taken.",
+    "placements": [
+      [
+        [
+          9,
+          8,
+          46
+        ],
+        [
+          5,
+          16,
+          10
+        ],
+        [
+          38,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          6,
+          49
+        ],
+        [
+          5,
+          16,
+          10
+        ],
+        [
+          38,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          5,
+          52
+        ],
+        [
+          5,
+          16,
+          11
+        ],
+        [
+          38,
+          6,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          55
+        ],
+        [
+          5,
+          16,
+          11
+        ],
+        [
+          38,
+          6,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          58
+        ],
+        [
+          5,
+          16,
+          12
+        ],
+        [
+          38,
+          6,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large white wolf head seen perfectly from the front, just the face and head, with two tall pointed ears, thick white and silver pixel fur, clear dark eyes and a broad dark nose and muzzle; strongly recognizable even at small size, no body and no landscape. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small white wolf pawprint. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 75,
+    "enchantment": "mass_slaughter",
+    "levels": 5,
+    "family": "mass_slaughter",
+    "theme": "one large menacing skull viewed from the front, with broad dark eye sockets and a thick diagonal red battle slash across its forehead, a striking emblem of slaughter",
+    "palette": [
+      "#643F3C",
+      "#302429",
+      "#E8B6A0"
+    ],
+    "band": "#302429",
+    "motif_tint": "#E8B6A0",
+    "old_index": null,
+    "registry_index": 67,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eMassacre: §fFrom §b3 mobs§f within §b6 blocks§f: §b+10 %§f damage per nearby mob and per level.",
+    "placements": [
+      [
+        [
+          6,
+          6,
+          46
+        ],
+        [
+          3,
+          14,
+          10
+        ],
+        [
+          6,
+          39,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          49
+        ],
+        [
+          3,
+          14,
+          10
+        ],
+        [
+          6,
+          39,
+          10
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          52
+        ],
+        [
+          3,
+          14,
+          11
+        ],
+        [
+          6,
+          39,
+          11
+        ],
+        [
+          17,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          55
+        ],
+        [
+          3,
+          14,
+          11
+        ],
+        [
+          6,
+          39,
+          11
+        ],
+        [
+          17,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          58
+        ],
+        [
+          3,
+          14,
+          12
+        ],
+        [
+          6,
+          39,
+          12
+        ],
+        [
+          17,
+          49,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ],
+    "aura_style": "impact",
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large menacing skull viewed from the front, with broad dark eye sockets and a thick diagonal red battle slash across its forehead, a striking emblem of slaughter. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small dark monster skull. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 76,
+    "enchantment": "sluggish_weakness",
+    "levels": 5,
+    "family": "sluggish_weakness",
+    "theme": "one large heavy round clock face with a broad downward-pointing arrow replacing its hand, a cracked lower rim suggesting weakness and slowness",
+    "palette": [
+      "#62604C",
+      "#303329",
+      "#D4D4A3"
+    ],
+    "band": "#303329",
+    "motif_tint": "#D4D4A3",
+    "old_index": null,
+    "registry_index": 68,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eSluggish Weakness: §fStacks Slowness and Weakness on each melee hit; at §e3 stacks§f, slams the target heavily downward.",
+    "placements": [
+      [
+        [
+          11,
+          5,
+          46
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          10,
+          4,
+          49
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          2,
+          52
+        ],
+        [
+          50,
+          15,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          6,
+          0,
+          55
+        ],
+        [
+          50,
+          15,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          5,
+          -1,
+          58
+        ],
+        [
+          50,
+          15,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          5,
+          39,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large heavy round clock face with a broad downward-pointing arrow replacing its hand, a cracked lower rim suggesting weakness and slowness. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small broken chain link. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 77,
+    "enchantment": "heavy_slow_hit",
+    "levels": 3,
+    "family": "heavy_slow_hit",
+    "theme": "one very large square-headed iron hammer angled downward, its broad head lower than the short thick handle, with a single chunky downward impact notch",
+    "palette": [
+      "#5C6067",
+      "#292D35",
+      "#C9C8B8"
+    ],
+    "band": "#292D35",
+    "motif_tint": "#C9C8B8",
+    "old_index": null,
+    "registry_index": 69,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eHeavy Slow Hit: §fYour hits inflict growing §bSlowness§f and cut the target's vertical momentum dead.",
+    "placements": [
+      [
+        [
+          11,
+          8,
+          48
+        ],
+        [
+          15,
+          3,
+          10
+        ],
+        [
+          39,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          6,
+          53
+        ],
+        [
+          15,
+          3,
+          11
+        ],
+        [
+          39,
+          6,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          6,
+          3,
+          58
+        ],
+        [
+          15,
+          3,
+          12
+        ],
+        [
+          39,
+          6,
+          12
+        ],
+        [
+          5,
+          39,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one very large square-headed iron hammer angled downward, its broad head lower than the short thick handle, with a single chunky downward impact notch. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small downward impact wedge. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 78,
+    "enchantment": "duelists_mastery",
+    "levels": 5,
+    "family": "duelists_mastery",
+    "theme": "two large thick-bladed dueling swords crossing in an X, with distinct guards and handles and a clear readable double-sword silhouette",
+    "palette": [
+      "#455D6A",
+      "#222E38",
+      "#C8DEE5"
+    ],
+    "band": "#222E38",
+    "motif_tint": "#C8DEE5",
+    "old_index": null,
+    "registry_index": 70,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eDuelist's Mastery: §fIn a strict 1v1 duel (within 7 blocks): §c+22%§f damage dealt and §a-10%§f damage taken per level.",
+    "placements": [
+      [
+        [
+          7,
+          10,
+          46
+        ],
+        [
+          13,
+          49,
+          10
+        ],
+        [
+          38,
+          46,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          8,
+          49
+        ],
+        [
+          13,
+          49,
+          10
+        ],
+        [
+          38,
+          46,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          7,
+          52
+        ],
+        [
+          13,
+          49,
+          11
+        ],
+        [
+          38,
+          46,
+          11
+        ],
+        [
+          4,
+          14,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          6,
+          55
+        ],
+        [
+          13,
+          49,
+          11
+        ],
+        [
+          38,
+          46,
+          11
+        ],
+        [
+          4,
+          14,
+          11
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          58
+        ],
+        [
+          13,
+          49,
+          12
+        ],
+        [
+          38,
+          46,
+          12
+        ],
+        [
+          4,
+          14,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ],
+    "aura_style": "edge",
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: two large thick-bladed dueling swords crossing in an X, with distinct guards and handles and a clear readable double-sword silhouette. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small defensive shield. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 79,
+    "enchantment": "blazing_trauma",
+    "levels": 5,
+    "family": "blazing_trauma",
+    "theme": "one large jagged red wound shaped like a bold diagonal claw cut, its thick outer edge burning with bright orange flame, readable as a burning injury",
+    "palette": [
+      "#783F30",
+      "#3D2423",
+      "#F3A44D"
+    ],
+    "band": "#3D2423",
+    "motif_tint": "#F3A44D",
+    "old_index": null,
+    "registry_index": 74,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eBlazing Trauma: §fMelee hits set the target on fire and inflict brief §7Weakness§f.",
+    "placements": [
+      [
+        [
+          9,
+          8,
+          46
+        ],
+        [
+          5,
+          16,
+          10
+        ],
+        [
+          38,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          6,
+          49
+        ],
+        [
+          5,
+          16,
+          10
+        ],
+        [
+          38,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          5,
+          52
+        ],
+        [
+          5,
+          16,
+          11
+        ],
+        [
+          38,
+          6,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          55
+        ],
+        [
+          5,
+          16,
+          11
+        ],
+        [
+          38,
+          6,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          58
+        ],
+        [
+          5,
+          16,
+          12
+        ],
+        [
+          38,
+          6,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large jagged red wound shaped like a bold diagonal claw cut, its thick outer edge burning with bright orange flame, readable as a burning injury. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small orange flame spark. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 80,
+    "enchantment": "blazing_soul_sweep",
+    "levels": 5,
+    "family": "blazing_soul_sweep",
+    "theme": "one large thick crescent of blue cyan soul fire, shaped as a sweeping blade with a dark inner edge and three broad flame tips, one connected emblem",
+    "palette": [
+      "#345C62",
+      "#1D3039",
+      "#83E2DC"
+    ],
+    "band": "#1D3039",
+    "motif_tint": "#83E2DC",
+    "old_index": null,
+    "registry_index": 75,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eBlazing Soul Sweep: §fSweeping attacks unleash soul-flames dealing magic damage and §8Wither§f to nearby foes.",
+    "placements": [
+      [
+        [
+          6,
+          6,
+          46
+        ],
+        [
+          3,
+          14,
+          10
+        ],
+        [
+          6,
+          39,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          49
+        ],
+        [
+          3,
+          14,
+          10
+        ],
+        [
+          6,
+          39,
+          10
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          52
+        ],
+        [
+          3,
+          14,
+          11
+        ],
+        [
+          6,
+          39,
+          11
+        ],
+        [
+          17,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          55
+        ],
+        [
+          3,
+          14,
+          11
+        ],
+        [
+          6,
+          39,
+          11
+        ],
+        [
+          17,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          58
+        ],
+        [
+          3,
+          14,
+          12
+        ],
+        [
+          6,
+          39,
+          12
+        ],
+        [
+          17,
+          49,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large thick crescent of blue cyan soul fire, shaped as a sweeping blade with a dark inner edge and three broad flame tips, one connected emblem. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small cyan soul flame. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 81,
+    "enchantment": "sweeping_strike",
+    "levels": 5,
+    "family": "sweeping_strike",
+    "theme": "one large broad steel sword crossing a thick circular strike arc, with a clear blade, guard and handle and one bold outward-curving stroke",
+    "palette": [
+      "#4F6170",
+      "#25323D",
+      "#C5DFE8"
+    ],
+    "band": "#25323D",
+    "motif_tint": "#C5DFE8",
+    "old_index": null,
+    "registry_index": 78,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eSweeping Strike: §fUnleashes a §e3-block§f circular strike dealing §c35% + 10%/lvl§f damage with knockback.",
+    "placements": [
+      [
+        [
+          11,
+          5,
+          46
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          10,
+          4,
+          49
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          2,
+          52
+        ],
+        [
+          50,
+          15,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          6,
+          0,
+          55
+        ],
+        [
+          50,
+          15,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          5,
+          -1,
+          58
+        ],
+        [
+          50,
+          15,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          5,
+          39,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ],
+    "aura_style": "sweep",
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large broad steel sword crossing a thick circular strike arc, with a clear blade, guard and handle and one bold outward-curving stroke. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small stepped impact spark. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 82,
+    "enchantment": "sweeping_slash",
+    "levels": 5,
+    "family": "sweeping_slash",
+    "theme": "one large thick silver cutting crescent, like the visible trail of a circular slash, pointed at both ends with a dark inner edge",
+    "palette": [
+      "#4A596D",
+      "#252B3B",
+      "#BACDED"
+    ],
+    "band": "#252B3B",
+    "motif_tint": "#BACDED",
+    "old_index": null,
+    "registry_index": 79,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eSweeping Slash: §fUnleashes a circular slash dealing §c25% + 8%/lvl§f of your damage within §e2.5 blocks§f.",
+    "placements": [
+      [
+        [
+          12,
+          9,
+          46
+        ],
+        [
+          15,
+          3,
+          10
+        ],
+        [
+          39,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          10,
+          8,
+          49
+        ],
+        [
+          15,
+          3,
+          10
+        ],
+        [
+          39,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          9,
+          6,
+          52
+        ],
+        [
+          15,
+          3,
+          11
+        ],
+        [
+          39,
+          6,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          8,
+          4,
+          55
+        ],
+        [
+          15,
+          3,
+          11
+        ],
+        [
+          39,
+          6,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          6,
+          3,
+          58
+        ],
+        [
+          15,
+          3,
+          12
+        ],
+        [
+          39,
+          6,
+          12
+        ],
+        [
+          5,
+          39,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large thick silver cutting crescent, like the visible trail of a circular slash, pointed at both ends with a dark inner edge. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a tiny curved cutting sliver. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 83,
+    "enchantment": "agony_breaker",
+    "levels": 5,
+    "family": "agony_breaker",
+    "theme": "one large front-facing protective shield split by a single thick jagged crack from top to bottom, its broken halves still forming a recognizable shield",
+    "palette": [
+      "#6A4F58",
+      "#332631",
+      "#E5B3A3"
+    ],
+    "band": "#332631",
+    "motif_tint": "#E5B3A3",
+    "old_index": null,
+    "registry_index": 80,
+    "rarity": "LEGENDARY",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eAgony Breaker: §fShatters Absorption, strips Regeneration, and deals +28%/lvl damage to shielded or <35% HP foes.",
+    "placements": [
+      [
+        [
+          7,
+          10,
+          46
+        ],
+        [
+          13,
+          49,
+          10
+        ],
+        [
+          38,
+          46,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          8,
+          49
+        ],
+        [
+          13,
+          49,
+          10
+        ],
+        [
+          38,
+          46,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          7,
+          52
+        ],
+        [
+          13,
+          49,
+          11
+        ],
+        [
+          38,
+          46,
+          11
+        ],
+        [
+          4,
+          14,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          6,
+          55
+        ],
+        [
+          13,
+          49,
+          11
+        ],
+        [
+          38,
+          46,
+          11
+        ],
+        [
+          4,
+          14,
+          11
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          58
+        ],
+        [
+          13,
+          49,
+          12
+        ],
+        [
+          38,
+          46,
+          12
+        ],
+        [
+          4,
+          14,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large front-facing protective shield split by a single thick jagged crack from top to bottom, its broken halves still forming a recognizable shield. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small shattered shield shard. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 84,
+    "enchantment": "focused_ambush",
+    "levels": 5,
+    "family": "focused_ambush",
+    "theme": "one large intact red heart with a thick bright arrowhead striking its exact center, a clear target for an attack against full health",
+    "palette": [
+      "#705044",
+      "#302B29",
+      "#F09680"
+    ],
+    "band": "#302B29",
+    "motif_tint": "#F09680",
+    "old_index": null,
+    "registry_index": 81,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eFocused Ambush: §f+20% damage per level against full-health targets.",
+    "placements": [
+      [
+        [
+          9,
+          8,
+          46
+        ],
+        [
+          5,
+          16,
+          10
+        ],
+        [
+          38,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          6,
+          49
+        ],
+        [
+          5,
+          16,
+          10
+        ],
+        [
+          38,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          5,
+          52
+        ],
+        [
+          5,
+          16,
+          11
+        ],
+        [
+          38,
+          6,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          55
+        ],
+        [
+          5,
+          16,
+          11
+        ],
+        [
+          38,
+          6,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          58
+        ],
+        [
+          5,
+          16,
+          12
+        ],
+        [
+          38,
+          6,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large intact red heart with a thick bright arrowhead striking its exact center, a clear target for an attack against full health. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small focused target spark. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 85,
+    "enchantment": "cavalier",
+    "levels": 5,
+    "family": "cavalier",
+    "theme": "one large front-facing horse head with long ears and a broad muzzle, wearing a simple bold mounted-knight helmet, no rider and no background",
+    "palette": [
+      "#605543",
+      "#302C2A",
+      "#E1C78D"
+    ],
+    "band": "#302C2A",
+    "motif_tint": "#E1C78D",
+    "old_index": null,
+    "registry_index": 82,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eCavalier: §fDeals +50% damage per level only while riding a living mount.",
+    "placements": [
+      [
+        [
+          6,
+          6,
+          46
+        ],
+        [
+          3,
+          14,
+          10
+        ],
+        [
+          6,
+          39,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          49
+        ],
+        [
+          3,
+          14,
+          10
+        ],
+        [
+          6,
+          39,
+          10
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          52
+        ],
+        [
+          3,
+          14,
+          11
+        ],
+        [
+          6,
+          39,
+          11
+        ],
+        [
+          17,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          55
+        ],
+        [
+          3,
+          14,
+          11
+        ],
+        [
+          6,
+          39,
+          11
+        ],
+        [
+          17,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          58
+        ],
+        [
+          3,
+          14,
+          12
+        ],
+        [
+          6,
+          39,
+          12
+        ],
+        [
+          17,
+          49,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large front-facing horse head with long ears and a broad muzzle, wearing a simple bold mounted-knight helmet, no rider and no background. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small horseshoe. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 86,
+    "enchantment": "leader",
+    "levels": 3,
+    "family": "leader",
+    "theme": "one large upright command banner, a broad rectangular flag with a simple bold gold crown mark in its center and a thick flagpole",
+    "palette": [
+      "#525C74",
+      "#292E42",
+      "#E1C875"
+    ],
+    "band": "#292E42",
+    "motif_tint": "#E1C875",
+    "old_index": null,
+    "registry_index": 83,
+    "rarity": "VERY_RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "progressive_selected": true,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eLeader: §fWhile held in the main hand, grants §6Strength§f and §bResistance§f to you and nearby allied players.",
+    "placements": [
+      [
+        [
+          10,
+          4,
+          48
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          8,
+          2,
+          53
+        ],
+        [
+          50,
+          15,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          5,
+          -1,
+          58
+        ],
+        [
+          50,
+          15,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          5,
+          39,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "aura_style": "holy",
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large upright command banner, a broad rectangular flag with a simple bold gold crown mark in its center and a thick flagpole. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small allied shield. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 87,
+    "enchantment": "peerless",
+    "levels": 10,
+    "family": "peerless",
+    "theme": "one monumental upright golden sword with a broad blade and a crown-shaped crossguard, one complete dominant weapon symbol of exceptional strength",
+    "palette": [
+      "#6F592F",
+      "#352D24",
+      "#F6D16E"
+    ],
+    "band": "#352D24",
+    "motif_tint": "#F6D16E",
+    "old_index": null,
+    "registry_index": 84,
+    "rarity": "LEGENDARY",
+    "category": "WEAPON",
+    "maximum_declare": 10,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §ePeerless: §fAdds §c+4§f flat damage per level, then increases your total melee damage by §c+50%§f per level.",
+    "placements": [
+      [
+        [
+          13,
+          10,
+          44
+        ],
+        [
+          15,
+          3,
+          9
+        ],
+        [
+          39,
+          6,
+          9
+        ]
+      ],
+      [
+        [
+          12,
+          9,
+          46
+        ],
+        [
+          15,
+          3,
+          10
+        ],
+        [
+          39,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          11,
+          8,
+          48
+        ],
+        [
+          15,
+          3,
+          10
+        ],
+        [
+          39,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          10,
+          8,
+          49
+        ],
+        [
+          15,
+          3,
+          10
+        ],
+        [
+          39,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          10,
+          7,
+          50
+        ],
+        [
+          15,
+          3,
+          10
+        ],
+        [
+          39,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          9,
+          6,
+          52
+        ],
+        [
+          15,
+          3,
+          11
+        ],
+        [
+          39,
+          6,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          8,
+          5,
+          54
+        ],
+        [
+          15,
+          3,
+          11
+        ],
+        [
+          39,
+          6,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          8,
+          4,
+          55
+        ],
+        [
+          15,
+          3,
+          11
+        ],
+        [
+          39,
+          6,
+          11
+        ],
+        [
+          5,
+          39,
+          11
+        ]
+      ],
+      [
+        [
+          7,
+          4,
+          56
+        ],
+        [
+          15,
+          3,
+          12
+        ],
+        [
+          39,
+          6,
+          12
+        ],
+        [
+          5,
+          39,
+          12
+        ]
+      ],
+      [
+        [
+          6,
+          3,
+          58
+        ],
+        [
+          15,
+          3,
+          12
+        ],
+        [
+          39,
+          6,
+          12
+        ],
+        [
+          5,
+          39,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one monumental upright golden sword with a broad blade and a crown-shaped crossguard, one complete dominant weapon symbol of exceptional strength. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small golden crown facet. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 88,
+    "enchantment": "poison_fang",
+    "levels": 3,
+    "family": "poison_fang",
+    "theme": "one large curved pale fang with a thick dark outline and a vivid green poison drop at its pointed tip, with the fang filling most of the emblem",
+    "palette": [
+      "#48613C",
+      "#DDEBC8",
+      "#83D94F"
+    ],
+    "band": "#DDEBC8",
+    "motif_tint": "#83D94F",
+    "old_index": null,
+    "registry_index": 85,
+    "rarity": "UNCOMMON",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §ePoison Fang: §fEvery melee hit applies §aPoison§f; duration of §b3 seconds + 2 seconds§f per level, up to §aPoison II§f.",
+    "placements": [
+      [
+        [
+          6,
+          9,
+          48
+        ],
+        [
+          13,
+          49,
+          10
+        ],
+        [
+          38,
+          46,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          6,
+          53
+        ],
+        [
+          13,
+          49,
+          11
+        ],
+        [
+          38,
+          46,
+          11
+        ],
+        [
+          4,
+          14,
+          11
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          58
+        ],
+        [
+          13,
+          49,
+          12
+        ],
+        [
+          38,
+          46,
+          12
+        ],
+        [
+          4,
+          14,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large curved pale fang with a thick dark outline and a vivid green poison drop at its pointed tip, with the fang filling most of the emblem. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small green venom droplet. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 89,
+    "enchantment": "tree_felling",
+    "levels": 3,
+    "family": "tree_felling",
+    "theme": "one large upright pixel-art tree with a broad green leafy crown and thick brown trunk, a visible pale chopping notch at the trunk base, no forest or landscape",
+    "palette": [
+      "#53623D",
+      "#2C3528",
+      "#C8AA71"
+    ],
+    "band": "#2C3528",
+    "motif_tint": "#C8AA71",
+    "old_index": null,
+    "registry_index": 88,
+    "rarity": "RARE",
+    "category": "WEAPON",
+    "maximum_declare": 3,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eTree Felling: §fFells a connected tree trunk of up to §a32 logs§f in a single chop.",
+    "placements": [
+      [
+        [
+          8,
+          7,
+          48
+        ],
+        [
+          5,
+          16,
+          10
+        ],
+        [
+          38,
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          6,
+          4,
+          53
+        ],
+        [
+          5,
+          16,
+          11
+        ],
+        [
+          38,
+          6,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          58
+        ],
+        [
+          5,
+          16,
+          12
+        ],
+        [
+          38,
+          6,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large upright pixel-art tree with a broad green leafy crown and thick brown trunk, a visible pale chopping notch at the trunk base, no forest or landscape. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small woodcutter axe with a broad head. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  },
+  {
+    "index": 90,
+    "enchantment": "lumberjack",
+    "levels": 5,
+    "family": "tree_felling",
+    "theme": "one large upright pixel-art tree with a broad green leafy crown and thick brown trunk, a visible pale chopping notch at the trunk base, no forest or landscape",
+    "palette": [
+      "#3E603F",
+      "#263729",
+      "#CDA45F"
+    ],
+    "band": "#263729",
+    "motif_tint": "#CDA45F",
+    "old_index": null,
+    "registry_index": 87,
+    "rarity": "LEGENDARY",
+    "category": "WEAPON",
+    "maximum_declare": 5,
+    "aura_levels": [],
+    "progressive_selected": false,
+    "advanced_last_only": false,
+    "effect_description": "§7• §eLumberjack: §fFells up to §a128 connected logs§f of a tree in a single chop and rapidly clears its leaves.",
+    "placements": [
+      [
+        [
+          6,
+          6,
+          46
+        ],
+        [
+          3,
+          14,
+          10
+        ],
+        [
+          6,
+          39,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          4,
+          49
+        ],
+        [
+          3,
+          14,
+          10
+        ],
+        [
+          6,
+          39,
+          10
+        ]
+      ],
+      [
+        [
+          3,
+          3,
+          52
+        ],
+        [
+          3,
+          14,
+          11
+        ],
+        [
+          6,
+          39,
+          11
+        ],
+        [
+          17,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          55
+        ],
+        [
+          3,
+          14,
+          11
+        ],
+        [
+          6,
+          39,
+          11
+        ],
+        [
+          17,
+          49,
+          11
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          58
+        ],
+        [
+          3,
+          14,
+          12
+        ],
+        [
+          6,
+          39,
+          12
+        ],
+        [
+          17,
+          49,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aura_style": null,
+    "central_prompt": "Create a single large recognizable emblem for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: one large upright pixel-art tree with a broad green leafy crown and thick brown trunk, a visible pale chopping notch at the trunk base, no forest or landscape. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects.",
+    "minor_prompt": "Create a single small companion sprite for an enchanted book cover in native 64 by 64 pixel art on a transparent background. Subject: a small woodcutter axe with a broad head. Prioritize one dominant iconic shape that remains unmistakable when made small or slightly skewed on an isometric book cover; no complex scene. Fill most of the square with the complete subject, leaving a narrow transparent margin. Use a strong high-contrast stepped outline, broad connected pixel clusters and clear characteristic features. Add carefully placed interior facets, deep shadows and a few crisp one-pixel highlights for richness without sacrificing the main silhouette. Use the supplied palette; no book, cover, words, letters, frame, decorative corner studs, rivets, background, photorealism, blur, gradients, anti-aliasing, noise or unrelated objects."
+  }
+]
