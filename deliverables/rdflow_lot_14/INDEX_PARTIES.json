@@ -1,0 +1,48 @@
+[
+  {
+    "file": "lot_14_partie_01.json",
+    "enchantments": [
+      "retaliation",
+      "marked_prey",
+      "seismic_strike",
+      "curse_of_mercy",
+      "selective_excavation",
+      "mining_stability",
+      "delicate_extraction",
+      "prospecting",
+      "replanting",
+      "composting",
+      "curse_of_cave_in",
+      "tracer_shot",
+      "briar_arrow",
+      "suppression_shot",
+      "elemental_chain",
+      "recoil_launch",
+      "ocean_current",
+      "perfect_parry",
+      "curse_of_resonance"
+    ],
+    "levels": 54,
+    "generators": 57,
+    "ui_estimate": 838
+  },
+  {
+    "file": "lot_14_partie_02.json",
+    "enchantments": [
+      "pulling_power",
+      "grappling_hook",
+      "abyssal_dredge",
+      "reliability",
+      "experienced_fishing",
+      "infernal_line",
+      "thunder_hook",
+      "barbed_hook",
+      "cooked_catch",
+      "anglers_blessing",
+      "ender_hook"
+    ],
+    "levels": 32,
+    "generators": 33,
+    "ui_estimate": 494
+  }
+]
