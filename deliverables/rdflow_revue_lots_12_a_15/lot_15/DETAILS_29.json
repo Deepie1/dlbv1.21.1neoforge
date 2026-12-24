@@ -1,0 +1,2931 @@
+[
+  {
+    "index": 421,
+    "lot": 15,
+    "enchantment": "monster_fishing",
+    "material": "saphir",
+    "rgb": "#4C8FEA",
+    "decision": "indicative_pour_lot_futur",
+    "rarity": "EPIC",
+    "category": "FISHING_ROD",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "monster_fishing",
+    "palette": [
+      "#17526D",
+      "#283C47",
+      "#C1E4E9"
+    ],
+    "band": "#BCE9F2",
+    "motif_tint": "#C1E4E9",
+    "logo_percent": 83,
+    "logo_size": 53,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 5017578,
+    "effect_description": "§7• §eMonster Fishing: §fSuccessful catches may pull a living aquatic creature instead of only loot.",
+    "aura_palette": [
+      "#167CB8",
+      "#71D9F0",
+      "#D4FAFF"
+    ],
+    "placements": [
+      [
+        [
+          5.0,
+          1.5,
+          53
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          5.0,
+          1.5,
+          53
+        ],
+        [
+          48,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          5.0,
+          1.5,
+          53
+        ],
+        [
+          46,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick brown Minecraft fishing rod with a gray square reel, pale line and visible gray hook. The hook lifts a living blocky dark-blue squid above a blue water tile; one large raised pale arrow indicates an aquatic creature being fished up, not an item chest. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small dark-blue squid has a squared head and three short blocky tentacles. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A squid silhouette rises vertically from a small low water shelf on a visible hook; three square bubbles ascend on its left, no treasure or radial wave. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Une créature vivante est pêchée : bleu marin et silhouette de calamar.",
+    "revised_aura_shape": "A squid silhouette rises vertically from a small low water shelf on a visible hook; three square bubbles ascend on its left, no treasure or radial wave."
+  },
+  {
+    "index": 422,
+    "lot": 15,
+    "enchantment": "curse_of_false_bite",
+    "material": "amethyste",
+    "rgb": "#B16CDF",
+    "decision": "indicative_pour_lot_futur",
+    "rarity": "UNCOMMON",
+    "category": "FISHING_ROD",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "curse_of_false_bite",
+    "palette": [
+      "#4C315F",
+      "#322A3C",
+      "#DFC7E6"
+    ],
+    "band": "#DEB5E6",
+    "motif_tint": "#DFC7E6",
+    "logo_percent": 81,
+    "logo_size": 52,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 11627743,
+    "effect_description": "§7• §cCurse of False Bite: §f12% chance per level that a normal-looking bite yields no loot.",
+    "aura_palette": [
+      "#722D59",
+      "#C96690",
+      "#F5C3CF"
+    ],
+    "placements": [
+      [
+        [
+          6.0,
+          2.0,
+          52
+        ],
+        [
+          6,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          2.0,
+          52
+        ],
+        [
+          8,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          6.0,
+          2.0,
+          52
+        ],
+        [
+          10,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick brown Minecraft fishing rod with a gray square reel, pale line and visible gray hook. The hook bobs in blue water beside one normal-looking splash, but lifts only a dark empty square. A red crossed-out fish silhouette clearly indicates a catch that yields no loot. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. An empty gray fish silhouette is crossed by one thick red diagonal bar. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. Two pale splash brackets flank a bobber low at right; above it a hollow dark square and one red cancellation slash remain empty. No fish appears. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Touche trompeuse sans butin : violet maudit et vide sombre.",
+    "revised_aura_shape": "Two pale splash brackets flank a bobber low at right; above it a hollow dark square and one red cancellation slash remain empty. No fish appears."
+  },
+  {
+    "index": 423,
+    "lot": 15,
+    "enchantment": "curse_of_the_abyss",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "FISHING_ROD",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "curse_of_the_abyss",
+    "palette": [
+      "#244B50",
+      "#26373A",
+      "#D6C5B3"
+    ],
+    "band": "#D9A797",
+    "motif_tint": "#D6C5B3",
+    "logo_percent": 84,
+    "logo_size": 54,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §cCurse of the Abyss: §fEvery fishing catch has a level-scaling chance to pull up a hostile §cDrowned§f or §cGuardian§f.",
+    "aura_palette": [
+      "#722D59",
+      "#C96690",
+      "#F5C3CF"
+    ],
+    "placements": [
+      [
+        [
+          5.5,
+          1.0,
+          54
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          5.5,
+          1.0,
+          54
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          5.5,
+          1.0,
+          54
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick brown Minecraft fishing rod with a gray square reel, pale line and visible gray hook. A hostile green-blue Minecraft Drowned head with square eyes rises on the hook from dark water. A large red warning mark sits beside the head, distinguishing this cursed hostile catch from ordinary creature fishing. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A tiny green-blue Drowned face has two pale square eyes and a red warning wedge. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A green drowned face rises on the right from an almost black seabed; one red warning wedge points inward and a crooked fishing line enters from upper left. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Prise hostile depuis les profondeurs : sarcelle sombre du noyé et rouge de danger.",
+    "revised_aura_shape": "A green drowned face rises on the right from an almost black seabed; one red warning wedge points inward and a crooked fishing line enters from upper left."
+  },
+  {
+    "index": 424,
+    "lot": 15,
+    "enchantment": "curse_of_scorching_line",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "UNCOMMON",
+    "category": "FISHING_ROD",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "curse_of_scorching_line",
+    "palette": [
+      "#842D22",
+      "#40302E",
+      "#F0C3A9"
+    ],
+    "band": "#F1BA8F",
+    "motif_tint": "#F0C3A9",
+    "logo_percent": 82,
+    "logo_size": 52,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §cCurse of Scorching Line: §fEach catch has 15% chance per level to ignite you, or drain air underwater.",
+    "aura_palette": [
+      "#CE3A18",
+      "#FF9A36",
+      "#FFE09A"
+    ],
+    "placements": [
+      [
+        [
+          7.5,
+          2.0,
+          52
+        ],
+        [
+          7,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          2.0,
+          52
+        ],
+        [
+          9,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          7.5,
+          2.0,
+          52
+        ],
+        [
+          11,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick brown Minecraft fishing rod with a gray square reel, pale line and visible gray hook. One hooked catch triggers two clearly separated hazards: an orange flame pointing at a small player silhouette above water, and a fading blue air bubble below the water surface. This is harm to the angler, not a cooked fish. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small orange flame sits beside one half-empty pale-blue air bubble. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A low blue waterline divides two branches: orange fire attacks a small angler corner above left, while one broken air bubble sinks below right. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Le pêcheur brûle hors de l’eau ou perd son air dessous : rouge et bleu séparés.",
+    "revised_aura_shape": "A low blue waterline divides two branches: orange fire attacks a small angler corner above left, while one broken air bubble sinks below right."
+  },
+  {
+    "index": 425,
+    "lot": 15,
+    "enchantment": "homing",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "MYTHIC",
+    "category": "TRIDENT",
+    "declared_max": 4,
+    "levels": 4,
+    "family": "homing",
+    "palette": [
+      "#155B86",
+      "#2B3E4B",
+      "#C3E6F0"
+    ],
+    "band": "#B7F0F3",
+    "motif_tint": "#C3E6F0",
+    "logo_percent": 84,
+    "logo_size": 54,
+    "aura_levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eHoming: §fThrown tridents smoothly steer toward a nearby living target; radius increases by level.",
+    "aura_palette": [
+      "#138AA9",
+      "#68DCF0",
+      "#D3FDFB"
+    ],
+    "placements": [
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          5,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          7,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          9,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          5,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. The trident travels toward the right along a thick cyan path that bends smoothly upward toward one dark creature head. A broad square-stepped arrowhead at the end makes the target-seeking curve unmistakable. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A thick cyan curved arrow bends toward one small dark square target. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. One broad cyan path curves from bottom left upward toward a dark target corner at upper right; two tiny direction ticks follow the turn. The path remains open. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Trajectoire annoncée guidée : bleu trident et cyan de poursuite.",
+    "revised_aura_shape": "One broad cyan path curves from bottom left upward toward a dark target corner at upper right; two tiny direction ticks follow the turn. The path remains open."
+  },
+  {
+    "index": 426,
+    "lot": 15,
+    "enchantment": "hydro_shock",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "MYTHIC",
+    "category": "TRIDENT",
+    "declared_max": 5,
+    "levels": 5,
+    "family": "hydro_shock",
+    "palette": [
+      "#075C91",
+      "#28414C",
+      "#BFEAF0"
+    ],
+    "band": "#F7E171",
+    "motif_tint": "#BFEAF0",
+    "logo_percent": 84,
+    "logo_size": 54,
+    "aura_levels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eHydro Shock: §fDeals +3% max-HP damage/lvl to wet, rainy, or burning foes, with a lightning chance.",
+    "aura_palette": [
+      "#167CB8",
+      "#71D9F0",
+      "#D4FAFF"
+    ],
+    "placements": [
+      [
+        [
+          4.5,
+          1.0,
+          54
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          4.5,
+          1.0,
+          54
+        ],
+        [
+          48,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          4.5,
+          1.0,
+          54
+        ],
+        [
+          46,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          4.5,
+          1.0,
+          54
+        ],
+        [
+          50,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          4.5,
+          1.0,
+          54
+        ],
+        [
+          48,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. The right-pointing trident hits one dark target with a large blue water droplet on it. A compact yellow lightning bolt lands at that same wet target; the droplet and bolt remain distinctly readable. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A large blue water droplet contains a small separate angular yellow lightning mark. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A single huge cyan drop surrounds the impact at lower right; a compact yellow lightning notch cuts through that drop. A narrow trident wake enters from the left. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Dégâts sur cible humide ou brûlante avec éclair possible : bleu eau et jaune électrique.",
+    "revised_aura_shape": "A single huge cyan drop surrounds the impact at lower right; a compact yellow lightning notch cuts through that drop. A narrow trident wake enters from the left."
+  },
+  {
+    "index": 427,
+    "lot": 15,
+    "enchantment": "sincere_loyalty",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "LEGENDARY",
+    "category": "TRIDENT",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "sincere_loyalty",
+    "palette": [
+      "#245D79",
+      "#303F4B",
+      "#D3E9E7"
+    ],
+    "band": "#E1F0E1",
+    "motif_tint": "#D3E9E7",
+    "logo_percent": 82,
+    "logo_size": 52,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eSincere Loyalty: §fRight-clicking empty-handed recalls your active enchanted trident.",
+    "aura_palette": [
+      "#4798A8",
+      "#A6E5E5",
+      "#E9FFFF"
+    ],
+    "placements": [
+      [
+        [
+          6.0,
+          2.0,
+          52
+        ],
+        [
+          6,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. At the LEFT an open empty blocky hand reaches toward the trident on the RIGHT. A thick pale U-turn arrow bends from the trident LEFT toward the empty hand, indicating a manual recall rather than an impact or automatic explosion. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small open pale hand sits beside a thick leftward bent return arrow. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A thick pale return arrow bends from the right toward an open hand at bottom left; the outgoing tail is short and faint, with no impact explosion. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Rappel à main vide : bleu trident et main pâle.",
+    "revised_aura_shape": "A thick pale return arrow bends from the right toward an open hand at bottom left; the outgoing tail is short and faint, with no impact explosion."
+  },
+  {
+    "index": 428,
+    "lot": 15,
+    "enchantment": "scorching_prongs",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "TRIDENT",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "scorching_prongs",
+    "palette": [
+      "#A13314",
+      "#442C27",
+      "#F4C4A1"
+    ],
+    "band": "#FFD29B",
+    "motif_tint": "#F4C4A1",
+    "logo_percent": 83,
+    "logo_size": 53,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eScorching Prongs: §fThrown trident hits ignite targets for 3 seconds per level.",
+    "aura_palette": [
+      "#CE3A18",
+      "#FF9A36",
+      "#FFE09A"
+    ],
+    "placements": [
+      [
+        [
+          6.0,
+          1.5,
+          53
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          1.5,
+          53
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          6.0,
+          1.5,
+          53
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. The three squared prongs point right into a dark enemy head, with large orange fire tongues attached to the target. The shaft stays turquoise and solid; the flames are on the struck creature, not the thrower. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small turquoise three-pronged trident head carries one large orange flame. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. Three unequal orange tongues rise only from the target at right; a narrow turquoise three-prong wake arrives from bottom left, with one ember below. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Le trident enflamme sa cible : rouge feu et orange de flamme.",
+    "revised_aura_shape": "Three unequal orange tongues rise only from the target at right; a narrow turquoise three-prong wake arrives from bottom left, with one ember below."
+  },
+  {
+    "index": 429,
+    "lot": 15,
+    "enchantment": "wind_lance",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "VERY_RARE",
+    "category": "TRIDENT",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "wind_lance",
+    "palette": [
+      "#305D84",
+      "#31434D",
+      "#D5EDF0"
+    ],
+    "band": "#D8F7FA",
+    "motif_tint": "#D5EDF0",
+    "logo_percent": 83,
+    "logo_size": 53,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eWind Lance: §fTrident impacts create a strong non-destructive knockback wave.",
+    "aura_palette": [
+      "#4798A8",
+      "#A6E5E5",
+      "#E9FFFF"
+    ],
+    "placements": [
+      [
+        [
+          7.0,
+          1.5,
+          53
+        ],
+        [
+          7,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          7.0,
+          1.5,
+          53
+        ],
+        [
+          9,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          7.0,
+          1.5,
+          53
+        ],
+        [
+          11,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. The right-pointing trident impacts beside a dark creature head. Two broad pale wind arrows fan outward away from the impact, pushing the creature back without cracking the ground. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A pale angular gust wedge points outward from a turquoise trident tip. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. Two wide pale gust wedges fan outward from a right-side impact, one up and one down; a straight turquoise trident wake enters from lower left. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Onde de vent repoussante à l’impact : bleu d’air et blanc des bourrasques.",
+    "revised_aura_shape": "Two wide pale gust wedges fan outward from a right-side impact, one up and one down; a straight turquoise trident wake enters from lower left."
+  },
+  {
+    "index": 430,
+    "lot": 15,
+    "enchantment": "harpoon",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "EPIC",
+    "category": "TRIDENT",
+    "declared_max": 5,
+    "levels": 5,
+    "family": "harpoon",
+    "palette": [
+      "#0B627A",
+      "#273E48",
+      "#BCE9E9"
+    ],
+    "band": "#B9F1F0",
+    "motif_tint": "#BCE9E9",
+    "logo_percent": 84,
+    "logo_size": 54,
+    "aura_levels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eHarpoon: §fForcefully pulls any creature struck by your trident toward you (up to §b20 blocks§f at level V).",
+    "aura_palette": [
+      "#167CB8",
+      "#71D9F0",
+      "#D4FAFF"
+    ],
+    "placements": [
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          5,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          7,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          9,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          5,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          7,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. The trident strikes a dark creature head at the RIGHT. A taut pale tether and one huge cyan arrow run from the struck creature LEFT toward a small player-hand silhouette, showing that the victim is pulled toward the thrower. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A gray hooklike trident tip is linked to a thick cyan left-pointing arrow. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A taut pale tether runs from a struck target at right toward a player hand at lower left; one large arrow points LEFT along that tether, with two wake marks behind the target. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "La victime touchée est tirée vers le lanceur : bleu harpon et cyan de traction.",
+    "revised_aura_shape": "A taut pale tether runs from a struck target at right toward a player hand at lower left; one large arrow points LEFT along that tether, with two wake marks behind the target."
+  },
+  {
+    "index": 431,
+    "lot": 15,
+    "enchantment": "abyssal_undertow",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "TRIDENT",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "abyssal_undertow",
+    "palette": [
+      "#143F6E",
+      "#263946",
+      "#B8DDEB"
+    ],
+    "band": "#A9E5F1",
+    "motif_tint": "#B8DDEB",
+    "logo_percent": 84,
+    "logo_size": 54,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eAbyssal Undertow: §fTrident impacts create a whirlpool current that pulls nearby creatures toward the point of impact.",
+    "aura_palette": [
+      "#167CB8",
+      "#71D9F0",
+      "#D4FAFF"
+    ],
+    "placements": [
+      [
+        [
+          4.5,
+          1.0,
+          54
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          4.5,
+          1.0,
+          54
+        ],
+        [
+          48,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          4.5,
+          1.0,
+          54
+        ],
+        [
+          46,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. Its point hits a dark-blue impact patch while two small creature heads on opposite sides face that point. Two bold blue inward arrows curve toward the impact, showing nearby creatures drawn into the water vortex rather than toward the player. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. Two pale-blue bent arrows converge on one dark-blue square impact point. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. Two unequal water ribbons curl INWARD from the left and right toward one low central impact notch; each bears a small inward arrow. No pull to the player. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Courant attirant les créatures vers le point touché : bleu profond.",
+    "revised_aura_shape": "Two unequal water ribbons curl INWARD from the left and right toward one low central impact notch; each bears a small inward arrow. No pull to the player."
+  },
+  {
+    "index": 432,
+    "lot": 15,
+    "enchantment": "chain_lightning",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "MYTHIC",
+    "category": "TRIDENT",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "chain_lightning",
+    "palette": [
+      "#6D4A83",
+      "#363A33",
+      "#F5EDAD"
+    ],
+    "band": "#FFF076",
+    "motif_tint": "#F5EDAD",
+    "logo_percent": 84,
+    "logo_size": 54,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eChain Lightning: §fIn rain, impacts arc chain lightning across §b2, 3, or 5§f nearby monsters based on level.",
+    "aura_palette": [
+      "#BC8D10",
+      "#FFE14A",
+      "#FFF7B4"
+    ],
+    "placements": [
+      [
+        [
+          5.0,
+          1.0,
+          54
+        ],
+        [
+          6,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          5.0,
+          1.0,
+          54
+        ],
+        [
+          8,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          5.0,
+          1.0,
+          54
+        ],
+        [
+          10,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. The trident hits a dark enemy head in rain. A thick branching yellow electrical zigzag leaps from that target to two separate nearby monster heads; three pale blue rain bars stand above them. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A yellow blocky lightning fork connects three small dark target squares. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. Three slanted rain ticks appear at top right; a yellow zigzag forks from one target corner to two separated neighboring target eyes. No circular lightning halo. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Foudre en chaîne sous la pluie : violet orage et jaune d’éclair.",
+    "revised_aura_shape": "Three slanted rain ticks appear at top right; a yellow zigzag forks from one target corner to two separated neighboring target eyes. No circular lightning halo."
+  },
+  {
+    "index": 433,
+    "lot": 15,
+    "enchantment": "lingering_skewer",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "TRIDENT",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "lingering_skewer",
+    "palette": [
+      "#722A38",
+      "#3A2C30",
+      "#EAC1B9"
+    ],
+    "band": "#EFB4B4",
+    "motif_tint": "#EAC1B9",
+    "logo_percent": 82,
+    "logo_size": 52,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eLingering Skewer: §fA struck target receives 2 additional damage each second for one second per level.",
+    "aura_palette": [
+      "#A61A32",
+      "#F25B51",
+      "#FFD0B6"
+    ],
+    "placements": [
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. The trident point sticks in a dark creature silhouette. Three separated red damage ticks fall beside it next to one tiny gold clock, showing repeated damage over time rather than an immediate extra projectile. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. Three short red ticks descend beside a small gold square clock. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A trident impact mark sits at right; three separate red damage ticks descend beneath it beside one gold time square. No additional flying trident. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Dégâts persistants sur la cible : bordeaux et rouge de blessure.",
+    "revised_aura_shape": "A trident impact mark sits at right; three separate red damage ticks descend beneath it beside one gold time square. No additional flying trident."
+  },
+  {
+    "index": 434,
+    "lot": 15,
+    "enchantment": "tidecaller",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "TRIDENT",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "tidecaller",
+    "palette": [
+      "#14638A",
+      "#2C3D46",
+      "#C5E4E9"
+    ],
+    "band": "#C7F3F6",
+    "motif_tint": "#C5E4E9",
+    "logo_percent": 83,
+    "logo_size": 53,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eTidecaller: §fOn block impact, conjures a temporary water source whose duration scales with level.",
+    "aura_palette": [
+      "#167CB8",
+      "#71D9F0",
+      "#D4FAFF"
+    ],
+    "placements": [
+      [
+        [
+          7.0,
+          1.5,
+          53
+        ],
+        [
+          7,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          7.0,
+          1.5,
+          53
+        ],
+        [
+          9,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          7.0,
+          1.5,
+          53
+        ],
+        [
+          11,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. The trident embeds in one square gray ground block and releases a broad blue water-source square above it. A small pale clock sits beside the water, showing that the source is temporary, not a wave of damage. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small blue water-source square sits above a flat gray stone block. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. One square cyan water source rises above a gray block at lower right and spills one short step left; a single small timer tick sits beside it. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Source d’eau temporaire sur bloc : bleu eau et gris de roche.",
+    "revised_aura_shape": "One square cyan water source rises above a gray block at lower right and spills one short step left; a single small timer tick sits beside it."
+  },
+  {
+    "index": 435,
+    "lot": 15,
+    "enchantment": "sea_pogo",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "TRIDENT",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "sea_pogo",
+    "palette": [
+      "#126A8E",
+      "#2C414A",
+      "#C6EBEE"
+    ],
+    "band": "#CDF7F6",
+    "motif_tint": "#C6EBEE",
+    "logo_percent": 84,
+    "logo_size": 54,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eSea Pogo: §fStriking a block while falling launches the owner upward and cancels fall distance.",
+    "aura_palette": [
+      "#138AA9",
+      "#68DCF0",
+      "#D3FDFB"
+    ],
+    "placements": [
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          5,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          7,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          9,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. The trident point strikes a gray block below while a brown boot and player silhouette rise sharply upward. One very broad cyan upward arrow runs from the impact toward the player, showing a falling block-hit launch that cancels the fall. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A turquoise trident point touches a gray block below a thick cyan upward arrow. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A dashed falling path meets a stone block at lower left; a large cyan upward arrow springs from that point toward upper right, with two splash squares near the base. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Rebond ascendant sur un bloc : bleu marin et cyan vif.",
+    "revised_aura_shape": "A dashed falling path meets a stone block at lower left; a large cyan upward arrow springs from that point toward upper right, with two splash squares near the base."
+  },
+  {
+    "index": 436,
+    "lot": 15,
+    "enchantment": "explosive_return",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "EPIC",
+    "category": "TRIDENT",
+    "declared_max": 2,
+    "levels": 2,
+    "family": "explosive_return",
+    "palette": [
+      "#3A587A",
+      "#34424A",
+      "#E0EDEE"
+    ],
+    "band": "#E0EEF2",
+    "motif_tint": "#E0EDEE",
+    "logo_percent": 83,
+    "logo_size": 53,
+    "aura_levels": [
+      1,
+      2
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eExplosive Return: §fWhen the trident returns near its owner it creates a knockback wave.",
+    "aura_palette": [
+      "#4798A8",
+      "#A6E5E5",
+      "#E9FFFF"
+    ],
+    "placements": [
+      [
+        [
+          5.0,
+          1.5,
+          53
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          5.0,
+          1.5,
+          53
+        ],
+        [
+          48,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. The trident returns toward a small open player hand on the LEFT. At the hand, two broad white gust wedges push dark nearby creature heads outward; the wave originates at the owner on return and does not depict terrain destruction. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A pale U-turn arrow ends at a small white outward gust wedge. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A curved trident return line arrives at a small hand left of center; two unequal white gust wedges radiate horizontally away from that hand. No terrain debris. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Onde de recul au retour près du propriétaire : bleu d’acier et blanc de souffle.",
+    "revised_aura_shape": "A curved trident return line arrives at a small hand left of center; two unequal white gust wedges radiate horizontally away from that hand. No terrain debris."
+  },
+  {
+    "index": 437,
+    "lot": 15,
+    "enchantment": "curse_of_the_hostile_boomerang",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "TRIDENT",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "curse_of_the_hostile_boomerang",
+    "palette": [
+      "#6F243C",
+      "#3B2A32",
+      "#EFC0CB"
+    ],
+    "band": "#F0B8B3",
+    "motif_tint": "#EFC0CB",
+    "logo_percent": 83,
+    "logo_size": 53,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §cCurse of the Hostile Boomerang: §fA returning trident has 12% chance per level to damage its owner.",
+    "aura_palette": [
+      "#A61A32",
+      "#F25B51",
+      "#FFD0B6"
+    ],
+    "placements": [
+      [
+        [
+          5.5,
+          1.5,
+          53
+        ],
+        [
+          6,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          5.5,
+          1.5,
+          53
+        ],
+        [
+          8,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          5.5,
+          1.5,
+          53
+        ],
+        [
+          10,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. The trident returns LEFT toward its owner, but its three sharp prongs point into a pale player hand with one red wound mark. One broad crimson return arrow highlights the danger to the thrower, not an enemy. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A turquoise trident tip points at a pale hand marked by one red square wound. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A crimson return arrow travels from right to left and ends at a pale hand marked by one red wound; a thin cyan shaft follows behind, no other target. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Trident de retour blessant son propriétaire : rouge de blessure et violet d’avertissement.",
+    "revised_aura_shape": "A crimson return arrow travels from right to left and ends at a pale hand marked by one red wound; a thin cyan shaft follows behind, no other target."
+  },
+  {
+    "index": 438,
+    "lot": 15,
+    "enchantment": "curse_of_the_lightning_rod",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "TRIDENT",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "curse_of_the_lightning_rod",
+    "palette": [
+      "#493D69",
+      "#38323B",
+      "#F0DFAD"
+    ],
+    "band": "#FFE37B",
+    "motif_tint": "#F0DFAD",
+    "logo_percent": 84,
+    "logo_size": 54,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §cCurse of the Lightning Rod: §fThrowing in rain has 8% chance per level to call lightning on the owner.",
+    "aura_palette": [
+      "#BC8D10",
+      "#FFE14A",
+      "#FFF7B4"
+    ],
+    "placements": [
+      [
+        [
+          5.5,
+          1.0,
+          54
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          5.5,
+          1.0,
+          54
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          5.5,
+          1.0,
+          54
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. A blue rain cloud hangs over a small player silhouette holding the trident. One huge yellow bolt strikes the player, not the enemy, while a short outward launch arrow shows that throwing in rain triggered it. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A yellow lightning bolt descends toward a pale player-head square under blue rain. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. Three blue rain ticks hang at upper left; a large yellow bolt strikes the player corner below them while a separate turquoise launch streak exits right. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Foudre sur le lanceur sous la pluie : violet d’orage et jaune vif.",
+    "revised_aura_shape": "Three blue rain ticks hang at upper left; a large yellow bolt strikes the player corner below them while a separate turquoise launch streak exits right."
+  },
+  {
+    "index": 439,
+    "lot": 15,
+    "enchantment": "curse_of_the_depths",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "UNCOMMON",
+    "category": "TRIDENT",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "curse_of_the_depths",
+    "palette": [
+      "#172F5C",
+      "#273340",
+      "#C2D6E6"
+    ],
+    "band": "#A5D8EC",
+    "motif_tint": "#C2D6E6",
+    "logo_percent": 83,
+    "logo_size": 53,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §cCurse of the Depths: §fHolding the cursed trident underwater drags you downward and reduces air.",
+    "aura_palette": [
+      "#167CB8",
+      "#71D9F0",
+      "#D4FAFF"
+    ],
+    "placements": [
+      [
+        [
+          7.0,
+          1.5,
+          53
+        ],
+        [
+          7,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          7.0,
+          1.5,
+          53
+        ],
+        [
+          9,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          7.0,
+          1.5,
+          53
+        ],
+        [
+          11,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A complete thick turquoise Minecraft trident with three squared prongs, dark blue outlines and a straight sturdy shaft. A blocky player silhouette holds the trident underwater. A huge dark-blue downward arrow pulls the player toward the seabed while three small pale air bubbles above the head fade away. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A dark-blue downward arrow sits below a broken pale air bubble. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A heavy dark-blue arrow sinks vertically along the right toward a seabed; above it three pale air bubbles shrink into separate squares. The left side stays empty. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Traction vers le fond et perte d’air : bleu abyssal et bulles pâles.",
+    "revised_aura_shape": "A heavy dark-blue arrow sinks vertically along the right toward a seabed; above it three pale air bubbles shrink into separate squares. The left side stays empty."
+  },
+  {
+    "index": 440,
+    "lot": 15,
+    "enchantment": "aerodynamic",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "BREAKABLE",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "aerodynamic",
+    "palette": [
+      "#315C80",
+      "#34424A",
+      "#D8E9E8"
+    ],
+    "band": "#D3EFF3",
+    "motif_tint": "#D8E9E8",
+    "logo_percent": 81,
+    "logo_size": 52,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eAerodynamic: §fWhile gliding, reduces drag and preserves more speed per level.",
+    "aura_palette": [
+      "#4798A8",
+      "#A6E5E5",
+      "#E9FFFF"
+    ],
+    "placements": [
+      [
+        [
+          4.5,
+          2.0,
+          52
+        ],
+        [
+          5,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          4.5,
+          2.0,
+          52
+        ],
+        [
+          7,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          4.5,
+          2.0,
+          52
+        ],
+        [
+          9,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A matched pair of broad gray Minecraft elytra wings with square stepped edges, dark inner hinges and light upper planes. The wings glide right with three smooth uninterrupted pale air streaks flowing parallel to their lower edge. A long cyan forward arrow shows retained momentum without a rocket or ground. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. One smooth pale airflow streak has a broad square center and a tapered stepped tail. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. Three smooth silver-blue airflow strips pass rightward under a wing edge, with the middle strip longest; no flames or broken gusts. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Vol avec traînée réduite : bleu d’air et blanc d’écoulement.",
+    "revised_aura_shape": "Three smooth silver-blue airflow strips pass rightward under a wing edge, with the middle strip longest; no flames or broken gusts."
+  },
+  {
+    "index": 441,
+    "lot": 15,
+    "enchantment": "air_brake",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "UNCOMMON",
+    "category": "BREAKABLE",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "air_brake",
+    "palette": [
+      "#773A36",
+      "#3B332F",
+      "#EBCFBE"
+    ],
+    "band": "#EED3C6",
+    "motif_tint": "#EBCFBE",
+    "logo_percent": 81,
+    "logo_size": 52,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eAir Brake: §fSneaking while gliding quickly reduces horizontal and vertical speed.",
+    "aura_palette": [
+      "#A6283B",
+      "#F0654C",
+      "#FFCF9C"
+    ],
+    "placements": [
+      [
+        [
+          5.5,
+          2.0,
+          52
+        ],
+        [
+          50,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A matched pair of broad gray Minecraft elytra wings with square stepped edges, dark inner hinges and light upper planes. A large thick red stop bar stands in front of the wings. One cyan forward arrow and one pale downward arrow both shorten against the bar, showing horizontal and vertical braking while gliding. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A broad red stop bar interrupts a small cyan forward arrow. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A long cyan horizontal streak and a short pale falling streak both terminate at a thick red stop bar on the right; no acceleration marks. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Freinage horizontal et vertical : rouge de stop et blanc d’air.",
+    "revised_aura_shape": "A long cyan horizontal streak and a short pale falling streak both terminate at a thick red stop bar on the right; no acceleration marks."
+  },
+  {
+    "index": 442,
+    "lot": 15,
+    "enchantment": "winging",
+    "material": "diamant",
+    "rgb": "#7DDDE4",
+    "decision": "indicative_pour_lot_futur",
+    "rarity": "EPIC",
+    "category": "BREAKABLE",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "winging",
+    "palette": [
+      "#365F87",
+      "#30414A",
+      "#D1E9EB"
+    ],
+    "band": "#D8F4F8",
+    "motif_tint": "#D1E9EB",
+    "logo_percent": 82,
+    "logo_size": 52,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 8248804,
+    "effect_description": "§7• §eWinging: §fAutomatically deploys usable elytra after four blocks of falling, unless sneaking or underwater.",
+    "aura_palette": [
+      "#399ED5",
+      "#AAECFF",
+      "#EEFFFF"
+    ],
+    "placements": [
+      [
+        [
+          6.0,
+          2.0,
+          52
+        ],
+        [
+          6,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A matched pair of broad gray Minecraft elytra wings with square stepped edges, dark inner hinges and light upper planes. A small falling player silhouette above the wings points down toward a four-block stepped height marker. A wide pale outward arrow shows the folded wings opening automatically before landing; no launch rocket. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small folded gray wing opens outward beside a short four-step gray height marker. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. Four detached gray height squares descend at the left toward a wide silver wing unfolding rightward; a short fall line stops at the hinge. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Ouverture automatique après quatre blocs de chute : bleu ciel et argent d’élytres.",
+    "revised_aura_shape": "Four detached gray height squares descend at the left toward a wide silver wing unfolding rightward; a short fall line stops at the hinge."
+  },
+  {
+    "index": 443,
+    "lot": 15,
+    "enchantment": "iron_wings",
+    "material": "argent",
+    "rgb": "#CCD5DE",
+    "decision": "indicative_pour_lot_futur",
+    "rarity": "EPIC",
+    "category": "BREAKABLE",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "iron_wings",
+    "palette": [
+      "#4B586E",
+      "#373C42",
+      "#DCE3E7"
+    ],
+    "band": "#E0EBF1",
+    "motif_tint": "#DCE3E7",
+    "logo_percent": 82,
+    "logo_size": 52,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 13424094,
+    "effect_description": "§7• §eIron Wings: §fAdds 3 armor points per level while the elytra is worn.",
+    "aura_palette": [
+      "#6E8398",
+      "#BCDCE5",
+      "#EFFCFF"
+    ],
+    "placements": [
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A matched pair of broad gray Minecraft elytra wings with square stepped edges, dark inner hinges and light upper planes. A broad bright silver shield is centered at their hinge. Two thick iron plate segments reinforce the wings, showing armor gained while worn rather than higher speed. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small silver shield has a broad squared top and a dark pointed bottom. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. Two angular silver armor plates brace the lower left and lower right with one small shield notch at the hinge; dark rivets remain local, not a speed aura. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Points d’armure des élytres : acier bleuté et argent.",
+    "revised_aura_shape": "Two angular silver armor plates brace the lower left and lower right with one small shield notch at the hinge; dark rivets remain local, not a speed aura."
+  },
+  {
+    "index": 444,
+    "lot": 15,
+    "enchantment": "rocket_blast",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "LEGENDARY",
+    "category": "BREAKABLE",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "rocket_blast",
+    "palette": [
+      "#9A3F20",
+      "#432F2C",
+      "#F5C9AD"
+    ],
+    "band": "#FFD09E",
+    "motif_tint": "#F5C9AD",
+    "logo_percent": 84,
+    "logo_size": 54,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eRocket Blast: §fUsing a firework rocket while gliding adds an immediate thrust burst and knocks nearby creatures back.",
+    "aura_palette": [
+      "#CE3A18",
+      "#FF9A36",
+      "#FFE09A"
+    ],
+    "placements": [
+      [
+        [
+          6.5,
+          1.0,
+          54
+        ],
+        [
+          7,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A matched pair of broad gray Minecraft elytra wings with square stepped edges, dark inner hinges and light upper planes. A red-and-white firework rocket fires behind the wings. A thick orange forward thrust arrow points RIGHT while two smaller pale gust arrows push nearby dark creatures outward, indicating both acceleration and knockback. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A red-and-white square rocket leaves a broad orange exhaust wedge. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A red-white rocket corner thrusts one thick orange exhaust wedge toward lower left; one white forward line exits right and two short shove marks diverge vertically. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Fusée en vol avec poussée et recul : rouge fusée et orange de propulsion.",
+    "revised_aura_shape": "A red-white rocket corner thrusts one thick orange exhaust wedge toward lower left; one white forward line exits right and two short shove marks diverge vertically."
+  },
+  {
+    "index": 445,
+    "lot": 15,
+    "enchantment": "wind_rider",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "MYTHIC",
+    "category": "BREAKABLE",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "wind_rider",
+    "palette": [
+      "#087394",
+      "#2D434D",
+      "#C6EEF0"
+    ],
+    "band": "#C3F7F8",
+    "motif_tint": "#C6EEF0",
+    "logo_percent": 84,
+    "logo_size": 54,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eWind Rider: §fIncreases elytra flight speed by 15/45/75% with a windstream trail.",
+    "aura_palette": [
+      "#138AA9",
+      "#68DCF0",
+      "#D3FDFB"
+    ],
+    "placements": [
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          5,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          7,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          3.5,
+          1.0,
+          54
+        ],
+        [
+          9,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A matched pair of broad gray Minecraft elytra wings with square stepped edges, dark inner hinges and light upper planes. A huge bright cyan right-pointing speed arrow extends through the wings while three long white stream ribbons trail behind. The arrow and ribbons are broader and more forceful than ordinary streamlined gliding. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A large cyan rightward arrow has a thick shaft and two trailing white speed bars. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. Three broad cyan-white ribbons accelerate rightward, increasing in length upward; the top ribbon ends in a large arrowhead. No circular wind swirl. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Vitesse d’élytre et long sillage : cyan puissant et blanc.",
+    "revised_aura_shape": "Three broad cyan-white ribbons accelerate rightward, increasing in length upward; the top ribbon ends in a large arrowhead. No circular wind swirl."
+  },
+  {
+    "index": 446,
+    "lot": 15,
+    "enchantment": "ground_skimmer",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "BREAKABLE",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "ground_skimmer",
+    "palette": [
+      "#466233",
+      "#36423A",
+      "#D5EAC9"
+    ],
+    "band": "#E3E5BA",
+    "motif_tint": "#D5EAC9",
+    "logo_percent": 81,
+    "logo_size": 52,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eGround Skimmer: §fFlying near solid ground preserves additional speed per level.",
+    "aura_palette": [
+      "#94613B",
+      "#E1AD75",
+      "#F8DFB3"
+    ],
+    "placements": [
+      [
+        [
+          5.5,
+          2.0,
+          52
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          5.5,
+          2.0,
+          52
+        ],
+        [
+          48,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          5.5,
+          2.0,
+          52
+        ],
+        [
+          46,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A matched pair of broad gray Minecraft elytra wings with square stepped edges, dark inner hinges and light upper planes. The wings glide right immediately above a continuous brown-and-green ground slab. A long white speed line runs parallel to that ground beneath the wings, indicating speed retained only near solid terrain. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A brown ground tile has a green flat top and one pale horizontal speed dash above. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A green-topped brown shelf runs along the bottom; two pale wing wakes skim immediately above the shelf, parallel to it. The upper half stays empty. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Vitesse maintenue près d’un sol solide : vert herbe et brun terre.",
+    "revised_aura_shape": "A green-topped brown shelf runs along the bottom; two pale wing wakes skim immediately above the shelf, parallel to it. The upper half stays empty."
+  },
+  {
+    "index": 447,
+    "lot": 15,
+    "enchantment": "curse_of_turbulence",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "UNCOMMON",
+    "category": "BREAKABLE",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "curse_of_turbulence",
+    "palette": [
+      "#4D405B",
+      "#33333E",
+      "#DBD3E4"
+    ],
+    "band": "#D6C6E1",
+    "motif_tint": "#DBD3E4",
+    "logo_percent": 82,
+    "logo_size": 52,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §cCurse of Turbulence: §fPeriodically adds random lateral drift while gliding, stronger in storms.",
+    "aura_palette": [
+      "#614A8F",
+      "#A69CE3",
+      "#E5DDFB"
+    ],
+    "placements": [
+      [
+        [
+          6.0,
+          2.0,
+          52
+        ],
+        [
+          6,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          2.0,
+          52
+        ],
+        [
+          8,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          6.0,
+          2.0,
+          52
+        ],
+        [
+          10,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A matched pair of broad gray Minecraft elytra wings with square stepped edges, dark inner hinges and light upper planes. A broad forward cyan glide arrow is repeatedly pushed sideways by two jagged dark gray crosswind arrows. A small storm cloud above shows the random lateral drift without depicting a lightning strike. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A dark gray crosswind arrow pushes a pale forward arrow sideways. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. Three irregular gray crosswind zigzags enter alternately from left and right and kink one pale flight line sideways; one dark storm corner hangs above right. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Dérive latérale aléatoire, aggravée en orage : violet gris d’orage.",
+    "revised_aura_shape": "Three irregular gray crosswind zigzags enter alternately from left and right and kink one pale flight line sideways; one dark storm corner hangs above right."
+  },
+  {
+    "index": 448,
+    "lot": 15,
+    "enchantment": "curse_of_brittle_wings",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "BREAKABLE",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "curse_of_brittle_wings",
+    "palette": [
+      "#6E3B4B",
+      "#3B3035",
+      "#E8C5CB"
+    ],
+    "band": "#E7C3C5",
+    "motif_tint": "#E8C5CB",
+    "logo_percent": 82,
+    "logo_size": 52,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §cCurse of Brittle Wings: §fConsumes 1 + level elytra durability every second of flight.",
+    "aura_palette": [
+      "#722D59",
+      "#C96690",
+      "#F5C3CF"
+    ],
+    "placements": [
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A matched pair of broad gray Minecraft elytra wings with square stepped edges, dark inner hinges and light upper planes. One wing plate is split by a large red square-stepped crack. A mostly dark durability bar beneath the wings loses a bright segment, and a tiny gold clock indicates repeated wear during flight. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small gray wing plate bears a broad red crack and a short dark durability bar. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A cracked silver wing fragment drops on the right beside three descending red ticks; a mostly empty durability bar and one time square sit low left. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Usure des ailes chaque seconde : prune d’alerte et acier fendu.",
+    "revised_aura_shape": "A cracked silver wing fragment drops on the right beside three descending red ticks; a mostly empty durability bar and one time square sit low left."
+  },
+  {
+    "index": 449,
+    "lot": 15,
+    "enchantment": "curse_of_the_sky_conductor",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "BREAKABLE",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "curse_of_the_sky_conductor",
+    "palette": [
+      "#493E68",
+      "#33313C",
+      "#ECE0B4"
+    ],
+    "band": "#FFE88F",
+    "motif_tint": "#ECE0B4",
+    "logo_percent": 84,
+    "logo_size": 54,
+    "aura_levels": [
+      1,
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §cCurse of the Sky Conductor: §fDuring thunderstorms, every 5 seconds has 3% lightning chance per level.",
+    "aura_palette": [
+      "#BC8D10",
+      "#FFE14A",
+      "#FFF7B4"
+    ],
+    "placements": [
+      [
+        [
+          6.5,
+          1.0,
+          54
+        ],
+        [
+          7,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          6.5,
+          1.0,
+          54
+        ],
+        [
+          9,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          6.5,
+          1.0,
+          54
+        ],
+        [
+          11,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A matched pair of broad gray Minecraft elytra wings with square stepped edges, dark inner hinges and light upper planes. A dark thundercloud sits above a small player silhouette wearing the wings. One huge yellow lightning bolt strikes the glider directly, with three blue rain strokes around the cloud; the bolt is not aimed at an enemy. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A yellow lightning bolt descends from a dark-blue storm cloud toward a wing corner. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create one native 64 by 64 Minecraft-style pixel-art effect on a transparent canvas, intended to appear behind an isometric book. A dark cloud shelf occupies upper right; one large yellow bolt strikes a small glider corner below it while three short blue rain ticks fall alongside. Respect the specified placement, topology, direction and count: do not substitute a circular halo, generic rays, repetitive border or another element. Keep a transparent center for the book. Place important separate shapes in the visible space around it, not on the canvas boundary. Crisp square-stepped pixels, broad legible components, natural material and effect colors from the supplied palette. Fade alpha gently to complete transparency before all four edges. No background, frame, lettering, extra book, blurred pixels or antialiasing.",
+    "aura_extent": "forme du sprite conservée ; fondu de bord ; progression par opacité",
+    "revised_reason": "Foudre d’orage sur le pilote : violet d’orage et jaune électrique.",
+    "revised_aura_shape": "A dark cloud shelf occupies upper right; one large yellow bolt strikes a small glider corner below it while three short blue rain ticks fall alongside."
+  }
+]
