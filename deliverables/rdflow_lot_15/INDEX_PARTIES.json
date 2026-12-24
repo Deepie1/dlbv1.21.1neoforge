@@ -1,0 +1,47 @@
+[
+  {
+    "file": "lot_15_partie_01.json",
+    "enchantments": [
+      "monster_fishing",
+      "curse_of_false_bite",
+      "curse_of_the_abyss",
+      "curse_of_scorching_line",
+      "homing",
+      "hydro_shock",
+      "sincere_loyalty",
+      "scorching_prongs",
+      "wind_lance",
+      "harpoon",
+      "abyssal_undertow",
+      "chain_lightning",
+      "lingering_skewer",
+      "tidecaller",
+      "sea_pogo",
+      "explosive_return",
+      "curse_of_the_hostile_boomerang"
+    ],
+    "levels": 53,
+    "generators": 51,
+    "ui_estimate": 806
+  },
+  {
+    "file": "lot_15_partie_02.json",
+    "enchantments": [
+      "curse_of_the_lightning_rod",
+      "curse_of_the_depths",
+      "aerodynamic",
+      "air_brake",
+      "winging",
+      "iron_wings",
+      "rocket_blast",
+      "wind_rider",
+      "ground_skimmer",
+      "curse_of_turbulence",
+      "curse_of_brittle_wings",
+      "curse_of_the_sky_conductor"
+    ],
+    "levels": 30,
+    "generators": 36,
+    "ui_estimate": 480
+  }
+]
