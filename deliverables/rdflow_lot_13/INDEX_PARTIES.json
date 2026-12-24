@@ -1,0 +1,48 @@
+[
+  {
+    "file": "lot_13_partie_01.json",
+    "enchantments": [
+      "windrunner",
+      "mental_clarity",
+      "foresight",
+      "miners_eye",
+      "concentration",
+      "curse_of_whispers",
+      "adaptive_shell",
+      "second_wind",
+      "bastion_heart",
+      "kinetic_conversion",
+      "vital_reserve",
+      "curse_of_the_glass_boned_champion",
+      "phantom_step",
+      "pivot",
+      "anchoring",
+      "combat_roll",
+      "hunters_pace",
+      "carriers_stride",
+      "curse_of_brittle_knees"
+    ],
+    "levels": 54,
+    "generators": 55,
+    "ui_estimate": 838
+  },
+  {
+    "file": "lot_13_partie_02.json",
+    "enchantments": [
+      "spring_coil_soles",
+      "tidal_step",
+      "frost_trail",
+      "ember_step",
+      "surefooted",
+      "dimensional_step",
+      "curse_of_quicksand",
+      "echo_strike",
+      "interrupting_strike",
+      "guard_breaker",
+      "stealth_ambush"
+    ],
+    "levels": 31,
+    "generators": 33,
+    "ui_estimate": 482
+  }
+]
