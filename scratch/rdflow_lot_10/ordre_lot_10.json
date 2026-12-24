@@ -1,0 +1,2678 @@
+[
+  {
+    "index": 271,
+    "lot": 10,
+    "enchantment": "blazing_rage",
+    "material": "rubis",
+    "rgb": "#E74B59",
+    "decision": "indicative_pour_lot_futur",
+    "rarity": "RARE",
+    "category": "ARMOR_CHEST",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "blazing_rage",
+    "palette": [
+      "#713A2F",
+      "#3F2422",
+      "#EF9C62"
+    ],
+    "band": "#F0B29C",
+    "motif_tint": "#EF9C62",
+    "logo_percent": 78,
+    "logo_size": 50,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 15158105,
+    "effect_description": "§7• §eBlazing Rage: §fWhile burning, grants §6+12%§f melee damage, sprint speed, and Haste per level.",
+    "aura_palette": [
+      "#662B21",
+      "#E06A32",
+      "#FFE0A0"
+    ],
+    "placements": [
+      [
+        [
+          6.5,
+          3.0,
+          50
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          6.5,
+          3.0,
+          50
+        ],
+        [
+          48,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          6.5,
+          3.0,
+          50
+        ],
+        [
+          46,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A heavy square fist thrusts right with thick knuckles and a broad cuff. Three attached flame tongues stream behind it to the left; an angular red core sits between the knuckles. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A blocky flame has a pale center tongue, a shorter right crest and a dark red squared base. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. BURNING ACCELERATION: From the lower LEFT edge, three parallel stepped ribbons of orange fire sweep diagonally upward toward the RIGHT. The upper ribbon breaks into two ember dashes, while a compact hot white bend marks acceleration near the right shoulder. Keep the lower right and upper left open; this is directional motion, not a surrounding fire ring. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 272,
+    "lot": 10,
+    "enchantment": "meat_armor",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "ARMOR_CHEST",
+    "declared_max": 5,
+    "levels": 5,
+    "family": "meat_armor",
+    "palette": [
+      "#71413D",
+      "#432A29",
+      "#DFA198"
+    ],
+    "band": "#F0AFAB",
+    "motif_tint": "#DFA198",
+    "logo_percent": 78,
+    "logo_size": 50,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eMeat Armor: §fWhile well-fed (hunger >=12), periodically regenerates up to 3 hearts of fleshy Absorption.",
+    "aura_palette": [
+      "#5A3033",
+      "#B76562",
+      "#F0BBB0"
+    ],
+    "placements": [
+      [
+        [
+          7.0,
+          3.0,
+          50
+        ],
+        [
+          6,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          7.0,
+          3.0,
+          50
+        ],
+        [
+          8,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          7.0,
+          3.0,
+          50
+        ],
+        [
+          10,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          7.0,
+          3.0,
+          50
+        ],
+        [
+          6,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          7.0,
+          3.0,
+          50
+        ],
+        [
+          8,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A broad squared chestplate has a thick dark leather rim and three overlapping meat-red padded plates. A single pale bone-shaped clasp crosses the center without obscuring the armor silhouette. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short pale bone has thick square end knobs and a dark lower edge. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. FLESHY ABSORPTION: Three thick layered fleshy red plates rise from the LOWER LEFT and stack diagonally toward the center; their rounded-square ends and pale inner seams suggest cushioning. One small pale pulse rises above the upper plate; the upper right is empty. Soft outer alpha, no gore, no spiked corona. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 273,
+    "lot": 10,
+    "enchantment": "veteran_of_a_hundred_battles",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "MYTHIC",
+    "category": "ARMOR_CHEST",
+    "declared_max": 5,
+    "levels": 5,
+    "family": "veteran_of_a_hundred_battles",
+    "palette": [
+      "#514F47",
+      "#302F2D",
+      "#CDBB8B"
+    ],
+    "band": "#ADA48B",
+    "motif_tint": "#CDBB8B",
+    "logo_percent": 80,
+    "logo_size": 51,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eVeteran of a Hundred Battles: §fEach kill grants Absorption and builds up to 20% damage reduction.",
+    "aura_palette": [
+      "#3A3935",
+      "#A18D6B",
+      "#EEE0B6"
+    ],
+    "placements": [
+      [
+        [
+          7.0,
+          2.5,
+          51
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.0,
+          2.5,
+          51
+        ],
+        [
+          49,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.0,
+          2.5,
+          51
+        ],
+        [
+          47,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          7.0,
+          2.5,
+          51
+        ],
+        [
+          51,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          7.0,
+          2.5,
+          51
+        ],
+        [
+          49,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A battered broad shield faces forward with a thick square rim, one deep diagonal notch and three small tally marks on a central steel plate. The lower point is wide and stepped, not needle-sharp. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small thick iron tally plate has one notch and a pale top edge. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. VETERAN GUARD: At the LOWER RIGHT, three staggered broken shield plates overlap like accumulated armor, their square rims facing outward; a short row of pale tally sparks rises vertically from the far plate. The LEFT side stays open. Edges slowly disappear; never draw a continuous shield halo. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 274,
+    "lot": 10,
+    "enchantment": "tempered_body",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "VERY_RARE",
+    "category": "ARMOR_CHEST",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "tempered_body",
+    "palette": [
+      "#514B48",
+      "#2E2A2C",
+      "#D29B7A"
+    ],
+    "band": "#AD9A8B",
+    "motif_tint": "#D29B7A",
+    "logo_percent": 80,
+    "logo_size": 51,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eTempered Body: §fReduces all incoming damage by §a8%§f per level (plus §620%§f extra fire damage reduction).",
+    "aura_palette": [
+      "#34414A",
+      "#8BA1A7",
+      "#EFAE6D"
+    ],
+    "placements": [
+      [
+        [
+          8.0,
+          2.5,
+          51
+        ],
+        [
+          7,
+          42,
+          10
+        ],
+        [
+          38,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          8.0,
+          2.5,
+          51
+        ],
+        [
+          9,
+          42,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ],
+        [
+          50,
+          15,
+          11
+        ]
+      ],
+      [
+        [
+          8.0,
+          2.5,
+          51
+        ],
+        [
+          11,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A robust squared chestplate shows a broad dark steel breastplate with a bright forged central ridge. A short orange heat bar crosses behind its lower edge; its thick shoulder plates stay clearly readable. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small steel plate has a bright flat upper edge and a warm orange lower facet. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. TEMPERED SHELL: A thick steel-blue angular elbow rises from the LOWER LEFT, bends across the top LEFT shoulder and stops above the center. Inside the elbow one thin amber heat seam bends with it, fading before the end. Leave the right and bottom open, no circular aura. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 275,
+    "lot": 10,
+    "enchantment": "gluttony",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "VERY_RARE",
+    "category": "ARMOR_CHEST",
+    "declared_max": 5,
+    "levels": 5,
+    "family": "gluttony",
+    "palette": [
+      "#694239",
+      "#3C2925",
+      "#DDA47A"
+    ],
+    "band": "#F0B6AC",
+    "motif_tint": "#DDA47A",
+    "logo_percent": 76,
+    "logo_size": 49,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eGluttony: §fEating grants Regeneration and Absorption; while stuffed (hunger >=16), you take 12% less damage.",
+    "aura_palette": [
+      "#68442A",
+      "#D49B54",
+      "#C8E9AE"
+    ],
+    "placements": [
+      [
+        [
+          6.0,
+          3.5,
+          49
+        ],
+        [
+          5,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          3.5,
+          49
+        ],
+        [
+          7,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          3.5,
+          49
+        ],
+        [
+          9,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          6.0,
+          3.5,
+          49
+        ],
+        [
+          5,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          6.0,
+          3.5,
+          49
+        ],
+        [
+          7,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A square open mouth with broad cream teeth bites a large red apple. A tiny green leaf and one bright bite notch distinguish the apple; heavy blocky jaws remain visible on both sides. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small blocky red apple has a squared leaf, bright upper facet and dark lower rim. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. FEAST AND RECOVERY: A low crescent-shaped serving arc runs LEFT to RIGHT under the book, built from broad amber plates and three separated small food-like square crumbs. One pale mint recovery cross rises from its RIGHT end. Leave the upper area open; no radial rays. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 276,
+    "lot": 10,
+    "enchantment": "sturdy_brute",
+    "material": "argent",
+    "rgb": "#CCD5DE",
+    "decision": "indicative_pour_lot_futur",
+    "rarity": "MYTHIC",
+    "category": "ARMOR_CHEST",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "sturdy_brute",
+    "palette": [
+      "#604446",
+      "#36292C",
+      "#D9A19B"
+    ],
+    "band": "#AD787B",
+    "motif_tint": "#D9A19B",
+    "logo_percent": 80,
+    "logo_size": 51,
+    "aura_levels": [],
+    "show_minors": true,
+    "buckle_int": 13424094,
+    "effect_description": "§7• §eSturdy Brute: §fAdds flat melee damage scaling with your maximum health above 10 hearts.",
+    "aura_palette": null,
+    "placements": [
+      [
+        [
+          6.0,
+          2.5,
+          51
+        ],
+        [
+          50,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A broad iron fist with four square knuckles sits in front of a large red heart. The fist has a thick thumb and cuff, while the heart lobes remain visible above its silhouette. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small red heart has two squared lobes and one broad dark lower point. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": null
+  },
+  {
+    "index": 277,
+    "lot": 10,
+    "enchantment": "steel_body",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "MYTHIC",
+    "category": "ARMOR_CHEST",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "steel_body",
+    "palette": [
+      "#4E5960",
+      "#29353D",
+      "#B7D0D7"
+    ],
+    "band": "#86A3AD",
+    "motif_tint": "#B7D0D7",
+    "logo_percent": 82,
+    "logo_size": 52,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eSteel Body: §fReduces incoming damage by §a1%§f for each maximum HP you have above 10 hearts (capped at §a80%§f).",
+    "aura_palette": [
+      "#35454C",
+      "#91A8B0",
+      "#E5F3F2"
+    ],
+    "placements": [
+      [
+        [
+          6.0,
+          2.0,
+          52
+        ],
+        [
+          6,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A large solid steel chestplate faces forward, with squared shoulders, thick outer rim, wide central breastplate and two rivets. A short pale vertical ridge separates the front planes. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small squared steel rivet has a pale top face and dark lower edge. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. SOLID STEEL BODY: Four thick rectangular silver panels assemble upward along the LEFT side, each offset slightly inward from the panel below. The top panel terminates in a short horizontal bar over the upper left corner; a narrow dark joint separates each panel. Right side clear, fading outer tips. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 278,
+    "lot": 10,
+    "enchantment": "corpulent",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "MYTHIC",
+    "category": "ARMOR_CHEST",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "corpulent",
+    "palette": [
+      "#625447",
+      "#392F28",
+      "#D8BC92"
+    ],
+    "band": "#AD977A",
+    "motif_tint": "#D8BC92",
+    "logo_percent": 82,
+    "logo_size": 52,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eCorpulent: §fAdds §b+2 Armor§f, knockback resist, §a-25%§f blast damage, and out-of-combat §6Absorption§f.",
+    "aura_palette": [
+      "#55483A",
+      "#B19B78",
+      "#E9D9AC"
+    ],
+    "placements": [
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          51,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A massive rounded-square chestplate has very wide shoulders, a thick dark belt and a deep steel belly plate with a single broad highlight. Two short side braces make its heavy silhouette unmistakable. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small heavy steel brace is a thick squared L with a bright upper rim. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. HEAVY STABILITY: Three broad nested square-cornered braces stack on the LOWER RIGHT like compressed support beams; the lowest extends left under the book, the uppermost stops at its right shoulder. A muted gold compression line separates the two lowest braces. The top left is open; no explosive rays. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 279,
+    "lot": 10,
+    "enchantment": "shelter",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "ARMOR_CHEST",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "shelter",
+    "palette": [
+      "#52624B",
+      "#303B31",
+      "#C3D4A4"
+    ],
+    "band": "#8EAD80",
+    "motif_tint": "#C3D4A4",
+    "logo_percent": 76,
+    "logo_size": 49,
+    "aura_levels": [],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eShelter: §fWhile sneaking, standing on the ground and not moving, refreshes Regeneration.",
+    "aura_palette": null,
+    "placements": [
+      [
+        [
+          9.0,
+          3.5,
+          49
+        ],
+        [
+          7,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small blocky figure crouches under a broad slanted wooden roof with square eaves. A pale green plus inset in the roof represents recovery; the roof and figure stay distinct. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short wooden plank has a pale top edge and dark stepped grain. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": null
+  },
+  {
+    "index": 280,
+    "lot": 10,
+    "enchantment": "campfire_heal",
+    "material": "rubis",
+    "rgb": "#E74B59",
+    "decision": "indicative_pour_lot_futur",
+    "rarity": "RARE",
+    "category": "ARMOR_CHEST",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "campfire_heal",
+    "palette": [
+      "#654A37",
+      "#3D2C24",
+      "#E9BB7A"
+    ],
+    "band": "#AD7D62",
+    "motif_tint": "#E9BB7A",
+    "logo_percent": 77,
+    "logo_size": 49,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 15158105,
+    "effect_description": "§7• §eCampfire Heal: §fPassively restores §a1 HP§f (0.5 heart) per level every second.",
+    "aura_palette": [
+      "#683322",
+      "#D67C38",
+      "#D3EFAF"
+    ],
+    "placements": [
+      [
+        [
+          6.0,
+          3.5,
+          49
+        ],
+        [
+          5,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A compact campfire burns above two thick crossed logs, with a pale green healing cross visible inside the central orange flame. The side tongues are shorter and squared. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A little ember has a pale gold center and a dark red square base. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. CAMPFIRE RESTORATION: A small LOW CENTRAL bed of dark red coals supports two unequal vertical columns of soft amber heat on the LEFT. Three pale green recovery squares drift upward from the rightmost flame, thinning toward the top. Keep the right edge open; no complete flame outline. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 281,
+    "lot": 10,
+    "enchantment": "focused_steadiness",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "ARMOR_LEGS",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "focused_steadiness",
+    "palette": [
+      "#495D60",
+      "#2A383B",
+      "#B5D0C4"
+    ],
+    "band": "#7FAAAD",
+    "motif_tint": "#B5D0C4",
+    "logo_percent": 79,
+    "logo_size": 51,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eFocused Steadiness: §fGrants Resistance while sneaking; higher levels increase its amplifier.",
+    "aura_palette": [
+      "#304A4A",
+      "#80AEA6",
+      "#D8EEDC"
+    ],
+    "placements": [
+      [
+        [
+          6.0,
+          2.5,
+          51
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          2.5,
+          51
+        ],
+        [
+          48,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          6.0,
+          2.5,
+          51
+        ],
+        [
+          46,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A broad forward-facing square shield stands behind a planted boot with a heavy sole. One bright centered vertical line on the shield and a flat horizontal ground bar convey stillness. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short square-ended horizontal ground brace has a bright top and dark underside. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. FOCUSED STILLNESS: Two thick parallel horizontal bands anchor the LOWER edge, while a short vertical brace rises at the LEFT end to form an asymmetric right-angle support. One pale pixel cross sits just above the inner band. The upper and right areas remain open and calm. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 282,
+    "lot": 10,
+    "enchantment": "magma_walker",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "UNCOMMON",
+    "category": "ARMOR_FEET",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "magma_walker",
+    "palette": [
+      "#62443A",
+      "#392A28",
+      "#E8A86A"
+    ],
+    "band": "#AD8368",
+    "motif_tint": "#E8A86A",
+    "logo_percent": 79,
+    "logo_size": 51,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eMagma Walker: §fGrants Fire Resistance and forms a temporary 3x3 Magma Block crust across lava.",
+    "aura_palette": [
+      "#412E2C",
+      "#C55A2F",
+      "#F7C67A"
+    ],
+    "placements": [
+      [
+        [
+          6.5,
+          2.5,
+          51
+        ],
+        [
+          6,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A chunky square-toed boot steps onto three connected dark basalt tiles crossed by thick orange magma seams. The center tile has a brighter golden upper facet; the boot sole remains solid. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small square basalt tile has one broad orange diagonal lava seam. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. MOLTEN CRUST: A LOW LEFT-TO-RIGHT chain of three irregular dark square crust tiles crosses beneath the book; each tile has a different broad orange seam. At the RIGHT end, one short red droplet falls away. Fade the end tiles outward; no upward flame ring. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 283,
+    "lot": 10,
+    "enchantment": "meteor_stomp",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "LEGENDARY",
+    "category": "ARMOR_FEET",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "meteor_stomp",
+    "palette": [
+      "#5D4743",
+      "#362A2B",
+      "#E2A77D"
+    ],
+    "band": "#AD877A",
+    "motif_tint": "#E2A77D",
+    "logo_percent": 81,
+    "logo_size": 52,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eMeteor Stomp: §fConverts your fall into a shockwave crushing nearby foes while cushioning your landing.",
+    "aura_palette": [
+      "#4F302A",
+      "#D7713B",
+      "#FCE0A1"
+    ],
+    "placements": [
+      [
+        [
+          6.5,
+          2.0,
+          52
+        ],
+        [
+          51,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A massive square boot descends onto a wide fractured stone slab. The thick sole is horizontal, a short fiery tail rises toward the upper left, and two large cracks branch from the landing point. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A heavy angular stone chip has one bright face and a dark underside. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. METEOR IMPACT: A thick diagonal copper-orange falling trail enters from UPPER LEFT and ends in a compact bright impact at LOWER RIGHT. From that impact, two low asymmetric slab fragments shoot horizontally left, with one larger chunk on the right. Avoid a radial starburst or complete circle. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 284,
+    "lot": 10,
+    "enchantment": "cloud_stride",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "EPIC",
+    "category": "ARMOR_FEET",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "cloud_stride",
+    "palette": [
+      "#526979",
+      "#2E414F",
+      "#D5EDF0"
+    ],
+    "band": "#BCE2F0",
+    "motif_tint": "#D5EDF0",
+    "logo_percent": 77,
+    "logo_size": 49,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eCloud Stride: §fAt high altitude (Y ≥ 160), condenses the air beneath your steps so you walk freely among the clouds.",
+    "aura_palette": [
+      "#5B7D91",
+      "#C4E6EE",
+      "#F3FFFF"
+    ],
+    "placements": [
+      [
+        [
+          9.0,
+          3.5,
+          49
+        ],
+        [
+          7,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A thick Minecraft boot plants its broad sole on a short flat cloud platform made of three connected pale square lobes. The boot ankle and raised heel stay dark and distinct. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short pale cloud ledge has three squared humps and a flat dark blue underside. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. HIGH CLOUD BRIDGE: A long thin cloud shelf traverses the LOWER LEFT to the mid-RIGHT with four broad stepped lobes and an uneven dark underside. Two small detached square mist strips hang below its far left. Empty sky dominates above; fade the shelf ends. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 285,
+    "lot": 10,
+    "enchantment": "basic_lightness",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "UNCOMMON",
+    "category": "ARMOR_FEET",
+    "declared_max": 5,
+    "levels": 5,
+    "family": "basic_lightness",
+    "palette": [
+      "#5A7180",
+      "#334651",
+      "#C6E3E3"
+    ],
+    "band": "#BFE6F0",
+    "motif_tint": "#C6E3E3",
+    "logo_percent": 72,
+    "logo_size": 46,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eBasic Lightness: §fNoticeably slows your descent through the air and softens landing damage.",
+    "aura_palette": [
+      "#678595",
+      "#C5E3E9",
+      "#F2FFFF"
+    ],
+    "placements": [
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          5,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          7,
+          40,
+          10
+        ],
+        [
+          26,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          9,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          5,
+          40,
+          11
+        ],
+        [
+          26,
+          49,
+          11
+        ],
+        [
+          51,
+          25,
+          11
+        ]
+      ],
+      [
+        [
+          7.5,
+          5.0,
+          46
+        ],
+        [
+          7,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A broad square-toed Minecraft boot floats above three staggered, horizontal air steps. Its thick sole, raised heel, broad ankle cuff and one pale feather inset remain distinct; the bottom step is the longest. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. One short blocky feather curves diagonally down to the right, with a thick pale shaft and three square-edged vanes. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. GENTLE DESCENT: One wide pale feather-shaped stream angles from UPPER LEFT toward LOWER RIGHT; its central shaft bends gently and three short squared vanes peel away on the left. The lower right dissolves into two pale flecks; leave the opposite side empty. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 286,
+    "lot": 10,
+    "enchantment": "lightness",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "EPIC",
+    "category": "ARMOR_FEET",
+    "declared_max": 5,
+    "levels": 5,
+    "family": "basic_lightness",
+    "palette": [
+      "#39596F",
+      "#223847",
+      "#B9F1EE"
+    ],
+    "band": "#A8D8F0",
+    "motif_tint": "#B9F1EE",
+    "logo_percent": 83,
+    "logo_size": 53,
+    "aura_levels": [
+      3,
+      4,
+      5
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eLightness: §fGlides gently downward with zero fall damage (hold Sneak to descend at normal speed).",
+    "aura_palette": [
+      "#42748E",
+      "#9EDBE5",
+      "#F0FFFF"
+    ],
+    "placements": [
+      [
+        [
+          5.0,
+          1.5,
+          53
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          5.0,
+          1.5,
+          53
+        ],
+        [
+          48,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          5.0,
+          1.5,
+          53
+        ],
+        [
+          46,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          5.0,
+          1.5,
+          53
+        ],
+        [
+          50,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          5.0,
+          1.5,
+          53
+        ],
+        [
+          48,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      0,
+      3,
+      5,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A broad square-toed Minecraft boot floats above three staggered, horizontal air steps. Its thick sole, raised heel, broad ankle cuff and one pale feather inset remain distinct; the bottom step is the longest. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. One short blocky feather curves diagonally down to the right, with a thick pale shaft and three square-edged vanes. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. CONTROLLED GLIDE: A broad airy diagonal wing spreads from LOWER LEFT to UPPER RIGHT, made of three long stepped feather bands connected at their lower root. A single thin downward curl separates from the far tip, while the upper left remains open. More expansive than the basic single feather stream; fade all tips. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 287,
+    "lot": 10,
+    "enchantment": "basic_swiftness",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "COMMON",
+    "category": "ARMOR_FEET",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "basic_swiftness",
+    "palette": [
+      "#626D57",
+      "#394234",
+      "#D8DEAD"
+    ],
+    "band": "#DDF0CB",
+    "motif_tint": "#D8DEAD",
+    "logo_percent": 72,
+    "logo_size": 46,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eBasic Swiftness: §fIncreases your movement speed by §b+3%§f per level while sprinting.",
+    "aura_palette": [
+      "#6C8362",
+      "#C5DC9F",
+      "#F0F6CA"
+    ],
+    "placements": [
+      [
+        [
+          9.0,
+          5.0,
+          46
+        ],
+        [
+          6,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          9.0,
+          5.0,
+          46
+        ],
+        [
+          8,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          9.0,
+          5.0,
+          46
+        ],
+        [
+          10,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A chunky Minecraft boot leans forward toward the right, with a heavy square toe, thick sole, wide ankle cuff and two horizontal wind notches cut into its side. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. One thick tapered horizontal wind streak points right with two shorter squared steps trailing to the left. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. FIRST SPRINT: Three short stepped wind dashes run horizontally LEFT TO RIGHT behind the book on its LOWER LEFT side. The central dash is longest and ends in a square point; the two others stop earlier. Most of the canvas remains empty; no circular wake. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 288,
+    "lot": 10,
+    "enchantment": "swiftness",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "ARMOR_FEET",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "basic_swiftness",
+    "palette": [
+      "#395F72",
+      "#253D4B",
+      "#ACE7EC"
+    ],
+    "band": "#A6E2F0",
+    "motif_tint": "#ACE7EC",
+    "logo_percent": 83,
+    "logo_size": 53,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eSwiftness: §fIncreases your sprinting speed by §b+6.5%§f per level with a rushing wind wake.",
+    "aura_palette": [
+      "#397B8B",
+      "#88D8DD",
+      "#E1FAF3"
+    ],
+    "placements": [
+      [
+        [
+          6.0,
+          1.5,
+          53
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          1.5,
+          53
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          6.0,
+          1.5,
+          53
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A chunky Minecraft boot leans forward toward the right, with a heavy square toe, thick sole, wide ankle cuff and two horizontal wind notches cut into its side. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. One thick tapered horizontal wind streak points right with two shorter squared steps trailing to the left. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. RUSHING WAKE: Two long cyan ribbons flow LEFT TO RIGHT from the LOWER LEFT, the upper one curling upward behind the RIGHT edge into a hooked taper. A third shorter speed dash splits beneath the lower ribbon. Preserve the broad directional gap at the top left; stronger and longer than the basic sprint. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 289,
+    "lot": 10,
+    "enchantment": "rapid_drop_stop",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "ARMOR_FEET",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "rapid_drop_stop",
+    "palette": [
+      "#526873",
+      "#303F49",
+      "#C3DAE0"
+    ],
+    "band": "#C0E2F0",
+    "motif_tint": "#C3DAE0",
+    "logo_percent": 76,
+    "logo_size": 49,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eRapid Drop Stop: §fHolding Sneak mid-air dives faster, then air-brakes right before touching the ground to soften landing.",
+    "aura_palette": [
+      "#385E70",
+      "#82B9C8",
+      "#E1F6F6"
+    ],
+    "placements": [
+      [
+        [
+          9.0,
+          3.5,
+          49
+        ],
+        [
+          7,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A square heavy boot points downward above a thick horizontal air-brake bar. One downward arrow sits beside its ankle and two short upward notches rise from the bar. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short thick downward arrow has a square shaft and stepped triangular tip. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. AIR BRAKE: A thick straight blue descent column enters from TOP CENTER and ends just above a broad flat compressed-air platform at the LOWER RIGHT. Two short upward curls spring from the platform corners, opposing the descent. The left side remains empty; no circular wind. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 290,
+    "lot": 10,
+    "enchantment": "twenty_fourth_blessing",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "VERY_RARE",
+    "category": "ARMOR_FEET",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "twenty_fourth_blessing",
+    "palette": [
+      "#655A65",
+      "#3A323D",
+      "#EACDD2"
+    ],
+    "band": "#AD8BA6",
+    "motif_tint": "#EACDD2",
+    "logo_percent": 78,
+    "logo_size": 50,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eTwenty-Fourth Blessing: §fCuts fall damage by §a55%§f and saves you at §c1 heart§f from fatal falls with Regeneration.",
+    "aura_palette": [
+      "#986E82",
+      "#E8C0CC",
+      "#FFF2E5"
+    ],
+    "placements": [
+      [
+        [
+          5.5,
+          3.0,
+          50
+        ],
+        [
+          5,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A broad pale feather rests diagonally across a square shield bearing one small red heart. Its thick outline, shield shoulders and the heart remain distinct. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small square red heart has pale upper facets and a dark lower point. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. LAST-HEART RESCUE: A low pale pink U-shaped cradle opens at the top around the bottom edge, with one raised LEFT tip and a shorter RIGHT tip. A single little red heart floats just above the right tip and three soft white squares trail down from the left. Not a complete circle. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 291,
+    "lot": 10,
+    "enchantment": "air_walk",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "MYTHIC",
+    "category": "ARMOR_FEET",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "air_walk",
+    "palette": [
+      "#49647A",
+      "#2A3C50",
+      "#BDEBF1"
+    ],
+    "band": "#B2D3F0",
+    "motif_tint": "#BDEBF1",
+    "logo_percent": 79,
+    "logo_size": 51,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eAir Walk: §fYou control the air beneath your feet to travel freely through the skies (Jump: climb, Sneak: dive).",
+    "aura_palette": [
+      "#4A7C99",
+      "#A3DDEB",
+      "#F1FFFF"
+    ],
+    "placements": [
+      [
+        [
+          6.0,
+          2.5,
+          51
+        ],
+        [
+          50,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. Two solid square boots step across three floating rectangular air platforms ascending toward the right. The boots have wide soles and short cuffs; the platforms are separate and visibly stepped. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. One small floating rectangular air step has a bright upper edge and a dark blue underside. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. SKY STAIRS: Four separate translucent rectangular air steps ascend from LOWER LEFT to UPPER RIGHT, each with a bright top edge and dark underside. A fine upward hook rises only from the final step. The opposing corners remain empty; no continuous halo. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 292,
+    "lot": 10,
+    "enchantment": "aerial_cushion_step",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "EPIC",
+    "category": "ARMOR_FEET",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "aerial_cushion_step",
+    "palette": [
+      "#597180",
+      "#344653",
+      "#D4E7EB"
+    ],
+    "band": "#BEDFF0",
+    "motif_tint": "#D4E7EB",
+    "logo_percent": 77,
+    "logo_size": 49,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eAerial Cushion Step: §fAfter falling more than 3 blocks, briefly condenses the air beneath your feet to catch your fall.",
+    "aura_palette": [
+      "#5B879C",
+      "#B3E1EB",
+      "#F5FFFF"
+    ],
+    "placements": [
+      [
+        [
+          7.5,
+          3.5,
+          49
+        ],
+        [
+          6,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A chunky boot lands on a broad compressed pale air cushion made of two flattened square-edged layers. Two short upward bends at the edges imply a soft catch. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short flattened air pad has a bright upper face, blue underside and upturned square end. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. FALL CUSHION: Two wide flattened pale-blue pads stack along the LOWER edge, with the upper pad compressed downward at the center and upturned at the LEFT end. One tiny square air puff escapes to the right. Keep all space above clear; no full ring. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 293,
+    "lot": 10,
+    "enchantment": "panic_escape",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "RARE",
+    "category": "ARMOR_FEET",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "panic_escape",
+    "palette": [
+      "#6A5554",
+      "#3E3134",
+      "#E6BBA8"
+    ],
+    "band": "#F0CACA",
+    "motif_tint": "#E6BBA8",
+    "logo_percent": 76,
+    "logo_size": 49,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §ePanic Escape: §fTaking a hit immediately triggers a 2.5-second burst of Speed.",
+    "aura_palette": [
+      "#8C4D49",
+      "#E9A080",
+      "#FFE4BA"
+    ],
+    "placements": [
+      [
+        [
+          8.0,
+          3.5,
+          49
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          8.0,
+          3.5,
+          49
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          8.0,
+          3.5,
+          49
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A broad right-facing boot leaps over a jagged damage mark. Three thick short speed dashes trail left; its thick square sole and ankle cuff remain clear. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short tapered rightward motion dash has a thick square center and stepped tail. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. PANIC BURST: A short jagged red hit notch sits on the LOWER LEFT; from it two long peach speed bands shoot sharply toward UPPER RIGHT, one breaking into two spaced dashes. The lower right remains empty, conveying sudden escape rather than an even explosion. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 294,
+    "lot": 10,
+    "enchantment": "last_stand_escape",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "MYTHIC",
+    "category": "ARMOR_FEET",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "last_stand_escape",
+    "palette": [
+      "#554B63",
+      "#332C3F",
+      "#D8C5E3"
+    ],
+    "band": "#917FAD",
+    "motif_tint": "#D8C5E3",
+    "logo_percent": 80,
+    "logo_size": 51,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eLast Stand Escape: §fBelow 25% HP: grants +25% speed, clears Slowness, and triggers emergency Invisibility.",
+    "aura_palette": [
+      "#584A70",
+      "#AE9BCB",
+      "#F0D8E6"
+    ],
+    "placements": [
+      [
+        [
+          8.0,
+          2.5,
+          51
+        ],
+        [
+          7,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A squared boot steps out of a broken dark shield, leaving a partly transparent stepped silhouette behind. A small red heart fragment remains at the shield base; the forward boot is solid and bright. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short ghostly square footprint fades from dark blue to transparent at its rear. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. VANISHING ESCAPE: A solid lavender motion band starts at the LOWER LEFT, moves toward the RIGHT, then breaks into three increasingly transparent square footprints rising at the right edge. A tiny red heart fragment remains near the origin. Keep the top empty; no halo. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 295,
+    "lot": 10,
+    "enchantment": "oxygen_sprint",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "EPIC",
+    "category": "ARMOR_FEET",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "oxygen_sprint",
+    "palette": [
+      "#3D6971",
+      "#23434B",
+      "#ADE8DC"
+    ],
+    "band": "#ABEDF0",
+    "motif_tint": "#ADE8DC",
+    "logo_percent": 79,
+    "logo_size": 51,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eOxygen Sprint: §fBoosts sprinting speed while at full air and accelerates swimming propulsion underwater.",
+    "aura_palette": [
+      "#287581",
+      "#74CDD1",
+      "#D8FFF2"
+    ],
+    "placements": [
+      [
+        [
+          5.0,
+          2.5,
+          51
+        ],
+        [
+          5,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A thick right-facing boot crosses a large pale cyan air bubble with a broad white highlight. Two separate water propulsion lines extend behind the boot without hiding its square sole. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small cyan air bubble has a stepped outline and one bright top-left corner. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. BREATH PROPULSION: From the LOWER LEFT, two long turquoise water bands sweep RIGHTWARD under the book; three unequal air bubbles rise vertically from their right end, with the largest lowest. The upper left stays empty. Show a directed wake and rising bubbles, not a bubble ring. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 296,
+    "lot": 10,
+    "enchantment": "hypoxia_haste",
+    "material": "saphir",
+    "rgb": "#4C8FEA",
+    "decision": "indicative_pour_lot_futur",
+    "rarity": "UNCOMMON",
+    "category": "ARMOR_FEET",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "hypoxia_haste",
+    "palette": [
+      "#465D69",
+      "#2A3944",
+      "#A9CED8"
+    ],
+    "band": "#729EAD",
+    "motif_tint": "#A9CED8",
+    "logo_percent": 77,
+    "logo_size": 49,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 5017578,
+    "effect_description": "§7• §eHypoxia Haste: §fUnderwater, while holding breath, or deep underground (below Y=16), grants §eHaste§f and bonus speed.",
+    "aura_palette": [
+      "#314D59",
+      "#689DA6",
+      "#D3E6D5"
+    ],
+    "placements": [
+      [
+        [
+          7.0,
+          3.5,
+          49
+        ],
+        [
+          50,
+          15,
+          10
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ],
+      [
+        [
+          7.0,
+          3.5,
+          49
+        ],
+        [
+          48,
+          15,
+          11
+        ],
+        [
+          30,
+          50,
+          11
+        ],
+        [
+          6,
+          35,
+          11
+        ]
+      ],
+      [
+        [
+          7.0,
+          3.5,
+          49
+        ],
+        [
+          46,
+          15,
+          12
+        ],
+        [
+          30,
+          50,
+          12
+        ],
+        [
+          6,
+          35,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A thick blocky mining pickaxe crosses a square air bubble that is half darkened. Its broad metal head, sturdy handle and two short rightward speed marks remain distinct. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A small partly dark blue air bubble has one bright corner and a squared notch. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. LOW-AIR HASTE: Three dark teal ascending rectangular mine strata rise along the LEFT side, each offset rightward, while a thin pale air bubble trail descends along their inner edge. One sharp rightward haste dash exits the top stratum. Leave the right and bottom open; no radial pattern. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 297,
+    "lot": 10,
+    "enchantment": "stinky_feet",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "UNCOMMON",
+    "category": "ARMOR_FEET",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "stinky_feet",
+    "palette": [
+      "#596444",
+      "#333D2B",
+      "#B9CF84"
+    ],
+    "band": "#9FAD74",
+    "motif_tint": "#B9CF84",
+    "logo_percent": 72,
+    "logo_size": 46,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eStinky Feet: §fEmits a toxic cloud every second that poisons monsters within §a3 blocks§f.",
+    "aura_palette": [
+      "#4B5B30",
+      "#8AA256",
+      "#D5DFA0"
+    ],
+    "placements": [
+      [
+        [
+          9.0,
+          5.0,
+          46
+        ],
+        [
+          6,
+          39,
+          10
+        ],
+        [
+          12,
+          48,
+          10
+        ]
+      ],
+      [
+        [
+          9.0,
+          5.0,
+          46
+        ],
+        [
+          8,
+          39,
+          11
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          38,
+          48,
+          11
+        ]
+      ],
+      [
+        [
+          9.0,
+          5.0,
+          46
+        ],
+        [
+          10,
+          39,
+          12
+        ],
+        [
+          12,
+          48,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A chunky square-toed Minecraft boot with a thick sole and folded ankle cuff rests above three separated irregular vapor puffs; a tiny crossed-bone mark is inset on its side. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. One small irregular square vapor puff curls upward with a dark hollow notch and two stepped tips. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. POISON VAPOR: A low asymmetric olive puff gathers at the LOWER LEFT and climbs into two square-edged curling lobes along the left edge. Three tiny detached dark-green specks drift upward and fade. The right side remains open; a compact local cloud, not a ring. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 298,
+    "lot": 10,
+    "enchantment": "super_stinky_feet",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "EPIC",
+    "category": "ARMOR_FEET",
+    "declared_max": 3,
+    "levels": 3,
+    "family": "stinky_feet",
+    "palette": [
+      "#4C6034",
+      "#293A20",
+      "#C4E77A"
+    ],
+    "band": "#87AD62",
+    "motif_tint": "#C4E77A",
+    "logo_percent": 83,
+    "logo_size": 53,
+    "aura_levels": [
+      2,
+      3
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §eSuper Stinky Feet: §fInflicts §2Poison II§f and §7Slowness§f every second on all monsters within §a5 blocks§f.",
+    "aura_palette": [
+      "#3C5929",
+      "#87B347",
+      "#D9F09A"
+    ],
+    "placements": [
+      [
+        [
+          6.0,
+          1.5,
+          53
+        ],
+        [
+          51,
+          25,
+          10
+        ],
+        [
+          34,
+          49,
+          10
+        ]
+      ],
+      [
+        [
+          6.0,
+          1.5,
+          53
+        ],
+        [
+          49,
+          25,
+          11
+        ],
+        [
+          34,
+          49,
+          11
+        ],
+        [
+          8,
+          41,
+          11
+        ]
+      ],
+      [
+        [
+          6.0,
+          1.5,
+          53
+        ],
+        [
+          47,
+          25,
+          12
+        ],
+        [
+          34,
+          49,
+          12
+        ],
+        [
+          8,
+          41,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      0,
+      4,
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A chunky square-toed Minecraft boot with a thick sole and folded ankle cuff rests above three separated irregular vapor puffs; a tiny crossed-bone mark is inset on its side. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. One small irregular square vapor puff curls upward with a dark hollow notch and two stepped tips. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. DENSE SLOWING FUMES: A heavy angular green vapor bank starts LOW on the left, rolls beneath the book and climbs only the RIGHT side in three overlapping thick lobes. Two small pale downward chevrons sink inside the right bank to indicate slowing; the top remains open. Wider and denser than the basic compact cloud. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 299,
+    "lot": 10,
+    "enchantment": "air_hover",
+    "material": "diamant",
+    "rgb": "#7DDDE4",
+    "decision": "indicative_pour_lot_futur",
+    "rarity": "VERY_RARE",
+    "category": "ARMOR_FEET",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "air_hover",
+    "palette": [
+      "#526B78",
+      "#2E414B",
+      "#D0EAEE"
+    ],
+    "band": "#BDE2F0",
+    "motif_tint": "#D0EAEE",
+    "logo_percent": 77,
+    "logo_size": 49,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 8248804,
+    "effect_description": "§7• §eAir Hover: §fHolding Sneak mid-air zeroes your vertical velocity, suspending you at a fixed height.",
+    "aura_palette": [
+      "#598196",
+      "#A6D6E1",
+      "#F1FFFF"
+    ],
+    "placements": [
+      [
+        [
+          9.0,
+          3.5,
+          49
+        ],
+        [
+          7,
+          42,
+          12
+        ],
+        [
+          38,
+          48,
+          12
+        ],
+        [
+          50,
+          15,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A solid square boot hovers above two flat parallel pale air bars. A short vertical double-ended arrow beside the boot has square tips and a thick central shaft. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A short floating horizontal air bar has a bright top and a dark blue lower edge. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. HOVER SUSPENSION: Three separate flat pale bars float in a horizontal stack at the LOWER RIGHT; each bar is shorter than the one beneath. Two tiny vertical dashes hang between the upper bars, and a short squared bracket caps the stack on the right. No downward trail, circle or cloud shelf. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  },
+  {
+    "index": 300,
+    "lot": 10,
+    "enchantment": "crash_landing",
+    "material": "or_original",
+    "rgb": null,
+    "decision": "origine",
+    "rarity": "UNCOMMON",
+    "category": "ARMOR_FEET",
+    "declared_max": 1,
+    "levels": 1,
+    "family": "crash_landing",
+    "palette": [
+      "#654447",
+      "#3A292D",
+      "#DF9C8B"
+    ],
+    "band": "#AD7374",
+    "motif_tint": "#DF9C8B",
+    "logo_percent": 79,
+    "logo_size": 51,
+    "aura_levels": [
+      1
+    ],
+    "show_minors": true,
+    "buckle_int": 16777216,
+    "effect_description": "§7• §cCrash Landing: §fSlams you heavily into the ground, multiplying fall damage taken by §c2.4x§f.",
+    "aura_palette": [
+      "#5F3032",
+      "#BA6454",
+      "#F1BD92"
+    ],
+    "placements": [
+      [
+        [
+          5.0,
+          2.5,
+          51
+        ],
+        [
+          5,
+          40,
+          12
+        ],
+        [
+          26,
+          49,
+          12
+        ],
+        [
+          51,
+          25,
+          12
+        ]
+      ]
+    ],
+    "aura_radii": [
+      8
+    ],
+    "main_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A heavy blocky boot drives into a broken stone floor with three thick branching cracks. A downward red arrow above the cuff emphasizes the dangerous fall; large squared stone pieces flank the boot. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "minor_prompt": "A native 64 by 64 pixel art icon with crisp square pixels and hard stepped outlines. A dark angular stone fragment has a single red impact edge. The complete subject is centered and fills most of the frame with the main forms broad and unmistakable. Use an explicit thick continuous outline and distinct large surfaces; keep the whole subject visible with a clear margin, nothing cut off. The background is transparent. Large square pixel clusters describe coherent material planes and recognizable shapes; preserve clear separation between overlapping parts. Place the brightest purposeful highlights on important facets and deeper shading on the lower right. Use only a few tiny intentional pixels where they add meaning, never noisy texture. Keep a Minecraft-like blocky game-icon silhouette; no blur, anti-aliasing, letters, frame, background, unrelated objects or extra book.",
+    "aura_prompt": "Create a 64 by 64 pixel-art magical effect on a transparent canvas, surrounding but not depicting an isometric book. DANGEROUS CRASH: A thick dark-red vertical column descends from UPPER RIGHT into a jagged LOW CENTRAL ground fracture. Three large flat square slabs split horizontally outward from the fracture, with a short downward red notch at the point of impact. Empty upper left; harsh grounded geometry, no radial starburst. Preserve the exact element, spatial arrangement and motion above; never replace them with a generic halo. Use the supplied palette with coherent square pixel clusters and distinct light and dark planes. Keep the center open and place visible energy beyond the book silhouette. Fade alpha towards all four edges, leaving a fully transparent margin. Include particles only when specified. Crisp stepped pixels; no blur, frame, lettering, opaque background, person or extra book."
+  }
+]

@@ -1,0 +1,48 @@
+[
+  {
+    "file": "lot_10_partie_01.json",
+    "enchantments": [
+      "blazing_rage",
+      "meat_armor",
+      "veteran_of_a_hundred_battles",
+      "tempered_body",
+      "gluttony",
+      "sturdy_brute",
+      "steel_body",
+      "corpulent",
+      "shelter",
+      "campfire_heal",
+      "focused_steadiness",
+      "magma_walker",
+      "meteor_stomp",
+      "cloud_stride",
+      "basic_lightness",
+      "lightness",
+      "basic_swiftness",
+      "swiftness",
+      "rapid_drop_stop",
+      "twenty_fourth_blessing",
+      "air_walk",
+      "aerial_cushion_step"
+    ],
+    "levels": 52,
+    "generators": 60,
+    "ui_estimate": 824
+  },
+  {
+    "file": "lot_10_partie_02.json",
+    "enchantments": [
+      "panic_escape",
+      "last_stand_escape",
+      "oxygen_sprint",
+      "hypoxia_haste",
+      "stinky_feet",
+      "super_stinky_feet",
+      "air_hover",
+      "crash_landing"
+    ],
+    "levels": 16,
+    "generators": 22,
+    "ui_estimate": 262
+  }
+]
