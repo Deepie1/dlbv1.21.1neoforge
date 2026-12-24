@@ -1,0 +1,48 @@
+[
+  {
+    "file": "lot_09_partie_01.json",
+    "enchantments": [
+      "life_block",
+      "oceans_blessing",
+      "iron_lung",
+      "last_stand_toughness",
+      "heartbeat_rhythm",
+      "martial_rhythm",
+      "powerful_thorns",
+      "soul_repulsion_blast",
+      "item_attraction",
+      "dread_aura",
+      "thirsty_heart",
+      "conduit_heart",
+      "pebblekin",
+      "heavy_wound_punch_gauntlet",
+      "empty_fist_gauntlet",
+      "red_strike_gauntlet",
+      "tendon_break_gauntlet",
+      "bone_break_gauntlet",
+      "focused_punch_gauntlet",
+      "straight_reach_gauntlet"
+    ],
+    "levels": 57,
+    "generators": 45,
+    "ui_estimate": 844
+  },
+  {
+    "file": "lot_09_partie_02.json",
+    "enchantments": [
+      "wing_chun_gauntlet",
+      "sprint_punch_gauntlet",
+      "rock_breaking_gauntlet",
+      "diamond_glow_gauntlet",
+      "blaze_battle",
+      "blaze_repulsion_heart",
+      "scorching_bath",
+      "fire_devour",
+      "burning_heart",
+      "fire_shell"
+    ],
+    "levels": 37,
+    "generators": 23,
+    "ui_estimate": 529
+  }
+]
