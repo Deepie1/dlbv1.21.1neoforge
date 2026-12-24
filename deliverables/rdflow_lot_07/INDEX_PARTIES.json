@@ -1,0 +1,48 @@
+[
+  {
+    "file": "lot_07_partie_01.json",
+    "enchantments": [
+      "gale_step",
+      "overcharge",
+      "radiant_ward",
+      "umbral_pact",
+      "heart_resonance",
+      "salamanders_vow",
+      "riptide_curse",
+      "titans_grasp",
+      "zephyrs_gambit",
+      "thundercall_pact",
+      "voidlings_hunger",
+      "seraphs_judgment",
+      "chimeras_whim",
+      "nether_corrosion",
+      "end_corrosion",
+      "fear",
+      "haste_surge",
+      "breath_holding",
+      "high_altitude_hypoxia",
+      "deep_hypoxia",
+      "curse_of_tremor",
+      "inverted_arrows",
+      "whisper"
+    ],
+    "levels": 54,
+    "generators": 54,
+    "ui_estimate": 838
+  },
+  {
+    "file": "lot_07_partie_02.json",
+    "enchantments": [
+      "flint_heart",
+      "ricochet",
+      "ranger",
+      "zero_gravity_shot",
+      "enemy_attractor",
+      "astral_pierce",
+      "heavy_range"
+    ],
+    "levels": 23,
+    "generators": 15,
+    "ui_estimate": 336
+  }
+]
