@@ -1,0 +1,48 @@
+[
+  {
+    "file": "lot_12_partie_01.json",
+    "enchantments": [
+      "loot_harvest",
+      "farmers_hoe",
+      "weeding_hoe",
+      "soul_reaping_sickle",
+      "soul_sacrifice_slash",
+      "reapers_scythe",
+      "utility_trench",
+      "universal_trench",
+      "shield_quake",
+      "hatred_draw",
+      "ore_detector",
+      "horse_boots",
+      "food_is_heaven",
+      "transfer_misfortune",
+      "point_blank_shot",
+      "recycle",
+      "cloud_walker",
+      "stealth_hunter",
+      "berserk",
+      "bounce"
+    ],
+    "levels": 54,
+    "generators": 56,
+    "ui_estimate": 838
+  },
+  {
+    "file": "lot_12_partie_02.json",
+    "enchantments": [
+      "exercise",
+      "haste_continuation",
+      "military_shovel",
+      "momentum",
+      "trailblazer",
+      "wall_runner",
+      "big_step",
+      "giant_step",
+      "evasive_footwork",
+      "combat_lunge"
+    ],
+    "levels": 31,
+    "generators": 28,
+    "ui_estimate": 462
+  }
+]
