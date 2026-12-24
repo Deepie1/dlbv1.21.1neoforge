@@ -1,0 +1,48 @@
+[
+  {
+    "file": "lot_08_partie_01.json",
+    "enchantments": [
+      "peregrine",
+      "wraith_arrow",
+      "blazing_arrow",
+      "dragons_breath_arrow",
+      "water_arrow",
+      "dry_arrow",
+      "heavy_impact",
+      "teleport_arrow",
+      "swap_arrow",
+      "toy",
+      "instant_shot",
+      "transfer",
+      "weak_force",
+      "string_snap",
+      "retrieval",
+      "rain_nourishment",
+      "fast_eating",
+      "pest_aversion",
+      "king",
+      "general",
+      "priests_blessing",
+      "breath_heal",
+      "night_veil"
+    ],
+    "levels": 52,
+    "generators": 51,
+    "ui_estimate": 819
+  },
+  {
+    "file": "lot_08_partie_02.json",
+    "enchantments": [
+      "resistance_burst",
+      "sustained_resistance",
+      "pain_devour",
+      "stomach_pouch",
+      "big_stomach",
+      "sprint_impact",
+      "block"
+    ],
+    "levels": 43,
+    "generators": 17,
+    "ui_estimate": 581
+  }
+]
