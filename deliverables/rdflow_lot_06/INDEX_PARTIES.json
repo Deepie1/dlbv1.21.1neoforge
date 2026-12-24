@@ -1,0 +1,48 @@
+[
+  {
+    "file": "lot_06_partie_01.json",
+    "enchantments": [
+      "ascending_gale",
+      "buoy",
+      "bouncy",
+      "electric_speed",
+      "sticky",
+      "blaze_walker",
+      "bash_power",
+      "bash_damage",
+      "shield_efficiency",
+      "basic_chrono_mending",
+      "chrono_mending",
+      "basic_mending",
+      "phoenix",
+      "eternal",
+      "magnetic",
+      "explosion_guard",
+      "fire_protection_enhancement",
+      "projectile_protection_enhancement"
+    ],
+    "levels": 59,
+    "generators": 32,
+    "ui_estimate": 848
+  },
+  {
+    "file": "lot_06_partie_02.json",
+    "enchantments": [
+      "divine_protection",
+      "infernal_armor",
+      "fire_heart",
+      "water_heart",
+      "earth_heart",
+      "wind_heart",
+      "electric_heart",
+      "shadow_heart",
+      "light_heart",
+      "ember_core",
+      "tidal_ward",
+      "stonebound_roots"
+    ],
+    "levels": 36,
+    "generators": 27,
+    "ui_estimate": 507
+  }
+]
