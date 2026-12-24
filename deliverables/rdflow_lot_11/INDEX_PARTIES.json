@@ -1,0 +1,48 @@
+[
+  {
+    "file": "lot_11_partie_01.json",
+    "enchantments": [
+      "shadow_sprint",
+      "light_walker",
+      "slope_strider",
+      "shortness_of_breath",
+      "enemys_pursuit",
+      "chest_tightness",
+      "fracture",
+      "wound_crack",
+      "crippled",
+      "armor_damage",
+      "armor_shatter",
+      "noise_disturbance",
+      "lightning_calamity",
+      "wing_toughness_armor",
+      "earth_bound",
+      "undead_curse",
+      "overworld_curse",
+      "nether_curse",
+      "curse_of_the_end",
+      "battle_scarred",
+      "blunt",
+      "exhaustion",
+      "short_reach",
+      "focused_crit"
+    ],
+    "levels": 47,
+    "generators": 70,
+    "ui_estimate": 804
+  },
+  {
+    "file": "lot_11_partie_02.json",
+    "enchantments": [
+      "minor_crit_amplifier",
+      "crit_amplifier",
+      "overclocked_crit",
+      "sickle_damage",
+      "sickle_slash",
+      "bountiful_harvest"
+    ],
+    "levels": 31,
+    "generators": 14,
+    "ui_estimate": 412
+  }
+]
