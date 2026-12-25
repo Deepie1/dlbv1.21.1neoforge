@@ -1,0 +1,67 @@
+{
+  "parts": [
+    {
+      "lot": 1,
+      "file": "lot_01/lot_01_partie_01.json",
+      "png": 42,
+      "generators": 37,
+      "ui_estimate": 644
+    },
+    {
+      "lot": 1,
+      "file": "lot_01/lot_01_partie_02.json",
+      "png": 70,
+      "generators": 5,
+      "ui_estimate": 850
+    },
+    {
+      "lot": 1,
+      "file": "lot_01/lot_01_partie_03.json",
+      "png": 64,
+      "generators": 13,
+      "ui_estimate": 828
+    },
+    {
+      "lot": 1,
+      "file": "lot_01/lot_01_partie_04.json",
+      "png": 3,
+      "generators": 2,
+      "ui_estimate": 46
+    },
+    {
+      "lot": 2,
+      "file": "lot_02/lot_02_partie_01.json",
+      "png": 61,
+      "generators": 20,
+      "ui_estimate": 792
+    },
+    {
+      "lot": 2,
+      "file": "lot_02/lot_02_partie_02.json",
+      "png": 55,
+      "generators": 21,
+      "ui_estimate": 740
+    },
+    {
+      "lot": 2,
+      "file": "lot_02/lot_02_partie_03.json",
+      "png": 26,
+      "generators": 13,
+      "ui_estimate": 372
+    }
+  ],
+  "stats": {
+    "logos": 42,
+    "petits_sprites": 42,
+    "couvertures": 60,
+    "rubans": 60,
+    "compositions_simplifiees": 229,
+    "copies_supprimees": 361,
+    "auras": 27,
+    "compositions_aura": 89,
+    "corrections_teinte": 1
+  },
+  "covered": 321,
+  "declared": 441,
+  "missing": 120
+}
