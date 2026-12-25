@@ -1,0 +1,47 @@
+{
+  "parts": [
+    {
+      "file": "lot_03/lot_03_partie_01.json",
+      "png": 54,
+      "generators": 35,
+      "ui_estimate": 808
+    },
+    {
+      "file": "lot_03/lot_03_partie_02.json",
+      "png": 59,
+      "generators": 27,
+      "ui_estimate": 828
+    },
+    {
+      "file": "lot_03/lot_03_partie_03.json",
+      "png": 8,
+      "generators": 2,
+      "ui_estimate": 106
+    },
+    {
+      "file": "lot_04/lot_04_partie_01.json",
+      "png": 54,
+      "generators": 41,
+      "ui_estimate": 838
+    },
+    {
+      "file": "lot_04/lot_04_partie_02.json",
+      "png": 30,
+      "generators": 23,
+      "ui_estimate": 460
+    }
+  ],
+  "stats": {
+    "compositions_epurees": 175,
+    "miniatures_retirees": 283,
+    "bases_icones": 45,
+    "petits_motifs": 45,
+    "auras": 12,
+    "niveaux_aura": 28,
+    "couvertures": 4,
+    "rubans": 4
+  },
+  "levels_present": 205,
+  "levels_declared": 205,
+  "updated_or_shared": 50
+}
