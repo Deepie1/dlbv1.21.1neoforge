@@ -1,0 +1,57 @@
+{
+  "parts": [
+    {
+      "file": "lot_01/lot_01_partie_01.json",
+      "png": 42,
+      "generateurs": 37,
+      "liens_ui_estimes": 644
+    },
+    {
+      "file": "lot_01/lot_01_partie_02.json",
+      "png": 70,
+      "generateurs": 5,
+      "liens_ui_estimes": 850
+    },
+    {
+      "file": "lot_01/lot_01_partie_03.json",
+      "png": 64,
+      "generateurs": 13,
+      "liens_ui_estimes": 828
+    },
+    {
+      "file": "lot_01/lot_01_partie_04.json",
+      "png": 3,
+      "generateurs": 2,
+      "liens_ui_estimes": 46
+    },
+    {
+      "file": "lot_02/lot_02_partie_01.json",
+      "png": 61,
+      "generateurs": 20,
+      "liens_ui_estimes": 792
+    },
+    {
+      "file": "lot_02/lot_02_partie_02.json",
+      "png": 55,
+      "generateurs": 21,
+      "liens_ui_estimes": 740
+    },
+    {
+      "file": "lot_02/lot_02_partie_03.json",
+      "png": 26,
+      "generateurs": 13,
+      "liens_ui_estimes": 372
+    }
+  ],
+  "stats": {
+    "bases_motif": 42,
+    "compositions_epurees": 229,
+    "petits_motifs_retires": 229
+  },
+  "levels_present": 321,
+  "levels_declared": 441,
+  "levels_missing": 120,
+  "aura_generators": 27,
+  "aura_levels": 89,
+  "blood_transfusion_seul": "correctif_blood_transfusion/blood_transfusion_seul_10_niveaux.json"
+}
