@@ -1,0 +1,42 @@
+{
+  "parts": [
+    {
+      "file": "lot_03/lot_03_partie_01.json",
+      "png": 54,
+      "generateurs": 35,
+      "liens_ui_estimes": 808
+    },
+    {
+      "file": "lot_03/lot_03_partie_02.json",
+      "png": 59,
+      "generateurs": 27,
+      "liens_ui_estimes": 828
+    },
+    {
+      "file": "lot_03/lot_03_partie_03.json",
+      "png": 8,
+      "generateurs": 2,
+      "liens_ui_estimes": 106
+    },
+    {
+      "file": "lot_04/lot_04_partie_01.json",
+      "png": 54,
+      "generateurs": 41,
+      "liens_ui_estimes": 838
+    },
+    {
+      "file": "lot_04/lot_04_partie_02.json",
+      "png": 30,
+      "generateurs": 23,
+      "liens_ui_estimes": 460
+    }
+  ],
+  "stats": {
+    "bases_motif": 58,
+    "compositions_epurees": 177,
+    "petits_motifs_retires": 183
+  },
+  "levels": 205,
+  "aura_levels": 28,
+  "coverage": "205/205 niveaux présents"
+}
