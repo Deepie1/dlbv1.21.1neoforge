@@ -1,0 +1,39 @@
+{
+  "parties": [
+    {
+      "file": "lot_05/lot_05_partie_01.json",
+      "png": 51,
+      "generateurs": 48,
+      "liens_ui_estimes": 832
+    },
+    {
+      "file": "lot_05/lot_05_partie_02.json",
+      "png": 21,
+      "generateurs": 15,
+      "liens_ui_estimes": 312
+    },
+    {
+      "file": "lot_06/lot_06_partie_01.json",
+      "png": 59,
+      "generateurs": 32,
+      "liens_ui_estimes": 848
+    },
+    {
+      "file": "lot_06/lot_06_partie_02.json",
+      "png": 36,
+      "generateurs": 27,
+      "liens_ui_estimes": 507
+    }
+  ],
+  "stats": {
+    "generateurs_motif": 57,
+    "fils_recolores": 55,
+    "compositions_epurees": 109,
+    "satellites_retires": 287,
+    "generateurs_aura": 23,
+    "compositions_coeurs": 21
+  },
+  "niveaux": 167,
+  "enchantements_aura": 23,
+  "niveaux_aura": 61
+}
