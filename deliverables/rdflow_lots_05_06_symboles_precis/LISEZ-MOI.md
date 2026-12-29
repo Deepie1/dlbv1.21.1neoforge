@@ -1,5 +1,7 @@
 # Lots 5 et 6 — motifs et couleurs revus
 
+Le complément `AVANT_APRES_60.md` compare chaque ancien et nouveau prompt de motif et d’aura, avec la mécanique déclarée et les limites. Les JSON n’ont pas changé depuis la livraison initiale.
+
 Quatre workflows à importer séparément. Les 60 enchantements et les 167 niveaux fournis sont conservés. `REVUE_60.md` décrit les 60 motifs et leurs limites ; le CSV donne aussi chaque fil, contraste nominal, aura et niveaux actifs.
 
 Les 57 générateurs de motifs sont réécrits avec une composition simple et épaisse. Les 3 familles d’amélioration gardent chacune leur générateur partagé. Les sept cœurs élémentaires, auparavant séparés, reçoivent un **même prompt de cœur** et leurs générateurs individuels gardent les mêmes réglages et graine ; ce n’est pas un unique sprite connecté en commun et le résultat effectif peut varier. Un masque GLSL ajoute ensuite leur petit signe coloré dans le cœur généré ; il ne s’affiche que là où ce cœur possède de l’alpha et peut être masqué par le ruban. Ces signes ont une résolution finale potentiellement insuffisante.
