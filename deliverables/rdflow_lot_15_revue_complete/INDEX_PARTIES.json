@@ -1,0 +1,26 @@
+{
+  "parties": [
+    {
+      "fichier": "lot_15/lot_15_partie_01.json",
+      "png": 53,
+      "generateurs": 51,
+      "liens_ui_estimes": 806
+    },
+    {
+      "fichier": "lot_15/lot_15_partie_02.json",
+      "png": 30,
+      "generateurs": 36,
+      "liens_ui_estimes": 480
+    }
+  ],
+  "stats": {
+    "generateurs_motif": 29,
+    "generateurs_aura": 29,
+    "fils_recolores": 29,
+    "compositions_epurees": 83,
+    "satellites_retires": 221
+  },
+  "niveaux": 83,
+  "enchantements_aura": 29,
+  "niveaux_aura": 83
+}
