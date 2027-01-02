@@ -1,0 +1,37 @@
+index,enchantement,niveau,maximum,couverture,couleur_gravure,forme,marques_max,bandeau,ombre_masque,ombre_motif
+002,sandpile_critical,1,3,#F0DDB1,#815426,dunes en escalier,2,#E86B18,0.55,0.13
+002,sandpile_critical,2,3,#E5C687,#815426,dunes en escalier,4,#E86B18,0.55,0.13
+002,sandpile_critical,3,3,#CCA15F,#815426,dunes en escalier,6,#E86B18,0.55,0.13
+008,horizon_gate,1,3,#252550,#E8C9FF,éclats dimensionnels violets,2,inchangé,0.55,0.13
+008,horizon_gate,2,3,#3D3778,#E8C9FF,éclats dimensionnels violets,4,inchangé,0.55,0.13
+008,horizon_gate,3,3,#603F92,#E8C9FF,éclats dimensionnels violets,6,inchangé,0.55,0.13
+023,giant_slayer,1,10,#523B30,#F0D0A0,entailles de terre,1,inchangé,0.55,0.13
+023,giant_slayer,2,10,#5A4033,#F0D0A0,entailles de terre,2,inchangé,0.55,0.13
+023,giant_slayer,3,10,#624535,#F0D0A0,entailles de terre,3,inchangé,0.55,0.13
+023,giant_slayer,4,10,#6A4A38,#F0D0A0,entailles de terre,4,inchangé,0.55,0.13
+023,giant_slayer,5,10,#724F3B,#F0D0A0,entailles de terre,5,inchangé,0.55,0.13
+023,giant_slayer,6,10,#7B563D,#F0D0A0,entailles de terre,6,inchangé,0.55,0.13
+023,giant_slayer,7,10,#865D3F,#F0D0A0,entailles de terre,7,inchangé,0.55,0.13
+023,giant_slayer,8,10,#916441,#F0D0A0,entailles de terre,8,inchangé,0.55,0.13
+023,giant_slayer,9,10,#9B6B43,#F0D0A0,entailles de terre,9,inchangé,0.55,0.13
+023,giant_slayer,10,10,#A67245,#F0D0A0,entailles de terre,10,inchangé,0.55,0.13
+024,titan_slayer,1,10,#353553,#E0DBF9,fissures de pierre anguleuses,1,inchangé,0.55,0.13
+024,titan_slayer,2,10,#3B395B,#E0DBF9,fissures de pierre anguleuses,2,inchangé,0.55,0.13
+024,titan_slayer,3,10,#413E63,#E0DBF9,fissures de pierre anguleuses,3,inchangé,0.55,0.13
+024,titan_slayer,4,10,#48426B,#E0DBF9,fissures de pierre anguleuses,4,inchangé,0.55,0.13
+024,titan_slayer,5,10,#4E4773,#E0DBF9,fissures de pierre anguleuses,5,inchangé,0.55,0.13
+024,titan_slayer,6,10,#554D7B,#E0DBF9,fissures de pierre anguleuses,6,inchangé,0.55,0.13
+024,titan_slayer,7,10,#5E5483,#E0DBF9,fissures de pierre anguleuses,7,inchangé,0.55,0.13
+024,titan_slayer,8,10,#675B8C,#E0DBF9,fissures de pierre anguleuses,8,inchangé,0.55,0.13
+024,titan_slayer,9,10,#6F6394,#E0DBF9,fissures de pierre anguleuses,9,inchangé,0.55,0.13
+024,titan_slayer,10,10,#786A9C,#E0DBF9,fissures de pierre anguleuses,10,inchangé,0.55,0.13
+026,extension,1,10,#15354C,#A9EFF4,flèches de portée cyan,1,#CAE8EE,0.55,0.13
+026,extension,2,10,#163B53,#A9EFF4,flèches de portée cyan,2,#CAE8EE,0.55,0.13
+026,extension,3,10,#17415A,#A9EFF4,flèches de portée cyan,3,#CAE8EE,0.55,0.13
+026,extension,4,10,#184761,#A9EFF4,flèches de portée cyan,4,#CAE8EE,0.55,0.13
+026,extension,5,10,#194D68,#A9EFF4,flèches de portée cyan,5,#CAE8EE,0.55,0.13
+026,extension,6,10,#1A546E,#A9EFF4,flèches de portée cyan,6,#CAE8EE,0.55,0.13
+026,extension,7,10,#1A5B74,#A9EFF4,flèches de portée cyan,7,#CAE8EE,0.55,0.13
+026,extension,8,10,#1B627A,#A9EFF4,flèches de portée cyan,8,#CAE8EE,0.55,0.13
+026,extension,9,10,#1B6980,#A9EFF4,flèches de portée cyan,9,#CAE8EE,0.55,0.13
+026,extension,10,10,#1B7086,#A9EFF4,flèches de portée cyan,10,#CAE8EE,0.55,0.13
